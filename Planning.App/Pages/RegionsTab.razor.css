@@ -65,7 +65,6 @@
     }
 
     ::deep thead th {
-        color: var(--primary);
         font-weight: 600;
         white-space: nowrap;
     }
@@ -82,14 +81,6 @@
 
     ::deep td.actions button {
         margin-left: 0.3rem;
-    }
-
-    /* The coloured region chip rendered from Region.Display */
-    ::deep .region {
-        display: inline-block;
-        padding: 0.1rem 0.6rem;
-        border-radius: 10px;
-        font-size: 0.85rem;
     }
 
     .confirm {
@@ -146,19 +137,28 @@
         max-width: 100%;
     }
 
-    .field .control {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
+    .field select {
+        padding: 0.25rem 0.4rem;
     }
 
-    .field input[type="color"] {
-        width: 3rem;
+    .palette {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .palette .swatch {
+        width: 2rem;
         height: 2rem;
         padding: 0;
-        border: 1px solid var(--border);
+        border: 2px solid var(--border);
         border-radius: 4px;
         cursor: pointer;
+    }
+
+    .palette .swatch.selected {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px var(--primary);
     }
 
     .error {
