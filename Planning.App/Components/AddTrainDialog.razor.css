@@ -50,7 +50,12 @@
             width: 5rem;
         }
 
-        fieldset.repeat {
+        input:disabled {
+            background: #f2f2f2;
+            color: #999;
+        }
+
+        fieldset {
             margin: 0.8rem 0 0 0;
             padding: 0.6rem 0.8rem 0.2rem 0.8rem;
             border: 1px solid var(--border);
