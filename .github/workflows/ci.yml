@@ -22,12 +22,12 @@ jobs:
     name: Build and test
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v5
+        uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '11.0.x'
+          global-json-file: global.json
 
       # Planning.App is a Blazor WebAssembly app; its build relinks the native runtime.
       - name: Install wasm-tools workload
