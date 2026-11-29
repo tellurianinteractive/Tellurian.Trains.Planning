@@ -1,5 +1,14 @@
 # Versionsnyheder
 
+## Version 1.9.0
+Ikke udgivet
+
+### Ændringer
+
+- **Hallplaner hedder nu anlægstegninger.** Det, Modultegneren laver til et træf, hedder en anlægstegning overalt i planlæggeren. Fanen Import åbner filer med anlægstegninger (`.layoutdrawing.json`) og også hallplaner gemt tidligere (`.hallplan.json`).
+- **Eksporterede dokumenter nævner planlæggeren.** Dokumenter eksporteret i OpenDocument-format (`.odt`) nævner Tellurian Trains Planning som det program, der lavede dem.
+- **XPLN-import gætter ikke længere på selskaber.** En XPLN-fil har ingen selskaber, så en plan importeret fra XPLN starter uden. Tilføj dem under fanen **Selskaber**, hvis anlægget har mere end ét.
+
 ## Version 1.8.0
 Udgivet 2026-11-28
 

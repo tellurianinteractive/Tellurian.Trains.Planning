@@ -1,5 +1,14 @@
 ﻿# Release notes
 
+## Release 1.9.0
+Unreleased
+
+### Changes
+
+- **Hall plans are now called layout drawings.** What Module Draw makes for a meeting is called a layout drawing, everywhere in the planner. The Import tab opens layout drawing files (`.layoutdrawing.json`) as well as hall plan files saved earlier (`.hallplan.json`).
+- **Exported documents name the planner.** Documents exported in OpenDocument format (`.odt`) name Tellurian Trains Planning as the program that made them.
+- **XPLN imports no longer guess operating companies.** An XPLN file has no operating companies, so a plan imported from XPLN starts without any. Add them in the **Companies** tab if the layout has more than one.
+
 ## Release 1.8.0
 Released 2026-11-28
 

@@ -1,5 +1,14 @@
 # Versionshinweise
 
+## Version 1.9.0
+Noch nicht veröffentlicht
+
+### Änderungen
+
+- **Hallenpläne heißen jetzt Anlagenzeichnungen.** Was der Modulzeichner für ein Treffen erstellt, heißt im ganzen Planer Anlagenzeichnung. Der Reiter Import öffnet Dateien mit Anlagenzeichnungen (`.layoutdrawing.json`) und auch früher gespeicherte Hallenpläne (`.hallplan.json`).
+- **Exportierte Dokumente nennen den Planer.** Im OpenDocument-Format (`.odt`) exportierte Dokumente nennen Tellurian Trains Planning als das Programm, das sie erstellt hat.
+- **XPLN-Importe raten keine Gesellschaften mehr.** Eine XPLN-Datei hat keine Gesellschaften, daher beginnt ein aus XPLN importierter Plan ohne. Fügen Sie sie im Reiter **Gesellschaften** hinzu, wenn die Anlage mehr als eine hat.
+
 ## Version 1.8.0
 Veröffentlicht am 2026-11-28
 
