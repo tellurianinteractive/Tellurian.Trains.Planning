@@ -14,7 +14,7 @@ The model of the whole suite lives in the Models repository (`Tellurian.Trains.M
 Planning/                   → Planning utilities on top of the model (Tellurian.Trains.Planning)
 Planning.App.Translations/  → UI labels (.resx in en, da, de, nb, sv), help and content markdown, release notes, language selector
 Planning.Components/        → Blazor components: tabs, graphs, reports, services, docking workspace
-Planning.App/               → The Blazor WebAssembly host (version in Planning.App.csproj)
+Planning.App/               → The Blazor WebAssembly host (the version is in Directory.Build.props)
 Planning.Tests/             → Unit tests of Planning and the planner logic
 Planning.Components.Tests/  → Unit tests of the components and services
 Planning.App.Tests/         → Playwright end-to-end tests of the running app
@@ -51,12 +51,12 @@ A wrong project path gives "Zero tests ran" (exit 5), not an error. If the build
 
 ## Release notes
 
-The app's release notes are `Planning.App.Translations/wwwroot/Content/ReleaseNotes.md` with `.da`, `.de`, `.nb` and `.sv` translations. Update all five together. The version is `<Version>` in `Planning.App/Planning.App.csproj`, shown in the top bar. Bump it together with the release notes. Each release has a section: in English `## Release x.y.z` with `Released yyyy-MM-dd` on the next line; the translations keep their own heading word (`## Version`, `## Versjon`) with their own date line (`Udgivet`, `Veröffentlicht am`, `Utgitt`, `Utgiven`). Release commits are titled "Release x.y.z". Never push tags by hand: pushing the bumped version to `master` deploys it (see CI/CD).
+The app's release notes are `Planning.App.Translations/wwwroot/Content/ReleaseNotes.md` with `.da`, `.de`, `.nb` and `.sv` translations. Update all five together. The version is `<Version>` in `Directory.Build.props`, shared by every project in the repo, shown in the top bar. Bump it together with the release notes. Each release has a section: in English `## Release x.y.z` with `Released yyyy-MM-dd` on the next line; the translations keep their own heading word (`## Version`, `## Versjon`) with their own date line (`Udgivet`, `Veröffentlicht am`, `Utgitt`, `Utgiven`). Release commits are titled "Release x.y.z". Never push tags by hand: pushing the bumped version to `master` deploys it (see CI/CD).
 
 ## CI/CD
 
 - `.github/workflows/ci.yml`: on push and pull request, restores, builds and runs the unit tests and the end-to-end tests.
-- `.github/workflows/build-and-deploy.yml`: on every push and pull request, publishes Planning.App (AOT with partial trimming). A push to `master` deploys it to Azure Static Web Apps only when `<Version>` in `Planning.App/Planning.App.csproj` has no tag `v<Version>` yet. After a successful deploy the workflow creates the tag and a GitHub release with that version's section of the English release notes; the run fails before deploying if that section, its date line or a bullet is missing. Pull requests are never deployed. A manual run with `force` redeploys the current version. It needs the repository secret `AZURE_STATIC_WEB_APPS_API_TOKEN_HAPPY_ISLAND_09315CF03`.
+- `.github/workflows/build-and-deploy.yml`: on every push and pull request, publishes Planning.App (AOT with partial trimming). A push to `master` deploys it to Azure Static Web Apps only when `<Version>` in `Directory.Build.props` has no tag `v<Version>` yet. After a successful deploy the workflow creates the tag and a GitHub release with that version's section of the English release notes; the run fails before deploying if that section, its date line or a bullet is missing. Pull requests are never deployed. A manual run with `force` redeploys the current version. It needs the repository secret `AZURE_STATIC_WEB_APPS_API_TOKEN_HAPPY_ISLAND_09315CF03`.
 
 ## Local NuGet Development
 

@@ -1,7 +1,7 @@
 name: Build and deploy
 
 # Every push and pull request: publish Planning.App (AOT with partial trimming), so the AOT build is verified.
-# Push to master: deploy to Azure Static Web Apps, but only when <Version> in Planning.App/Planning.App.csproj
+# Push to master: deploy to Azure Static Web Apps, but only when <Version> in Directory.Build.props
 # has no tag v<Version> yet. After a successful deploy the workflow creates the tag and the GitHub release.
 # Pull requests are never deployed.
 
@@ -30,6 +30,7 @@ env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: 1
   APP_PROJECT: Planning.App/Planning.App.csproj
+  VERSION_FILE: Directory.Build.props
   # The English release notes, kept with all the app's other texts in the Translations project.
   RELEASE_NOTES: Planning.App.Translations/wwwroot/Content/ReleaseNotes.md
 
@@ -57,8 +58,8 @@ jobs:
           FORCE: ${{ inputs.force }}
           IS_MASTER: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
         run: |
-          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$APP_PROJECT" | head -1 | tr -d '[:space:]')
-          if [ -z "$version" ]; then echo "::error::No <Version> found in $APP_PROJECT"; exit 1; fi
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$VERSION_FILE" | head -1 | tr -d '[:space:]')
+          if [ -z "$version" ]; then echo "::error::No <Version> found in $VERSION_FILE"; exit 1; fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           if [ "$IS_MASTER" != "true" ]; then
             echo "Not master, no deploy."

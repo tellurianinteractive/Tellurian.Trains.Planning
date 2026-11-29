@@ -3,11 +3,6 @@
 	<PropertyGroup>
 		<AssemblyName>Tellurian.Trains.$(MSBuildProjectName)</AssemblyName>
 		<RootNamespace>$(AssemblyName)</RootNamespace>
-		<!-- The app's version, shown in the top bar and headed in the release notes; bump both
-		     together. A push to master deploys when there is no tag v<Version> yet. -->
-		<Version>1.8.0</Version>
-		<!-- SourceLink would otherwise append "+<commit sha>" to the informational version. -->
-		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 		<OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
 		<ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
 		<!-- Ahead-of-time compile the WebAssembly on publish for faster CPU-bound work (e.g. ODS import).
