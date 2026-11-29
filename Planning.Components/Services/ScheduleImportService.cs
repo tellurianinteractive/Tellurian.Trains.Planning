@@ -7,7 +7,6 @@ using Tellurian.Trains.Models.Timetables.Json;
 namespace Tellurian.Trains.Planning.Components.Services;
 
 public sealed class ScheduleImportService(
-    ICompaniesService companiesService,
     ITrainCategoriesService categoriesService,
     ILoggerFactory loggerFactory,
     IEnumerable<ILayoutImporter> layoutImporters)
@@ -80,7 +79,7 @@ public sealed class ScheduleImportService(
             // The language and country come from a culture in the file name (e.g. "Plan.de-DE.ods"),
             // falling back to the current UI culture when the name has no culture segment.
             var options = XplnImportOptions.FromFileName(fileName);
-            using var importer = new XplnDataImporter(stream, provider, companiesService, categoriesService, logger, options);
+            using var importer = new XplnDataImporter(stream, provider, categoriesService, logger, options);
             var name = XplnImportOptions.PlanNameFrom(fileName);
             var result = await importer.ImportPlanAsync(name);
             // XPLN has no platforms: every track of a location that exchanges passengers is given one.

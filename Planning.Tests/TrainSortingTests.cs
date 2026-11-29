@@ -26,7 +26,7 @@ public class TrainSortingTests
 
         var provider = new OdsDataSetProvider(NullLogger<OdsDataSetProvider>.Instance);
         using var importer = new XplnDataImporter(
-            file, provider, new CompaniesFromJsonService(), new TrainCategoriesFromCsvService(),
+            file, provider, new TrainCategoriesFromCsvService(),
             NullLogger<XplnDataImporter>.Instance);
         var result = await importer.ImportPlanAsync(ScheduleName);
         Assert.IsTrue(result.IsSuccess, "Import should succeed.");
