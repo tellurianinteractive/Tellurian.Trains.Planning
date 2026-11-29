@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
 
 	<PropertyGroup>
-		<AssemblyName>Tellurian.Trains.Schedules.Planning.App</AssemblyName>
-		<RootNamespace>Tellurian.Trains.Schedules.Planning.App</RootNamespace>
+		<AssemblyName>Tellurian.Trains.$(MSBuildProjectName)</AssemblyName>
+		<RootNamespace>$(AssemblyName)</RootNamespace>
 		<IsPackable>false</IsPackable>
 		<!-- The app has its own release cycle, separate from the NuGet libraries' version in
 		     Directory.Build.props. This is the number shown in the top bar and headed in the

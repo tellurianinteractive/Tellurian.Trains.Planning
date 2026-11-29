@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
-    <AssemblyName>Tellurian.Trains.Schedules.Tools.AppServer</AssemblyName>
-    <RootNamespace>Tellurian.Trains.Schedules.Tools.AppServer</RootNamespace>
+    <AssemblyName>Tellurian.Trains.Planning.Tools.AppServer</AssemblyName>
+    <RootNamespace>$(AssemblyName)</RootNamespace>
     <IsPackable>false</IsPackable>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>

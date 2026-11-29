@@ -1,11 +1,11 @@
 <Project Sdk="MSTest.Sdk">
   <PropertyGroup>
-    <AssemblyName>Tellurian.Trains.Schedules.Planning.Components.Tests</AssemblyName>
-    <RootNamespace>Tellurian.Trains.Schedules.Planning.Components.Tests</RootNamespace>
+    <AssemblyName>Tellurian.Trains.$(MSBuildProjectName)</AssemblyName>
+    <RootNamespace>$(AssemblyName)</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Planning.Components\Planning.Components.csproj" />
-    <ProjectReference Include="..\Timetables\Timetables.csproj" />
+    <PackageReference Include="Tellurian.Trains.Models.Timetables" Version="0.9.0" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Update="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />

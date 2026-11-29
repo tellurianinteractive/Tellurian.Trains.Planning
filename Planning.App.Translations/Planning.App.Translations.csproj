@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
-    <AssemblyName>Tellurian.Trains.Schedules.Planning.App.Translations</AssemblyName>
-    <RootNamespace>Tellurian.Trains.Schedules.Planning.App.Translations</RootNamespace>
+    <AssemblyName>Tellurian.Trains.$(MSBuildProjectName)</AssemblyName>
+    <RootNamespace>$(AssemblyName)</RootNamespace>
     <!-- The JSImport source generator (LanguageResources) emits unsafe marshalling code. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>

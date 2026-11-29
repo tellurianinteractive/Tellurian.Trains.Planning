@@ -1,7 +1,7 @@
 <Project Sdk="MSTest.Sdk">
   <PropertyGroup>
-    <AssemblyName>Tellurian.Trains.Schedules.Planning.App.Tests</AssemblyName>
-    <RootNamespace>Tellurian.Trains.Schedules.Planning.App.Tests</RootNamespace>
+    <AssemblyName>Tellurian.Trains.$(MSBuildProjectName)</AssemblyName>
+    <RootNamespace>$(AssemblyName)</RootNamespace>
     <!-- These tests launch the app and a real browser; run serially and locally only. -->
     <TestingPlatformParallelEnabled>false</TestingPlatformParallelEnabled>
   </PropertyGroup>
@@ -10,8 +10,8 @@
   </ItemGroup>
   <ItemGroup>
     <!-- A test seeds the app's stored plan, which is written and read as the model's own JSON. -->
-    <ProjectReference Include="..\Timetables\Timetables.csproj" />
-    <ProjectReference Include="..\Drawings\Drawings.csproj" />
+    <PackageReference Include="Tellurian.Trains.Models.Timetables" Version="0.9.0" />
+    <PackageReference Include="Tellurian.Trains.Models.Drawings" Version="0.9.0" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Update="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />

@@ -3,8 +3,8 @@
 End-to-end tests for the Planning.App dockable Workspace, driven through a real headless
 Chromium browser with [Microsoft.Playwright](https://playwright.dev/dotnet/).
 
-These tests are **local-only** — they launch the app and a browser, so they are *not* part of
-CI (which runs Model / Interfaces / Xpln tests on Linux without browsers).
+CI (`.github/workflows/ci.yml`) runs them too: it installs Chromium, serves the built app with
+the Blazor dev server and points the tests at it with `PLANNING_APP_BASEURL`.
 
 ## One-time setup: install the browser
 

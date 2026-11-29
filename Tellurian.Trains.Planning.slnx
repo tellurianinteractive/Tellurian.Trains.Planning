@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".github/workflows/azure-static-web-apps.yml" />
+    <File Path=".github/workflows/ci.yml" />
+    <File Path="CLAUDE.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Documentation/DriverDutiesReportSpecification.md" />
+    <File Path="Documentation/Implementation strategy.md" />
+    <File Path="Documentation/Requirements specification.md" />
+    <File Path="Documentation/Validation feedback plan.md" />
+    <File Path="global.json" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="Planning.App.Tests/Planning.App.Tests.csproj" />
+  <Project Path="Planning.App.Translations/Planning.App.Translations.csproj" />
+  <Project Path="Planning.App/Planning.App.csproj" />
+  <Project Path="Planning.Components.Tests/Planning.Components.Tests.csproj" />
+  <Project Path="Planning.Components/Planning.Components.csproj" />
+  <Project Path="Planning.Tests/Planning.Tests.csproj" />
+  <Project Path="Planning/Planning.csproj" />
+  <Project Path="tools/AppServer/AppServer.csproj" />
+</Solution>

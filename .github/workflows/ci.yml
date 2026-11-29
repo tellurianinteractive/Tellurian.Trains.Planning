@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+
+jobs:
+  build_and_test:
+    runs-on: ubuntu-latest
+    name: Build and test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.x'
+
+      # Planning.App is a Blazor WebAssembly app; its build relinks the native runtime.
+      - name: Install wasm-tools workload
+        run: dotnet workload install wasm-tools
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore
+
+      - name: Test Planning
+        run: dotnet test --project Planning.Tests/Planning.Tests.csproj --no-build
+
+      - name: Test Planning.Components
+        run: dotnet test --project Planning.Components.Tests/Planning.Components.Tests.csproj --no-build
+
+      # End-to-end tests: a real headless Chromium against the app served by the
+      # Blazor dev server. The fixture uses the server named by PLANNING_APP_BASEURL.
+      - name: Install Playwright Chromium
+        run: pwsh Planning.App.Tests/bin/Debug/net11.0/playwright.ps1 install --with-deps chromium
+
+      - name: Start the app
+        working-directory: Planning.App/bin/Debug/net11.0
+        run: |
+          DEVSERVER=$(ls -d ~/.nuget/packages/microsoft.aspnetcore.components.webassembly.devserver/*/tools/blazor-devserver.dll | sort -V | tail -1)
+          nohup dotnet "$DEVSERVER" --applicationpath "$PWD/Tellurian.Trains.Planning.App.dll" --urls http://localhost:5097 > devserver.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:5097/ > /dev/null; then echo "App is up"; exit 0; fi
+            sleep 2
+          done
+          cat devserver.log
+          exit 1
+
+      - name: Test Planning.App (end-to-end)
+        env:
+          PLANNING_APP_BASEURL: http://localhost:5097
+        run: dotnet test --project Planning.App.Tests/Planning.App.Tests.csproj --no-build
+
+      - name: Upload screenshots
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-screenshots
+          path: Planning.App.Tests/bin/Debug/net11.0/screenshots/
+          if-no-files-found: ignore

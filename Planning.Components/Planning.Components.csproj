@@ -1,20 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
-    <AssemblyName>Tellurian.Trains.Schedules.Planning.Components</AssemblyName>
-    <RootNamespace>Tellurian.Trains.Schedules.Planning.Components</RootNamespace>
-    <PackageId>$(AssemblyName)</PackageId>
-    <Title>$(AssemblyName)</Title>
+    <AssemblyName>Tellurian.Trains.$(MSBuildProjectName)</AssemblyName>
+    <RootNamespace>$(AssemblyName)</RootNamespace>
     <Description>Blazor UI components for model railway timetable planning.</Description>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid" Version="11.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.0" />
     <PackageReference Include="Tellurian.Utilities" Version="3.0.0" />
+    <PackageReference Include="Tellurian.Trains.Models.Drawings" Version="0.9.0" />
+    <PackageReference Include="Tellurian.Trains.Models.Timetables.Xpln" Version="0.9.0" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Planning\Planning.csproj" />
     <ProjectReference Include="..\Planning.App.Translations\Planning.App.Translations.csproj" />
-    <ProjectReference Include="..\Drawings\Drawings.csproj" />
-    <ProjectReference Include="..\Timetables.Xpln\Timetables.Xpln.csproj" />
   </ItemGroup>
 </Project>

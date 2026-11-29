@@ -1,18 +1,19 @@
 <Project Sdk="MSTest.Sdk">
   <PropertyGroup>
-    <AssemblyName>Tellurian.Trains.Schedules.Planning.Tests</AssemblyName>
-    <RootNamespace>Tellurian.Trains.Schedules.Planning.Tests</RootNamespace>
+    <AssemblyName>Tellurian.Trains.$(MSBuildProjectName)</AssemblyName>
+    <RootNamespace>$(AssemblyName)</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Planning\Planning.csproj" />
     <ProjectReference Include="..\Planning.Components\Planning.Components.csproj" />
-    <ProjectReference Include="..\Timetables\Timetables.csproj" />
-    <ProjectReference Include="..\Timetables.Xpln\Timetables.Xpln.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <!-- Reuse the stable, checked-in XPLN test file as the sorting-test fixture. -->
-    <None Include="..\Timetables.Xpln.Tests\Test data\Givskud-Modern-2025.da-DK.ods">
-      <Link>Test data\Givskud-Modern-2025.da-DK.ods</Link>
+    <PackageReference Include="Tellurian.Trains.Models.Timetables" Version="0.9.0" />
+    <PackageReference Include="Tellurian.Trains.Models.Timetables.Xpln" Version="0.9.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- A stable XPLN file, copied from the Models repository's XPLN tests, as the sorting-test fixture. -->
+    <None Update="Test data\Givskud-Modern-2025.da-DK.ods">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>

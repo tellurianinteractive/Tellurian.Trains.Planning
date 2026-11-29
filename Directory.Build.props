@@ -1,0 +1,37 @@
+<Project>
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<Product>Tellurian Trains</Product>
+		<Company>Tellurian Interactive</Company>
+		<Copyright>© Stefan Fjällemark 2023-2026</Copyright>
+		<Authors>Stefan Fjällemark</Authors>
+		<NeutralLanguage>en-GB</NeutralLanguage>
+		<Platforms>AnyCPU</Platforms>
+		<ImplicitUsings>true</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<!-- Nothing in this repository is published to NuGet. The app has its own version in
+		     Planning.App.csproj. -->
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+	<PropertyGroup>
+		<RepositoryType>Github</RepositoryType>
+		<RepositoryUrl>https://github.com/tellurianinteractive/Tellurian.Trains.Planning/</RepositoryUrl>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+	</PropertyGroup>
+	<PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+		<NoWarn>$(NoWarn);MSTEST0001;MSTEST0037;CS1591</NoWarn>
+		<GenerateDocumentationFile>false</GenerateDocumentationFile>
+		<!-- Microsoft Testing Platform parallelism (replaces runsettings MaxCpuCount) -->
+		<TestingPlatformParallelEnabled>true</TestingPlatformParallelEnabled>
+		<!-- Suppress runsettings compatibility warnings -->
+		<TestingPlatformShowPlatformModeCompatibilityWarnings>false</TestingPlatformShowPlatformModeCompatibilityWarnings>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(MSBuildProjectName)' == 'Planning.App' OR '$(MSBuildProjectName)' == 'Planning.Components'">
+		<!-- Executable app and internal UI/graph components: not documented public APIs. -->
+		<GenerateDocumentationFile>false</GenerateDocumentationFile>
+		<NoWarn>$(NoWarn);CS1591</NoWarn>
+	</PropertyGroup>
+</Project>

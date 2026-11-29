@@ -1,7 +1,7 @@
 using Microsoft.Playwright;
 using static Microsoft.Playwright.Assertions;
 
-namespace Tellurian.Trains.Schedules.Planning.App.Tests;
+namespace Tellurian.Trains.Planning.App.Tests;
 
 /// <summary>
 /// Regression test for the turnus cards report. Importing Rotebro2016 (12 locomotives) must
@@ -20,7 +20,7 @@ public sealed class TurnusCardsReportTests : PlaywrightTestBase
         {
             var dir = new DirectoryInfo(AppContext.BaseDirectory);
             while (dir is not null && !dir.EnumerateFiles("*.slnx").Any()) dir = dir.Parent;
-            return Path.Combine(dir!.FullName, "Timetables.Xpln.Tests", "Test data", "Rotebro2016.sv-SE.ods");
+            return Path.Combine(dir!.FullName, "Planning.App.Tests", "Test data", "Rotebro2016.sv-SE.ods");
         }
     }
 
