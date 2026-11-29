@@ -270,7 +270,7 @@ else
         _mode = Mode.Candidates;
         _selected.Clear();
         _candidates = null;
-        _catalogue ??= [.. await CompaniesCatalogue.GetAllCompaiesAsync()];
+        _catalogue ??= [.. await CompaniesCatalogue.GetAllCompaniesAsync()];
         var layoutCountryIds = Layout!.Countries.Select(c => c.Id).ToHashSet();
         _candidates = [.. _catalogue
             .Where(c => c.CountryId is int id && layoutCountryIds.Contains(id) && !HasSameCompany(c))

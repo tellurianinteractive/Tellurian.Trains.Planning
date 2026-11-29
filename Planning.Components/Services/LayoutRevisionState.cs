@@ -16,13 +16,13 @@ public sealed class LayoutRevisionState(ScheduleStateService scheduleState)
 {
     private Plan? _plan;
     private Layout? _source;
-    private HallPlanUpdate? _update;
+    private SourceUpdate? _update;
 
     /// <summary>Raised when the changes left are different: started, one applied, or closed.</summary>
     public event Action? OnChanged;
 
     /// <summary>The changes left for the open plan, or none when there are none, or another plan has been opened since.</summary>
-    public HallPlanUpdate? Update => _plan is not null && ReferenceEquals(_plan, scheduleState.Schedule) ? _update : null;
+    public SourceUpdate? Update => _plan is not null && ReferenceEquals(_plan, scheduleState.Schedule) ? _update : null;
 
     /// <summary>The resource key of what the newer layout was read from: the importer's.</summary>
     public string SourceKey { get; private set; } = string.Empty;
@@ -31,7 +31,7 @@ public sealed class LayoutRevisionState(ScheduleStateService scheduleState)
     public bool HasChangesLeft => Update is { } update && (update.ToConfirm.Count > 0 || update.Manual.Count > 0);
 
     /// <summary>Starts listing what <paramref name="update"/> left of taking <paramref name="source"/> into <paramref name="plan"/>.</summary>
-    public void Start(Plan plan, Layout source, string sourceKey, HallPlanUpdate update)
+    public void Start(Plan plan, Layout source, string sourceKey, SourceUpdate update)
     {
         ArgumentNullException.ThrowIfNull(plan);
         ArgumentNullException.ThrowIfNull(source);
@@ -53,7 +53,7 @@ public sealed class LayoutRevisionState(ScheduleStateService scheduleState)
         if (_plan is null || _source is null) throw new InvalidOperationException("No changes are listed.");
         var preview = _plan.ApplyChange(change);
         if (!preview.IsAllowed) return preview;
-        _update = _plan.UpdateFromHallPlan(_source);
+        _update = _plan.UpdateFromSource(_source);
         scheduleState.SaveAndNotify();
         OnChanged?.Invoke();
         return preview;

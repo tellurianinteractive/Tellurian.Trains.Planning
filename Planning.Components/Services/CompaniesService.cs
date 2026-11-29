@@ -9,16 +9,16 @@ public sealed partial class CompaniesService(HttpClient http) : ICompaniesServic
 {
     private static readonly Uri SeedFile = new("_content/Tellurian.Trains.Planning.Components/data/OperatingCompanies.json", UriKind.Relative);
 
-    public async Task<IEnumerable<Company>> GetAllCompaiesAsync()
+    public async Task<IReadOnlyList<Company>> GetAllCompaniesAsync(CancellationToken cancellationToken = default)
     {
         try
         {
-            var records = await http.GetFromJsonAsync(SeedFile, CompaniesJsonContext.Default.IEnumerableCompanyRecord) ?? [];
+            var records = await http.GetFromJsonAsync(SeedFile, CompaniesJsonContext.Default.IEnumerableCompanyRecord, cancellationToken) ?? [];
             // The seed file stores an ISO country code; the model references a country by its stable
             // Country.Id, so map the code through the catalogue (unknown codes become null).
             return [.. records.Select(r => new Company(r.Id, r.Name, r.Signature, Country.ByCountryCode(r.CountryCode ?? "")?.Id))];
         }
-        catch (Exception exception) when (exception is HttpRequestException or JsonException or NotSupportedException or TaskCanceledException)
+        catch (Exception exception) when ((exception is HttpRequestException or JsonException or NotSupportedException or TaskCanceledException) && !cancellationToken.IsCancellationRequested)
         {
             return [];
         }

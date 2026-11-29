@@ -9,19 +9,19 @@ using static Microsoft.Playwright.Assertions;
 namespace Tellurian.Trains.Planning.App.Tests;
 
 /// <summary>
-/// End-to-end cover for loading a newer revision of the hall plan a plan was made from: distances are taken at once,
+/// End-to-end cover for loading a newer revision of the layout drawing a plan was made from: distances are taken at once,
 /// and the changes that move or add calls are listed on the Import tab, reviewed and applied one by one.
 /// </summary>
 [TestClass]
 public sealed class LayoutChangesUiTests : PlaywrightTestBase
 {
     private const string ScheduleStorageKey = "planning.schedule.v2";
-    private static readonly Guid HallPlanId = Guid.Parse("60000000-0000-0000-0000-000000000006");
+    private static readonly Guid LayoutDrawingId = Guid.Parse("60000000-0000-0000-0000-000000000006");
 
     private static PageGotoOptions Idle => new() { WaitUntil = WaitUntilState.NetworkIdle };
 
     [TestMethod]
-    public async Task The_changes_of_a_newer_hall_plan_are_reviewed_and_applied_one_by_one()
+    public async Task The_changes_of_a_newer_layout_drawing_are_reviewed_and_applied_one_by_one()
     {
         await OpenImportTabAsync(PlanJsonText());
         await OpenNewerRevisionAsync();
@@ -30,9 +30,9 @@ public sealed class LayoutChangesUiTests : PlaywrightTestBase
         await Expect(choice).ToContainTextAsync("The file is revision 2 of the layout the open plan 'Club meeting' was made from; the plan has revision 1.");
         await choice.Locator("button", new() { HasText = "Update the open plan" }).ClickAsync();
 
-        await Expect(Page.Locator(".import-messages")).ToContainTextAsync("Hall plan from Module Draw, revision 2: 1 changes applied, 2 to confirm");
+        await Expect(Page.Locator(".import-messages")).ToContainTextAsync("Layout drawing from Module Draw, revision 2: 1 changes applied, 2 to confirm");
         var changes = Page.Locator(".layout-changes");
-        await Expect(changes.Locator("h3")).ToHaveTextAsync("Changes from Hall plan from Module Draw, revision 2");
+        await Expect(changes.Locator("h3")).ToHaveTextAsync("Changes from Layout drawing from Module Draw, revision 2");
         var rows = changes.Locator("table.changes tr");
         await Expect(rows).ToHaveCountAsync(2);
         await Page.ScreenshotAsync(new PageScreenshotOptions { Path = ScreenshotPath("layout-changes.png"), FullPage = true });
@@ -58,14 +58,14 @@ public sealed class LayoutChangesUiTests : PlaywrightTestBase
     }
 
     [TestMethod]
-    public async Task A_newer_hall_plan_can_be_made_a_new_plan_instead()
+    public async Task A_newer_layout_drawing_can_be_made_a_new_plan_instead()
     {
         await OpenImportTabAsync(PlanJsonText());
         await OpenNewerRevisionAsync();
 
         await Page.Locator(".revision-choice button", new() { HasText = "Make a new plan" }).ClickAsync();
 
-        await Expect(Page.Locator(".import-messages")).ToContainTextAsync("Hall plan from Module Draw: new layout made with 4 operation locations and 3 track stretches.");
+        await Expect(Page.Locator(".import-messages")).ToContainTextAsync("Layout drawing from Module Draw: new layout made with 4 operation locations and 3 track stretches.");
         await Expect(Page.Locator(".schedule-summary")).ToContainTextAsync("0 Trains");
         await Expect(Page.Locator(".layout-changes")).ToHaveCountAsync(0);
     }
@@ -73,9 +73,9 @@ public sealed class LayoutChangesUiTests : PlaywrightTestBase
     private Task OpenNewerRevisionAsync() =>
         Page.SetInputFilesAsync("input[type=file]", new FilePayload
         {
-            Name = "meeting.json",
+            Name = "meeting.layoutdrawing.json",
             MimeType = "application/json",
-            Buffer = HallPlanFile(Newer()),
+            Buffer = LayoutDrawingFileBytes(Newer()),
         });
 
     private async Task OpenImportTabAsync(string planJson)
@@ -113,10 +113,10 @@ public sealed class LayoutChangesUiTests : PlaywrightTestBase
         Assert.Fail($"The plan was not stored with {text} within ten seconds.");
     }
 
-    // Tellby – Ytterby – Stenungsund, two tracks each; revision 1 of the hall plan.
-    private static Layout HallPlan(int revision, Action<Layout>? change = null)
+    // Tellby – Ytterby – Stenungsund, two tracks each; revision 1 of the layout drawing.
+    private static Layout SourceLayout(int revision, Action<Layout>? change = null)
     {
-        var layout = new Layout { Name = "Club meeting", SourceId = HallPlanId, SourceRevision = revision };
+        var layout = new Layout { Name = "Club meeting", SourceId = LayoutDrawingId, SourceRevision = revision };
         Add(layout, 1, "Tellby", "Tby");
         Add(layout, 2, "Ytterby", "Yb");
         Add(layout, 3, "Stenungsund", "Snu");
@@ -128,7 +128,7 @@ public sealed class LayoutChangesUiTests : PlaywrightTestBase
 
     // Revision 2: the stretch Tellby – Ytterby is longer, Ytterby has lost track 2, and Kärra lies between Ytterby and
     // Stenungsund.
-    private static Layout Newer() => HallPlan(2, layout =>
+    private static Layout Newer() => SourceLayout(2, layout =>
     {
         layout.TrackStretches.Single(s => s.Id == 1).Distance = 14;
         var ytterby = layout.OperationLocations.Single(l => l.Id == 2);
@@ -153,7 +153,7 @@ public sealed class LayoutChangesUiTests : PlaywrightTestBase
     // A plan made from revision 1, with a train Tellby – Ytterby (track 2) – Stenungsund.
     private static string PlanJsonText()
     {
-        var plan = PlanFactory.CreatePlan(HallPlan(1), "en");
+        var plan = PlanFactory.CreatePlan(SourceLayout(1), "en");
         var timetable = plan.Timetable!;
         var locations = plan.Layout.OperationLocations.ToList();
         var train = new Train(1, 1234) { Category = timetable.TrainCategories.First() };
@@ -165,13 +165,13 @@ public sealed class LayoutChangesUiTests : PlaywrightTestBase
         return PlanFile.Write(plan);
     }
 
-    private static byte[] HallPlanFile(Layout layout)
+    private static byte[] LayoutDrawingFileBytes(Layout layout)
     {
         var file = new JsonObject
         {
-            ["format"] = Tellurian.Trains.Models.Drawings.HallPlanFile.Format,
-            ["kind"] = Tellurian.Trains.Models.Drawings.HallPlanFile.Kind,
-            ["schemaVersion"] = Tellurian.Trains.Models.Drawings.HallPlanFile.NewestSchemaVersion,
+            ["format"] = Tellurian.Trains.Models.Drawings.LayoutDrawingFile.Format,
+            ["kind"] = Tellurian.Trains.Models.Drawings.LayoutDrawingFile.Kind,
+            ["schemaVersion"] = Tellurian.Trains.Models.Drawings.LayoutDrawingFile.NewestSchemaVersion,
             ["content"] = new JsonObject { ["layout"] = JsonNode.Parse(JsonSerializer.Serialize(layout, Layout.JsonSerializerOptions)) },
         };
         return Encoding.UTF8.GetBytes(file.ToJsonString());

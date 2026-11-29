@@ -6,11 +6,11 @@ public sealed class TrainCategoriesService(HttpClient http) : ITrainCategoriesSe
 {
     private static readonly Uri SeedFile = new("_content/Tellurian.Trains.Planning.Components/data/TrainCategories.csv", UriKind.Relative);
 
-    public async Task<IEnumerable<TrainCategory>> GetAllTrainCategoriesAsync()
+    public async Task<IReadOnlyList<TrainCategory>> GetAllTrainCategoriesAsync(CancellationToken cancellationToken = default)
     {
         try
         {
-            var csv = await http.GetStringAsync(SeedFile);
+            var csv = await http.GetStringAsync(SeedFile, cancellationToken);
             var categories = new List<TrainCategory>();
             bool isHeader = true;
             foreach (var line in csv.Split('\n', StringSplitOptions.RemoveEmptyEntries))
@@ -31,7 +31,7 @@ public sealed class TrainCategoriesService(HttpClient http) : ITrainCategoriesSe
             }
             return categories;
         }
-        catch (Exception exception) when (exception is HttpRequestException or FormatException or TaskCanceledException)
+        catch (Exception exception) when ((exception is HttpRequestException or FormatException or TaskCanceledException) && !cancellationToken.IsCancellationRequested)
         {
             return [];
         }

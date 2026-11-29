@@ -28,7 +28,7 @@
 	</PropertyGroup>
 	<PropertyGroup>
 		<!-- The one version of all Tellurian.Trains.Models.* packages this repository uses. -->
-		<ModelsVersion>0.9.2</ModelsVersion>
+		<ModelsVersion>0.9.3</ModelsVersion>
 	</PropertyGroup>
 	<PropertyGroup>
 		<RepositoryType>Github</RepositoryType>

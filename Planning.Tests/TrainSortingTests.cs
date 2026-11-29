@@ -28,7 +28,7 @@ public class TrainSortingTests
         using var importer = new XplnDataImporter(
             file, provider, new CompaniesFromJsonService(), new TrainCategoriesFromCsvService(),
             NullLogger<XplnDataImporter>.Instance);
-        var result = await importer.ImportScheduleAsync(ScheduleName);
+        var result = await importer.ImportPlanAsync(ScheduleName);
         Assert.IsTrue(result.IsSuccess, "Import should succeed.");
         _plan = result.Item;
     }

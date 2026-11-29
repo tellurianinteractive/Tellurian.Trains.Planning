@@ -48,12 +48,12 @@ public sealed class ScheduleImportService(
 
     /// <summary>
     /// <paramref name="current"/> updated with <paramref name="layout"/>, a revision of the layout it was made from
-    /// (<c>plan.UpdateFromHallPlan</c>): what changes only distances and times is applied, the rest is left to confirm.
+    /// (<c>plan.UpdateFromSource</c>): what changes only distances and times is applied, the rest is left to confirm.
     /// </summary>
     public static LayoutImport Update(ILayoutImporter importer, Layout layout, Plan current)
     {
         ArgumentNullException.ThrowIfNull(current);
-        return new(importer, layout, current, current.UpdateFromHallPlan(layout));
+        return new(importer, layout, current, current.UpdateFromSource(layout));
     }
 
     public static async Task<ImportResult<Plan>> ImportFromJsonAsync(Stream stream, string name)
@@ -81,8 +81,8 @@ public sealed class ScheduleImportService(
             // falling back to the current UI culture when the name has no culture segment.
             var options = XplnImportOptions.FromFileName(fileName);
             using var importer = new XplnDataImporter(stream, provider, companiesService, categoriesService, logger, options);
-            var name = XplnImportOptions.ScheduleNameFrom(fileName);
-            var result = await importer.ImportScheduleAsync(name);
+            var name = XplnImportOptions.PlanNameFrom(fileName);
+            var result = await importer.ImportPlanAsync(name);
             // XPLN has no platforms: every track of a location that exchanges passengers is given one.
             if (result.IsSuccess) result.Item.Layout.EnsurePlatforms();
             return result;
@@ -98,7 +98,7 @@ public sealed class ScheduleImportService(
 /// What taking a layout into the planner did: the plan it went into, either a new plan or the open plan updated
 /// (<see cref="Update"/>, with what was applied and what is left).
 /// </summary>
-public sealed record LayoutImport(ILayoutImporter Importer, Layout Source, Plan Plan, HallPlanUpdate? Update)
+public sealed record LayoutImport(ILayoutImporter Importer, Layout Source, Plan Plan, SourceUpdate? Update)
 {
     /// <summary>The open plan was updated with a revision of its own source, rather than a new plan made.</summary>
     public bool IsUpdate => Update is not null;

@@ -8,14 +8,14 @@ using static Microsoft.Playwright.Assertions;
 namespace Tellurian.Trains.Planning.App.Tests;
 
 /// <summary>
-/// End-to-end cover for a hall plan whose track stretches are worked out from its lines (<c>ModelHarmonisation.md</c>
-/// decision 15): they are made when the hall plan is read, the stretches editor shows the measured distance and the
+/// End-to-end cover for a layout drawing whose track stretches are worked out from its lines (<c>ModelHarmonisation.md</c>
+/// decision 15): they are made when the layout drawing is read, the stretches editor shows the measured distance and the
 /// modules' speed, and timetable stretches are suggested from the lines only when the planner asks.
 /// </summary>
 [TestClass]
 public sealed class StretchesFromLinesUiTests : PlaywrightTestBase
 {
-    private static readonly Guid HallPlanId = Guid.Parse("70000000-0000-0000-0000-000000000007");
+    private static readonly Guid LayoutDrawingId = Guid.Parse("70000000-0000-0000-0000-000000000007");
 
     private static PageGotoOptions Idle => new() { WaitUntil = WaitUntilState.NetworkIdle };
 
@@ -23,7 +23,7 @@ public sealed class StretchesFromLinesUiTests : PlaywrightTestBase
     public async Task Track_stretches_are_worked_out_from_the_lines_and_timetable_stretches_suggested()
     {
         await Page.GotoAsync("/import", Idle);
-        await Page.SetInputFilesAsync("input[type=file]", new FilePayload { Name = "lined.json", MimeType = "application/json", Buffer = HallPlanFile(LinedHallPlan()) });
+        await Page.SetInputFilesAsync("input[type=file]", new FilePayload { Name = "lined.layoutdrawing.json", MimeType = "application/json", Buffer = LayoutDrawingFileBytes(LinedLayoutDrawing()) });
         await Expect(Page.Locator(".import-messages")).ToContainTextAsync("new layout made with 3 operation locations and 2 track stretches.");
 
         await Page.GotoAsync("/stretches", Idle);
@@ -36,15 +36,15 @@ public sealed class StretchesFromLinesUiTests : PlaywrightTestBase
 
         await first.Locator("button", new() { HasText = "Edit" }).ClickAsync();
         var form = Page.Locator(".stretch-editor .edit");
-        await Expect(form).ToContainTextAsync("Measured in the hall plan: 3.0 m");
+        await Expect(form).ToContainTextAsync("Measured in the layout drawing: 3.0 m");
         await Expect(form).ToContainTextAsync("From the modules: 70 km/h");
         await Page.ScreenshotAsync(new PageScreenshotOptions { Path = ScreenshotPath("stretch-edit-from-lines.png"), FullPage = true });
 
-        // The order of the modules is the hall plan's: the stretch can be turned round, not moved.
+        // The order of the modules is the layout drawing's: the stretch can be turned round, not moved.
         var to = form.Locator("select").Nth(1);
         await to.SelectOptionAsync(new SelectOptionValue { Label = "Kode (Kd)" });
         await form.Locator("button", new() { HasText = "Save" }).ClickAsync();
-        await Expect(form).ToContainTextAsync("This stretch follows the hall plan's modules: its operation locations can only be swapped.");
+        await Expect(form).ToContainTextAsync("This stretch follows the layout drawing's modules: its operation locations can only be swapped.");
         await form.Locator("select").Nth(0).SelectOptionAsync(new SelectOptionValue { Label = "Ytterby (Yb)" });
         await to.SelectOptionAsync(new SelectOptionValue { Label = "Tellby (Tby)" });
         await form.Locator("button", new() { HasText = "Save" }).ClickAsync();
@@ -56,7 +56,7 @@ public sealed class StretchesFromLinesUiTests : PlaywrightTestBase
         var timetableEditor = Page.Locator(".stretch-editor");
         await Expect(timetableEditor.Locator("table.grid tbody tr")).ToHaveCountAsync(0);
         await timetableEditor.Locator("button", new() { HasText = "Suggest from lines" }).ClickAsync();
-        var dialog = Page.Locator(".confirm-dialog").Filter(new() { HasText = "Timetable stretches from the hall plan's lines:" });
+        var dialog = Page.Locator(".confirm-dialog").Filter(new() { HasText = "Timetable stretches from the layout drawing's lines:" });
         await Expect(dialog).ToContainTextAsync("Main line");
         await Page.ScreenshotAsync(new PageScreenshotOptions { Path = ScreenshotPath("suggested-timetable-stretches.png"), FullPage = true });
         await dialog.Locator("button", new() { HasText = "Add" }).ClickAsync();
@@ -71,9 +71,9 @@ public sealed class StretchesFromLinesUiTests : PlaywrightTestBase
     /// Tellby – plain line – Ytterby – plain line – Kode, the stations 2000 mm long and the plain-line modules 1000 mm,
     /// one at 70 km/h and one at 100 km/h; no track stretches of its own.
     /// </summary>
-    private static DrawnLayout LinedHallPlan()
+    private static LayoutDrawingContent LinedLayoutDrawing()
     {
-        var layout = new DrawnLayout { Layout = new Layout { Name = "Lined meeting", SourceId = HallPlanId, SourceRevision = 1 } };
+        var layout = new LayoutDrawingContent { Layout = new Layout { Name = "Lined meeting", SourceId = LayoutDrawingId, SourceRevision = 1 } };
         var tellby = layout.Place(Drawn(Station("Tellby", "Tby"), 2000));
         var first = layout.Place(Drawn(new Module { Name = "First", SpeedLimit = 70 }, 1000));
         var ytterby = layout.Place(Drawn(Station("Ytterby", "Yb"), 2000));
@@ -100,13 +100,13 @@ public sealed class StretchesFromLinesUiTests : PlaywrightTestBase
         return module;
     }
 
-    private static byte[] HallPlanFile(DrawnLayout layout)
+    private static byte[] LayoutDrawingFileBytes(LayoutDrawingContent layout)
     {
         var file = new JsonObject
         {
-            ["format"] = Tellurian.Trains.Models.Drawings.HallPlanFile.Format,
-            ["kind"] = Tellurian.Trains.Models.Drawings.HallPlanFile.Kind,
-            ["schemaVersion"] = Tellurian.Trains.Models.Drawings.HallPlanFile.NewestSchemaVersion,
+            ["format"] = LayoutDrawingFile.Format,
+            ["kind"] = LayoutDrawingFile.Kind,
+            ["schemaVersion"] = LayoutDrawingFile.NewestSchemaVersion,
             ["content"] = new JsonObject { ["layout"] = layout.ToBlock() },
         };
         return Encoding.UTF8.GetBytes(file.ToJsonString());
