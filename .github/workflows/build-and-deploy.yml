@@ -1,0 +1,146 @@
+name: Build and deploy
+
+# Every push and pull request: publish Planning.App (AOT with partial trimming), so the AOT build is verified.
+# Push to master: deploy to Azure Static Web Apps, but only when <Version> in Planning.App/Planning.App.csproj
+# has no tag v<Version> yet. After a successful deploy the workflow creates the tag and the GitHub release.
+# Pull requests are never deployed.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Redeploy even if the version is already tagged
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Pull requests cancel outdated runs; runs on master are never cancelled, so a deploy is never interrupted.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  APP_PROJECT: Planning.App/Planning.App.csproj
+  # The English release notes, kept with all the app's other texts in the Translations project.
+  RELEASE_NOTES: Planning.App.Translations/wwwroot/Content/ReleaseNotes.md
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      deploy: ${{ steps.version.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # Required for AOT compilation and the Emscripten native relink on publish.
+      - name: Install wasm-tools workload
+        run: dotnet workload install wasm-tools
+
+      - name: Decide whether to deploy
+        id: version
+        env:
+          FORCE: ${{ inputs.force }}
+          IS_MASTER: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$APP_PROJECT" | head -1 | tr -d '[:space:]')
+          if [ -z "$version" ]; then echo "::error::No <Version> found in $APP_PROJECT"; exit 1; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$IS_MASTER" != "true" ]; then
+            echo "Not master, no deploy."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          elif ! git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+            echo "Version $version is new and will be deployed."
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          elif [ "$FORCE" = "true" ]; then
+            echo "Version $version is already tagged, redeploying because force is set."
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Version $version is already tagged, nothing to deploy."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Every release has a section with its date and at least one bullet in the release notes.
+      - name: Check release notes
+        if: steps.version.outputs.deploy == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          tr -d '\r' < "$RELEASE_NOTES" | awk -v heading="## Release $VERSION" '
+            found == 2 && /^## / { exit }
+            found == 2 { if ($0 ~ /^- /) { ok = 1; exit } next }
+            found == 1 { if ($0 ~ /^Released [0-9]{4}-[0-9]{2}-[0-9]{2}$/) found = 2; else exit; next }
+            $0 == heading { found = 1 }
+            END { exit ok ? 0 : 1 }
+          ' || { echo "::error::$RELEASE_NOTES needs a section '## Release $VERSION', then 'Released yyyy-MM-dd', then at least one bullet (e.g. '- Maintenance update.')."; exit 1; }
+
+      # Release publishes with AOT + partial trimming (see Planning.App.csproj).
+      - name: Publish (AOT)
+        run: dotnet publish "$APP_PROJECT" --configuration Release --output publish
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app
+          path: publish/wwwroot
+          retention-days: 14
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+    permissions:
+      contents: write # Tag and GitHub release.
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7 # For the release notes.
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: app
+          path: app
+
+      - name: Deploy to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_HAPPY_ISLAND_09315CF03 }}
+          action: upload
+          app_location: app
+          skip_app_build: true
+          skip_api_build: true
+
+      - name: Tag and create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v heading="## Release $VERSION" '
+            $0 == heading { found = 1; next }
+            found && /^## / { exit }
+            found && !/^Released / { print }
+          ' <(tr -d '\r' < "$RELEASE_NOTES") > release-notes.md
+          if [ ! -s release-notes.md ]; then echo "- Maintenance update." > release-notes.md; fi
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            echo "Release v$VERSION already exists (forced redeploy)."
+          else
+            # Versions before 1.0 and versions with a suffix (1.0.0-beta) are pre-releases.
+            prerelease=()
+            case "$VERSION" in 0.*|*-*) prerelease=(--prerelease) ;; esac
+            gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Release $VERSION" --notes-file release-notes.md "${prerelease[@]}"
+          fi
