@@ -1,6 +1,7 @@
 # Versionshinweise
 
 ## Version 1.8.0
+Veröffentlicht am 2026-11-28
 
 ### Neue Funktionen
 
@@ -11,12 +12,14 @@
 - **Pläne aus einem Hallenplan sind viel kleiner.** Ein Plan behält, was er aus dem Hallenplan übernimmt, die Strecken mit ihrer gemessenen Länge und Geschwindigkeit, die Reihenfolge der Bahnhöfe entlang der Linien und die Liste der Module, aber nicht mehr die Zeichnungen. Ein Plan, der mit einer früheren Version gespeichert wurde, zeigt die gemessene Länge und schlägt Fahrplanabschnitte wieder vor, sobald der Hallenplan neu geladen wird.
 
 ## Version 1.7.1
+Veröffentlicht am 2026-11-27
 
 ### Korrekturen
 
 - **Fahrzeuge, die über mehrere Fahrrunden laufen.** Die Prüfung, ob sich der Umlauf eines Fahrzeugs schließt, verfolgt jetzt jedes Fahrzeug von Fahrrunde zu Fahrrunde: Jede Fahrrunde, in der es läuft, muss dort beginnen, wo es am Ende der vorigen abgestellt wurde. Ein Fahrzeug, das in jeder Fahrrunde dieselben Züge fährt, muss weiterhin jede Fahrrunde dort beenden, wo es sie begonnen hat. Ein Umlauf über mehrere Fahrrunden, etwa hin in einer Fahrrunde und zurück in der nächsten, wird nicht mehr gemeldet, weil er nicht zu seinem Anfang zurückkehrt, wenn die Zahl der Fahrrunden das nicht zulässt, zum Beispiel ein Umlauf über zwei Fahrrunden bei drei Fahrrunden. Eine Lücke innerhalb eines Umlaufplans wird nicht mehr doppelt gemeldet. Ein Bruch nennt jetzt die beiden Zugabschnitte, an denen das Fahrzeug nicht weiterfährt.
 
 ## Version 1.7.0
+Veröffentlicht am 2026-11-26
 
 ### Neue Funktionen
 
@@ -24,12 +27,14 @@
 - **Zielbahnhof auf Startzetteln.** Ein Startzettel zeigt direkt unter der Zugnummer, wohin der Zug fährt.
 
 ## Version 1.6.0
+Veröffentlicht am 2026-11-26
 
 ### Neue Funktionen
 
 - **Schattenbahnhöfe können bei der Gleisprüfung ausgelassen werden.** Unter *Einstellungen*, *Validierung* lässt die neue Einstellung **Schattenbahnhöfe auslassen?** die Gleise der Schattenbahnhöfe bei der Prüfung der Bahnhofsgleise aus: zwei Züge gleichzeitig auf demselben Gleis, dort stehende Fahrzeuge und Gleislängen. Die Gleise aller anderen Bahnhöfe werden weiterhin geprüft. Sie ist standardmäßig ausgeschaltet.
 
 ## Version 1.5.3
+Veröffentlicht am 2026-11-26
 
 ### Korrekturen
 
@@ -38,6 +43,7 @@
 - **Fahrzeuge, die zwischen Umläufen wechseln.** Fahrzeuge, die an einigen Tagen einen Umlauf und an den übrigen einen anderen fahren, werden nicht mehr gemeldet, als stünden sie sich über Nacht auf einem Gleis selbst im Weg.
 
 ## Version 1.5.2
+Veröffentlicht am 2026-11-26
 
 ### Neue Funktionen
 
@@ -49,6 +55,7 @@
 - **Wenn der Plan nicht geprüft werden konnte.** Schlägt die Prüfung des Plans fehl, zeigt die Schaltfläche **Konflikte** ein Fragezeichen und sagt das, statt keine Konflikte anzuzeigen. Bisher sah eine fehlgeschlagene Prüfung wie ein Plan ohne Konflikte aus.
 
 ## Version 1.5.1
+Veröffentlicht am 2026-11-26
 
 ### Neue Funktionen
 
@@ -64,6 +71,7 @@
 - **Prüfung des Plans mit leerem Umlauf.** Die Prüfung des Plans schlägt nicht mehr fehl, wenn der Umlauf einer Lokomotive noch keine Zugabschnitte hat.
 
 ## Version 1.5.0
+Veröffentlicht am 2026-11-25
 
 ### Grundlegende Änderungen
 
@@ -82,12 +90,14 @@
 - **Zugmeldelisten: die erste Fahrrunde wird auch nach dem Dienst des Lokführers ausgegraut.** Das Kästchen der ersten Fahrrunde ist jetzt auch bei einem Zug ausgegraut, dessen Lokführerdienst vor der ersten Fahrrunde beginnt, da der Lokführer dann noch nicht im Dienst ist.
 
 ## Version 1.4.7
+Veröffentlicht am 2026-10-28
 
 ### Korrekturen
 
 - **Umlaufkarte und Start des Fahrzeugs: Zugabschnitt nach Mitternacht.** Ein Zugabschnitt nach Mitternacht wurde auf den Vortag gelegt, sodass eine Lokomotive oder ein Triebzug zur Uhrzeit nach Mitternacht am falschen Tag starten konnte (zum Beispiel Montag 00:31) und die Umlaufkarte 00:31 nach 04:07 unter den falschen Tagen zeigte (Mo-Mi statt Di-Mi). Der Abschnitt gehört jetzt zu dem Tag, an dem er tatsächlich fährt, die Karten zeigen die Tage richtig, und die Abschnitte eines Tages stehen in Uhrzeitreihenfolge, sodass 00:31 vor 04:07 kommt.
 
 ## Version 1.4.6
+Veröffentlicht am 2026-10-28
 
 ### Änderungen
 
@@ -98,12 +108,14 @@
 - **Hinweise zum Holen und Abstellen: Bemerkung der Wagengruppe, kein Widerspruch.** Der Hinweis, eine Wagengruppe von einem anderen Gleis zu holen oder auf ein anderes Gleis abzustellen, enthält jetzt die Bemerkung der Wagengruppe. Der Hinweis "Im Zug: …" entfällt, wo dieser Hinweis die Wagengruppe bereits nennt, sodass sich beide nicht mehr widersprechen.
 
 ## Version 1.4.5
+Veröffentlicht am 2026-10-27
 
 ### Änderungen
 
 - **Abfahrtsliste des Bahnhofs: Bemerkung der Wagengruppe.** Die Bemerkung einer Wagengruppe wird jetzt in den Zeilen aller Züge angezeigt, die sie mitführen, als "Im Zug: …", bei der Ankunft wie bei der Abfahrt. Bisher erschien sie nur dort, wo die Wagengruppe angekuppelt wurde. Sie entfällt, wenn der Zug als feste Einheit fährt, mit einem Triebzug oder einem Wendezug.
 
 ## Version 1.4.4
+Veröffentlicht am 2026-10-27
 
 ### Änderungen
 
@@ -114,6 +126,7 @@
 - **Bericht Betriebsstellen: Gleistabelle zu breit.** Die Gleistabelle eines Bahnhofs mit vielen Spalten konnte über den Rand des Blattes hinausragen. Die Spalten stehen jetzt enger beieinander.
 
 ## Version 1.4.3
+Veröffentlicht am 2026-10-27
 
 ### Änderungen
 
@@ -125,6 +138,7 @@
 - **Umlaufkarte: Start nur auf einer Karte unterstrichen.** Bei einem Fahrzeug mit mehreren Tageskombinationen wurde die Startzeit auf jeder Karte mit diesem Zugabschnitt unterstrichen. Sie wird jetzt nur auf der Karte des Tages unterstrichen, an dem das Fahrzeug tatsächlich startet.
 
 ## Version 1.4.2
+Veröffentlicht am 2026-10-26
 
 ### Korrekturen
 
@@ -132,12 +146,14 @@
 - **Bericht Lokführerdienste: Züge mit gleicher Nummer in verschiedenen Unternehmen.** Die Triebfahrzeuge aller Züge mit derselben Nummer wurden bei allen aufgeführt. Ein Zug wird jetzt an seinem Unternehmen erkannt, das von der Zuggattung übernommen wird, wenn er kein eigenes hat.
 
 ## Version 1.4.1
+Veröffentlicht am 2026-10-26
 
 ### Änderungen
 
 - **Farbkodierte Wagengruppen- und Umlaufkarten.** Die diagonale Linie auf der Umlaufkarte ist jetzt hellgrün für Personenwagengruppen, hellblau für Güterwagengruppen und hellorange für Triebzüge. Die Wagengruppenkarte hat unter dem Namen der Wagengruppe eine Linie in derselben Farbe und druckt jetzt die Bemerkung der Wagengruppe, auch wenn sie nur die externe ID wiederholt.
 
 ## Version 1.4.0
+Veröffentlicht am 2026-10-26
 
 ### Neu
 
@@ -145,12 +161,14 @@
 - **Bericht Dienstplan.** Ein neuer Bericht im Berichtsmenü druckt für jeden besetzten Bahnhof ein Blatt in der Sprache seines Landes: eine Tabelle für jeden Mitarbeiter mit einer Zeile für jede Session oder jeden Tag und einer Spalte für jede Schicht, wobei die erste Schicht mit der ersten Session beginnt. Der Eigentümer des Bahnhofs wird in die erste Schicht der ersten Session des ersten Fahrdienstleiters eingetragen.
 
 ## Version 1.3.12
+Veröffentlicht am 2026-10-26
 
 ### Änderungen
 
 - **Die Wagengruppenkarten zeigen jeden Wagen als Kasten.** Die Wagen werden als Kästen gezeichnet, drei nebeneinander, jeder ein Drittel der Breite, in der die Karte beschrieben wird, in Wagenreihung. Auch Wagen mit angegebenen Daten bekommen einen Kasten, mit Klasse und Nummer nur durch ein Leerzeichen getrennt; der Typbuchstabe (P oder G) und die Positionsnummer entfallen.
 
 ## Version 1.3.11
+Veröffentlicht am 2026-10-26
 
 ### Änderungen
 
@@ -158,24 +176,28 @@
 - **Umsetzhinweis auch dort, wo der Halt nicht markiert ist.** Ein Zug, der an einem Ort die Richtung wechselt, erhält jetzt seinen Hinweis zum Umsetzen und die Zeit dafür, auch wenn der Aufenthalt dort als Durchfahrt markiert ist. Ein Zug kann nicht wenden, ohne zu stehen; deshalb entscheidet die Strecke, nicht die Markierung Ank/Abf.
 
 ## Version 1.3.10
+Veröffentlicht am 2026-10-26
 
 ### Änderungen
 
 - **Eine Lok mit einem Frachtfluss setzt um.** Ein Zug mit einem Frachtfluss gilt jetzt als Zug mit Wagen, auch wenn ihm keine Wagengruppe zugewiesen ist. Eine Lok, die mit ihm die Richtung wechseln muss, erhält daher ihren Hinweis zum Umsetzen und die Zeit dafür. Früher galt eine solche Lok als Lokfahrt ohne Wagen.
 
 ## Version 1.3.9
+Veröffentlicht am 2026-10-26
 
 ### Neu
 
 - **Wagengruppenkarten.** Ein neuer Bericht, Wagengruppenkarten, druckt für jede Wagengruppe, die im Fahrzeugdialog mit Wagengruppenkarte drucken? markiert ist, eine A6-Karte: ihre Kennung, Art und Wagen, passend zu ihrer Umlaufkarte. Vier Karten passen auf ein A4-Blatt im Querformat, und jede Karte wird in der Sprache des Betreibers der Wagengruppe gedruckt.
 
 ## Version 1.3.8
+Veröffentlicht am 2026-10-26
 
 ### Änderungen
 
 - **Ein Triebzug erhält keinen Hinweis zum An- oder Abkuppeln.** Ein Triebzug ist der Zug selbst, es gibt also nichts, woran oder wovon er gekuppelt werden könnte. Loks behalten ihre Hinweise.
 
 ## Version 1.3.7
+Veröffentlicht am 2026-10-26
 
 ### Änderungen
 
@@ -185,30 +207,35 @@
 - **Eine Umlaufkarte für einen einzelnen Tag nennt ihn ausgeschrieben.** Gilt eine Karte nur für einen Tag, steht dort nun „Samstag“ statt „Sa“. Mehrere Tage werden weiterhin abgekürzt.
 
 ## Version 1.3.6
+Veröffentlicht am 2026-10-25
 
 ### Änderungen
 
 - **Ein Bericht zum Fahrzeugeinsatz zeigt, wer wann was fährt.** Ein neuer Bericht unter **Berichte** gibt jedem Fahrzeug eine Zeile auf einer Zeitskala, unter einer Überschrift für seine Gesellschaft. Jeder Zugabschnitt, den das Fahrzeug fährt, ist ein Kasten in der Farbe des Zuges mit der Zugnummer und den Minuten von Abfahrt und Ankunft; die Vorbereitungs- und Abschlusszeit darum herum ist grau. Die erste Spalte benennt das Fahrzeug wie der Reiter Umläufe. Zeitskala, Betriebszeitraum und die Teilung zur Pausenzeit folgen den Druckeinstellungen des Bildfahrplans.
 
 ## Version 1.3.5
+Veröffentlicht am 2026-10-24
 
 ### Änderungen
 
 - **Entladen und Beladen am selben Halt ergibt einen Hinweis.** Wird eine Güterwagengruppe dort, wo ein Zugabschnitt endet, entladen und wieder beladen, steht im Ankunftshinweis nun, dass die Wagen entladen und mit anderer Ladung wieder beladen werden, statt zweier getrennter Hinweise. Ein neues Kontrollkästchen **Sind es Container?** am Zugabschnitt ändert den Hinweis auf das Entladen von Containern und das Beladen mit anderen Containern.
 
 ## Version 1.3.4
+Veröffentlicht am 2026-10-24
 
 ### Änderungen
 
 - **Die Übersicht im Bericht Mitgebrachte Fahrzeuge zeigt, was fehlt.** In der Übersicht nach Eigentümer weist eine neue Spalte Kommentar in Rot darauf hin, wenn ein Teilnehmer nicht alle DCC-Adressen angegeben hat, und in normalem Text, wenn Nummern von Loks, Triebzügen oder Rangierloks fehlen.
 
 ## Version 1.3.3
+Veröffentlicht am 2026-10-23
 
 ### Fehlerbehebungen
 
 - **Der Bericht Mitgebrachte Fahrzeuge öffnet sich wieder.** Seit die Übersichtsseite hinzugefügt wurde, wurden die Anordnungen nach Eigentümer und nach Betriebsstelle nicht angezeigt und lösten einen Fehler aus. Sie beginnen jetzt wie vorgesehen mit der Übersicht.
 
 ## Version 1.3.2
+Veröffentlicht am 2026-10-23
 
 ### Änderungen
 
@@ -216,12 +243,14 @@
 - **Der Bericht Mitgebrachte Fahrzeuge beginnt mit einer Übersicht.** Die Anordnungen nach Eigentümer und nach Betriebsstelle beginnen jetzt mit einer Übersichtsseite: eine Zeile für jeden Teilnehmer mit der Anzahl der Einheiten, die er mitbringt, Reserven eingeschlossen, oder für jede Betriebsstelle mit ihrem Eigentümer und der Anzahl der dort aufgestellten Einheiten, Reserven nicht mitgezählt. So findet jeder seine eigene Seite im Stapel. Einheiten, die niemand mitbringt, und Einheiten außer Betrieb bleiben weg. Die Liste nach DCC-Adresse braucht keine Übersicht und hat keine.
 
 ## Version 1.3.1
+Veröffentlicht am 2026-10-23
 
 ### Änderungen
 
 - **Zugfreigabe und Lokumlauf bestimmen den kürzesten Halt.** Die Zeiten **Zugfreigabe** und **Lok umsetzen** sind echte Zeit und werden jetzt als eine Zahl eingegeben: unter 10 sind es Minuten, ab 10 Sekunden, und die Einheit steht hinter dem Feld. 1 ist eine Minute und 90 sind neunzig Sekunden. Die Zeit wird mit der Geschwindigkeit der Schnelluhr in Schnelluhrzeit umgerechnet. Sie ist der kürzeste Halt, den ein Zug haben darf, um an einer besetzten Station freigegeben zu werden oder um die Lok umzusetzen, und wird nicht zum Mindesthalt addiert: es gilt die längste. Eine neue Einstellung, **Erforderliche Haltezeiten prüfen?**, meldet einen Zug mit kürzerem Halt. Verlängern Sie den Halt oder senken Sie die erforderliche Zeit, um die Warnung zu beheben.
 
 ## Version 1.3.0
+Veröffentlicht am 2026-10-23
 
 ### Änderungen
 
@@ -238,12 +267,14 @@
 - **Halte nach Mitternacht werden in der Reihenfolge der Uhrzeit aufgeführt.** Im Reiter Züge werden die Halte an einer Betriebsstelle jetzt nach der Uhrzeit sortiert, sodass ein Halt um 00:30 bei einem Zug über Mitternacht bei den frühen Morgenhalten steht statt nach denen vom späten Abend.
 
 ## Version 1.2.5
+Veröffentlicht am 2026-10-23
 
 ### Korrekturen
 
 - **Eine Lok, die stehende Wagen abholt, ist kein Konflikt mehr.** Kommt eine Lok mit einem Zug an und fährt im nächsten Zug mit den auf dem Gleis stehenden Wagen ab, wird ihr eigener Halt dort nicht mehr als Überschneidung mit diesen Wagen gemeldet.
 
 ## Version 1.2.4
+Veröffentlicht am 2026-10-22
 
 ### Änderungen
 
@@ -251,24 +282,28 @@
 - **Zweigleisige Strecken als zwei eingleisige.** Eine neue Einstellung im Tab Einstellungen, **Zweigleisige Strecken als zwei eingleisige behandeln?**, sorgt dafür, dass auch Züge, die auf einer zweigleisigen Strecke in dieselbe Richtung fahren, Abstand halten; jeder Abschnitt nimmt dann einen Zug je Richtung auf. Sie ist standardmäßig aus und setzt die Streckenprüfung voraus.
 
 ## Version 1.2.3
+Veröffentlicht am 2026-10-21
 
 ### Änderungen
 
 - **Halte an den Zugenden hinzufügen.** Im Tab Züge steht **Ersten Halt hinzufügen** jetzt über den Halten, und die Ortsliste neben jeder Hinzufügen-Schaltfläche bietet den Ort des Endhalts selbst und alle benachbarten Orte auf beiden Seiten an, auch den, aus dem der Zug kam oder in den er fährt. Ein Halt, der die Strecke unterbricht, wird als Konflikt am Zug gemeldet.
 
 ## Version 1.2.2
+Veröffentlicht am 2026-10-21
 
 ### Änderungen
 
 - **Halt am Zuganfang hinzufügen.** Im Tab Züge kannst du jetzt auch am Anfang eines Zuges einen Halt hinzufügen, nicht nur am Ende, mit **Ersten Halt hinzufügen**. Bei beiden Schaltflächen wählst du den Ort aus einer Liste daneben.
 
 ## Version 1.2.1
+Veröffentlicht am 2026-10-21
 
 ### Änderungen
 
 - **Triebfahrzeuge im Reiter Züge.** Die Spalte Fahrzeuge führt keine Fahrzeuge mehr auf, die einen Zug einer anderen Gesellschaft mit derselben Nummer fahren. Zugnummern sind nur innerhalb einer Gesellschaft eindeutig.
 
 ## Version 1.2.0
+Veröffentlicht am 2026-10-21
 
 ### Änderungen
 
@@ -279,6 +314,7 @@
 - **Anzahl der Einheiten.** Ein Fahrzeug zählt immer als mindestens eine Einheit, auch in früher gespeicherten Plänen ohne Angabe.
 
 ## Version 1.1.2
+Veröffentlicht am 2026-10-21
 
 ### Änderungen
 
@@ -287,6 +323,7 @@
 - **Triebfahrzeuge in den Halten des Zuges.** Die Halte eines Zuges zeigen die Lokomotiven und Triebzüge, die ihn fahren, mit den Fahrrunden, in denen sie ihn fahren, wenn das nicht alle des Zuges sind.
 
 ## Version 1.1.0
+Veröffentlicht am 2026-10-19
 
 ### Änderungen
 
@@ -295,6 +332,7 @@
 - **Kürzere Hinweise für mehrere Lokomotiven oder Wagengruppen.** Lokomotiven oder Wagengruppen mit derselben Anweisung in denselben Fahrrunden werden in einem Hinweis genannt („SJ 04 Rc6 und SJ 05 Rc6 zum Abstellen fahren“), und die Hinweise zum Fahren ins Abstellen wiederholen das Ankunftsgleis nicht mehr.
 
 ## Version 1.0.8
+Veröffentlicht am 2026-10-18
 
 ### Änderungen
 
@@ -303,12 +341,14 @@
 - **Betreiber einer Rangierlok.** Der Wechsel des Betreibers einer Rangierlok bricht nicht mehr ab, wenn die Nummer bereits von einem anderen Fahrzeug des Betreibers belegt ist. Der Betreiber wird gewechselt, der Konflikt gemeldet, und Sie können die Nummer auf eine freie weiterstellen.
 
 ## Version 1.0.7
+Veröffentlicht am 2026-10-15
 
 ### Änderungen
 
 - **Fahrzeuge, die zwischen Umlaufplänen wechseln.** Eine Lokomotive oder ein Wagensatz, der an einigen Fahrrunden oder Tagen einen Umlaufplan fährt und an den übrigen einen anderen, gilt an den Tagen, an denen er den anderen fährt, nicht mehr als ungenutzt auf dem letzten Gleis des ersten Umlaufplans stehend. Das beseitigt falsche Gleiskonflikte, wenn zwei Fahrzeuge sich auf zwei Umlaufplänen abwechseln und wenn die Fahrrunden als Tage angegeben waren.
 
 ## Version 1.0.6
+Veröffentlicht am 2026-10-15
 
 ### Änderungen
 
@@ -317,12 +357,14 @@
 - **Fahrzeugbemerkungen.** Die im Fahrplan zu einem Fahrzeug eingetragene Bemerkung wird jetzt auf dem Reiter „Fahrzeugeigentümer“ und im Bericht über die Fahrzeugbeiträge angezeigt. Eine Bemerkung, die nur die externe ID des Fahrzeugs wiederholt, wird weggelassen.
 
 ## Version 1.0.5
+Veröffentlicht am 2026-10-15
 
 ### Änderungen
 
 - **Lokomotiven, die in Blöcken von Fahrrunden übernehmen.** Fährt eine Lokomotive die Fahrrunden 1–3 und eine andere die Fahrrunden 4–6, gilt die erste jetzt als von den Gleisen genommen, wenn die zweite übernimmt; die beiden geraten also auf einem Gleis, auf dem beide stehen, nicht mehr in Konflikt. Lokomotiven, die sich abwechseln (1, 3, 5 und 2, 4, 6), gelten weiterhin an den Tagen, an denen sie nicht fahren, als ungenutzt stehend. Fahrrunden über der höchsten Anzahl von Fahrrunden der Anlage werden ignoriert.
 
 ## Version 1.0.3
+Veröffentlicht am 2026-10-15
 
 ### Änderungen
 
@@ -331,6 +373,7 @@
 - **Die Offline-Unterstützung ließ sich unter Umständen nicht installieren.** Der Service Worker der App versuchte, eine Konfigurationsdatei zwischenzuspeichern, die der Webhost nicht ausliefert, wodurch die gesamte Installation abbrach. Die Datei wird jetzt ausgelassen. Wenn Sie die App bereits früher installiert haben, empfehlen wir, sie zu **deinstallieren und erneut zu installieren**, damit die neue Version übernimmt und die Offline-Unterstützung funktioniert.
 
 ## Version 1.0.2
+Veröffentlicht am 2026-10-15
 
 ### Änderungen
 
@@ -343,12 +386,14 @@
 - **Hilfe zu den Prüfeinstellungen.** Jede Prüfeinstellung hat jetzt ein **?**, das erklärt, was die Regel meldet, und die Option, mit der stehende Fahrzeuge das Gleis belegen, ist unter der Prüfung der Bahnhofsgleise eingerückt, von der sie abhängt.
 
 ## Version 1.0.1
+Veröffentlicht am 2026-10-14
 
 ### Änderungen
 
 - **Fahrzeuge, die über Nacht stehen.** Fahrzeuge, die über Nacht auf einem Gleis stehen und am Morgen im selben Zug abfahren, werden nicht mehr als gleichzeitig auf dem Gleis stehend gemeldet.
 
 ## Version 1.0.0
+Veröffentlicht am 2026-10-14
 
 ### Änderungen
 
@@ -359,6 +404,7 @@
 - **Überlappende abgestellte Fahrzeuge werden gemeldet.** Wenn *Fahrzeuge belegen das Gleis, solange sie stehen?* eingeschaltet ist, werden Fahrzeuge aus verschiedenen Umläufen, die gleichzeitig oder näher beieinander als die Mindestzeit zwischen Gleisbelegungen auf demselben Gleis stehen, jetzt als Informationsmeldung bei beiden Aufenthalten gemeldet. Fahrzeuge, die im selben Zug kommen oder gehen, werden nicht gemeldet, da sie absichtlich zusammen stehen.
 
 ## Version 0.9.18
+Veröffentlicht am 2026-10-14
 
 ### Neue Funktionen
 
@@ -367,6 +413,7 @@
 - **Wagen ab einem Halt schieben.** Auf der Registerkarte Züge gibt die neue Spalte **Schieben** an, dass die Wagen ab diesem Halt geschoben werden, oft statt die Lok umzusetzen. Das ergibt einen Vermerk bei der Abfahrt, für den Lokführer und in der Fahrdienstleiterliste: *Wagen nach* … *schieben*, mit dem Ziel der Wagen — den weiteren Zielen der Güterströme, sonst dem Ende des Zugabschnitts der Wagengruppe — oder nur *Wagen schieben.*, wenn beides nichts hergibt. Ab dem letzten Halt eines Zuges wird nicht geschoben.
 
 ## Version 0.9.17
+Veröffentlicht am 2026-10-13
 
 ### Fehlerbehebungen
 
@@ -377,6 +424,7 @@
 - **Die Notiz bei Ankunft eines Güterflusses richtet sich danach, wohin die Wagen gehen.** In einem Schattenbahnhof lautet sie *Angekommene Wagen gemäß den Anweisungen des Bahnhofs sortieren.* In anderen Bahnhöfen lautet sie *Angekommene Wagen rangieren.*, wenn ein Teil der Wagen andere Ziele hat als der Bahnhof, und *Angekommene Wagen zu den Güterkunden rangieren.*, wenn alle für den Bahnhof bestimmt sind und der Fluss sie rangiert. Sonst gibt es keine Notiz. Der Satz *Alle Wagen abkuppeln.* entfällt.
 
 ## Version 0.9.16
+Veröffentlicht am 2026-10-13
 
 ### Fehlerbehebungen
 
@@ -387,6 +435,7 @@
 - **Klarere Formulierung beim Entladen von Wagen.** Die Auswahl bei einem Zugabschnitt heißt jetzt *Wagen entladen und das Gut zurückbringen?*, und der Hinweis bei der Ankunft sagt, dass die Wagen zu entladen und das Gut zu dem Bahnhof zurückzubringen ist, an dem sie beladen wurden.
 
 ## Version 0.9.15
+Veröffentlicht am 2026-10-13
 
 ### Fehlerbehebungen
 
@@ -395,48 +444,56 @@
 - **Vollere Seiten in den Zugmeldelisten.** Bemerkungen werden nicht mehr als breiter angenommen, als sie sind; dadurch bekommen weniger Zeilen eine zusätzliche Zeile, und die gedruckten Seiten werden besser gefüllt.
 
 ## Version 0.9.14
+Veröffentlicht am 2026-10-13
 
 ### Fehlerbehebungen
 
 - **Eine Wagengruppe, die den Tag beladen beendet, wird nicht mehr gemeldet.** Wird eine Güterwagengruppe entladen und später in ihrem Umlauf wieder beladen, bleibt sie einfach bis zum nächsten Betriebstag beladen und wird dort zuerst entladen. Zuvor wurde das sowohl als Entladen ohne vorheriges Beladen als auch als am Ende beladen gebliebene Wagen gemeldet. Eine Wagengruppe, die nie entladen oder vor dem Entladen nie beladen wird, wird weiterhin gemeldet.
 
 ## Version 0.9.13
+Veröffentlicht am 2026-10-13
 
 ### Änderungen
 
 - **Fahrzeuge, die über Nacht stehen, werden nicht mehr als länger als einen Tag stehend gezählt.** Im Reiter „Gleisbelegung“ werden Fahrzeuge, die den Tag auf einem Gleis beenden und am nächsten Tag von dort abfahren, jetzt als ein einziger Aufenthalt von der letzten Ankunft bis zur ersten Abfahrt gezeigt. Zuvor wurde ein Fahrzeug, das nach Mitternacht ankam, von der Ankunft bis zum Tagesende plus vom Tagesbeginn bis zur Abfahrt stehend gezeigt, sodass drei Stunden wie 27 aussehen konnten.
 
 ## Version 0.9.12
+Veröffentlicht am 2026-10-12
 
 ### Änderungen
 
 - **Neuer Reiter „Gleisbelegung“.** Zeigt über den Tag jedes Gleis jedes Bahnhofs, mit der Zeit entlang der Achse. Züge sind farbige Blöcke von der Ankunft bis zur Abfahrt, und Fahrzeuge, die zwischen ihren Zügen stehen bleiben, sind gestrichelte, schraffierte Blöcke (wenn *Fahrzeuge belegen das Gleis, solange sie stehen?* aktiviert ist). Blöcke, die gleichzeitig auf demselben Gleis liegen, werden in eigenen Zeilen übereinander gestapelt, damit man sie unterscheiden kann, und Blöcke, die an einem Gleiskonflikt beteiligt sind, haben einen roten Rand; fahren Sie mit der Maus über einen Block, um die Einzelheiten zu sehen. Ziehen Sie einen Zug auf ein anderes Gleis desselben Bahnhofs, um ihn zu verschieben. Sie können wählen, welche Bahnhöfe angezeigt werden, und die Zeitachse zoomen.
 
 ## Version 0.9.11
+Veröffentlicht am 2026-10-12
 
 ### Änderungen
 
 - **Gleiskonflikte mit stehenden Fahrzeugen werden wieder an den Gleisen markiert.** Ist *Fahrzeuge belegen das Gleis, solange sie stehen?* aktiviert, wird ein Konflikt zwischen einem Zug und Fahrzeugen, die auf dem Gleis stehen, jetzt auch an den beteiligten Zügen markiert, im Reiter „Züge“ und im Bildfahrplan. Der Halt des wartenden Zuges auf dem Gleis wird hervorgehoben, ebenso die gestrichelte Linie der im Weg stehenden Fahrzeuge; fahren Sie mit der Maus über eines von beiden, um die Meldung zu sehen. Markiert wird nur der Halt, der tatsächlich kollidiert: Züge und Fahrzeuge, die nie in derselben Fahrrunde verkehren, werden nicht gemeldet. Der Konflikt wird weiterhin auch im Umlauf der Fahrzeuge im Reiter „Umläufe“ angezeigt.
 
 ## Version 0.9.10
+Veröffentlicht am 2026-10-12
 
 ### Änderungen
 
 - **Im Bildfahrplan wird nur der kollidierende Teil eines Zuges hervorgehoben.** Ein Konflikt, etwa ein überbuchtes Gleis, markiert jetzt nur den Halt auf diesem Gleis oder die Strecke zwischen den Gleisen, an der er auftritt, statt der ganzen Linie des Zuges. Fahren Sie mit der Maus über den hervorgehobenen Teil, um die Meldung zu sehen.
 
 ## Version 0.9.9
+Veröffentlicht am 2026-10-12
 
 ### Änderungen
 
 - **Rangieraufgaben ohne Lokomotive lassen keine Fahrzeuge mehr auf einem Gleis stehen.** Ist *Fahrzeuge belegen das Gleis, solange sie stehen?* aktiviert, gelten Fahrzeuge, die nur in einer Rangieraufgabe ohne Zugkraft vorkommen, vor und nach ihr nicht mehr als auf dem Gleis stehend. Eine solche Aufgabe belegt kein Gleis, daher verursachten diese Fahrzeuge Gleiskonflikte, die nicht echt waren.
 
 ## Version 0.9.7
+Veröffentlicht am 2026-10-12
 
 ### Änderungen
 
 - **Gleiskonflikte mit stehenden Fahrzeugen werden im Umlauf angezeigt.** Ist *Fahrzeuge belegen das Gleis, solange sie stehen?* aktiviert, wird ein Konflikt zwischen einem Zug und Fahrzeugen, die auf dem Gleis stehen, jetzt im Umlauf der Fahrzeuge im Reiter „Umläufe“ markiert, wo er meist behoben wird, und nicht mehr an den Zügen im Reiter „Züge“ und im Bildfahrplan. Konflikte zwischen zwei Zügen werden weiterhin an den Zügen angezeigt.
 
 ## Version 0.9.6
+Veröffentlicht am 2026-10-12
 
 ### Änderungen
 
@@ -447,18 +504,21 @@
 - **Wagengruppen können abgestellt oder abgehoben werden.** Beim Bearbeiten eines Zugteils einer Wagengruppe bieten *Wagengruppe vor Abfahrt* und *Wagengruppe nach Ankunft* jetzt dieselben Auswahlmöglichkeiten wie für Lokomotiven: auf dem Gleis, Abstellen oder Abheben und Aufgleisen. Die Auswahl wird an beiden Enden als Hinweis gedruckt, die beiden Enden werden aufeinander abgestimmt, eine Abweichung wird gemeldet, und eine Wagengruppe außerhalb der Anlage belegt kein Gleis.
 
 ## Version 0.9.5
+Veröffentlicht am 2026-10-11
 
 ### Änderungen
 
 - **Züge lassen sich in einem 24-Stunden-Fahrplan über Mitternacht verschieben und neu takten.** Wenn die Anlage über Mitternacht fährt, kann ein Zug, der um 00:10 startet, jetzt 20 Minuten früher verschoben werden, sodass er um 23:50 startet und über Mitternacht hinaus fährt, und umgekehrt. Das funktioniert in den Dialogen Verschieben und Kopieren sowie beim Ändern von Zeiten auf dem Reiter Züge, wo 23:50, über 00:10 eingegeben, jetzt 20 Minuten früher bedeutet. Fahrpläne, die nicht über Mitternacht fahren, lehnen einen Start vor 00:00 weiterhin ab.
 
 ## Version 0.9.4
+Veröffentlicht am 2026-10-11
 
 ### Änderungen
 
 - **Die Fahrtroute eines Zuges ändert sich nicht mehr, wenn eine Zeit bearbeitet wird.** Die Reihenfolge der Halte eines Zuges wird jetzt beim Hinzufügen der Halte festgelegt, statt aus den Zeiten abgeleitet zu werden. Bisher konnte eine Zeitänderung (zum Beispiel einige Minuten mehr bei einer Abfahrt, nachdem der Zug die Fahrtrichtung gewechselt hatte) einen Halt ans Zugende verschieben, während die späteren Halte unverändert blieben. Zeiten, die nicht mehr aufsteigen, werden stattdessen als Konflikt gemeldet. Früher gespeicherte Pläne werden einmalig in der Reihenfolge nummeriert, in der ihre Halte jetzt verlaufen.
 
 ## Version 0.9.3
+Veröffentlicht am 2026-10-11
 
 ### Änderungen
 
@@ -469,6 +529,7 @@
 - **Umnummerieren einer Fahrplanstrecke stört den grafischen Fahrplan nicht mehr.** Nach dem Umnummerieren konnte eine Strecke im grafischen Fahrplan sichtbar bleiben, obwohl ihr Häkchen entfernt war. Welche Strecken angezeigt werden, hängt nicht mehr von ihren Nummern ab. Die Auswahl der Strecken im grafischen Fahrplan wird durch dieses Update einmalig zurückgesetzt.
 
 ## Version 0.9.1
+Veröffentlicht am 2026-10-11
 
 ### Änderungen
 
@@ -479,6 +540,7 @@
 - **Be- und Entladen von Güterwagengruppen.** Eine Wagengruppe hat nun die Auswahl *Verwendung* (Personen- oder Güterverkehr). Für eine Güterwagengruppe lässt sich ein Zugabschnitt mit *Wagen beladen?* oder *Wagen entladen und das Gut zurückbringen?* ankreuzen, was einen Hinweis bei der Ankunft ergibt. Der Entladehinweis nennt den Bahnhof, an dem die Wagen im Umlauf der Wagengruppe zuletzt beladen wurden, sodass ein anderer Zug sie zurückbringen kann. Be- und Entladen werden geprüft: eine Güterwagengruppe muss vor dem Entladen beladen sein, darf nicht erneut beladen werden, bevor sie entladen ist, und darf am Ende des Umlaufs nicht beladen bleiben.
 
 ## Version 0.9.0
+Veröffentlicht am 2026-10-11
 
 ### Änderungen
 
@@ -489,6 +551,7 @@
 - **Ordentlichere Turnusspalte.** Der Turnus ist im Bericht über Fahrzeugbeiträge jetzt linksbündig.
 
 ## Version 0.8.9
+Veröffentlicht am 2026-10-11
 
 ### Änderungen
 
@@ -509,6 +572,7 @@
 - **Hinweise beginnen nicht mehr mit *Täglich:*, wenn sie für jede Session bzw. jeden Tag gelten, an dem der Zug fährt.**
 
 ## Version 0.8.7
+Veröffentlicht am 2026-10-10
 
 ### Änderungen
 
@@ -529,6 +593,7 @@
   Zeit auf die Fahrrunden 2, 4 und 6 fällt.
 
 ## Version 0.8.6
+Veröffentlicht am 2026-10-10
 
 ### Änderungen
 
@@ -537,6 +602,7 @@
   für erfahren. Mit dem Mauszeiger darüber ist die Stufe zu sehen. Ein Dienst ohne Einstufung zeigt kein Symbol.
 
 ## Version 0.8.5
+Veröffentlicht am 2026-10-10
 
 ### Änderungen
 
@@ -547,6 +613,7 @@
   Betriebsstelle und nicht die Rückfrage beim Ersetzen der Anlage.
 
 ## Version 0.8.4
+Veröffentlicht am 2026-10-09
 
 ### Neue Funktionen
 
@@ -559,6 +626,7 @@
   dem sie stationiert ist.
 
 ## Version 0.8.3
+Veröffentlicht am 2026-10-09
 
 ### Änderungen
 
@@ -579,6 +647,7 @@
   ihrer Wagen.
 
 ## Version 0.8.2
+Veröffentlicht am 2026-10-08
 
 ### Änderungen
 
@@ -596,6 +665,7 @@
   Fahrrunde oder in einer späteren, wenn es über mehrere Fahrrunden umläuft.
 
 ## Version 0.8.1
+Veröffentlicht am 2026-10-08
 
 ### Änderungen
 
@@ -615,6 +685,7 @@
   (Lokschuppen)“. Ein Gleis ohne Nummer wird nur mit seiner Verwendung genannt.
 
 ## Version 0.8.0
+Veröffentlicht am 2026-10-08
 
 ### Änderungen
 
@@ -643,6 +714,7 @@
   gespeicherten zeigen.
 
 ## Version 0.7.9
+Veröffentlicht am 2026-10-08
 
 ### Änderungen
 
@@ -653,6 +725,7 @@
   alle mit.
 
 ## Version 0.7.8
+Veröffentlicht am 2026-10-08
 
 ### Änderungen
 
@@ -665,6 +738,7 @@
   unter **Einstellungen › Validierung** abschalten.
 
 ## Version 0.7.7
+Veröffentlicht am 2026-10-07
 
 ### Änderungen
 
@@ -679,6 +753,7 @@
   (z. B. „SJ 01 Rc“), bei einem Fahrzeug mit externer Id diese Id, wie auf dem Reiter **Umläufe**.
 
 ## Version 0.7.6
+Veröffentlicht am 2026-10-07
 
 ### Änderungen
 
@@ -693,6 +768,7 @@
   Wagengruppe wird auf weitere Zeilen umbrochen.
 
 ## Version 0.7.5
+Veröffentlicht am 2026-10-07
 
 ### Änderungen
 
@@ -712,6 +788,7 @@
   **Fahrzeugbesitzer** und der Bericht **Mitgebrachte Fahrzeuge** zeigen den Start auf diese Weise.
 
 ## Version 0.7.4
+Veröffentlicht am 2026-10-07
 
 ### Änderungen
 
@@ -747,6 +824,7 @@
   berichtigt.
 
 ## Version 0.7.3
+Veröffentlicht am 2026-10-05
 
 ### Änderungen
 
@@ -796,6 +874,7 @@
   Orte aufgeführt und danach ihre Regionen, jede Region einmal.
 
 ## Version 0.7.2
+Veröffentlicht am 2026-10-05
 
 ### Neue Funktionen
 
@@ -817,6 +896,7 @@
   Eine früher eingetragene Zeit, wo sie nicht mehr gilt, bleibt erhalten, wird aber weder angezeigt noch gedruckt.
 
 ## Version 0.7.1
+Veröffentlicht am 2026-10-05
 
 ### Neue Funktionen
 
@@ -915,6 +995,7 @@
   der Güterlegende in den allgemeinen Anweisungen verschwunden, da nichts sie mehr druckt.
 
 ## Version 0.7.0
+Veröffentlicht am 2026-09-24
 
 ### Neue Funktionen
 
@@ -1090,6 +1171,7 @@
   *Mo,Mi,Fr*.
 
 ## Version 0.6.0
+Veröffentlicht am 2026-08-28
 
 ### Änderungen
 
@@ -1171,6 +1253,7 @@
   Installation zusammen mit dem Rest der App gespeichert.
 
 ## Version 0.5.1
+Veröffentlicht am 2026-08-10
 
 ### Änderungen
 
@@ -1189,6 +1272,7 @@
   des Heftes gesetzt statt in denen des Browsers.
 
 ## Version 0.5.0
+Veröffentlicht am 2026-08-09
 
 ### Änderungen
 
@@ -1234,6 +1318,7 @@
   nächsten Öffnen richtiggestellt.
 
 ## Version 0.4.2
+Veröffentlicht am 2026-08-07
 
 ### Änderungen
 
@@ -1273,6 +1358,7 @@
   *Güterbeschreibungen*.
 
 ## Version 0.4.1
+Veröffentlicht am 2026-08-06
 
 ### Änderungen
 
@@ -1298,6 +1384,7 @@
   beide für eine gemeinsame Fahrrunde gebucht sind, und der Konflikt nennt diese Fahrrunden.
 
 ## Version 0.4.0
+Veröffentlicht am 2026-08-05
 
 ### Grundlegende Änderungen
 
@@ -1372,6 +1459,7 @@
   Station steht jetzt ebenfalls in Schnelluhr-Minuten.
 
 ## Version 0.3.5
+Veröffentlicht am 2026-08-01
 
 ### Fehlerbehebungen
 
@@ -1386,6 +1474,7 @@
   früheren Version gespeicherter Fahrplan lässt sich weiterhin öffnen.
 
 ## Version 0.3.4
+Veröffentlicht am 2026-08-01
 
 ### Änderungen
 
@@ -1456,6 +1545,7 @@
   vollständige Zugbezeichnung, hinter der Signatur des Betreibers.
 
 ## Version 0.3.3
+Veröffentlicht am 2026-07-31
 
 ### Änderungen
 
@@ -1492,6 +1582,7 @@
   das Triebfahrzeug fehlt; Pläne, die sauber aussahen, können das jetzt melden.
 
 ## Version 0.3.2
+Veröffentlicht am 2026-07-31
 
 ### Änderungen
 
@@ -1531,6 +1622,7 @@
   an der der Zug endet.
 
 ## Version 0.3.1
+Veröffentlicht am 2026-07-30
 
 ### Änderungen
 
@@ -1550,6 +1642,7 @@
   Lokführers.
 
 ## Version 0.3.0
+Veröffentlicht am 2026-07-30
 
 ### Änderungen
 
@@ -1611,6 +1704,7 @@
   Vorbereitungszeit gesetzt, sodass er nicht vor der Startzeit des Plans beginnt.
 
 ## Version 0.2.4
+Veröffentlicht am 2026-07-24
 
 ### Änderungen
 
@@ -1635,6 +1729,7 @@
   Validierung** abschalten.
 
 ## Version 0.2.2
+Veröffentlicht am 2026-07-23
 
 ### Fehlerbehebungen
 
@@ -1646,6 +1741,7 @@
   werden, die in einer gemeinsamen Fahrrunde fahren.
 
 ## Version 0.2.1
+Veröffentlicht am 2026-07-23
 
 ### Änderungen
 
@@ -1657,6 +1753,7 @@
   Fracht, nicht nur Lokomotiven und Triebzüge.
 
 ## Version 0.2.0
+Veröffentlicht am 2026-07-23
 
 ### Änderungen
 
@@ -1674,6 +1771,7 @@
   seine Halte mit entfernt, sodass keine verwaisten Halte oder falschen Konflikte zurückbleiben.
 
 ## Version 0.1.0
+Veröffentlicht am 2026-07-23
 
 Erste Vorschau des Fahrplaners. Sie können:
 

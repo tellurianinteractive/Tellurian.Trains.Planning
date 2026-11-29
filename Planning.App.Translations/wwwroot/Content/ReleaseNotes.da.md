@@ -1,6 +1,7 @@
 # Versionsnyheder
 
 ## Version 1.8.0
+Udgivet 2026-11-28
 
 ### Nye funktioner
 
@@ -11,12 +12,14 @@
 - **Planer lavet ud fra en hallplan er meget mindre.** En plan beholder det, den tager fra hallplanen, strækningerne med deres målte afstand og hastighed, stationernes rækkefølge langs linjerne og listen over moduler, men ikke længere tegningerne. En plan gemt af en tidligere version viser den målte afstand og foreslår køreplansstrækninger igen, når hallplanen indlæses på ny.
 
 ## Version 1.7.1
+Udgivet 2026-11-27
 
 ### Rettelser
 
 - **Køretøjer, der kører over flere køresessioner.** Kontrollen af, at et køretøjs omløb slutter, følger nu hvert køretøj fra køresession til køresession: hver køresession, det kører, skal starte, hvor det blev efterladt ved slutningen af den forrige. Et køretøj, der kører de samme tog i hver køresession, skal stadig slutte hver køresession, hvor det startede. Et omløb over flere køresessioner, for eksempel ud i én køresession og tilbage i den næste, meldes ikke længere for ikke at vende tilbage til sin start, når antallet af køresessioner ikke tillader det, for eksempel et omløb over to køresessioner i tre køresessioner. Et hul inden for én turnus meldes ikke længere to gange. Et brud nævner nu de to togafsnit, hvor køretøjet ikke fortsætter.
 
 ## Version 1.7.0
+Udgivet 2026-11-26
 
 ### Nye funktioner
 
@@ -24,12 +27,14 @@
 - **Bestemmelsessted på startsedler.** En startseddel viser, hvor toget kører til, lige under tognummeret.
 
 ## Version 1.6.0
+Udgivet 2026-11-26
 
 ### Nye funktioner
 
 - **Skyggebanegårde kan udelades af sporkontrollen.** Under *Indstillinger*, *Validering* udelader den nye indstilling **Udelad skyggebanegårde?** skyggebanegårdenes spor fra kontrollen af stationsspor: to tog på samme spor på samme tid, køretøjer, der holder der, og sporlængder. Alle andre stationers spor kontrolleres stadig. Den er slået fra som standard.
 
 ## Version 1.5.3
+Udgivet 2026-11-26
 
 ### Rettelser
 
@@ -38,6 +43,7 @@
 - **Køretøjer, der skifter mellem omløb.** Køretøjer, der kører ét omløb nogle dage og et andet de øvrige dage, meldes ikke længere som stående i vejen for sig selv på et spor natten over.
 
 ## Version 1.5.2
+Udgivet 2026-11-26
 
 ### Nye funktioner
 
@@ -49,6 +55,7 @@
 - **Når planen ikke kunne kontrolleres.** Hvis kontrollen af planen fejler, viser knappen **Konflikter** et spørgsmålstegn og siger det, i stedet for at vise ingen konflikter. Tidligere så en mislykket kontrol ud som en plan uden konflikter.
 
 ## Version 1.5.1
+Udgivet 2026-11-26
 
 ### Nye funktioner
 
@@ -64,6 +71,7 @@
 - **Kontrol af planen med et tomt omløb.** Kontrollen af planen fejler ikke længere, når et lokomotivs omløb endnu ikke har nogen togafsnit.
 
 ## Version 1.5.0
+Udgivet 2026-11-25
 
 ### Brydende ændringer
 
@@ -82,12 +90,14 @@
 - **Ekspeditionslister: første session gråtones også efter lokførerens tjeneste.** Første sessions afkrydsningsfelt er nu også gråtonet for et tog, hvis lokførers tjeneste begynder før første session, da lokføreren endnu ikke er i tjeneste.
 
 ## Version 1.4.7
+Udgivet 2026-10-28
 
 ### Rettelser
 
 - **Omløbskort og køretøjets start: togstrækning efter midnat.** En togstrækning, der kørte efter midnat, blev placeret på dagen før, så et lokomotiv eller togsæt kunne starte på tidspunktet efter midnat på den forkerte dag (for eksempel mandag 00:31), og dets omløbskort viste 00:31 efter 04:07 under de forkerte dage (M-O i stedet for Ti-O). Strækningen hører nu til den dag, den faktisk kører, kortene viser dagene rigtigt, og dagens strækninger står i urets rækkefølge, så 00:31 kommer før 04:07.
 
 ## Version 1.4.6
+Udgivet 2026-10-28
 
 ### Ændringer
 
@@ -98,12 +108,14 @@
 - **Noter om at hente og sætte på spor: vognsættets bemærkning, ingen modsigelse.** Noten om at hente et vognsæt fra, eller sætte det på, et andet spor indeholder nu vognsættets bemærkning. Noten "I toget: …" udelades, hvor den note allerede nævner vognsættet, så de to ikke længere modsiger hinanden.
 
 ## Version 1.4.5
+Udgivet 2026-10-27
 
 ### Ændringer
 
 - **Stationens afgangsliste: vognsættets bemærkning.** Et vognsæts bemærkning vises nu på rækkerne for alle tog, der medfører det, som "I toget: …", både ved ankomst og afgang. Før blev den kun vist, hvor vognsættet blev koblet til. Den udelades, hvor toget kører som en fast enhed, med et togsæt eller et vendetog.
 
 ## Version 1.4.4
+Udgivet 2026-10-27
 
 ### Ændringer
 
@@ -114,6 +126,7 @@
 - **Rapporten Driftssteder: sportabellen for bred.** Sportabellen for en station med mange kolonner kunne gå ud over arkets margen. Kolonnerne står nu tættere.
 
 ## Version 1.4.3
+Udgivet 2026-10-27
 
 ### Ændringer
 
@@ -125,6 +138,7 @@
 - **Turnuskort: start understreget på ét kort.** Et køretøj, der kører flere dagskombinationer, fik starttiden understreget på alle kort med den del. Den understreges nu kun på kortet for den dag, køretøjet faktisk starter.
 
 ## Version 1.4.2
+Udgivet 2026-10-26
 
 ### Rettelser
 
@@ -132,12 +146,14 @@
 - **Rapporten Førertjenester: tog med samme nummer i forskellige selskaber.** Trækkraften for alle tog med samme nummer blev vist på dem alle. Et tog kendes nu på sit selskab, som tages fra togkategorien, når det ikke har et eget.
 
 ## Version 1.4.1
+Udgivet 2026-10-26
 
 ### Ændringer
 
 - **Farvekodede vognsæt- og turnuskort.** Den diagonale streg på turnuskortet er nu lysegrøn for passagervognsæt, lyseblå for godsvognsæt og lyseorange for togsæt. Vognsætkortet har en streg i samme farve under vognsættets navn og udskriver nu vognsættets bemærkning, også når den blot gentager det eksterne id.
 
 ## Version 1.4.0
+Udgivet 2026-10-26
 
 ### Nyt
 
@@ -145,12 +161,14 @@
 - **Rapporten Arbejdsplan.** En ny rapport i rapportmenuen udskriver et ark for hver bemandet station på sprogene i dens land: en tabel for hver person med en række for hver session eller dag og en kolonne for hvert hold, hvor første hold begynder, når første session begynder. Stationens ejer skrives ind på toglederens første hold i første session.
 
 ## Version 1.3.12
+Udgivet 2026-10-26
 
 ### Ændringer
 
 - **Vognsætkortene viser hver vogn som en boks.** Vognene tegnes som bokse, tre ved siden af hinanden, hver en tredjedel af den bredde, kortet skrives på, i togets rækkefølge. Vogne med angivne oplysninger får også en boks, med klasse og nummer kun et mellemrum fra hinanden; typebogstavet (P eller G) og positionsnummeret udelades.
 
 ## Version 1.3.11
+Udgivet 2026-10-26
 
 ### Ændringer
 
@@ -158,24 +176,28 @@
 - **Omløbsnote, også hvor standsningen ikke er markeret.** Et tog, der vender på et sted, får nu sin omløbsnote og tiden til den, selv når kaldet dér er markeret som gennemkørsel. Et tog kan ikke vende uden at holde stille, så ruten afgør, ikke markeringerne Ank/Afg.
 
 ## Version 1.3.10
+Udgivet 2026-10-26
 
 ### Ændringer
 
 - **Et lokomotiv med en godsstrøm kører om.** Et tog med en godsstrøm regnes nu for at have vogne med, også når intet vognsæt er tildelt det, så et lokomotiv, der skal vende med det, får sin omløbsnote og tiden til det. Før blev et sådant lokomotiv anset for at køre alene.
 
 ## Version 1.3.9
+Udgivet 2026-10-26
 
 ### Nyt
 
 - **Vognsætkort.** En ny rapport, Vognsætkort, udskriver et A6-kort for hvert vognsæt, der er markeret med Udskriv vognsætkort? i sin køretøjsdialog: dets identitet, art og vogne, til at følge dets omløbskort. Fire kort er der plads til på et A4-ark i liggende format, og hvert kort udskrives på vognsættets operatørs sprog.
 
 ## Version 1.3.8
+Udgivet 2026-10-26
 
 ### Ændringer
 
 - **Et togsæt får ingen note om at koble til eller fra.** Et togsæt er selve toget, så der er intet at koble det til eller fra. Lokomotiver beholder deres noter.
 
 ## Version 1.3.7
+Udgivet 2026-10-26
 
 ### Ændringer
 
@@ -185,30 +207,35 @@
 - **Et omløbskort for én enkelt dag navngiver den fuldt ud.** Hvor et kort kun gælder én dag, står der nu "Lørdag" i stedet for "L". Flere dage forkortes stadig.
 
 ## Version 1.3.6
+Udgivet 2026-10-25
 
 ### Ændringer
 
 - **En rapport om køretøjsfordeling viser, hvem der kører hvad og hvornår.** En ny rapport under **Rapporter** giver hvert køretøj en linje på en tidsskala under en overskrift for dets selskab. Hvert togafsnit, køretøjet kører, er en kasse i togets farve med togets nummer og de minutter, det afgår og ankommer, og forberedelses- og afslutningstiden omkring den er grå. Første kolonne navngiver køretøjet som fanen Omløb. Tidsskalaen, driftsvinduet og delingen ved pausetidspunktet følger den grafiske køreplans udskriftsindstillinger.
 
 ## Version 1.3.5
+Udgivet 2026-10-24
 
 ### Ændringer
 
 - **Aflæsning og læsning ved samme stop giver én note.** Hvor et godsvognssæt både aflæsses og læsses igen, hvor et togafsnit slutter, står der nu i ankomstnoten, at vognene skal aflæsses og læsses igen med anden last, i stedet for to separate noter. Et nyt afkrydsningsfelt **Er det containere?** på togafsnittet ændrer noten til at aflæsse containere og læsse andre containere.
 
 ## Version 1.3.4
+Udgivet 2026-10-24
 
 ### Ændringer
 
 - **Oversigten i rapporten Medbragte køretøjer viser, hvad der mangler.** I oversigten efter ejer siger en ny kolonne Kommentar med rødt, når en deltager ikke har oplyst alle DCC-adresser, og med almindelig tekst, når numre på lokomotiver, togsæt eller rangerlokomotiver mangler.
 
 ## Version 1.3.3
+Udgivet 2026-10-23
 
 ### Fejlrettelser
 
 - **Rapporten Medbragte køretøj åbner igen.** Efter at oversigtssiden blev tilføjet, kunne opstillingerne efter ejer og efter driftssted ikke vises og gav en fejl. De åbner nu med oversigten som tænkt.
 
 ## Version 1.3.2
+Udgivet 2026-10-23
 
 ### Ændringer
 
@@ -216,12 +243,14 @@
 - **Rapporten Medbragte køretøjer åbner med en oversigt.** Opstillingerne efter ejer og efter driftssted begynder nu med en oversigtsside: en række for hver deltager med antallet af enheder, vedkommende medbringer, reserver medregnet, eller for hvert driftssted med dets ejer og antallet af enheder, der er stillet op der, reserver ikke medregnet. Alle kan finde deres egen side i bunken. Enheder, ingen medbringer, og enheder, der ikke er i drift, er udeladt. Listen efter DCC-adresse behøver ingen oversigt og har ingen.
 
 ## Version 1.3.1
+Udgivet 2026-10-23
 
 ### Ændringer
 
 - **Togklarering og lokomotivomløb sætter det korteste ophold.** Tiderne **Togklarering** og **Lokomotivomløb** er reel tid og angives nu som ét tal: under 10 er det minutter, og fra 10 er det sekunder, og enheden vises efter feltet. 1 er ét minut, og 90 er halvfems sekunder. Tiden omregnes til hurtigur-tid med hurtigurets hastighed. Den er det korteste ophold, et tog må have for at blive klareret på en bemandet station, eller for at køre lokomotivet rundt, og lægges ikke oven i det mindste ophold: den længste af dem gælder. En ny indstilling, **Validér nødvendige opholdstider?**, rapporterer et tog med kortere ophold. Forlæng opholdet, eller sænk den krævede tid, for at fjerne advarslen.
 
 ## Version 1.3.0
+Udgivet 2026-10-23
 
 ### Ændringer
 
@@ -238,12 +267,14 @@
 - **Stop efter midnat vises i tidsorden.** I fanen Tog sorteres stoppene på et driftssted nu efter klokkeslæt, så et stop kl. 00:30 på et tog, der kører over midnat, vises blandt stoppene tidligt om morgenen i stedet for efter dem sent om aftenen.
 
 ## Version 1.2.5
+Udgivet 2026-10-23
 
 ### Rettelser
 
 - **Et lokomotiv, der henter holdende vogne, er ikke længere en konflikt.** Når et lokomotiv kommer i ét tog og kører videre i næste tog med de vogne, der holder på sporet, meldes dets eget stop dér ikke længere som overlappende med vognene.
 
 ## Version 1.2.4
+Udgivet 2026-10-22
 
 ### Ændringer
 
@@ -251,24 +282,28 @@
 - **Dobbeltspor som to enkeltspor.** En ny indstilling i fanen Indstillinger, **Behandl dobbeltspor som to enkeltspor?**, får også tog, der kører samme vej på et dobbeltspor, til at holde afstand, så hver strækning rummer ét tog pr. retning. Den er slået fra som standard og kræver strækningsvalidering.
 
 ## Version 1.2.3
+Udgivet 2026-10-21
 
 ### Ændringer
 
 - **Tilføj stop ved togets ender.** I fanen Tog står **Tilføj første stop** nu over stoppene, og lokationslisten ved siden af hver tilføj-knap tilbyder slutstoppets egen lokation og alle lokationer ved siden af den, på begge sider, også den toget kom fra eller kører til. Et stop, der bryder ruten, meldes som en konflikt på toget.
 
 ## Version 1.2.2
+Udgivet 2026-10-21
 
 ### Ændringer
 
 - **Tilføj et stop i begyndelsen af et tog.** I fanen Tog kan du nu tilføje et stop i begyndelsen af et tog og ikke kun i slutningen, med **Tilføj første stop**. Ved begge knapper vælger du lokationen på en liste ved siden af.
 
 ## Version 1.2.1
+Udgivet 2026-10-21
 
 ### Ændringer
 
 - **Trækkraftenheder i fanen Tog.** Kolonnen Køretøjer viser ikke længere enheder, der kører et tog fra et andet selskab med samme nummer. Tognumre er kun entydige inden for et selskab.
 
 ## Version 1.2.0
+Udgivet 2026-10-21
 
 ### Ændringer
 
@@ -279,6 +314,7 @@
 - **Antal enheder.** Et køretøj tæller altid som mindst én enhed, også i planer gemt tidligere uden.
 
 ## Version 1.1.2
+Udgivet 2026-10-21
 
 ### Ændringer
 
@@ -287,6 +323,7 @@
 - **Trækkraftenheder i togets stop.** Et togs stop viser de lokomotiver og togsæt, der kører det, med de køresessioner de kører det i, når det ikke er alle togets.
 
 ## Version 1.1.0
+Udgivet 2026-10-19
 
 ### Ændringer
 
@@ -295,6 +332,7 @@
 - **Kortere noter for flere lokomotiver eller vognsæt.** Lokomotiver eller vognsæt, der får samme besked i de samme køresessioner, nævnes i én note ("kør SJ 04 Rc6 og SJ 05 Rc6 til henstilling"), og noterne om kørsel til henstilling gentager ikke længere ankomstsporet.
 
 ## Version 1.0.8
+Udgivet 2026-10-18
 
 ### Ændringer
 
@@ -303,12 +341,14 @@
 - **Rangerlokomotivets operatør.** Når man skifter operatør på et rangerlokomotiv, afbrydes det ikke længere, hvis nummeret allerede er optaget af et andet køretøj hos operatøren. Operatøren skiftes, konflikten rapporteres, og du kan stige nummeret til et ledigt.
 
 ## Version 1.0.7
+Udgivet 2026-10-15
 
 ### Ændringer
 
 - **Køretøjer, der skifter mellem køreplaner.** Et lokomotiv eller vognsæt, der kører én køreplan nogle køresessioner eller dage og en anden køreplan de øvrige, regnes ikke længere for at holde ubrugt på den første køreplans sidste spor de dage, det kører den anden. Det fjerner falske sporkonflikter, når to køretøjer skiftes til at køre to køreplaner, og når køresessionerne var angivet som dage.
 
 ## Version 1.0.6
+Udgivet 2026-10-15
 
 ### Ændringer
 
@@ -317,12 +357,14 @@
 - **Køretøjsbemærkninger.** Bemærkningen, der er angivet på et køretøj i køreplanen, vises nu på fanen Køretøjsejere og i rapporten over køretøjsbidrag. En bemærkning, der kun gentager køretøjets eksterne id, udelades.
 
 ## Version 1.0.5
+Udgivet 2026-10-15
 
 ### Ændringer
 
 - **Lokomotiver, der overtager i blokke af køresessioner.** Når ét lokomotiv kører køresession 1–3 og et andet køresession 4–6, regnes det første nu for fjernet fra sporene, når det andet overtager, så de to ikke længere er i konflikt på et spor, hvor begge holder. Lokomotiver, der skiftes til at køre (1, 3, 5 og 2, 4, 6), regnes stadig for at holde ubrugt de dage, de ikke kører. Køresessioner ud over banens højeste antal køresessioner ses der bort fra.
 
 ## Version 1.0.3
+Udgivet 2026-10-15
 
 ### Ændringer
 
@@ -331,6 +373,7 @@
 - **Offlinefunktionen kunne ikke installeres.** Appens service worker forsøgte at gemme en konfigurationsfil, som webværten ikke leverer, og det standsede hele installationen. Filen er nu udeladt. Hvis du har installeret appen tidligere, anbefaler vi, at du **afinstallerer den og installerer den igen**, så den nye version overtager, og offlinefunktionen virker.
 
 ## Version 1.0.2
+Udgivet 2026-10-15
 
 ### Ændringer
 
@@ -343,12 +386,14 @@
 - **Hjælp til valideringsindstillingerne.** Hver valideringsindstilling har nu et **?**, der forklarer, hvad reglen rapporterer, og valgmuligheden, der får holdende køretøjer til at optage sporet, er rykket ind under den validering af stationsspor, den afhænger af.
 
 ## Version 1.0.1
+Udgivet 2026-10-14
 
 ### Ændringer
 
 - **Køretøjer, der holder natten over.** Køretøjer, der holder på et spor natten over og kører med samme tog om morgenen, meldes ikke længere som holdende på sporet samtidig med hinanden.
 
 ## Version 1.0.0
+Udgivet 2026-10-14
 
 ### Ændringer
 
@@ -359,6 +404,7 @@
 - **Overlappende holdende køretøjer meldes.** Når *Køretøjer optager sporet, mens de holder?* er slået til, meldes køretøjer fra forskellige omløb, der holder på samme spor på samme tid eller tættere end minimumstiden mellem sporbrug, nu som en informationsmeddelelse på begge ophold. Køretøjer, der kommer eller kører med samme tog, meldes ikke, da de holder sammen med vilje.
 
 ## Version 0.9.18
+Udgivet 2026-10-14
 
 ### Nye funktioner
 
@@ -367,6 +413,7 @@
 - **Skub vognene fra et stop.** På fanen Tog angiver den nye kolonne **Skub**, at vognene skubbes fra det stop og frem, ofte i stedet for omløb. Det giver en bemærkning ved afgangen, til lokomotivføreren og i fjernstyringslisten: *Skub vogne til* efterfulgt af, hvor vognene skal hen — godsstrømmenes kommende destinationer, ellers hvor vognsættets togafsnit slutter — eller blot *Skub vognene.*, når ingen af dem siger noget. Fra togets sidste stop skubbes der ikke.
 
 ## Version 0.9.17
+Udgivet 2026-10-13
 
 ### Fejlrettelser
 
@@ -377,6 +424,7 @@
 - **Noten ved ankomst af et godsflow følger, hvor vognene skal hen.** På en skyggestation lyder den *Sortér ankomne vogne efter stationens instruktioner.* På andre stationer lyder den *Rangér ankomne vogne.*, når nogle af vognene skal til andre destinationer end stationen, og *Rangér ankomne vogne til godskunderne.*, når de alle er til stationen, og flowet rangerer dem. Ellers er der ingen note. Sætningen *Frakobl alle vogne.* er fjernet.
 
 ## Version 0.9.16
+Udgivet 2026-10-13
 
 ### Fejlrettelser
 
@@ -387,6 +435,7 @@
 - **Tydeligere formulering ved aflæsning af vogne.** Valget på et togafsnit hedder nu *Aflæs vognene og bring godset tilbage?*, og noten ved ankomst siger, at vognene skal aflæses, og godset bringes tilbage til den station, hvor de blev læsset.
 
 ## Version 0.9.15
+Udgivet 2026-10-13
 
 ### Fejlrettelser
 
@@ -395,48 +444,56 @@
 - **Fyldigere sider i ekspeditionslisterne.** Bemærkninger antages ikke længere at være bredere, end de er, så færre rækker får en ekstra linje, og de udskrevne sider udnyttes bedre.
 
 ## Version 0.9.14
+Udgivet 2026-10-13
 
 ### Fejlrettelser
 
 - **Et vognsæt, der slutter døgnet læsset, rapporteres ikke længere.** Når et godsvognsæt aflæsses og senere læsses igen i sit omløb, bliver det simpelthen stående læsset til næste kørselsdag, hvor det aflæsses først. Før blev dette rapporteret både som aflæsning uden forudgående læsning og som vogne efterladt læsset til sidst. Et vognsæt, der aldrig aflæsses, eller aldrig læsses før det aflæsses, rapporteres stadig.
 
 ## Version 0.9.13
+Udgivet 2026-10-13
 
 ### Ændringer
 
 - **Køretøjer, der holder natten over, regnes ikke længere som stående mere end et døgn.** På fanen Sporbelægning vises køretøjer, der slutter døgnet på et spor og kører fra det næste døgn, nu som ét ophold fra sidste ankomst til første afgang. Før blev et køretøj, der ankom efter midnat, vist som stående fra ankomsten til døgnets slutning plus fra døgnets start til afgangen, så tre timer kunne se ud som 27.
 
 ## Version 0.9.12
+Udgivet 2026-10-12
 
 ### Ændringer
 
 - **Ny fane: Sporbelægning.** Viser hvert spor på hver station gennem døgnet, med tiden langs aksen. Tog er farvede blokke fra ankomst til afgang, og køretøjer, der bliver stående mellem deres tog, er stiplede, skraverede blokke (når *Køretøjer optager sporet, mens de holder?* er slået til). Blokke, der er på samme spor samtidig, lægges i egne linjer oven på hinanden, så de kan skelnes, og blokke, der indgår i en sporkonflikt, har rød kant; hold musen over en blok for at se detaljerne. Træk et tog til et andet spor på samme station for at flytte det. Du kan vælge, hvilke stationer der vises, og zoome tidsaksen.
 
 ## Version 0.9.11
+Udgivet 2026-10-12
 
 ### Ændringer
 
 - **Sporkonflikter med holdende køretøjer markeres på sporene igen.** Når *Køretøjer optager sporet, mens de holder?* er slået til, markeres en konflikt mellem et tog og køretøjer, der holder på sporet, nu også på de tog, der er involveret, i fanen Tog og i den grafiske køreplan. Det ventende togs ophold på sporet fremhæves, og det samme gør den stiplede linje for de holdende køretøjer, der er i vejen; hold musen over en af dem for at se meddelelsen. Kun det ophold, der reelt støder sammen, markeres: tog og køretøjer, der aldrig kører på samme køresession, rapporteres ikke. Konflikten vises stadig også på køretøjernes omløb i fanen Omløb.
 
 ## Version 0.9.10
+Udgivet 2026-10-12
 
 ### Ændringer
 
 - **Kun den konfliktende del af et tog fremhæves i den grafiske køreplan.** En konflikt, for eksempel et overbooket spor, markerer nu kun opholdet på det spor eller strækningen mellem sporene, hvor den opstår, i stedet for togets hele linje. Hold musen over den fremhævede del for at se meddelelsen.
 
 ## Version 0.9.9
+Udgivet 2026-10-12
 
 ### Ændringer
 
 - **Rangeropgaver uden lokomotiv lader ikke længere køretøjer holde på et spor.** Når *Køretøjer optager sporet, mens de holder?* er slået til, regnes køretøjer, der kun indgår i en rangeropgave uden trækkraft, ikke længere for at holde på sporet før og efter den. En sådan opgave optager ikke noget spor, så køretøjerne gav sporkonflikter, der ikke var reelle.
 
 ## Version 0.9.7
+Udgivet 2026-10-12
 
 ### Ændringer
 
 - **Sporkonflikter med holdende køretøjer vises på omløbet.** Når *Køretøjer optager sporet, mens de holder?* er slået til, markeres en konflikt mellem et tog og køretøjer, der holder på sporet, nu på køretøjernes omløb i fanen Omløb, hvor den oftest rettes, og ikke længere på togene i fanen Tog og i den grafiske køreplan. Konflikter mellem to tog vises stadig på togene.
 
 ## Version 0.9.6
+Udgivet 2026-10-12
 
 ### Ændringer
 
@@ -447,18 +504,21 @@
 - **Vognsæt kan opstilles eller løftes af.** Når du redigerer en togdel for et vognsæt, tilbyder *Vognsæt før afgang* og *Vognsæt efter ankomst* nu de samme valg som for lokomotiver: på spor, opstilling eller løft af og på. Valget udskrives som en note i begge ender, de to ender holdes i takt, en uoverensstemmelse rapporteres, og et vognsæt, der er væk fra banen, optager ikke noget spor.
 
 ## Version 0.9.5
+Udgivet 2026-10-11
 
 ### Ændringer
 
 - **Tog kan flyttes og få nye tider hen over midnat i en døgnkøreplan.** Når banen kører over midnat, kan et tog, der starter 00:10, nu flyttes 20 minutter tidligere og starte 23:50 og køre videre forbi midnat, og omvendt. Det virker i dialogerne Flyt og Kopiér og ved ændring af tider på fanen Tog, hvor 23:50 skrevet over 00:10 nu betyder 20 minutter tidligere. Køreplaner, der ikke kører over midnat, afviser stadig en start før 00:00.
 
 ## Version 0.9.4
+Udgivet 2026-10-11
 
 ### Ændringer
 
 - **Et togs rute ændres ikke længere, når du ændrer et tidspunkt.** Rækkefølgen af togets stop fastlægges nu, når stoppene tilføjes, i stedet for at blive udledt af tiderne. Tidligere kunne en tidsændring (for eksempel nogle ekstra minutter på en afgang, efter at toget havde skiftet retning) flytte et stop til togets slutning, mens de senere stop blev stående uændret. Tider, der ikke længere stiger, rapporteres i stedet som en konflikt. Tidligere gemte planer nummereres én gang i den rækkefølge, stoppene kører nu.
 
 ## Version 0.9.3
+Udgivet 2026-10-11
 
 ### Ændringer
 
@@ -469,6 +529,7 @@
 - **Omnummerering af en tidtabelstrækning ødelægger ikke længere grafisk tidtabel.** Efter omnummerering kunne en strækning forblive synlig i den grafiske tidtabel, selv om dens felt var fjernet. Hvilke strækninger der vises, afhænger ikke længere af deres numre. Valget af strækninger i den grafiske tidtabel nulstilles én gang af denne opdatering.
 
 ## Version 0.9.1
+Udgivet 2026-10-11
 
 ### Ændringer
 
@@ -479,6 +540,7 @@
 - **Læsning og aflæsning af godsvognsæt.** Et vognsæt har nu valget *Bruges til* (persontrafik eller godstrafik). For et godsvognsæt kan et togafsnit afkrydses *Læs vognene?* eller *Aflæs vognene og bring godset tilbage?*, hvilket giver en note ved ankomst. Aflæsningsnoten nævner stationen, hvor vognene sidst blev læsset i vognsættets omløb, så et andet tog kan føre dem tilbage. Læsning og aflæsning kontrolleres: et godsvognsæt skal læsses før aflæsning, ikke læsses igen før det er aflæst og ikke stå læsset ved omløbets slutning.
 
 ## Version 0.9.0
+Udgivet 2026-10-11
 
 ### Ændringer
 
@@ -489,6 +551,7 @@
 - **Pænere turnuskolonne.** Turnus er nu venstrejusteret i rapporten over bidragydere af køretøjer.
 
 ## Version 0.8.9
+Udgivet 2026-10-11
 
 ### Ændringer
 
@@ -509,6 +572,7 @@
 - **Noter begynder ikke længere med *Daglig:*, når de gælder alle sessioner eller dage, toget kører.**
 
 ## Version 0.8.7
+Udgivet 2026-10-10
 
 ### Ændringer
 
@@ -527,6 +591,7 @@
   mod hinanden for et tidspunkt, der falder på sessionerne 2, 4 og 6.
 
 ## Version 0.8.6
+Udgivet 2026-10-10
 
 ### Ændringer
 
@@ -535,6 +600,7 @@
   den for at se graden. En tjeneste, der ikke er blevet graderet, viser intet ikon.
 
 ## Version 0.8.5
+Udgivet 2026-10-10
 
 ### Ændringer
 
@@ -544,6 +610,7 @@
   spørgsmål ved sletning af et driftssted eller spørgsmålet ved udskiftning af banen.
 
 ## Version 0.8.4
+Udgivet 2026-10-09
 
 ### Nye funktioner
 
@@ -555,6 +622,7 @@
   køretøjer udskriver det på siden for den station, hvor det er stationeret.
 
 ## Version 0.8.3
+Udgivet 2026-10-09
 
 ### Ændringer
 
@@ -572,6 +640,7 @@
   numre er fortsat vognenes.
 
 ## Version 0.8.2
+Udgivet 2026-10-08
 
 ### Ændringer
 
@@ -587,6 +656,7 @@
   senere, når det kører i omløb over flere køresessioner.
 
 ## Version 0.8.1
+Udgivet 2026-10-08
 
 ### Ændringer
 
@@ -605,6 +675,7 @@
   kun med sin anvendelse.
 
 ## Version 0.8.0
+Udgivet 2026-10-08
 
 ### Ændringer
 
@@ -630,6 +701,7 @@
   liste ændrede sig, men den valgte værdi ikke gjorde, kunne listen vise en anden post end den gemte.
 
 ## Version 0.7.9
+Udgivet 2026-10-08
 
 ### Ændringer
 
@@ -639,6 +711,7 @@
   toget viser stadig deres destinationer, og begrænsningen tæller stadig dem alle med.
 
 ## Version 0.7.8
+Udgivet 2026-10-08
 
 ### Ændringer
 
@@ -650,6 +723,7 @@
   **Planlagt?**. Kontrollen kan slås fra under **Indstillinger › Validering**.
 
 ## Version 0.7.7
+Udgivet 2026-10-07
 
 ### Ændringer
 
@@ -663,6 +737,7 @@
   eller det eksterne id for et køretøj, der har et, som på fanen **Omløb**.
 
 ## Version 0.7.6
+Udgivet 2026-10-07
 
 ### Ændringer
 
@@ -675,6 +750,7 @@
   som rapporten **Togsammensætninger** tegner dem. Et langt vognsæt fortsætter på flere linjer.
 
 ## Version 0.7.5
+Udgivet 2026-10-07
 
 ### Ændringer
 
@@ -693,6 +769,7 @@
   viser starten på denne måde.
 
 ## Version 0.7.4
+Udgivet 2026-10-07
 
 ### Ændringer
 
@@ -725,6 +802,7 @@
   er gemt tidligere med sådanne tider, rettes, når de åbnes.
 
 ## Version 0.7.3
+Udgivet 2026-10-05
 
 ### Ændringer
 
@@ -768,6 +846,7 @@
   stederne først og deres regioner efter dem, hver region én gang.
 
 ## Version 0.7.2
+Udgivet 2026-10-05
 
 ### Nye funktioner
 
@@ -787,6 +866,7 @@
   tidligere, hvor den ikke længere gælder, bevares, men hverken vises eller udskrives.
 
 ## Version 0.7.1
+Udgivet 2026-10-05
 
 ### Nye funktioner
 
@@ -878,6 +958,7 @@
   godsforklaringen i de generelle instruktioner, da intet udskriver det længere.
 
 ## Version 0.7.0
+Udgivet 2026-09-24
 
 ### Nye funktioner
 
@@ -1034,6 +1115,7 @@
   kort for mandag, onsdag og fredag udskrev *MondayShort,WednesdayShort,FridayShort* i stedet for *M,O,F*.
 
 ## Version 0.6.0
+Udgivet 2026-08-28
 
 ### Ændringer
 
@@ -1113,6 +1195,7 @@
   appen, når den installeres.
 
 ## Version 0.5.1
+Udgivet 2026-08-10
 
 ### Ændringer
 
@@ -1130,6 +1213,7 @@
   programmet på forsiden er sat i hæftets egne størrelser i stedet for browserens.
 
 ## Version 0.5.0
+Udgivet 2026-08-09
 
 ### Ændringer
 
@@ -1171,6 +1255,7 @@
   at vise, hvad anlægget hed før. En plan, der har fået nyt navn tidligere, rettes næste gang den åbnes.
 
 ## Version 0.4.2
+Udgivet 2026-08-07
 
 ### Ændringer
 
@@ -1208,6 +1293,7 @@
   hinanden. Underfanen og dens kolonne hedder nu **Godsdestinationer** i stedet for *Godsbeskrivelser*.
 
 ## Version 0.4.1
+Udgivet 2026-08-06
 
 ### Ændringer
 
@@ -1232,6 +1318,7 @@
   begge er booket på en fælles køresession, og konflikten nævner de køresessioner.
 
 ## Version 0.4.0
+Udgivet 2026-08-05
 
 ### Brydende ændringer
 
@@ -1299,6 +1386,7 @@
   tages for et minut. Mindste ophold på en station angives nu også i hurtigursminutter.
 
 ## Version 0.3.5
+Udgivet 2026-08-01
 
 ### Fejlrettelser
 
@@ -1312,6 +1400,7 @@
   nu godt 1 MB; en plan gemt af en tidligere version kan stadig åbnes.
 
 ## Version 0.3.4
+Udgivet 2026-08-01
 
 ### Ændringer
 
@@ -1377,6 +1466,7 @@
   signatur.
 
 ## Version 0.3.3
+Udgivet 2026-07-31
 
 ### Ændringer
 
@@ -1411,6 +1501,7 @@
   køresessioner; planer, der så rene ud, kan nu rapportere dette.
 
 ## Version 0.3.2
+Udgivet 2026-07-31
 
 ### Ændringer
 
@@ -1446,6 +1537,7 @@
   slutter sit løb.
 
 ## Version 0.3.1
+Udgivet 2026-07-30
 
 ### Ændringer
 
@@ -1463,6 +1555,7 @@
   eller overhalet der. De tidspunkter er, når dets lokofører møder ind eller går af.
 
 ## Version 0.3.0
+Udgivet 2026-07-30
 
 ### Ændringer
 
@@ -1517,6 +1610,7 @@
   forberedelsestid, så det ikke starter før planens starttidspunkt.
 
 ## Version 0.2.4
+Udgivet 2026-07-24
 
 ### Ændringer
 
@@ -1537,6 +1631,7 @@
   togafsnit, der overlapper i tid. Kontrollen kan slås fra under **Indstillinger › Validering**.
 
 ## Version 0.2.2
+Udgivet 2026-07-23
 
 ### Fejlrettelser
 
@@ -1547,6 +1642,7 @@
   med.
 
 ## Version 0.2.1
+Udgivet 2026-07-23
 
 ### Ændringer
 
@@ -1558,6 +1654,7 @@
   kun lokomotiver og togsæt.
 
 ## Version 0.2.0
+Udgivet 2026-07-23
 
 ### Ændringer
 
@@ -1575,6 +1672,7 @@
   med det, så der ikke er forældreløse stop eller falske konflikter tilbage.
 
 ## Version 0.1.0
+Udgivet 2026-07-23
 
 Første forhåndsvisning af Køreplanlæggeren. Du kan:
 

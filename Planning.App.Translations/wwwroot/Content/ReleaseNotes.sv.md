@@ -1,6 +1,7 @@
 # Versionsnyheter
 
 ## Version 1.8.0
+Utgiven 2026-11-28
 
 ### Nya funktioner
 
@@ -11,12 +12,14 @@
 - **Planer gjorda från en hallplan är mycket mindre.** En plan behåller det den tar från hallplanen, sträckorna med uppmätt avstånd och hastighet, stationernas ordning längs linjerna och listan över moduler, men inte längre ritningarna. En plan sparad av en tidigare version visar det uppmätta avståndet och föreslår tidtabellssträckor igen när hallplanen läses in på nytt.
 
 ## Version 1.7.1
+Utgiven 2026-11-27
 
 ### Rättelser
 
 - **Fordon som går över flera köromgångar.** Kontrollen av att ett fordons omlopp sluter sig följer nu varje fordon från köromgång till köromgång: varje köromgång det går måste börja där det lämnades i slutet av den föregående. Ett fordon som kör samma tåg i varje köromgång måste fortfarande avsluta varje köromgång där det började. Ett omlopp över flera köromgångar, till exempel ut i en köromgång och tillbaka i nästa, rapporteras inte längre för att det inte återvänder till sin start när antalet köromgångar inte tillåter det, till exempel ett omlopp över två köromgångar i tre köromgångar. En lucka inom en turnus rapporteras inte längre två gånger. Ett brott nämner nu de två tågavsnitt där fordonet inte fortsätter.
 
 ## Version 1.7.0
+Utgiven 2026-11-26
 
 ### Nya funktioner
 
@@ -24,12 +27,14 @@
 - **Destination på startlappar.** En startlapp visar vart tåget går, direkt under tågnumret.
 
 ## Version 1.6.0
+Utgiven 2026-11-26
 
 ### Nya funktioner
 
 - **Magasin kan undantas från spårkontrollen.** Under *Inställningar*, *Validering* undantar den nya inställningen **Undanta magasin?** magasinens spår från kontrollen av stationsspår: två tåg på samma spår samtidigt, fordon som står där och spårlängder. Alla andra stationers spår kontrolleras fortfarande. Den är avslagen som standard.
 
 ## Version 1.5.3
+Utgiven 2026-11-26
 
 ### Rättelser
 
@@ -38,6 +43,7 @@
 - **Fordon som växlar mellan omlopp.** Fordon som kör ett omlopp vissa dagar och ett annat de övriga dagarna rapporteras inte längre som stående i vägen för sig själva på ett spår över natten.
 
 ## Version 1.5.2
+Utgiven 2026-11-26
 
 ### Nya funktioner
 
@@ -49,6 +55,7 @@
 - **När planen inte kunde kontrolleras.** Om kontrollen av planen misslyckas visar knappen **Konflikter** ett frågetecken och säger det, i stället för att visa inga konflikter. Tidigare såg en misslyckad kontroll ut som en plan utan konflikter.
 
 ## Version 1.5.1
+Utgiven 2026-11-26
 
 ### Nya funktioner
 
@@ -64,6 +71,7 @@
 - **Kontroll av planen med ett tomt omlopp.** Kontrollen av planen misslyckas inte längre när ett loks omlopp ännu inte har några tågavsnitt.
 
 ## Version 1.5.0
+Utgiven 2026-11-25
 
 ### Brytande ändringar
 
@@ -82,12 +90,14 @@
 - **Klarerarlistor: första köromgången gråas även efter lokförarens tjänst.** Kryssrutan för första köromgången är nu också gråad för ett tåg vars lokförartjänst börjar före första köromgången, eftersom lokföraren ännu inte är i tjänst.
 
 ## Version 1.4.7
+Utgiven 2026-10-28
 
 ### Rättelser
 
 - **Turnuskort och fordonets start: tågavsnitt efter midnatt.** Ett tågavsnitt som gick efter midnatt placerades på dagen före, så ett lok eller tågset kunde starta på tiden efter midnatt på fel dag (till exempel måndag 00:31), och dess turnuskort visade 00:31 efter 04:07 under fel dagar (M-O i stället för Ti-O). Avsnittet hör nu till den dag det faktiskt går, korten visar dagarna rätt, och dagens avsnitt står i klockordning, så 00:31 kommer före 04:07.
 
 ## Version 1.4.6
+Utgiven 2026-10-28
 
 ### Ändringar
 
@@ -98,12 +108,14 @@
 - **Anmärkningar om att hämta och växla in: vagnssättets anmärkning, ingen motsägelse.** Anmärkningen om att hämta ett vagnssätt från, eller växla in det till, ett annat spår innehåller nu vagnssättets anmärkning. Anmärkningen "I tåget: …" utelämnas där den anmärkningen redan nämner vagnssättet, så att de två inte längre motsäger varandra.
 
 ## Version 1.4.5
+Utgiven 2026-10-27
 
 ### Ändringar
 
 - **Stationens avgångslista: anmärkning på vagnssätt.** Ett vagnssätts anmärkning visas nu på raderna för alla tåg som för det, som "I tåget: …", både vid ankomst och avgång. Tidigare visades den bara där vagnssättet kopplades till. Den utelämnas där tåget går som en fast enhet, med ett tågsätt eller ett vändtåg.
 
 ## Version 1.4.4
+Utgiven 2026-10-27
 
 ### Ändringar
 
@@ -114,6 +126,7 @@
 - **Rapporten Driftplatser: spårtabellen för bred.** Spårtabellen för en station med många kolumner kunde gå utanför arkets marginal. Kolumnerna står nu tätare.
 
 ## Version 1.4.3
+Utgiven 2026-10-27
 
 ### Ändringar
 
@@ -125,6 +138,7 @@
 - **Turnuskort: start understruken på ett kort.** Ett fordon som kör flera dagskombinationer fick starttiden understruken på alla kort med den delen. Den understryks nu bara på kortet för den dag fordonet faktiskt startar.
 
 ## Version 1.4.2
+Utgiven 2026-10-26
 
 ### Rättelser
 
@@ -132,12 +146,14 @@
 - **Rapporten Förartjänster: tåg med samma nummer i olika bolag.** Dragkraften för alla tåg med samma nummer visades på dem alla. Ett tåg känns nu igen på sitt bolag, som hämtas från tågkategorin när det inte har något eget.
 
 ## Version 1.4.1
+Utgiven 2026-10-26
 
 ### Ändringar
 
 - **Färgkodade vagnssäts- och turnuskort.** Den diagonala linjen på turnuskortet är nu ljusgrön för persontågsvagnssätt, ljusblå för godsvagnssätt och ljusorange för tågsätt. Vagnssätskortet har en linje i samma färg under vagnssätets namn och skriver nu ut vagnssätets anmärkning, även när den bara upprepar det externa id:t.
 
 ## Version 1.4.0
+Utgiven 2026-10-26
 
 ### Nytt
 
@@ -145,12 +161,14 @@
 - **Rapporten Arbetsschema.** En ny rapport i rapportmenyn skriver ut ett blad för varje bemannad station, på språket i dess land: en tabell för varje person med en rad för varje session eller dag och en kolumn för varje skift, där första skiftet börjar när första sessionen börjar. Stationens ägare skrivs in på tågklarerarens första skift under första sessionen.
 
 ## Version 1.3.12
+Utgiven 2026-10-26
 
 ### Ändringar
 
 - **Vagnssätskorten visar varje vagn som en ruta.** Vagnarna ritas som rutor, tre i bredd, var och en en tredjedel av den bredd kortet skrivs på, i tågordning. Vagnar med angivna uppgifter får också en ruta, med klass och nummer bara ett mellanslag från varandra; typbokstaven (P eller G) och positionsnumret utelämnas.
 
 ## Version 1.3.11
+Utgiven 2026-10-26
 
 ### Ändringar
 
@@ -158,24 +176,28 @@
 - **Notering om rundgång även där stoppet inte är markerat.** Ett tåg som vänder vid en plats får nu sin notering om rundgång och tiden för den även när anropet där är markerat som genomfart. Ett tåg kan inte vända utan att stå still, så sträckan avgör, inte markeringarna Ank/Avg.
 
 ## Version 1.3.10
+Utgiven 2026-10-26
 
 ### Ändringar
 
 - **Ett lok med ett godsflöde gör rundgång.** Ett tåg med ett godsflöde räknas nu som att ha vagnar med, även när inget vagnsätt har tilldelats det, så ett lok som måste vända med det får sin notering om rundgång och tiden för den. Tidigare räknades ett sådant lok som att köra ensamt.
 
 ## Version 1.3.9
+Utgiven 2026-10-26
 
 ### Nytt
 
 - **Vagnsättskort.** En ny rapport, Vagnsättskort, skriver ut ett A6-kort för varje vagnsätt som är markerat med Skriv ut vagnsättskort? i fordonsdialogen: dess identitet, art och vagnar, att följa dess omloppskort. Fyra kort ryms på ett A4-ark i liggande format, och varje kort skrivs ut på vagnsättets operatörs språk.
 
 ## Version 1.3.8
+Utgiven 2026-10-26
 
 ### Ändringar
 
 - **Ett tågset får ingen notering om att koppla till eller från.** Ett tågset är själva tåget, så det finns inget att koppla det till eller från. Lok behåller sina noteringar.
 
 ## Version 1.3.7
+Utgiven 2026-10-26
 
 ### Ändringar
 
@@ -185,30 +207,35 @@
 - **Ett omloppskort för en enda dag benämner den i klartext.** Där ett kort gäller en enda dag står det nu "Lördag" i stället för "L". Flera dagar förkortas fortfarande.
 
 ## Version 1.3.6
+Utgiven 2026-10-25
 
 ### Ändringar
 
 - **En rapport om fordonsfördelning visar vem som kör vad och när.** En ny rapport under **Rapporter** ger varje fordon en rad på en tidsskala, under en rubrik för dess företag. Varje tågavsnitt fordonet kör är en ruta i tågets färg med tågets nummer och de minuter det avgår och anländer, och förberedelse- och avslutningstiden runt den är grå. Första kolumnen benämner fordonet som fliken Omlopp gör. Tidsskalan, driftfönstret och delningen vid rasttiden följer den grafiska tidtabellens utskriftsinställningar.
 
 ## Version 1.3.5
+Utgiven 2026-10-24
 
 ### Ändringar
 
 - **Lossning och lastning vid samma uppehåll ger en notering.** Där ett lastvagnsset både lossas och lastas på nytt där ett tågavsnitt slutar, står det nu i ankomstnoteringen att vagnarna ska lossas och lastas på nytt med annan last, i stället för två separata noteringar. En ny kryssruta **Är det containrar?** på tågavsnittet ändrar noteringen till att lossa containrar och lasta andra containrar.
 
 ## Version 1.3.4
+Utgiven 2026-10-24
 
 ### Ändringar
 
 - **Sammanfattningen i rapporten Fordon och ägare visar vad som saknas.** I sammanfattningen efter ägare anger en ny kolumn Kommentar med rött när en deltagare inte har lämnat alla DCC-adresser, och med vanlig text när nummer på lok, tågsätt eller växellok saknas.
 
 ## Version 1.3.3
+Utgiven 2026-10-23
 
 ### Rättelser
 
 - **Rapporten Fordon och ägare öppnas igen.** Sedan sammanfattningssidan lades till visades inte uppställningarna efter ägare och efter driftställe, utan gav ett fel. De öppnas nu med sammanfattningen som avsett.
 
 ## Version 1.3.2
+Utgiven 2026-10-23
 
 ### Ändringar
 
@@ -216,12 +243,14 @@
 - **Rapporten Fordon och ägare inleds med en sammanfattning.** Uppställningarna efter ägare och efter driftställe börjar nu med en sammanfattningssida: en rad för varje deltagare med antalet enheter som de tar med, reserver inräknade, eller för varje driftställe med dess ägare och antalet enheter som ställs upp där, reserver oräknade. Alla hittar sin egen sida i högen. Enheter som ingen tar med, och enheter som inte är i drift, utelämnas. Listan efter DCC-adress behöver ingen sammanfattning och har ingen.
 
 ## Version 1.3.1
+Utgiven 2026-10-23
 
 ### Ändringar
 
 - **Tågklarering och rundgång för lok sätter kortaste uppehållet.** Tiderna **Tågklarering** och **Rundgång lok** är verklig tid och anges nu som ett tal: under 10 är det minuter och från 10 är det sekunder, och enheten visas efter fältet. 1 är en minut och 90 är nittio sekunder. Tiden räknas om till snabbklocktid med snabbklockans hastighet. Den är det kortaste uppehåll ett tåg får ha för att klareras på en bemannad station, eller för att köra loket runt, och läggs inte till minsta uppehåll: den längsta av dem gäller. En ny inställning, **Validera nödvändiga uppehållstider?**, rapporterar ett tåg som har kortare uppehåll. Förläng uppehållet, eller sänk den nödvändiga tiden, för att få bort varningen.
 
 ## Version 1.3.0
+Utgiven 2026-10-23
 
 ### Ändringar
 
@@ -238,12 +267,14 @@
 - **Uppehåll efter midnatt listas i tidsordning.** I fliken Tåg sorteras uppehållen på en driftplats nu efter klockslag, så att ett uppehåll klockan 00:30 på ett tåg som går över midnatt listas bland uppehållen på tidiga morgonen i stället för efter dem på sena kvällen.
 
 ## Version 1.2.5
+Utgiven 2026-10-23
 
 ### Rättelser
 
 - **Ett lok som hämtar stående vagnar är inte längre en konflikt.** När ett lok kommer i ett tåg och lämnar i nästa tåg med de vagnar som står på spåret, anmäls dess eget uppehåll där inte längre som överlappande med vagnarna.
 
 ## Version 1.2.4
+Utgiven 2026-10-22
 
 ### Ändringar
 
@@ -251,24 +282,28 @@
 - **Dubbelspår som två enkelspår.** En ny inställning i fliken Inställningar, **Behandla dubbelspår som två enkelspår?**, gör att även tåg som kör samma håll på ett dubbelspår håller avstånd, så att varje sträcka rymmer ett tåg per riktning. Den är avstängd som standard och kräver sträckvalidering.
 
 ## Version 1.2.3
+Utgiven 2026-10-21
 
 ### Ändringar
 
 - **Lägg till uppehåll vid tågets ändar.** I fliken Tåg står **Lägg till första uppehåll** nu ovanför uppehållen, och driftplatslistan bredvid varje lägg till-knapp erbjuder änduppehållets egen driftplats och alla driftplatser intill den, på båda sidor, även den tåget kom från eller går till. Ett uppehåll som bryter rutten anmäls som en konflikt på tåget.
 
 ## Version 1.2.2
+Utgiven 2026-10-21
 
 ### Ändringar
 
 - **Lägg till uppehåll först på ett tåg.** I fliken Tåg kan du nu lägga till ett uppehåll först på ett tåg och inte bara sist, med **Lägg till första uppehåll**. För båda knapparna väljer du driftplatsen i en lista bredvid.
 
 ## Version 1.2.1
+Utgiven 2026-10-21
 
 ### Ändringar
 
 - **Dragfordon i fliken Tåg.** Kolumnen Fordon visar inte längre fordon som kör ett tåg från ett annat bolag med samma nummer. Tågnummer är bara entydiga inom ett bolag.
 
 ## Version 1.2.0
+Utgiven 2026-10-21
 
 ### Ändringar
 
@@ -279,6 +314,7 @@
 - **Antal enheter.** Ett fordon räknas alltid som minst en enhet, även i planer som sparats tidigare utan.
 
 ## Version 1.1.2
+Utgiven 2026-10-21
 
 ### Ändringar
 
@@ -287,6 +323,7 @@
 - **Dragfordon i tågets uppehåll.** Ett tågs uppehåll visar de lok och tågsätt som kör det, med de köromgångar de kör det i när det inte är alla tågets.
 
 ## Version 1.1.0
+Utgiven 2026-10-19
 
 ### Ändringar
 
@@ -295,6 +332,7 @@
 - **Kortare noteringar för flera lok eller vagnsätt.** Lok eller vagnsätt som får samma besked i samma köromgångar nämns i en notering ("kör SJ 04 Rc6 och SJ 05 Rc6 till uppställning"), och noteringarna om körning till uppställning upprepar inte längre ankomstspåret.
 
 ## Version 1.0.8
+Utgiven 2026-10-18
 
 ### Ändringar
 
@@ -303,12 +341,14 @@
 - **Växlingslokets operatör.** Att byta operatör på ett växlingslok avbryts inte längre när numret redan är upptaget av ett annat fordon hos operatören. Operatören byts, krockan rapporteras och du kan stega numret till ett ledigt.
 
 ## Version 1.0.7
+Utgiven 2026-10-15
 
 ### Ändringar
 
 - **Fordon som växlar mellan körplaner.** Ett lok eller vagnset som kör en körplan vissa köromgångar eller dagar och en annan körplan de övriga räknas inte längre som stående overksamt på den första körplanens sista spår de dagar det kör den andra. Det tar bort falska spårkonflikter när två fordon turas om på två körplaner, och när köromgångarna hade angetts som dagar.
 
 ## Version 1.0.6
+Utgiven 2026-10-15
 
 ### Ändringar
 
@@ -317,12 +357,14 @@
 - **Fordonsanmärkningar.** Anmärkningen som angetts på ett fordon i körplanen visas nu på fliken Fordonsägare och i rapporten över fordonsbidrag. En anmärkning som bara upprepar fordonets externa id utelämnas.
 
 ## Version 1.0.5
+Utgiven 2026-10-15
 
 ### Ändringar
 
 - **Lok som tar över i block av köromgångar.** När ett lok kör köromgång 1–3 och ett annat köromgång 4–6 anses det första nu vara bortplockat från spåren när det andra tar över, så att de två inte längre står i konflikt på ett spår där båda står. Lok som alternerar (1, 3, 5 och 2, 4, 6) räknas fortfarande som stående overksamma de dagar de inte kör. Köromgångar över banans högsta antal köromgångar bortses från.
 
 ## Version 1.0.3
+Utgiven 2026-10-15
 
 ### Ändringar
 
@@ -331,6 +373,7 @@
 - **Offlinestödet kunde inte installeras.** Appens service worker försökte lagra en konfigurationsfil som webbhotellet inte levererar, och det stoppade hela installationen. Filen utelämnas nu. Om du har installerat appen tidigare rekommenderar vi att du **avinstallerar den och installerar den på nytt**, så att den nya versionen tar över och offlinestödet fungerar.
 
 ## Version 1.0.2
+Utgiven 2026-10-15
 
 ### Ändringar
 
@@ -343,12 +386,14 @@
 - **Hjälp till valideringsinställningarna.** Varje valideringsinställning har nu ett **?** som förklarar vad regeln rapporterar, och alternativet som låter stående fordon uppta spåret är indraget under valideringen av stationsspår som det beror på.
 
 ## Version 1.0.1
+Utgiven 2026-10-14
 
 ### Ändringar
 
 - **Fordon som står över natten.** Fordon som står på ett spår över natten och lämnar med samma tåg på morgonen rapporteras inte längre som att de står på spåret samtidigt som varandra.
 
 ## Version 1.0.0
+Utgiven 2026-10-14
 
 ### Ändringar
 
@@ -359,6 +404,7 @@
 - **Stillastående fordon som överlappar rapporteras.** När *Fordon upptar spåret medan de står?* är på rapporteras fordon från olika omlopp som står på samma spår samtidigt, eller närmare i tid än minimitiden mellan spårbruk, nu som ett informationsmeddelande på båda uppställningarna. Fordon som kommer eller går med samma tåg rapporteras inte, eftersom de står tillsammans med avsikt.
 
 ## Version 0.9.18
+Utgiven 2026-10-14
 
 ### Nya funktioner
 
@@ -367,6 +413,7 @@
 - **Skjut vagnarna från en hållplats.** På fliken Tåg anger den nya kolumnen **Skjut** att vagnarna skjuts från den hållplatsen och framåt, ofta i stället för rundgång. Det ger en anteckning vid avgången, för lokföraren och i expedieringslistan: *Skjut vagnar till* följt av vart vagnarna ska — godsflödenas kommande destinationer, annars där vagnsättets tågavsnitt slutar — eller bara *Skjut vagnarna.* när inget av dem säger något. Från tågets sista hållplats skjuts inget.
 
 ## Version 0.9.17
+Utgiven 2026-10-13
 
 ### Felrättningar
 
@@ -377,6 +424,7 @@
 - **Anteckningen vid ankomst av ett godsflöde följer vart vagnarna ska.** På en skuggstation lyder den *Sortera ankomna vagnar enligt stationens instruktioner.* På andra stationer lyder den *Växla ankomna vagnar.* när en del av vagnarna ska till andra destinationer än stationen, och *Växla ankomna vagnar till godskunderna.* när alla är till stationen och flödet växlar dem. Annars finns ingen anteckning. Meningen *Koppla från alla vagnar.* har tagits bort.
 
 ## Version 0.9.16
+Utgiven 2026-10-13
 
 ### Rättelser
 
@@ -387,6 +435,7 @@
 - **Tydligare ordalydelse för lossning av vagnar.** Valet på ett tågavsnitt heter nu *Lossa vagnarna och för tillbaka godset?*, och noten vid ankomst säger att vagnarna ska lossas och godset föras tillbaka till stationen där de lastades.
 
 ## Version 0.9.15
+Utgiven 2026-10-13
 
 ### Rättelser
 
@@ -395,48 +444,56 @@
 - **Fullare sidor i tågklarerarlistorna.** Anmärkningar antas inte längre vara bredare än de är, så färre rader får en extra rad och de utskrivna sidorna utnyttjas bättre.
 
 ## Version 0.9.14
+Utgiven 2026-10-13
 
 ### Rättelser
 
 - **En vagnsuppsättning som slutar dygnet lastad rapporteras inte längre.** När en godsvagnsuppsättning lastas av och sedan lastas igen senare i sin tur står den helt enkelt kvar lastad till nästa köromgång, där den lastas av först. Tidigare rapporterades detta både som avlastning utan föregående lastning och som vagnar som lämnats lastade vid slutet. En vagnsuppsättning som aldrig lastas av, eller aldrig lastas innan den lastas av, rapporteras fortfarande.
 
 ## Version 0.9.13
+Utgiven 2026-10-13
 
 ### Ändringar
 
 - **Fordon som står över natten räknas inte längre som stående mer än ett dygn.** På fliken Spårbeläggning visas fordon som slutar dygnet på ett spår och lämnar det nästa dygn nu som en enda uppställning, från sista ankomsten till första avgången. Tidigare visades ett fordon som kom efter midnatt som stående från ankomsten till dygnets slut plus från dygnets början till avgången, så att tre timmar kunde se ut som 27.
 
 ## Version 0.9.12
+Utgiven 2026-10-12
 
 ### Ändringar
 
 - **Ny flik: Spårbeläggning.** Visar varje spår på varje station under dygnet, med tiden längs axeln. Tåg är färgade block från ankomst till avgång, och fordon som står kvar mellan sina tåg är streckade, snedskrafferade block (när *Fordon upptar spåret medan de står?* är på). Block som står på samma spår samtidigt läggs i egna rader ovanpå varandra så att du kan skilja dem åt, och block som ingår i en spårkonflikt har röd kant; håll pekaren över ett block för att se detaljerna. Dra ett tåg till ett annat spår på samma station för att flytta det. Du kan välja vilka stationer som visas och zooma tidsaxeln.
 
 ## Version 0.9.11
+Utgiven 2026-10-12
 
 ### Ändringar
 
 - **Spårkonflikter med stillastående fordon markeras på spåren igen.** När *Fordon upptar spåret medan de står?* är på markeras en konflikt mellan ett tåg och fordon som står på spåret nu också på de tåg som berörs, på fliken Tåg och i den grafiska tidtabellen. Det väntande tågets uppehåll på spåret markeras, liksom den streckade linjen för de stillastående fordon som är i vägen; håll pekaren över någon av dem för att se meddelandet. Bara det uppehåll som verkligen krockar markeras: tåg och fordon som aldrig går på samma köromgång rapporteras inte. Konflikten visas fortfarande också på fordonens omlopp på fliken Omlopp.
 
 ## Version 0.9.10
+Utgiven 2026-10-12
 
 ### Ändringar
 
 - **Bara den konflikterande delen av ett tåg markeras i den grafiska tidtabellen.** En konflikt, till exempel ett överbokat spår, markerar nu bara uppehållet på det spåret eller sträckan mellan spåren där den uppstår, i stället för tågets hela linje. Håll pekaren över den markerade delen för att se meddelandet.
 
 ## Version 0.9.9
+Utgiven 2026-10-12
 
 ### Ändringar
 
 - **Växlingsuppgifter utan lok lämnar inte längre fordon stående på ett spår.** När *Fordon upptar spåret medan de står?* är på räknas fordon som bara förekommer i en växlingsuppgift utan dragkraft inte längre som stillastående på spåret före och efter den. En sådan uppgift tar inget spår, så fordonen gav spårkonflikter som inte var verkliga.
 
 ## Version 0.9.7
+Utgiven 2026-10-12
 
 ### Ändringar
 
 - **Spårkonflikter med stillastående fordon visas på omloppet.** När *Fordon upptar spåret medan de står?* är på markeras en konflikt mellan ett tåg och fordon som står på spåret nu på fordonens omlopp på fliken Omlopp, där den oftast rättas till, och inte längre på tågen på fliken Tåg och i den grafiska tidtabellen. Konflikter mellan två tåg visas fortfarande på tågen.
 
 ## Version 0.9.6
+Utgiven 2026-10-12
 
 ### Ändringar
 
@@ -447,18 +504,21 @@
 - **Vagnsätt kan ställas upp eller lyftas av.** När du redigerar en tågdel för ett vagnsätt erbjuder *Vagnsätt före avgång* och *Vagnsätt efter ankomst* nu samma val som för lok: på spår, uppställning eller lyft av och på. Valet skrivs ut som en notering i båda ändar, de två ändarna hålls i takt, en avvikelse rapporteras, och ett vagnsätt som är borta från banan upptar inget spår.
 
 ## Version 0.9.5
+Utgiven 2026-10-11
 
 ### Ändringar
 
 - **Tåg kan flyttas och få nya tider över midnatt i en dygnet-runt-tidtabell.** När banan går över midnatt kan ett tåg som startar 00:10 nu flyttas 20 minuter tidigare och starta 23:50 och fortsätta förbi midnatt, och tvärtom. Det fungerar i dialogerna Flytta och Kopiera och när du ändrar tider på fliken Tåg, där 23:50 inskrivet över 00:10 nu betyder 20 minuter tidigare. Tidtabeller som inte går över midnatt vägrar fortfarande en start före 00:00.
 
 ## Version 0.9.4
+Utgiven 2026-10-11
 
 ### Ändringar
 
 - **Ett tågs färdväg ändras inte längre när du ändrar en tid.** Ordningen på tågets uppehåll bestäms nu när uppehållen läggs till, i stället för att räknas ut från tiderna. Tidigare kunde en tidsändring (till exempel några minuter extra på en avgång efter att tåget bytt riktning) flytta ett uppehåll till tågets slut, medan de senare uppehållen lämnades oförändrade. Tider som inte längre stiger rapporteras i stället som en konflikt. Tidigare sparade planer numreras en gång, i den ordning uppehållen går nu.
 
 ## Version 0.9.3
+Utgiven 2026-10-11
 
 ### Ändringar
 
@@ -469,6 +529,7 @@
 - **Omnumrering av en tidtabellssträcka förstör inte längre den grafiska tidtabellen.** Efter omnumrering kunde en sträcka bli kvar i den grafiska tidtabellen trots att dess ruta var avbockad. Vilka sträckor som visas beror inte längre på deras nummer. Valet av sträckor i den grafiska tidtabellen nollställs en gång av denna uppdatering.
 
 ## Version 0.9.1
+Utgiven 2026-10-11
 
 ### Ändringar
 
@@ -479,6 +540,7 @@
 - **Lastning och lossning av godsvagnsätt.** Ett vagnsätt har nu valet *Används till* (persontrafik eller godstrafik). För ett godsvagnsätt kan ett tågavsnitt kryssas för *Lasta vagnarna?* eller *Lossa vagnarna och för tillbaka godset?*, vilket ger en notering vid ankomst. Lossningsnoteringen nämner stationen där vagnarna senast lastades i vagnsetets omlopp, så ett annat tåg kan föra tillbaka dem. Lastning och lossning kontrolleras: ett godsvagnsätt ska lastas före lossning, inte lastas igen innan det lossats och inte stå lastat vid omloppets slut.
 
 ## Version 0.9.0
+Utgiven 2026-10-11
 
 ### Ändringar
 
@@ -489,6 +551,7 @@
 - **Snyggare turnuskolumn.** Turnus är nu vänsterjusterad i rapporten över fordonsbidrag.
 
 ## Version 0.8.9
+Utgiven 2026-10-11
 
 ### Ändringar
 
@@ -509,6 +572,7 @@
 - **Noteringar börjar inte längre med *Dagligen:* när de gäller alla sessioner eller dagar tåget går.**
 
 ## Version 0.8.7
+Utgiven 2026-10-10
 
 ### Ändringar
 
@@ -527,6 +591,7 @@
   för en tid som hamnar på sessionerna 2, 4 och 6.
 
 ## Version 0.8.6
+Utgiven 2026-10-10
 
 ### Ändringar
 
@@ -535,6 +600,7 @@
   den för att se graden. En tjänst som inte har graderats visar ingen ikon.
 
 ## Version 0.8.5
+Utgiven 2026-10-10
 
 ### Ändringar
 
@@ -544,6 +610,7 @@
   utförliga frågan vid borttagning av en driftplats eller frågan vid utbyte av banan.
 
 ## Version 0.8.4
+Utgiven 2026-10-09
 
 ### Nya funktioner
 
@@ -555,6 +622,7 @@
   den station där det är stationerat.
 
 ## Version 0.8.3
+Utgiven 2026-10-09
 
 ### Ändringar
 
@@ -572,6 +640,7 @@
   fortfarande vagnarnas.
 
 ## Version 0.8.2
+Utgiven 2026-10-08
 
 ### Ändringar
 
@@ -587,6 +656,7 @@
   över flera köromgångar.
 
 ## Version 0.8.1
+Utgiven 2026-10-08
 
 ### Ändringar
 
@@ -605,6 +675,7 @@
   nummer nämns bara med sin användning.
 
 ## Version 0.8.0
+Utgiven 2026-10-08
 
 ### Ändringar
 
@@ -630,6 +701,7 @@
   ändrades men det valda värdet inte gjorde det, kunde listan visa en annan post än den sparade.
 
 ## Version 0.7.9
+Utgiven 2026-10-08
 
 ### Ändringar
 
@@ -639,6 +711,7 @@
   i tåget visar fortfarande sina destinationer, och begränsningen räknar fortfarande med dem alla.
 
 ## Version 0.7.8
+Utgiven 2026-10-08
 
 ### Ändringar
 
@@ -651,6 +724,7 @@
   **Inställningar › Validering**.
 
 ## Version 0.7.7
+Utgiven 2026-10-07
 
 ### Ändringar
 
@@ -664,6 +738,7 @@
   eller det externa id:t för ett fordon som har ett, som på fliken **Omlopp**.
 
 ## Version 0.7.6
+Utgiven 2026-10-07
 
 ### Ändringar
 
@@ -676,6 +751,7 @@
   rapporten **Tågsammansättningar** ritar dem. Ett långt vagnsätt fortsätter på fler rader.
 
 ## Version 0.7.5
+Utgiven 2026-10-07
 
 ### Ändringar
 
@@ -692,6 +768,7 @@
   som det kör. Fliken **Fordonsägare** och rapporten **Fordon och ägare** visar starten på detta sätt.
 
 ## Version 0.7.4
+Utgiven 2026-10-07
 
 ### Ändringar
 
@@ -725,6 +802,7 @@
   tidigare med sådana tider rättas när de öppnas.
 
 ## Version 0.7.3
+Utgiven 2026-10-05
 
 ### Ändringar
 
@@ -767,6 +845,7 @@
   platser först och deras regioner efter dem, varje region en gång.
 
 ## Version 0.7.2
+Utgiven 2026-10-05
 
 ### Nya funktioner
 
@@ -786,6 +865,7 @@
   tidigare där den inte längre gäller behålls, men varken visas eller skrivs ut.
 
 ## Version 0.7.1
+Utgiven 2026-10-05
 
 ### Nya funktioner
 
@@ -875,6 +955,7 @@
   allmänna instruktionerna, eftersom inget skriver ut det längre.
 
 ## Version 0.7.0
+Utgiven 2026-09-24
 
 ### Nya funktioner
 
@@ -1026,6 +1107,7 @@
   måndag, onsdag och fredag skrev ut *MondayShort,WednesdayShort,FridayShort* i stället för *M,O,F*.
 
 ## Version 0.6.0
+Utgiven 2026-08-28
 
 ### Ändringar
 
@@ -1104,6 +1186,7 @@
   appen när den installeras.
 
 ## Version 0.5.1
+Utgiven 2026-08-10
 
 ### Ändringar
 
@@ -1121,6 +1204,7 @@
   på första sidan är satt i häftets egna storlekar i stället för webbläsarens.
 
 ## Version 0.5.0
+Utgiven 2026-08-09
 
 ### Ändringar
 
@@ -1161,6 +1245,7 @@
   hette förut. En plan som bytt namn tidigare rättas nästa gång den öppnas.
 
 ## Version 0.4.2
+Utgiven 2026-08-07
 
 ### Ändringar
 
@@ -1196,6 +1281,7 @@
   Underfliken och dess kolumn heter nu **Godsdestinationer** i stället för *Godsbeskrivningar*.
 
 ## Version 0.4.1
+Utgiven 2026-08-06
 
 ### Ändringar
 
@@ -1220,6 +1306,7 @@
   gemensam köromgång, och konflikten namnger de köromgångarna.
 
 ## Version 0.4.0
+Utgiven 2026-08-05
 
 ### Brytande ändringar
 
@@ -1285,6 +1372,7 @@
   tas för en minut. Minsta uppehåll vid en station anges nu också i snabbklocksminuter.
 
 ## Version 0.3.5
+Utgiven 2026-08-01
 
 ### Rättningar
 
@@ -1298,6 +1386,7 @@
   av en tidigare version går fortfarande att öppna.
 
 ## Version 0.3.4
+Utgiven 2026-08-01
 
 ### Ändringar
 
@@ -1361,6 +1450,7 @@
   att jämföra med tidtabellen. Den visar nu hela tågidentiteten, efter operatörens signatur.
 
 ## Version 0.3.3
+Utgiven 2026-07-31
 
 ### Ändringar
 
@@ -1395,6 +1485,7 @@
   rapportera detta nu.
 
 ## Version 0.3.2
+Utgiven 2026-07-31
 
 ### Ändringar
 
@@ -1430,6 +1521,7 @@
   sitt lopp.
 
 ## Version 0.3.1
+Utgiven 2026-07-30
 
 ### Ändringar
 
@@ -1447,6 +1539,7 @@
   förbigånget där. De tiderna är när dess lokförare anmäler sig eller avslutar tjänsten.
 
 ## Version 0.3.0
+Utgiven 2026-07-30
 
 ### Ändringar
 
@@ -1500,6 +1593,7 @@
   förberedelsetiden, så att den inte börjar före planens starttid.
 
 ## Version 0.2.4
+Utgiven 2026-07-24
 
 ### Ändringar
 
@@ -1520,6 +1614,7 @@
   har tågavsnitt som överlappar i tid. Kontrollen kan stängas av under **Inställningar › Validering**.
 
 ## Version 0.2.2
+Utgiven 2026-07-23
 
 ### Rättningar
 
@@ -1530,6 +1625,7 @@
   räknas.
 
 ## Version 0.2.1
+Utgiven 2026-07-23
 
 ### Ändringar
 
@@ -1541,6 +1637,7 @@
   bara lok och tågsätt.
 
 ## Version 0.2.0
+Utgiven 2026-07-23
 
 ### Ändringar
 
@@ -1557,6 +1654,7 @@
   stationsuppehåll bort tillsammans med det, så inga överblivna uppehåll eller falska konflikter blir kvar.
 
 ## Version 0.1.0
+Utgiven 2026-07-23
 
 Första förhandsversionen av Tidtabellplaneraren. Du kan:
 

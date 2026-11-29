@@ -1,6 +1,7 @@
 ﻿# Release notes
 
-## Version 1.8.0
+## Release 1.8.0
+Released 2026-11-28
 
 ### New features
 
@@ -10,26 +11,30 @@
 
 - **Plans made from a hall plan are much smaller.** A plan keeps what it takes from the hall plan, the stretches with their measured distance and speed, the order of the stations along the lines and the list of modules, but no longer the drawings. A plan saved by an earlier version shows the measured distance and suggests timetable stretches again once the hall plan is loaded anew.
 
-## Version 1.7.1
+## Release 1.7.1
+Released 2026-11-27
 
 ### Fixes
 
 - **Vehicles working over several sessions.** The check that a vehicle's working closes now follows each vehicle from session to session: every session it works must start where it was left at the end of the session before. A vehicle that works the same trains every session must still end each session where it started. A working that spans several sessions, such as out on one session and back on the next, is no longer reported for not returning to its start when the number of sessions does not allow it, for example a two-session working in three sessions. A gap within one schedule is no longer reported twice. A break now names the two train parts where the vehicle does not continue.
 
-## Version 1.7.0
+## Release 1.7.0
+Released 2026-11-26
 
 ### New features
 
 - **Train category on the station dispatch list.** A train category has the new option **Name on station dispatch list?**. When it is ticked, the category name is the first note on the station dispatch list at every station where a train of the category stops, not where it passes through.
 - **Destination on start labels.** A start label shows where the train runs to, directly under the train number.
 
-## Version 1.6.0
+## Release 1.6.0
+Released 2026-11-26
 
 ### New features
 
 - **Shadow yards can be left out of the track check.** Under *Settings*, *Validation*, the new option **Exclude shadow yards?** leaves the tracks of shadow yards out of the station track check: two trains on the same track at the same time, vehicles standing there and track lengths. The tracks of all other stations are still checked. It is off by default.
 
-## Version 1.5.3
+## Release 1.5.3
+Released 2026-11-26
 
 ### Fixes
 
@@ -37,7 +42,8 @@
 - **Only the plan's own sessions or days.** The checks ignore sessions or days the plan doesn't have, such as session 4 in a plan with three sessions, or days left over from before a plan used days. A loco driver's duty on the same days as its train is no longer reported as running on "None".
 - **Vehicles alternating between schedules.** Vehicles that work one schedule on some days and another on the other days are no longer reported as standing in their own way on a track overnight.
 
-## Version 1.5.2
+## Release 1.5.2
+Released 2026-11-26
 
 ### New features
 
@@ -48,7 +54,8 @@
 - **Companies with their operating period.** Where a company is chosen, such as for a train, a train category, a duty, a shunter or a vehicle, the list shows each company's operating period after its name, so companies with the same signature can be told apart. A company's periods are listed in time order.
 - **When the plan could not be checked.** If checking the plan fails, the **Conflicts** button shows a question mark and says so, instead of showing no conflicts. Earlier, a failed check looked like a plan without conflicts.
 
-## Version 1.5.1
+## Release 1.5.1
+Released 2026-11-26
 
 ### New features
 
@@ -63,7 +70,8 @@
 
 - **Checking the plan with an empty schedule.** Checking the plan no longer fails when a locomotive's schedule has no train parts yet.
 
-## Version 1.5.0
+## Release 1.5.0
+Released 2026-11-25
 
 ### Breaking changes
 
@@ -81,13 +89,15 @@
 - **A track stretch without a speed is a warning.** It is listed under **Conflicts** as a warning, and leads to the **Stretches** tab. Trains run on it at their own speed, at most 200 km/h.
 - **Dispatch lists: the first session is greyed after the loco driver's duty too.** The first session's tick box is now also greyed for a train whose loco driver's duty begins before the first session does, since the loco driver is not on duty yet.
 
-## Version 1.4.7
+## Release 1.4.7
+Released 2026-10-28
 
 ### Fixes
 
 - **Turnus card and vehicle start: train part after midnight.** A train part running past midnight was placed on the day before, so a locomotive or trainset could start at the after-midnight time on the wrong day (for example Monday 00:31), and its turnus card listed 00:31 after 04:07 under the wrong days (M-O instead of Ti-O). The part now belongs to the day it actually runs, the cards show the days correctly, and the parts of a day are in clock order, so 00:31 comes before 04:07.
 
-## Version 1.4.6
+## Release 1.4.6
+Released 2026-10-28
 
 ### Changes
 
@@ -97,13 +107,15 @@
 
 - **Fetch and put notes: wagonset remark, no contradiction.** The note to fetch a wagonset from, or put it on, another track now includes the wagonset's remark. The "In the train: …" note is left out where that note already names the wagonset, so the two no longer contradict each other.
 
-## Version 1.4.5
+## Release 1.4.5
+Released 2026-10-27
 
 ### Changes
 
 - **Station dispatch list: wagonset remarks.** A wagonset's remark is now shown on the rows of every train that carries it, as "In the train: …", on arrival and on departure alike. Before, it was shown only where the wagonset was coupled. It is left out where the train runs as a fixed unit, with a trainset or a push/pull locomotive.
 
-## Version 1.4.4
+## Release 1.4.4
+Released 2026-10-27
 
 ### Changes
 
@@ -113,7 +125,8 @@
 
 - **Operation locations report: track table too wide.** The track table of a station with many columns could run past the margin of its sheet. The columns are now closer together.
 
-## Version 1.4.3
+## Release 1.4.3
+Released 2026-10-27
 
 ### Changes
 
@@ -124,58 +137,67 @@
 
 - **Turnus card: start underlined on one card only.** A vehicle working several day combinations had its start time underlined on every card holding that part. It is now underlined only on the card of the day the vehicle actually starts on.
 
-## Version 1.4.2
+## Release 1.4.2
+Released 2026-10-26
 
 ### Fixes
 
 - **Driver duties report: trains whose calls were added out of order.** A train extended backwards, with its first calls added last, was printed as if the driver did not work it: every row was struck out and its notes were left out. The timetable now follows the order the train runs.
 - **Driver duties report: trains with the same number in different companies.** The traction units of every train with the same number were listed on all of them. A train is now told apart by its company, taken from its train category when it has none of its own.
 
-## Version 1.4.1
+## Release 1.4.1
+Released 2026-10-26
 
 ### Changes
 
 - **Colour-coded wagonset and turnus cards.** The diagonal line on the turnus card is now light green for passenger wagonsets, light blue for cargo wagonsets and light orange for trainsets. The wagonset card has a rule of the same colour under the wagonset name, and it now prints the wagonset's remark even when it only repeats the external id.
 
-## Version 1.4.0
+## Release 1.4.0
+Released 2026-10-26
 
 ### New
 
 - **Staffing at manned stations.** A manned station can now list its staff, each member filling one or several roles: dispatcher, switchgear operator, yard manager, shuntman and trainee. A long session can be divided into up to three shifts, with the same staff for every shift. Each staff member in each shift counts as one participant. The section is on the Operation locations tab and shows only while the station is manned.
 - **Work schema report.** A new report in the Reports menu prints a sheet for each staffed station, in the language of its country: a table for each staff member with a row for each session or day and a column for each shift, the first shift starting at the first session start. The station owner is written in for the first dispatcher's first shift of the first session.
 
-## Version 1.3.12
+## Release 1.3.12
+Released 2026-10-26
 
 ### Changes
 
 - **Wagonset cards show every wagon as a box.** The wagons are drawn as boxes, three across, each a third of the width the card is written on, in rake order. Wagons with listed data get a box too, with class and number only a space apart; the type letter (P or G) and the position number are left out.
 
-## Version 1.3.11
+## Release 1.3.11
+Released 2026-10-26
 
 ### Changes
 
 - **Fewer passenger tickets.** The passenger tickets report now prints tickets in proportion to the passenger trains that stop at each station, each to a randomly chosen destination, instead of one to every other station. The new setting "Trains per ticket" (Settings, Passengers; default 4) says how many stopping trains one ticket stands for. Return tickets are still there and back again.
 - **Runaround note where the stop is not marked.** A train that reverses at a location now gets its runaround note and time even when the call there is marked as a pass-through. A train cannot reverse without standing, so the route decides, not the Arr/Dep marks.
 
-## Version 1.3.10
+## Release 1.3.10
+Released 2026-10-26
 
 ### Changes
 
 - **A locomotive hauling a cargo flow runs round.** A train with a cargo flow now counts as carrying wagons even when no wagonset has been assigned to it, so a locomotive that has to reverse with it gets its runaround note and the time for it. Before, such a locomotive was taken to be running light.
 
-## Version 1.3.9
+## Release 1.3.9
+Released 2026-10-26
 
 ### New
 
 - **Wagonset cards.** A new report, Wagonset cards, prints an A6 card for each wagonset marked with Print wagonset card? in its vehicle dialog: its identity, kind and wagons, to go with its turnus card. Four cards fit on an A4 landscape sheet, and each is printed in the language of the wagonset's operator.
 
-## Version 1.3.8
+## Release 1.3.8
+Released 2026-10-26
 
 ### Changes
 
 - **A trainset gets no couple or uncouple note.** A trainset is the train itself, so there is nothing to couple it to or uncouple it from. Locomotives keep their notes.
 
-## Version 1.3.7
+## Release 1.3.7
+Released 2026-10-26
 
 ### Changes
 
@@ -184,44 +206,51 @@
 - **A wagonset that goes with a push/pull train needs no note of its own.** Where a push/pull locomotive in the same schedule moves the train to or from another track, the notes to fetch or shunt the wagonset are left out, since the note about the train already says it. The wagonset keeps its notes on any session the locomotive does not work.
 - **A turnus card for a single day names it in full.** Where a card is for one day only, it now reads "Saturday" instead of "Sa". Several days are still abbreviated.
 
-## Version 1.3.6
+## Release 1.3.6
+Released 2026-10-25
 
 ### Changes
 
 - **A Vehicle allocation report shows who works what, and when.** A new report under **Reports** gives each vehicle a line on a time scale, under a header for its company. Every train part the vehicle works is a box in the train's colour with the train's number and the minutes it departs and arrives, and the preparation and finishing-up time around it is grey. The first column names the vehicle as the Schedules tab does. The time scale, the operating window and the split at the break time follow the graphical timetable's print settings.
 
-## Version 1.3.5
+## Release 1.3.5
+Released 2026-10-24
 
 ### Changes
 
 - **Unloading and loading at the same call gives one note.** Where a cargo wagonset is both unloaded and loaded again where a train part ends, the arrival note now says to unload the wagons and load again with other cargo, instead of two separate notes. A new **Is containers?** checkbox on the train part changes the note to unloading containers and loading other containers.
 
-## Version 1.3.4
+## Release 1.3.4
+Released 2026-10-24
 
 ### Changes
 
 - **The Vehicle contributors summary shows what is missing.** In the summary by owner, a new Comment column says in red when a participant has not provided all DCC addresses, and in plain text when locomotive, trainset or shunter numbers are missing.
 
-## Version 1.3.3
+## Release 1.3.3
+Released 2026-10-23
 
 ### Fixes
 
 - **The Vehicle contributors report opens again.** Since the summary page was added, the arrangements by owner and by operation location failed to display and raised an error. They now open with the summary as intended.
 
-## Version 1.3.2
+## Release 1.3.2
+Released 2026-10-23
 
 ### Changes
 
 - **A dead-end spur is no longer a dispatch list page of its own.** At a station whose dispatch is divided by direction, a spur with nobody to ring at its far end now goes with the direction whose track runs the same way at the station, both leading away from it or both leading to it. A spur the station dispatches itself, such as an industrial area, counts too. Its rows are on that page, and if it has a telephone number the number is listed there beside the neighbours. A spur that runs both ways, or that no other direction matches, keeps its own page.
 - **The Vehicle contributors report opens with a summary.** The arrangements by owner and by operation location now start with a summary page: a row for each participant with the number of items they bring, spares included, or for each operation location with its owner and the number of items set up there, spares not counted. Everybody can find their own page in the pile. Items nobody brings, and items not in operation, are left out. The list by DCC address needs no summary and has none.
 
-## Version 1.3.1
+## Release 1.3.1
+Released 2026-10-23
 
 ### Changes
 
 - **Train clearance and loco runaround set the least time a train stands.** The **Train clearance** and **Loco runaround** times are real time and are now entered as one number: below 10 it is minutes and from 10 it is seconds, and the unit is shown after the field. 1 is one minute and 90 is ninety seconds. The time is converted to fast-clock time by the fast-clock speed. It is the shortest time a train may stand to be cleared at a manned station, or to run the loco round, and it is not added to the minimum stop: the longest of them applies. A new setting, **Validate required stop times?**, reports a train that stops for a shorter time. Lengthen the stop, or lower the time required, to clear the warning.
 
-## Version 1.3.0
+## Release 1.3.0
+Released 2026-10-23
 
 ### Changes
 
@@ -237,38 +266,44 @@
 
 - **Calls after midnight are listed in time-of-day order.** In the Trains tab, the calls at a location are now ordered by the time of day they happen, so a call at 00:30 on a train running past midnight is listed with the early-morning calls instead of after the late-evening ones.
 
-## Version 1.2.5
+## Release 1.2.5
+Released 2026-10-23
 
 ### Fixes
 
 - **A locomotive fetching standing wagons is no longer a conflict.** When a locomotive arrives in one train and leaves in the next one with the wagons standing on the track, its own call there is no longer reported as overlapping with those wagons.
 
-## Version 1.2.4
+## Release 1.2.4
+Released 2026-10-22
 
 ### Changes
 
 - **Train numbers in the category headings.** In the Trains tab, each category heading now also shows the category prefix and the lowest and highest train number in it, for example *P 101–148*, which makes it easier to find a specific train number.
 - **Double tracks as two single tracks.** A new setting in the Settings tab, **Treat double tracks as two single tracks?**, makes trains running the same way on a double track keep apart as well, each section holding one train per direction. It is off by default and needs stretch validation.
 
-## Version 1.2.3
+## Release 1.2.3
+Released 2026-10-21
 
 ### Changes
 
 - **Add calls beside the end of a train.** In the Trains tab, the **Add first call** controls now sit above the calls, and the location list beside each add button offers the end call's own location and every location next to it, on either side, including the one the train came from or goes to. A call that breaks the route is reported as a conflict on the train.
 
-## Version 1.2.2
+## Release 1.2.2
+Released 2026-10-21
 
 ### Changes
 
 - **Add a call at the start of a train.** In the Trains tab you can now add a call at the beginning of a train as well as at the end, with **Add first call**. For both buttons you pick the location from a list beside it.
 
-## Version 1.2.1
+## Release 1.2.1
+Released 2026-10-21
 
 ### Changes
 
 - **Traction units in the Trains tab.** The Vehicles column no longer lists units that work a train of another company with the same number. Train numbers are only unique within a company.
 
-## Version 1.2.0
+## Release 1.2.0
+Released 2026-10-21
 
 ### Changes
 
@@ -278,7 +313,8 @@
 
 - **Number of units.** A vehicle always counts as at least one unit, also in plans saved earlier with none.
 
-## Version 1.1.2
+## Release 1.1.2
+Released 2026-10-21
 
 ### Changes
 
@@ -286,7 +322,8 @@
 
 - **Traction units in the train calls.** The calls of a train show the locomotives and trainsets that work it, with the sessions they work it on where that is not all of the train's.
 
-## Version 1.1.0
+## Release 1.1.0
+Released 2026-10-19
 
 ### Changes
 
@@ -294,7 +331,8 @@
 
 - **Shorter notes for several locomotives or wagonsets.** Locomotives or wagonsets given the same instruction for the same sessions are named in one note ("drive SJ 04 Rc6 and SJ 05 Rc6 to stabling"), and the notes for driving to stabling no longer repeat the arrival track.
 
-## Version 1.0.8
+## Release 1.0.8
+Released 2026-10-18
 
 ### Changes
 
@@ -302,13 +340,15 @@
 
 - **Shunter operator.** Changing the operator of a shunter no longer stops when its number is already taken by another vehicle of that operator. The operator is changed, the clash is reported, and you can step the number on to a free one.
 
-## Version 1.0.7
+## Release 1.0.7
+Released 2026-10-15
 
 ### Changes
 
 - **Vehicles that swap between schedules.** A locomotive or wagonset that works one schedule on some sessions or days and another schedule on the rest is no longer counted as standing idle on the first schedule's last track on the days it works the other one. This removed false track conflicts when two vehicles take turns on two schedules, and when the sessions had been entered as days.
 
-## Version 1.0.6
+## Release 1.0.6
+Released 2026-10-15
 
 ### Changes
 
@@ -316,13 +356,15 @@
 
 - **Vehicle remarks.** The remark entered on a vehicle in the schedule is now shown on the Vehicle owners tab and in the vehicle contributors report. A remark that only repeats the vehicle's external id is left out.
 
-## Version 1.0.5
+## Release 1.0.5
+Released 2026-10-15
 
 ### Changes
 
 - **Locomotives taking over in blocks of sessions.** When one locomotive works sessions 1–3 and another sessions 4–6, the first is now taken to be removed from the tracks when the second takes over, so the two no longer conflict on a track where they both stand. Locomotives that alternate (1, 3, 5 and 2, 4, 6) still count as standing idle on the days they do not work. Sessions beyond the maximum number of sessions of the layout are ignored.
 
-## Version 1.0.3
+## Release 1.0.3
+Released 2026-10-15
 
 ### Changes
 
@@ -330,7 +372,8 @@
 
 - **Offline support could fail to install.** The app's service worker tried to cache a configuration file that the web host does not serve, which stopped the whole installation. The file is now left out. If you installed the app earlier, we recommend that you **uninstall it and install it again** so that the new version takes over and offline support works.
 
-## Version 1.0.2
+## Release 1.0.2
+Released 2026-10-15
 
 ### Changes
 
@@ -342,13 +385,15 @@
 
 - **Help for the validation settings.** Every validation setting now has a **?** that explains what the rule reports, and the option that makes standing vehicles occupy the track is indented under the station track validation it depends on.
 
-## Version 1.0.1
+## Release 1.0.1
+Released 2026-10-14
 
 ### Changes
 
 - **Vehicles standing overnight.** Vehicles that stand on a track through the night and leave in the same morning train are no longer reported as standing on the track at the same time as each other.
 
-## Version 1.0.0
+## Release 1.0.0
+Released 2026-10-14
 
 ### Changes
 
@@ -358,7 +403,8 @@
 
 - **Standing vehicles that overlap are reported.** When *Vehicles occupy the track while standing?* is on, vehicles from different schedules that stand on the same track at the same time, or closer in time than the minimum between track uses, are now reported as an information message on both stays. Vehicles that arrive or depart in the same train are not reported, since they stand together by design.
 
-## Version 0.9.18
+## Release 0.9.18
+Released 2026-10-14
 
 ### New features
 
@@ -366,7 +412,8 @@
 
 - **Push wagons from a call.** On the Trains tab, the new **Push** column says that the wagons are pushed from that call on, often instead of running the locomotive round. It gives a note on the departure, for the loco driver and in the dispatch list: *Push wagons to* followed by where the wagons are bound — the destinations of the cargo flows still ahead, or else where the wagonset's part ends — or just *Push wagons.* when neither says. There is no push from the last call of a train.
 
-## Version 0.9.17
+## Release 0.9.17
+Released 2026-10-13
 
 ### Fixes
 
@@ -376,7 +423,8 @@
 
 - **The note on arrival of a cargo flow follows where the wagons are bound.** At a shadow yard it says *Sort arrived wagons according to the station instructions.* At other stations it says *Shunt arrived wagons.* when some of the wagons are for other destinations than the station, and *Shunt arrived wagons to customers.* when they are all for the station and the flow shunts them. Otherwise there is no note. The sentence *Uncouple all wagons.* is gone.
 
-## Version 0.9.16
+## Release 0.9.16
+Released 2026-10-13
 
 ### Fixes
 
@@ -386,7 +434,8 @@
 
 - **Clearer wording for unloading wagons.** The choice on a train part is now *Unload wagons and carry the goods back?*, and the note on arrival says to unload the wagons and carry the goods back to the station they were loaded at.
 
-## Version 0.9.15
+## Release 0.9.15
+Released 2026-10-13
 
 ### Fixes
 
@@ -394,49 +443,57 @@
 - **The first session is greyed out for clearances that cannot be worked on it.** On the dispatch lists, the first session's tick box is greyed when the meeting starts later than the operating day does and the train began earlier or the clearance falls after midnight.
 - **Fuller pages in the dispatch lists.** Notes are no longer assumed to be wider than they are, so fewer rows are given an extra line and the printed pages are filled better.
 
-## Version 0.9.14
+## Release 0.9.14
+Released 2026-10-13
 
 ### Fixes
 
 - **A wagonset that ends the day loaded is no longer reported.** When a cargo wagonset is unloaded and then loaded again later in its schedule, it simply stays loaded until the next operating session, where it is unloaded first. Before, this was reported both as an unload without an earlier load and as wagons left loaded at the end. A wagonset that is never unloaded, or never loaded before it is unloaded, is still reported.
 
-## Version 0.9.13
+## Release 0.9.13
+Released 2026-10-13
 
 ### Changes
 
 - **A vehicle standing overnight is no longer counted as standing for more than a day.** On the Track occupancy tab, vehicles that end the day on a track and leave from it the next day are now shown as one stay from the last arrival to the first departure. Before, a vehicle arriving after midnight was shown as standing from its arrival to the end of the day plus from the start of the day to its departure, so a stay of three hours could look like 27.
 
-## Version 0.9.12
+## Release 0.9.12
+Released 2026-10-12
 
 ### Changes
 
 - **New Track occupancy tab.** Shows every track of every station over the day, with time along the axis. Trains are coloured blocks from arrival to departure, and vehicles left standing between their trains are dashed, hatched blocks (when *Vehicles occupy the track while standing?* is on). Blocks that are on the same track at the same time are stacked on separate lines so you can tell them apart, and blocks that take part in a track conflict have a red outline; hover over a block to see the details. Drag a train onto another track of the same station to move it. You can choose which stations to show and zoom the time axis.
 
-## Version 0.9.11
+## Release 0.9.11
+Released 2026-10-12
 
 ### Changes
 
 - **Track conflicts with standing vehicles are marked on the tracks again.** When *Vehicles occupy the track while standing?* is on, a conflict between a train and vehicles standing on the track is now also marked on the trains that take part, in the Trains tab, and in the graphical timetable. The waiting train's stay on the track is highlighted, and so is the dashed line of the standing vehicles that are in its way; hover over either to see the message. Only the stay that really conflicts is marked: trains and vehicles that never run on the same operating session are not reported. The conflict is still also shown on the vehicles' schedule in the Schedules tab.
 
-## Version 0.9.10
+## Release 0.9.10
+Released 2026-10-12
 
 ### Changes
 
 - **Only the conflicting part of a train is highlighted in the graphical timetable.** A conflict, such as an overbooked track, now marks just the stay on that track or the stretch between the tracks where it occurs, instead of the train's whole line. Hover over the highlighted part to see the message.
 
-## Version 0.9.9
+## Release 0.9.9
+Released 2026-10-12
 
 ### Changes
 
 - **Shunting tasks without a locomotive no longer leave vehicles standing on a track.** When *Vehicles occupy the track while standing?* is on, vehicles that appear only in a shunting task with no traction unit are no longer counted as standing on the track before and after it. Such a task takes no track, so these vehicles caused track conflicts that were not real.
 
-## Version 0.9.7
+## Release 0.9.7
+Released 2026-10-12
 
 ### Changes
 
 - **Track conflicts with standing vehicles are shown on the schedule.** When *Vehicles occupy the track while standing?* is on, a conflict between a train and vehicles standing on the track is now marked on the vehicles' schedule in the Schedules tab, where it is usually put right, and no longer on the trains in the Trains tab and the graphical timetable. Conflicts between two trains are still shown on the trains.
 
-## Version 0.9.6
+## Release 0.9.6
+Released 2026-10-12
 
 ### Changes
 
@@ -446,19 +503,22 @@
 
 - **Wagonsets can be stabled or lifted off.** When editing a train part of a wagonset, *Wagonset before departure* and *Wagonset after arrival* now offer the same choices as for locomotives: on a track, stabling, or lifted off and on. The choice is printed as a note at both ends, the two ends are kept in step, a mismatch is reported, and a wagonset away from the layout does not occupy a track.
 
-## Version 0.9.5
+## Release 0.9.5
+Released 2026-10-11
 
 ### Changes
 
 - **Trains can be moved and retimed across midnight in a 24-hour timetable.** When the layout runs over midnight, a train that starts at 00:10 can now be moved 20 minutes earlier to start at 23:50 and run on past midnight, and the other way round. This works in the Move and Clone dialogs and when editing times in the Trains tab, where 23:50 typed over 00:10 now means 20 minutes earlier. Timetables that do not run over midnight still refuse a start before 00:00.
 
-## Version 0.9.4
+## Release 0.9.4
+Released 2026-10-11
 
 ### Changes
 
 - **A train's route no longer changes when you edit a time.** The order of a train's calls is now fixed when the calls are added, instead of being worked out from the times. Previously, changing a time (for instance adding minutes to a departure after the train had changed direction) could move a call to the end of the train and leave the later calls unchanged. Times that no longer ascend are reported as a conflict instead. Plans saved earlier are numbered once, in the order their calls run now.
 
-## Version 0.9.3
+## Release 0.9.3
+Released 2026-10-11
 
 ### Changes
 
@@ -468,7 +528,8 @@
 
 - **Renumbering a timetable stretch no longer breaks the graphical timetable.** After a stretch was renumbered, it could stay visible in the graphical timetable even with its box unticked. Which stretches are shown no longer depends on their numbers. The selection of stretches in the graphical timetable is reset once by this update.
 
-## Version 0.9.1
+## Release 0.9.1
+Released 2026-10-11
 
 ### Changes
 
@@ -478,7 +539,8 @@
 
 - **Loading and unloading cargo wagonsets.** A wagonset now has a *Used for* choice (passenger or freight traffic). For a freight wagonset, a train part can be ticked *Load wagons?* or *Unload wagons and carry the goods back?*, which gives a note on arrival. The unload note names the station the wagons were last loaded at in the wagonset's schedule, so another train can bring them back. Loading and unloading are checked: a freight wagonset must be loaded before it is unloaded, not loaded again before it is unloaded, and not left loaded at the end of its schedule.
 
-## Version 0.9.0
+## Release 0.9.0
+Released 2026-10-11
 
 ### Changes
 
@@ -488,7 +550,8 @@
 
 - **Neater turnus column.** The turnus is now left-aligned in the vehicle contributors report.
 
-## Version 0.8.9
+## Release 0.8.9
+Released 2026-10-11
 
 ### Changes
 
@@ -508,7 +571,8 @@
 
 - **Notes no longer start with *Daily:* when they hold on every session or day the train runs.**
 
-## Version 0.8.7
+## Release 0.8.7
+Released 2026-10-10
 
 ### Changes
 
@@ -526,7 +590,8 @@
   after-midnight time belongs to the day after, so two trains that both run on sessions 1, 3 and 5 are not
   reported against each other for a time that falls on sessions 2, 4 and 6.
 
-## Version 0.8.6
+## Release 0.8.6
+Released 2026-10-10
 
 ### Changes
 
@@ -534,7 +599,8 @@
   coloured gauge next to its identity: green for easy, orange for medium and red for experienced. Hover over
   it to see the grade. A duty that has not been graded shows no icon.
 
-## Version 0.8.5
+## Release 0.8.5
+Released 2026-10-10
 
 ### Changes
 
@@ -543,7 +609,8 @@
   find it. Press **Esc** to cancel. Clicking outside the box also cancels a simple delete, but not the
   detailed question when deleting an operation location or the question when replacing the layout.
 
-## Version 0.8.4
+## Release 0.8.4
+Released 2026-10-09
 
 ### New features
 
@@ -554,7 +621,8 @@
   number are entered as for any locomotive, and the Vehicle contributors report prints it on the page of
   the station where it is stationed.
 
-## Version 0.8.3
+## Release 0.8.3
+Released 2026-10-09
 
 ### Changes
 
@@ -571,7 +639,8 @@
   to its DCC address. The Vehicle contributors report prints it right after the turnus. A wagonset's numbers
   are still those of its wagons.
 
-## Version 0.8.2
+## Release 0.8.2
+Released 2026-10-08
 
 ### Changes
 
@@ -585,7 +654,8 @@
   validation now shows a warning unless it is also stabled, or lifted off, after its last train where it
   returns to that station — in the same session, or a later one when it circulates over several sessions.
 
-## Version 0.8.1
+## Release 0.8.1
+Released 2026-10-08
 
 ### Changes
 
@@ -602,7 +672,8 @@
   **Operation locations** tab is named with it, as in "track 5 (Loco shed)". A track with no number is
   named by its usage alone.
 
-## Version 0.8.0
+## Release 0.8.0
+Released 2026-10-08
 
 ### Changes
 
@@ -626,7 +697,8 @@
 - **A drop-down list no longer shows another choice than the one made.** When the choices offered in a
   list changed but the chosen value did not, the list could show a different entry from the one saved.
 
-## Version 0.7.9
+## Release 0.7.9
+Released 2026-10-08
 
 ### Changes
 
@@ -635,7 +707,8 @@
   destinations, so the wagons can be found by where they came from. Other cargo flows at the same place in
   the train still list their destinations, and the limit still counts them all.
 
-## Version 0.7.8
+## Release 0.7.8
+Released 2026-10-08
 
 ### Changes
 
@@ -646,7 +719,8 @@
   you: either move the stop to a scheduled track on the **Trains** tab, or tick the track's
   **Scheduled?** box. The check can be switched off under **Settings › Validation**.
 
-## Version 0.7.7
+## Release 0.7.7
+Released 2026-10-07
 
 ### Changes
 
@@ -659,7 +733,8 @@
   column is gone: the **Turnus** column now carries the operator signature, number and class
   (e.g. "SJ 01 Rc"), or the external id of a vehicle that has one, as in the **Schedules** tab.
 
-## Version 0.7.6
+## Release 0.7.6
+Released 2026-10-07
 
 ### Changes
 
@@ -671,7 +746,8 @@
   shows them in its note, one rectangle per wagon with class and number, in the order they stand in the
   train, as the **Train compositions** report draws them. A long rake wraps onto further lines.
 
-## Version 0.7.5
+## Release 0.7.5
+Released 2026-10-07
 
 ### Changes
 
@@ -687,7 +763,8 @@
   it starts, and a vehicle with nothing later that session starts on the next one it works. The
   **Vehicle owners** tab and the **Vehicle contributors** report show the start this way.
 
-## Version 0.7.4
+## Release 0.7.4
+Released 2026-10-07
 
 ### Changes
 
@@ -722,7 +799,8 @@
   the next day, so the train's calls stay in running order. Plans saved earlier with such times are put
   right when they are opened.
 
-## Version 0.7.3
+## Release 0.7.3
+Released 2026-10-05
 
 ### Changes
 
@@ -766,7 +844,8 @@
 - **Regions last in train compositions.** Where several destinations share a position in the train,
   all the places are listed first and their regions after them, each region once.
 
-## Version 0.7.2
+## Release 0.7.2
+Released 2026-10-05
 
 ### New features
 
@@ -786,7 +865,8 @@
   manned stations, since clearing a train takes a dispatcher on duty. A time set earlier where it no
   longer applies is kept, but neither shown nor printed.
 
-## Version 0.7.1
+## Release 0.7.1
+Released 2026-10-05
 
 ### New features
 
@@ -877,7 +957,8 @@
   station serving nothing is named on its own. The phrase is gone from the cargo key in the general
   instructions too, since nothing prints it any more.
 
-## Version 0.7.0
+## Release 0.7.0
+Released 2026-09-24
 
 ### New features
 
@@ -1040,7 +1121,8 @@
   card for Monday, Wednesday and Friday printed *MondayShort,WednesdayShort,FridayShort* instead of
   *Mo,We,Fr*.
 
-## Version 0.6.0
+## Release 0.6.0
+Released 2026-08-28
 
 ### Changes
 
@@ -1119,7 +1201,8 @@
   every time they were shown, so they stayed empty when you were offline. They are now stored
   together with the rest of the app when it is installed.
 
-## Version 0.5.1
+## Release 0.5.1
+Released 2026-08-10
 
 ### Changes
 
@@ -1136,7 +1219,8 @@
   **Shunting yards** have moved to the very last page, as in the driver duty booklets, and the programme
   on the front page is now set in the booklet's own type sizes instead of the browser's.
 
-## Version 0.5.0
+## Release 0.5.0
+Released 2026-08-09
 
 ### Changes
 
@@ -1176,7 +1260,8 @@
   showing what the layout was called before. A plan renamed before this is put right the next time it is
   opened.
 
-## Version 0.4.2
+## Release 0.4.2
+Released 2026-08-07
 
 ### Changes
 
@@ -1214,7 +1299,8 @@
   could not be told from another. The sub-tab and its column are now called **Cargo destinations** rather
   than *Cargo descriptions*.
 
-## Version 0.4.1
+## Release 0.4.1
+Released 2026-08-06
 
 ### Changes
 
@@ -1238,7 +1324,8 @@
   even — the whole point of arranging it that way — was reported as double-heading. The conflict is now
   raised only where the two are booked for a session in common, and it names those sessions.
 
-## Version 0.4.0
+## Release 0.4.0
+Released 2026-08-05
 
 ### Breaking changes
 
@@ -1305,7 +1392,8 @@
 - **Lengths and distances now spell metres out,** as does the top half of the train speeds, so the *m*
   cannot be taken for a minute. The minimum stop at a station is now labelled in fast-clock minutes too.
 
-## Version 0.3.5
+## Release 0.3.5
+Released 2026-08-01
 
 ### Fixes
 
@@ -1318,7 +1406,8 @@
   again at each train, vehicle and duty that used it. A file that took 8 MB now takes a little over 1 MB;
   a plan saved by an earlier version still opens.
 
-## Version 0.3.4
+## Release 0.3.4
+Released 2026-08-01
 
 ### Changes
 
@@ -1383,7 +1472,8 @@
   all a loco driver has to compare with the timetable. It now carries the whole train identity, after the
   operator's signature.
 
-## Version 0.3.3
+## Release 0.3.3
+Released 2026-07-31
 
 ### Changes
 
@@ -1416,7 +1506,8 @@
   unworked without a word. Every stretch is now checked on every session the train runs, and the conflict
   says between which locations and on which sessions; plans that looked clean may report this now.
 
-## Version 0.3.2
+## Release 0.3.2
+Released 2026-07-31
 
 ### Changes
 
@@ -1451,7 +1542,8 @@
   repeating a train, and made recomputing its times fail outright. Imported plans were never affected.
 - **Train speed is now checked on the last leg too**, into the station where the train ends its run.
 
-## Version 0.3.1
+## Release 0.3.1
+Released 2026-07-30
 
 ### Changes
 
@@ -1468,7 +1560,8 @@
 - A train that begins or ends its run at a station is no longer reported as met, crossed or overtaken
   there. Those times are when its loco driver reports for duty or stands down.
 
-## Version 0.3.0
+## Release 0.3.0
+Released 2026-07-30
 
 ### Changes
 
@@ -1520,7 +1613,8 @@
 - Adding a new train now sets its default start time to account for the given preparation time, so it does
   not start before the plan's start time.
 
-## Version 0.2.4
+## Release 0.2.4
+Released 2026-07-24
 
 ### Changes
 
@@ -1540,7 +1634,8 @@
 - The plan is checked so that no train part is driven by two duties on the same session and no duty has
   parts that overlap in time. The check can be switched off under **Settings › Validation**.
 
-## Version 0.2.2
+## Release 0.2.2
+Released 2026-07-23
 
 ### Fixes
 
@@ -1551,7 +1646,8 @@
   where more trains occupy it at the same time than it has tracks, counting only trains that run a session
   in common.
 
-## Version 0.2.1
+## Release 0.2.1
+Released 2026-07-23
 
 ### Changes
 
@@ -1562,7 +1658,8 @@
 - The check that a vehicle returns to where it started now also covers wagonsets and cargo, not only
   locomotives and trainsets.
 
-## Version 0.2.0
+## Release 0.2.0
+Released 2026-07-23
 
 ### Changes
 
@@ -1578,7 +1675,8 @@
 - Conflicts no longer refer to trains you cannot find: when a train is deleted, its station calls are
   removed with it, so no orphaned calls or false conflicts remain.
 
-## Version 0.1.0
+## Release 0.1.0
+Released 2026-07-23
 
 First preview of the Timetable Planner. You can:
 
