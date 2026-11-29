@@ -10,8 +10,8 @@
   </ItemGroup>
   <ItemGroup>
     <!-- A test seeds the app's stored plan, which is written and read as the model's own JSON. -->
-    <PackageReference Include="Tellurian.Trains.Models.Timetables" Version="0.9.0" />
-    <PackageReference Include="Tellurian.Trains.Models.Drawings" Version="0.9.0" />
+    <PackageReference Include="Tellurian.Trains.Models.Timetables" Version="0.9.2" />
+    <PackageReference Include="Tellurian.Trains.Models.Drawings" Version="0.9.2" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Update="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />

@@ -5,7 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Planning.Components\Planning.Components.csproj" />
-    <PackageReference Include="Tellurian.Trains.Models.Timetables" Version="0.9.0" />
+    <PackageReference Include="Tellurian.Trains.Models.Timetables" Version="0.9.2" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Update="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
