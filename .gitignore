@@ -53,6 +53,8 @@ project.lock.json
 project.fragment.lock.json
 artifacts/
 **/Properties/launchSettings.json
+# The end-to-end test fixture starts the app with its "http" profile (port 5097); it holds no secrets.
+!Planning.App/Properties/launchSettings.json
 
 # StyleCop
 StyleCopReport.xml
