@@ -1,22 +1,8 @@
 # Tellurian.Trains.Planning
 
-Planning utilities for creating layouts, timetables and schedules for model railway operations.
+Planner logic that only the Timetable Planner uses, built on the `Tellurian.Trains.Models.Timetables` package and tested in `Planning.Tests`. Logic that other apps also need belongs in the Models repository instead.
 
-This project is part of the Timetable Planner and is not published to NuGet. It builds on the `Tellurian.Trains.Models.Timetables` package.
+- **Layouts**: the shortest path between two locations of a layout, changing direction only where the location allows it (`PathFinder`, `TrainPath`).
+- **Timetables**: the order of train segments on a graphical timetable stretch, the number of loco drivers needed minute by minute, the order of wagons along a train, and the settings for run times and stop durations.
 
-## Purpose
-
-This project provides utilities for planning and building:
-- **Layouts** - Track infrastructure with stations, tracks, and stretches
-- **Timetables** - Train schedules with station calls and timings
-- **Schedules** - Complete operation schedules with vehicle assignments and driver duties
-
-It serves as the foundation for planning applications that create and manage model railway schedules.
-
-## Usage
-
-```csharp
-using Tellurian.Trains.Planning;
-
-// Planning utilities will be documented here as they are developed
-```
+The project is not published to NuGet.

@@ -8,25 +8,13 @@
     <ProjectReference Include="..\Planning.Components\Planning.Components.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Tellurian.Trains.Models.Timetables" Version="0.9.2" />
-    <PackageReference Include="Tellurian.Trains.Models.Timetables.Xpln" Version="0.9.2" />
+    <PackageReference Include="Tellurian.Trains.Models.Timetables" Version="$(ModelsVersion)" />
+    <PackageReference Include="Tellurian.Trains.Models.Timetables.Xpln" Version="$(ModelsVersion)" />
   </ItemGroup>
   <ItemGroup>
     <!-- A stable XPLN file, copied from the Models repository's XPLN tests, as the sorting-test fixture. -->
     <None Update="Test data\Givskud-Modern-2025.da-DK.ods">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Update="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Update="Microsoft.Testing.Extensions.TrxReport" Version="2.5.2" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Update="MSTest.TestAdapter" Version="4.5.2" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Update="MSTest.TestFramework" Version="4.5.2" />
   </ItemGroup>
 </Project>

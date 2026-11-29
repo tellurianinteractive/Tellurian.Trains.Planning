@@ -5,15 +5,7 @@
     <Description>Planning utilities for creating layouts, timetables and schedules.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.100">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
     <PackageReference Include="Tellurian.Utilities" Version="3.0.0" />
-    <PackageReference Include="Tellurian.Trains.Models.Timetables" Version="0.9.2" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Layouts\" />
-    <Folder Include="Schedules\" />
+    <PackageReference Include="Tellurian.Trains.Models.Timetables" Version="$(ModelsVersion)" />
   </ItemGroup>
 </Project>

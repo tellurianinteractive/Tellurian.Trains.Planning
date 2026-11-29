@@ -3,15 +3,11 @@
 	<PropertyGroup>
 		<AssemblyName>Tellurian.Trains.$(MSBuildProjectName)</AssemblyName>
 		<RootNamespace>$(AssemblyName)</RootNamespace>
-		<IsPackable>false</IsPackable>
-		<!-- The app has its own release cycle, separate from the NuGet libraries' version in
-		     Directory.Build.props. This is the number shown in the top bar and headed in the
-		     ReleaseNotes markdown; bump both together. -->
+		<!-- The app's version, shown in the top bar and headed in the release notes; bump both
+		     together. A push to master deploys when there is no tag v<Version> yet. -->
 		<Version>1.8.0</Version>
 		<!-- SourceLink would otherwise append "+<commit sha>" to the informational version. -->
 		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-		<Nullable>enable</Nullable>
-		<ImplicitUsings>enable</ImplicitUsings>
 		<OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
 		<ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
 		<!-- Ahead-of-time compile the WebAssembly on publish for faster CPU-bound work (e.g. ODS import).
@@ -21,8 +17,6 @@
 		<!-- Required so the UI culture can be set dynamically at startup (see LanguageSelector). -->
 		<BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
 	</PropertyGroup>
-	<PropertyGroup> <DebugType>portable</DebugType> <DebugSymbols>true</DebugSymbols> <IncludeSymbols>true</IncludeSymbols> </PropertyGroup>
-
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
 		<DebugType>embedded</DebugType>
 		<DebugSymbols>true</DebugSymbols>
