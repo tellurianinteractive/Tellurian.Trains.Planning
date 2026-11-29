@@ -611,11 +611,11 @@ The Requirements Specification (§1.2, §7.4) mandates multi-language support
 for UI labels, validation messages, note action texts, and report output — at
 minimum English, German, Danish, Norwegian, and Swedish.
 
-The existing codebase already contains `.resx` files scattered across three
-projects (`Model/Resources/`, `Importers.Xpln/Resources/`,
-`Importers.Access/Resources/`). These cover **validation messages** for
-their respective domains and should remain where they are — they are part
-of the library API and used independently of the planning app.
+The `Tellurian.Trains.Models.*` packages (Models repository) already contain
+`.resx` files, in `Timetables/Resources/` and `Timetables.Xpln/Resources/`.
+These cover **validation messages** for their respective domains and stay
+where they are — they are part of the library API and used independently of
+the planning app.
 
 The planning app introduces a new, larger category of translatable content:
 
@@ -792,8 +792,8 @@ propagates automatically to all resource provider lookups.
 
 ### 7.9 Relationship to Existing RESX Files
 
-The existing `.resx` files in `Model/`, `Importers.Xpln/`, and
-`Importers.Access/` remain in place. They provide **domain validation
+The existing `.resx` files in the `Tellurian.Trains.Models.Timetables` and
+`Tellurian.Trains.Models.Timetables.Xpln` packages remain in place. They provide **domain validation
 messages** used by the libraries independently of any UI — for example,
 when running imports from a CLI tool or test harness.
 

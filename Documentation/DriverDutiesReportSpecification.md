@@ -538,7 +538,7 @@ this industry hang off?* Both are also compact — a diagram and a short table �
 the one-page rule (D4) hold now that the authored markdown has moved out to §5.5.
 
 **Reuse for the topology.** `TopologyDiagram.Build(layout)` in
-`Planning.App/Components/Stretches/TopologyDiagram.cs` is a static pure function returning a record
+`Planning.Components/Shared/TopologyDiagram.cs` is a static pure function returning a record
 of nodes, lines and connectors; `TopologyView.razor` renders it as SVG. Both are reusable as-is —
 the report needs no topology drawing code of its own, only a print-appropriate size. Being SVG, it
 prints reliably (D8).
@@ -1213,7 +1213,7 @@ listing every meet of its kind (D108) rather than repeating a row per other trai
 The other train is named by **`Train.ToString()`**, which already composes exactly what is wanted:
 
 ```csharp
-// Model/Timetables/Train.cs:193 — company signature, category prefix, number, category suffix.
+// Timetables/Train.cs in the Tellurian.Trains.Models.Timetables package — company signature, category prefix, number, category suffix.
 string.Format(CultureInfo.CurrentCulture, "{0} {1} {2} {3}",
     this.EffectiveCompany?.Signature, Category?.Prefix, Number, Category?.Suffix).Trim();
 ```
@@ -1772,7 +1772,7 @@ Browsers drop *background* colours when printing, whatever the colour/greyscale 
 text and SVG `fill` print normally (D8), so most of the report is unaffected. Region chips are not:
 
 ```csharp
-// Model/Layouts/Region.cs — the text colour is chosen to contrast with the background.
+// Region.cs in the Tellurian.Trains.Models.Layouts package — the text colour is chosen to contrast with the background.
 <span class="region" style="background-color: {region.BackgroundColor}; color: {region.BackgroundColor.TextColor}">{region.Name}</span>
 ```
 
@@ -1780,7 +1780,7 @@ When the background is dropped but the contrast-computed text colour is kept, a 
 becomes **light text on white paper — invisible**. Region names appear in cargo notes through
 `CargoFlowDestinationNote`, so this reaches the driver's booklet directly.
 
-*Fixed 2026-07-27* in `Planning.App/wwwroot/css/app.css`, on the shared `.region` rule so it applies
+*Fixed 2026-07-27* in `Planning.Components/wwwroot/css/app.css`, on the shared `.region` rule so it applies
 everywhere the chip is used, not only in this report:
 
 ```css
@@ -1818,8 +1818,8 @@ tuning against a real print (§12.3).*
 
 | File | State |
 |---|---|
-| `Planning.App/Reports/DriverDutiesReport.razor` | Built: duty-number order, `?duties=` filter, sheet index |
-| `Planning.App/Reports/GeneralInstructionsReport.razor` | Built: markdown booklet plus topology and shunting yards (§5.5) |
+| `Planning.Components/Reports/DriverDutiesReport.razor` | Built: duty-number order, `?duties=` filter, sheet index |
+| `Planning.Components/Reports/GeneralInstructionsReport.razor` | Built: markdown booklet plus topology and shunting yards (§5.5) |
 | `Reporting/BookletImposition.cs` | Padding and imposition, duty-independent and shared by both reports (D53) |
 | `Reporting/Duties/DutyPage.cs` | Page model, `Instructions` renamed to `Overview`; split-part flags added |
 | `Reporting/Duties/DutyPagination.cs` | Height estimation, greedy packing, the spread rule |
@@ -1912,7 +1912,7 @@ background would not be.
 string:
 
 ```csharp
-// Model/Timetables/Sessions.cs:98
+// Sessions.cs in the Tellurian.Trains.Models.Timetables package
 public string Display(SessionsSettings settings) =>
     settings.UseDaysInsteadOfSessionNumbers ? "" : ""; // TODO: implement …
 ```
@@ -1961,7 +1961,7 @@ this is the established shape rather than a new one.
 spelling now holds wherever a model object renders itself.
 
 **G4 — The A5 page size was not declared, and A4 portrait was broken.** *Fixed 2026-07-27.* Found
-while checking the print CSS. `Planning.App/wwwroot/css/print.css` declared `@page a4p` twice, the
+while checking the print CSS. `Planning.Components/wwwroot/css/print.css` declared `@page a4p` twice, the
 second time with `size: A5 portrait`, where the third rule should have named `a5p`. Two
 consequences, both now resolved:
 

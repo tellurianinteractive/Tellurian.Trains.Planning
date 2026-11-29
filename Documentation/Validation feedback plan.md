@@ -3,7 +3,7 @@
 ## Goal
 
 Surface the scheduling conflicts and inconsistencies computed by `ValidationExtensions`
-(in `Model/Validations/`) in the appropriate GUI components, using two complementary
+(in the `Tellurian.Trains.Models.Timetables` package, `Validations/`) in the appropriate GUI components, using two complementary
 mechanisms:
 
 - **(a) Inline highlight** — a yellow (severity-coloured) background on the offending
@@ -31,7 +31,7 @@ Ship the cheap, total-coverage layer first; add inline highlights component-by-c
 
 ### Phase 0 — Shared foundation (prerequisite)
 
-- **`ValidationStateService`** (new, `Planning.App/Services/`): singleton mirroring
+- **`ValidationStateService`** (new, `Planning.Components/Services/`): singleton mirroring
   `ScheduleStateService`. Subscribes to its `OnChanged`; on change, **debounced** (~300 ms,
   reusing the `CancellationTokenSource` debounce idiom) recompute of
   `plan.GetValidationErrors(plan.Layout.Settings.Validation)`. Caches
@@ -44,7 +44,7 @@ Ship the cheap, total-coverage layer first; add inline highlights component-by-c
 
 ### Phase 1 — Approach (b): toolbar indicator + list  *(ship first)*
 
-- **`ValidationIndicator.razor`** (new, `Planning.App/Components/`): warning triangle +
+- **`ValidationIndicator.razor`** (new, `Planning.Components/Shared/`): warning triangle +
   count badge in the `top-bar-actions` of `MainLayout`; hidden/green when clean; colour by
   max severity. Click toggles a popover listing errors grouped by type/severity, each row
   showing `Message.ToString()`. Subscribes to `OnValidationChanged`; `IDisposable`.
@@ -90,13 +90,13 @@ Ship the cheap, total-coverage layer first; add inline highlights component-by-c
 
 | Phase | File | Change |
 |---|---|---|
-| 0 | `Planning.App/Services/ValidationStateService.cs` | new |
-| 0 | `Model/Validations/ValidationError.cs` | predicates + `Severity` |
-| 0 | `Model.Tests/ValidationTests.cs` | predicate tests |
+| 0 | `Planning.Components/Services/ValidationStateService.cs` | new |
+| 0 | `Validations/ValidationError.cs` in the `Tellurian.Trains.Models.Timetables` package | predicates + `Severity` |
+| 0 | `ValidationTests.cs` in the Models repository's `Timetables.Tests` | predicate tests |
 | 0 | `Planning.App/Program.cs` | register service |
-| 1 | `Planning.App/Components/ValidationIndicator.razor` (+`.css`) | new |
-| 1 | `Planning.App/Layout/MainLayout.razor` | mount indicator |
+| 1 | `Planning.Components/Shared/ValidationIndicator.razor` (+`.css`) | new |
+| 1 | `Planning.Components/Layouts/MainLayout.razor` | mount indicator |
 | 1 | `Planning.App.Translations/Resources/Labels*.resx` (×5) | new UI-label keys |
-| 2 | `Planning.App/Pages/GraphicalTimetableTab.razor` | feed errors |
+| 2 | `Planning.Components/Pages/GraphicalTimetableTab.razor` | feed errors |
 | 2 | `Planning.Components/.../GraphicalScheduleEditor.razor` (+`.css`) | highlight + `<title>` |
-| 3 | `Planning.App/Pages/SchedulesTab.razor`, `TrainsTab.razor` | row highlight |
+| 3 | `Planning.Components/Pages/SchedulesTab.razor`, `TrainsTab.razor` | row highlight |

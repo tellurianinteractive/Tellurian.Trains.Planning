@@ -1839,7 +1839,7 @@ and outlines implementation approaches.
 | GUI framework       | Blazor                       | WebAssembly for local, Server for collaborative                            |
 | Domain model        | Plain C# classes             | No framework dependencies in the model layer                               |
 | Persistence         | JSON + Entity Framework Core | JSON for file-based local storage; EF Core for database-backed scenarios   |
-| Localization        | .resx resource files         | Existing pattern in Model/ for validation messages; extend to UI and notes |
+| Localization        | .resx resource files         | Existing pattern in the Models packages for validation messages; extend to UI and notes |
 | Graphical timetable | SVG rendering                | Generated in Blazor components; scalable for print and screen              |
 | Report output       | HTML/CSS → browser print    | Semantic markup with print stylesheets; browser handles PDF generation     |
 
@@ -1915,11 +1915,10 @@ These features are recognized as valuable but deferred to later phases:
 
 | Existing Artifact         | Relationship to This Spec                                                    |
 | --------------------------- | ------------------------------------------------------------------------------ |
-| `Model/` (Schedules repo) | Authoritative implementation of the domain model (§2, §4)                   |
-| `Model/Validations/`      | Implements §3.11                                                             |
-| `Importers.Xpln/`         | Implements §5.3 (XPLN import)                                               |
-| `Importers.Access/`       | Legacy Access import (experimental)                                          |
-| `Importers.Services/`     | Shared import services; provides company data for §5.2                      |
+| `Tellurian.Trains.Models.Layouts` package (Models repo)     | The operating layout of the domain model (§2, §4)                            |
+| `Tellurian.Trains.Models.Drawings` package (Models repo)    | Layout drawings from Module Draw, from which a plan takes its layout         |
+| `Tellurian.Trains.Models.Timetables` package (Models repo)  | Authoritative implementation of the planning domain model (§2, §4); its validations implement §3.11; plan files and company data for §5.2 |
+| `Tellurian.Trains.Models.Timetables.Xpln` package (Models repo) | Implements §5.3 (XPLN import)                                            |
 | Timetables App            | Earlier UI attempt; source for §4.3 speed/time model and UI patterns        |
 | Timetable Planning App    | Prototype with full report implementations; source for §4.5, §3.7, §3.12   |
 | FTrain analysis           | Reference for functional requirements; see §8 for deferred items            |
