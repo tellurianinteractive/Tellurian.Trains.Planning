@@ -143,7 +143,7 @@ public static class OdtPackage
             <?xml version="1.0" encoding="UTF-8"?>
             <office:document-meta {Namespaces} office:version="1.2">
               <office:meta>
-                <meta:generator>Tellurian Trains Schedules</meta:generator>
+                <meta:generator>Tellurian Trains Planning</meta:generator>
                 <dc:title>{OdtXml.Escape(title)}</dc:title>
                 {creationDate}
               </office:meta>
