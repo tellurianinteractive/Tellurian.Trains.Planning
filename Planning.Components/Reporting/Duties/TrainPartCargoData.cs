@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using Microsoft.AspNetCore.Components;
 
@@ -83,7 +84,7 @@ public sealed class TrainPartCargoFlow
     /// </summary>
     /// <param name="anyText">The translated text for "anywhere in the train".</param>
     public string PositionText(string anyText) =>
-        PositionInTrain == 0 ? anyText : PositionInTrain.ToString();
+        PositionInTrain == 0 ? anyText : PositionInTrain.ToString(CultureInfo.CurrentCulture);
 
     /// <summary>
     /// Where the wagons come from: the flows' forwarded origins together with this station itself,

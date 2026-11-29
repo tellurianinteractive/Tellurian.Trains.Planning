@@ -1,0 +1,29 @@
+is_global = true
+
+# Analyzer rules configured off for the whole repository.
+# AnalysisLevel latest-all turns every CA rule on (Directory.Build.props), and everything else is
+# fixed in the code. These rules are set here rather than in .editorconfig because a global config
+# also reaches the code generated from .razor files, which lies outside the repository's folders.
+# Rules configured off for test projects only are in .editorconfig.
+
+# ConfigureAwait (CA2007): everything here is Blazor app code or tests of it, where ConfigureAwait(false)
+# must never be used (tellurian-review section 3). Nothing in this repository is a NuGet library.
+dotnet_diagnostic.CA2007.severity = none
+
+# Argument null checks (CA1062): nullable reference types are on in every project and nothing here is
+# a public library, so every caller is compiled with the same null annotations.
+dotnet_diagnostic.CA1062.severity = none
+
+# JS interop calls not wrapped in try/catch (BL0016): this is a Blazor WebAssembly app, so there is no
+# circuit to lose (Microsoft's guidance says the try/catch can then go). Calls that can fail in the
+# browser, such as storage or BroadcastChannel, are guarded where the result is used; a failure of the
+# app's own JS modules is a bug that must reach the error reports instead of being caught at each call.
+dotnet_diagnostic.BL0016.severity = none
+
+# Events of type Action (CA1003): the state-container pattern Microsoft's Blazor documentation uses for
+# change notifications between services and components. The events are not a public library API.
+dotnet_diagnostic.CA1003.severity = none
+
+# Namespaces named after a Visual Basic keyword (CA1716, the Shared folder): only C# code in this
+# repository uses these assemblies.
+dotnet_diagnostic.CA1716.severity = none

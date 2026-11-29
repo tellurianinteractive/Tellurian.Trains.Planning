@@ -88,8 +88,15 @@ public static class StationDispatchOdt
             used[name] = used.TryGetValue(name, out var count) ? count + 1 : 1;
             if (used[name] > 1)
                 name = $"{Path.GetFileNameWithoutExtension(name)} ({used[name]}){OdtPackage.FileExtension}";
-            using var scope = cultureOf is null ? null : ReportCulture.Use(cultureOf(list));
-            files.Add((name, Create(list, settings, translator, created, fontFamily)));
+            if (cultureOf is null)
+            {
+                files.Add((name, Create(list, settings, translator, created, fontFamily)));
+            }
+            else
+            {
+                using var scope = ReportCulture.Use(cultureOf(list));
+                files.Add((name, Create(list, settings, translator, created, fontFamily)));
+            }
         }
         return OdtPackage.CreateZip(files);
     }
@@ -212,7 +219,7 @@ public static class StationDispatchOdt
     private static string HeaderParagraph(DispatchList list)
     {
         var header = new StringBuilder();
-        header.Append($"""        <text:p text:style-name="{Style.Heading}">""");
+        header.Append(CultureInfo.InvariantCulture, $"""        <text:p text:style-name="{Style.Heading}">""");
         header.Append(OdtXml.Span(Style.StationName, list.Title));
         if (list.Direction is { Length: > 0 } direction)
         {
@@ -226,7 +233,7 @@ public static class StationDispatchOdt
         }
         // Right-aligned at the tab stop the heading style puts on the right margin. The printed sheet has
         // the interval this page covers here instead, which cannot be known before the text is laid out.
-        header.Append($"""<text:tab/><text:span text:style-name="{Style.Neighbours}"><text:page-number text:select-page="current">1</text:page-number></text:span>""");
+        header.Append(CultureInfo.InvariantCulture, $"""<text:tab/><text:span text:style-name="{Style.Neighbours}"><text:page-number text:select-page="current">1</text:page-number></text:span>""");
         header.Append("</text:p>");
         return header.ToString();
     }
@@ -244,10 +251,10 @@ public static class StationDispatchOdt
         DispatchList list, SessionsSettings settings, Translator translator, IReadOnlyList<int> positions)
     {
         var table = new StringBuilder();
-        table.AppendLine($"""      <table:table table:name="{OdtXml.Escape(TableNameOf(list))}" table:style-name="{Style.Table}">""");
+        table.AppendLine(CultureInfo.InvariantCulture, $"""      <table:table table:name="{OdtXml.Escape(TableNameOf(list))}" table:style-name="{Style.Table}">""");
 
         foreach (var width in ColumnWidthsMm(positions.Count))
-            table.AppendLine($"""        <table:table-column table:style-name="{ColumnStyleName(width)}"/>""");
+            table.AppendLine(CultureInfo.InvariantCulture, $"""        <table:table-column table:style-name="{ColumnStyleName(width)}"/>""");
 
         table.AppendLine("        <table:table-header-rows>");
         table.AppendLine(HeadingRow(settings, translator, positions));
@@ -269,7 +276,7 @@ public static class StationDispatchOdt
         SessionsSettings settings, Translator translator, IReadOnlyList<int> positions)
     {
         var row = new StringBuilder();
-        row.AppendLine($"""          <table:table-row table:style-name="{Style.Row}">""");
+        row.AppendLine(CultureInfo.InvariantCulture, $"""          <table:table-row table:style-name="{Style.Row}">""");
         row.AppendLine(HeadCell(translator("Train"), centred: false));
         // "Runs", not "Sessions": a verb saying what the column tells you about the train, which is
         // shorter than the noun in every language. See the report's own markup for the whole reasoning.
@@ -282,7 +289,7 @@ public static class StationDispatchOdt
         foreach (var position in positions)
             row.AppendLine(HeadCell(SessionsFormatting.PositionTextOf(position, settings), centred: true, tick: true));
         row.Append(HeadCell(translator("Notes"), centred: false));
-        row.Append($"{Environment.NewLine}          </table:table-row>");
+        row.Append(CultureInfo.InvariantCulture, $"{Environment.NewLine}          </table:table-row>");
         return row.ToString();
     }
 
@@ -306,7 +313,7 @@ public static class StationDispatchOdt
         var departurePair = row.IsSoleRow || departing ? Emphasis.Acting : Emphasis.Reference;
 
         var text = new StringBuilder();
-        text.AppendLine($"""        <table:table-row table:style-name="{Style.Row}">""");
+        text.AppendLine(CultureInfo.InvariantCulture, $"""        <table:table-row table:style-name="{Style.Row}">""");
         text.AppendLine(Cell(cell, Style.CellStrong, row.TrainIdentity));
         // Without the on-demand marker — that is carried among the notes, where it has room to be read.
         text.AppendLine(Cell(cell, Style.Cell, row.SessionsText));
@@ -407,8 +414,8 @@ public static class StationDispatchOdt
         var styles = new StringBuilder();
         foreach (var width in ColumnWidthsMm(sessionCount).Distinct())
         {
-            styles.AppendLine($"""    <style:style style:name="{ColumnStyleName(width)}" style:family="table-column">""");
-            styles.AppendLine($"""      <style:table-column-properties style:column-width="{Millimetres(width)}mm"/>""");
+            styles.AppendLine(CultureInfo.InvariantCulture, $"""    <style:style style:name="{ColumnStyleName(width)}" style:family="table-column">""");
+            styles.AppendLine(CultureInfo.InvariantCulture, $"""      <style:table-column-properties style:column-width="{Millimetres(width)}mm"/>""");
             styles.AppendLine("    </style:style>");
         }
         styles.Append(AutomaticStyles);

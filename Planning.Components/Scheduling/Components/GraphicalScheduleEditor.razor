@@ -39,7 +39,7 @@ else
             }
 
             @* Draw stations *@
-            @for (var s = 0; s < Current.Stations.Length; s++)
+            @for (var s = 0; s < Current.Stations.Count; s++)
             {
                 var station = Current.Stations[s];
                 var stationTracks = Current.StationTracks[s];
@@ -65,7 +65,7 @@ else
             }
 
             @* Draw trains at stations *@
-            @for (var s = 0; s < Current.Stations.Length; s++)
+            @for (var s = 0; s < Current.Stations.Count; s++)
             {
                 var station = Current.Stations[s];
                 var stationTracks = Current.StationTracks[s];
@@ -84,7 +84,7 @@ else
 
             @* Draw vehicles left standing on a track between their trains as dashed lines, in the colour of
                the train that left them there. *@
-            @for (var s = 0; s < Current.Stations.Length; s++)
+            @for (var s = 0; s < Current.Stations.Count; s++)
             {
                 var stationTracks = Current.StationTracks[s];
                 @for (var t = 0; t < stationTracks.Length; t++)
@@ -102,7 +102,7 @@ else
             }
 
             @* Draw trains between stations (forward direction) *@
-            @for (var toStationIndex = 1; toStationIndex < Current.Stations.Length; toStationIndex++)
+            @for (var toStationIndex = 1; toStationIndex < Current.Stations.Count; toStationIndex++)
             {
                 var fromStationIndex = toStationIndex - 1;
                 var fromStation = Current.Stations[fromStationIndex];
@@ -129,7 +129,7 @@ else
             }
 
             @* Draw trains between stations (reverse direction) *@
-            @for (var fromStationIndex = Current.Stations.Length - 1; fromStationIndex > 0; fromStationIndex--)
+            @for (var fromStationIndex = Current.Stations.Count - 1; fromStationIndex > 0; fromStationIndex--)
             {
                 var toStationIndex = fromStationIndex - 1;
                 var fromStation = Current.Stations[fromStationIndex];

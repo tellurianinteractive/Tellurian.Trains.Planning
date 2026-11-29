@@ -1,4 +1,5 @@
-﻿using Tellurian.Trains.Models.Timetables;
+﻿using System.Globalization;
+using Tellurian.Trains.Models.Timetables;
 using Tellurian.Trains.Planning.Components.Reporting;
 using Tellurian.Trains.Planning.Components.Scheduling;
 
@@ -16,7 +17,7 @@ public class GraphPaginationTests
     private static readonly TimeSpan Twenty = TimeSpan.FromHours(20);
 
     private static GraphPageItem Item(int number, double crossMm) =>
-        new(new TimetableStretch(number, number.ToString()), crossMm, 20);
+        new(new TimetableStretch(number, number.ToString(CultureInfo.InvariantCulture)), crossMm, 20);
 
     private static PlanSettings Settings()
     {
@@ -31,7 +32,7 @@ public class GraphPaginationTests
     {
         var slices = GraphPaginator.TimeSlices(Six, Twenty, breakTime: null, minutesPerPage: 900, overlapMinutes: 15).ToList();
 
-        Assert.AreEqual(1, slices.Count);
+        Assert.HasCount(1, slices);
         Assert.AreEqual((Six, Twenty, false), slices[0]);
     }
 
@@ -43,7 +44,7 @@ public class GraphPaginationTests
         // paper instead of leaving the right-hand third of the sheet blank.
         var slices = GraphPaginator.TimeSlices(Six, Twenty, breakTime: null, minutesPerPage: 480, overlapMinutes: 15).ToList();
 
-        Assert.AreEqual(2, slices.Count);
+        Assert.HasCount(2, slices);
         Assert.AreEqual((Six, TimeSpan.FromHours(14), false), slices[0]);
         Assert.AreEqual((TimeSpan.FromHours(12), Twenty, true), slices[1]);
     }
@@ -55,7 +56,7 @@ public class GraphPaginationTests
         // last sheet to the end of the window absorbs the remainder into its overlap instead.
         var slices = GraphPaginator.TimeSlices(Six, Twenty, breakTime: null, minutesPerPage: 427, overlapMinutes: 15).ToList();
 
-        Assert.AreEqual(2, slices.Count);
+        Assert.HasCount(2, slices);
         Assert.AreEqual(Twenty, slices[^1].To);
         Assert.AreEqual(TimeSpan.FromMinutes(427), slices[^1].To - slices[^1].From, "The last sheet carries a full page of time.");
     }
@@ -65,7 +66,7 @@ public class GraphPaginationTests
     {
         var slices = GraphPaginator.TimeSlices(Six, Twenty, breakTime: TimeSpan.FromHours(13), minutesPerPage: 900, overlapMinutes: 15).ToList();
 
-        Assert.AreEqual(2, slices.Count);
+        Assert.HasCount(2, slices);
         Assert.AreEqual((Six, TimeSpan.FromHours(13), false), slices[0], "The first half ends at the break.");
         Assert.AreEqual((TimeSpan.FromHours(13), Twenty, false), slices[1], "The last half starts at the break, with no overlap and not marked as continued.");
     }
@@ -75,7 +76,7 @@ public class GraphPaginationTests
     {
         var slices = GraphPaginator.TimeSlices(Six, Twenty, breakTime: TimeSpan.FromHours(22), minutesPerPage: 900, overlapMinutes: 15).ToList();
 
-        Assert.AreEqual(1, slices.Count);
+        Assert.HasCount(1, slices);
     }
 
     [TestMethod]
@@ -87,9 +88,9 @@ public class GraphPaginationTests
             [Item(1, 80), Item(2, 80), Item(3, 80)],
             Six, Twenty, breakTime: null, minutesPerPage: 900, GraphPageGeometry.A4);
 
-        Assert.AreEqual(2, pages.Count);
-        Assert.AreEqual(2, pages[0].Items.Count);
-        Assert.AreEqual(1, pages[1].Items.Count);
+        Assert.HasCount(2, pages);
+        Assert.HasCount(2, pages[0].Items);
+        Assert.HasCount(1, pages[1].Items);
     }
 
     [TestMethod]
@@ -101,12 +102,12 @@ public class GraphPaginationTests
             [Item(1, 150), Item(2, 150)],
             Six, Twenty, breakTime: null, minutesPerPage: 480, GraphPageGeometry.A4);
 
-        Assert.AreEqual(4, pages.Count);
-        CollectionAssert.AreEqual(
-            new[] { Six, Six, TimeSpan.FromHours(12), TimeSpan.FromHours(12) },
+        Assert.HasCount(4, pages);
+        Assert.AreSequenceEqual(
+            [Six, Six, TimeSpan.FromHours(12), TimeSpan.FromHours(12)],
             pages.Select(page => page.From).ToArray());
-        CollectionAssert.AreEqual(
-            new[] { "1", "2", "1", "2" },
+        Assert.AreSequenceEqual(
+            ["1", "2", "1", "2"],
             pages.Select(page => page.Items.Single().Stretch.Number).ToArray());
     }
 
@@ -129,7 +130,7 @@ public class GraphPaginationTests
 
         var minutes = print.MinutesPerPage(GraphPageGeometry.A4);
 
-        Assert.IsTrue(minutes >= 14 * 60,
+        Assert.IsGreaterThanOrEqualTo(14 * 60, minutes,
             $"A 14-hour window must fit one sheet at the default scale, but only {minutes} minutes fit.");
     }
 
@@ -142,7 +143,7 @@ public class GraphPaginationTests
 
         var slices = GraphPaginator.TimeSlices(Six, Twenty, null, print.MinutesPerPage(GraphPageGeometry.A4), 15).ToList();
 
-        Assert.AreEqual(2, slices.Count);
+        Assert.HasCount(2, slices);
     }
 
     [TestMethod]

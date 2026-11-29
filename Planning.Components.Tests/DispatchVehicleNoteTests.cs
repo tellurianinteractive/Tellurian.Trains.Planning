@@ -48,7 +48,7 @@ public class DispatchVehicleNoteTests
         return (Plan.Create("Test", timetable), train);
     }
 
-    private static OperationLocation NewStation(int id, string name, string signature)
+    private static Station NewStation(int id, string name, string signature)
     {
         var station = new Station(id, name, signature) { IsManned = true };
         station.Add(new StationTrack(id * 10, "1"));

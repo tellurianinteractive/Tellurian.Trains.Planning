@@ -19,7 +19,7 @@ public abstract class PlaywrightTestBase
     {
         Context = await AppFixture.Browser.NewContextAsync(new BrowserNewContextOptions
         {
-            BaseURL = AppFixture.BaseUrl
+            BaseURL = AppFixture.BaseUri.AbsoluteUri
         });
         Page = await Context.NewPageAsync();
     }

@@ -122,11 +122,9 @@ public class TopologyLayoutTests
             var diagram = TopologyDiagram.Build(timetable);
 
             var repeated = diagram.Nodes.GroupBy(n => n.Signature).Where(g => g.Count() > 1).Select(g => g.Key).ToList();
-            Assert.AreEqual(0, repeated.Count, $"Drawn more than once: {string.Join(", ", repeated)}.");
-            CollectionAssert.AreEquivalent(
-                timetable.Layout.OperationLocations.Select(l => l.Signature).ToArray(),
-                diagram.Nodes.Select(n => n.Signature).ToArray(),
-                "Every location the track reaches must be drawn, and nothing else.");
+            Assert.IsEmpty(repeated, $"Drawn more than once: {string.Join(", ", repeated)}.");
+            Assert.AreSequenceEqual(
+                timetable.Layout.OperationLocations.Select(l => l.Signature).ToArray(), diagram.Nodes.Select(n => n.Signature).ToArray(), SequenceOrder.InAnyOrder, "Every location the track reaches must be drawn, and nothing else.");
         }
     }
 
@@ -138,7 +136,7 @@ public class TopologyLayoutTests
         var diagram = TopologyDiagram.Build(CreateTimetable(Ralsbiten));
 
         foreach (var signature in new[] { "Vb", "Öbg", "Vbö", "Thn", "Tkn", "Lgö" })
-            Assert.AreEqual(1, diagram.Nodes.Count(n => n.Signature == signature), $"{signature} must be drawn once.");
+            Assert.ContainsSingle(n => n.Signature == signature, diagram.Nodes, $"{signature} must be drawn once.");
     }
 
     [TestMethod]
@@ -147,8 +145,8 @@ public class TopologyLayoutTests
         var timetable = CreateTimetable(Ralsbiten);
         var diagram = TopologyDiagram.Build(timetable);
 
-        Assert.AreEqual(20, timetable.Layout.TrackStretches.Count, "The layout has twenty pieces of track.");
-        Assert.AreEqual(timetable.Layout.TrackStretches.Count, diagram.Sections.Count,
+        Assert.HasCount(20, timetable.Layout.TrackStretches, "The layout has twenty pieces of track.");
+        Assert.HasCount(timetable.Layout.TrackStretches.Count, diagram.Sections,
             "Track two timetable stretches run over is one piece of the layout, and is drawn once.");
     }
 
@@ -172,12 +170,12 @@ public class TopologyLayoutTests
         var diagram = TopologyDiagram.Build(timetable);
 
         var shared = Section(diagram, "Lek", "Lsg");
-        CollectionAssert.AreEqual(
-            new[] { Colors[1], Colors[2] }, shared.Colors.ToArray(),
-            "Both stretches running over the track must be carried, in stretch order.");
+        Assert.AreSequenceEqual(
+            [Colors[1],
+            Colors[2]], shared.Colors.ToArray(), "Both stretches running over the track must be carried, in stretch order.");
 
         var alone = Section(diagram, "Sdm", "Vkb");
-        CollectionAssert.AreEqual(new[] { Colors[2] }, alone.Colors.ToArray(), "Only line 2 runs over Sdm–Vkb.");
+        Assert.AreSequenceEqual([Colors[2]], alone.Colors.ToArray(), "Only line 2 runs over Sdm–Vkb.");
     }
 
     [TestMethod]
@@ -191,7 +189,7 @@ public class TopologyLayoutTests
 
         var diagram = TopologyDiagram.Build(timetable);
 
-        Assert.AreEqual(1, diagram.Nodes.Count(n => n.Signature == "E"), "The location it reaches must be drawn.");
+        Assert.ContainsSingle(n => n.Signature == "E", diagram.Nodes, "The location it reaches must be drawn.");
         Assert.IsTrue(Section(diagram, "D", "E").IsUncovered, "No timetable stretch runs over D–E.");
         Assert.IsFalse(Section(diagram, "C", "D").IsUncovered, "Line 1 runs over C–D.");
     }
@@ -234,8 +232,8 @@ public class TopologyLayoutTests
             {
                 var ordered = row.OrderBy(n => n.X).ToList();
                 for (var i = 1; i < ordered.Count; i++)
-                    Assert.IsTrue(
-                        ordered[i].X - ordered[i - 1].X >= HalfLabelWidth(ordered[i - 1]) + HalfLabelWidth(ordered[i]),
+                    Assert.IsGreaterThanOrEqualTo(
+                        HalfLabelWidth(ordered[i - 1]) + HalfLabelWidth(ordered[i]), ordered[i].X - ordered[i - 1].X,
                         $"The signatures of {ordered[i - 1].Signature} and {ordered[i].Signature} overlap.");
             }
         }
@@ -248,8 +246,9 @@ public class TopologyLayoutTests
         // long hauls after them are well clear of the minimum and must keep their true proportions.
         var diagram = TopologyDiagram.Build(CreateTimetable("Aa Bb@0.5 Cc@20 Dd@40"));
 
-        var x = new[] { "Aa", "Bb", "Cc", "Dd" }.Select(s => Node(diagram, s).X).ToList();
-        Assert.IsTrue(x[1] - x[0] > 0.5 / 40.0 * (x[3] - x[2]), "Locations too close together are pushed apart.");
+        string[] signatures = ["Aa", "Bb", "Cc", "Dd"];
+        var x = signatures.Select(s => Node(diagram, s).X).ToList();
+        Assert.IsGreaterThan(0.5 / 40.0 * (x[3] - x[2]), x[1] - x[0], "Locations too close together are pushed apart.");
         Assert.AreEqual(2.0, (x[3] - x[2]) / (x[2] - x[1]), 0.001, "Distances above the minimum keep their true proportion.");
     }
 
@@ -367,10 +366,10 @@ public class TopologyLayoutTests
             foreach (var node in diagram.Nodes)
             {
                 var area = SignatureArea(node);
-                Assert.IsTrue(area.Left >= diagram.MinX, $"Signature {node.Signature} is cut off at the left edge.");
-                Assert.IsTrue(area.Right <= diagram.MinX + diagram.Width, $"Signature {node.Signature} is cut off at the right edge.");
-                Assert.IsTrue(area.Top >= diagram.MinY, $"Signature {node.Signature} is cut off at the top edge.");
-                Assert.IsTrue(area.Bottom <= diagram.MinY + diagram.Height, $"Signature {node.Signature} is cut off at the bottom edge.");
+                Assert.IsGreaterThanOrEqualTo(diagram.MinX, area.Left, $"Signature {node.Signature} is cut off at the left edge.");
+                Assert.IsLessThanOrEqualTo(diagram.MinX + diagram.Width, area.Right, $"Signature {node.Signature} is cut off at the right edge.");
+                Assert.IsGreaterThanOrEqualTo(diagram.MinY, area.Top, $"Signature {node.Signature} is cut off at the top edge.");
+                Assert.IsLessThanOrEqualTo(diagram.MinY + diagram.Height, area.Bottom, $"Signature {node.Signature} is cut off at the bottom edge.");
             }
         }
     }
@@ -387,16 +386,15 @@ public class TopologyLayoutTests
 
         var topmost = arrangeable.Nodes.Min(n => n.Y);
         var bottommost = arrangeable.Nodes.Max(n => n.Y);
-        Assert.IsTrue(topmost - arrangeable.MinY >= TopologyDiagram.SnapY,
+        Assert.IsGreaterThanOrEqualTo(TopologyDiagram.SnapY, topmost - arrangeable.MinY,
             "There must be a whole row of clear space above the topmost location to move one into.");
-        Assert.IsTrue(arrangeable.MinY + arrangeable.Height - bottommost >= TopologyDiagram.SnapY,
+        Assert.IsGreaterThanOrEqualTo(TopologyDiagram.SnapY, arrangeable.MinY + arrangeable.Height - bottommost,
             "And a whole row below it.");
 
-        Assert.IsTrue(printed.Height < arrangeable.Height,
+        Assert.IsLessThan(arrangeable.Height, printed.Height,
             "The printed booklet is looked at rather than arranged, and must not waste the paper.");
-        CollectionAssert.AreEqual(
-            printed.Nodes.Select(n => n.Y).ToArray(), arrangeable.Nodes.Select(n => n.Y).ToArray(),
-            "Reserving room must frame the drawing differently, not draw it differently.");
+        Assert.AreSequenceEqual(
+            printed.Nodes.Select(n => n.Y).ToArray(), arrangeable.Nodes.Select(n => n.Y).ToArray(), "Reserving room must frame the drawing differently, not draw it differently.");
     }
 
     [TestMethod]
@@ -412,9 +410,9 @@ public class TopologyLayoutTests
 
         Assert.AreEqual(TopologyDiagram.TopRow - TopologyDiagram.SnapY, node.Y, 0.001,
             "A location must be placeable a row above the top line.");
-        Assert.IsTrue(node.Y - TopologyDiagram.FontSize - 10.0 >= diagram.MinY,
+        Assert.IsGreaterThanOrEqualTo(diagram.MinY, node.Y - TopologyDiagram.FontSize - 10.0,
             "Its signature must be inside the frame once it is there.");
-        Assert.IsTrue(diagram.Nodes.Min(n => n.Y) - diagram.MinY >= TopologyDiagram.SnapY,
+        Assert.IsGreaterThanOrEqualTo(TopologyDiagram.SnapY, diagram.Nodes.Min(n => n.Y) - diagram.MinY,
             "And there must still be a clear row above it, to move it up again.");
     }
 
@@ -492,8 +490,8 @@ public class TopologyLayoutTests
     {
         var diagram = TopologyDiagram.Build(new Timetable("Empty", new Layout { Name = "Empty" }));
 
-        Assert.AreEqual(0, diagram.Nodes.Count);
-        Assert.AreEqual(0, diagram.Sections.Count);
+        Assert.IsEmpty(diagram.Nodes);
+        Assert.IsEmpty(diagram.Sections);
     }
 
     [TestMethod]
@@ -501,8 +499,8 @@ public class TopologyLayoutTests
     {
         var diagram = TopologyDiagram.Build(CreateTimetable("A B C"));
 
-        Assert.AreEqual(1, diagram.Nodes.Select(n => n.Y).Distinct().Count());
-        Assert.AreEqual(2, diagram.Sections.Count);
+        Assert.HasCount(1, diagram.Nodes.Select(n => n.Y).Distinct());
+        Assert.HasCount(2, diagram.Sections);
     }
 
     [TestMethod]
@@ -511,10 +509,10 @@ public class TopologyLayoutTests
         // Two short branches leaving a long main line far apart: nothing forces them onto rows of their own.
         var diagram = TopologyDiagram.Build(CreateTimetable("A B C D E F G H I J", "B P", "H Q"));
 
-        Assert.AreEqual(2, diagram.Nodes.Select(n => Math.Round(n.Y, 3)).Distinct().Count(),
+        Assert.HasCount(2, diagram.Nodes.Select(n => Math.Round(n.Y, 3)).Distinct(),
             "The main line and both branches should need two rows only.");
         Assert.AreEqual(Node(diagram, "P").Y, Node(diagram, "Q").Y, 0.001, "Both branches should be on the same row.");
-        Assert.IsTrue(Node(diagram, "P").Y > Node(diagram, "A").Y, "A branch is drawn below the line it leaves.");
+        Assert.IsGreaterThan(Node(diagram, "A").Y, Node(diagram, "P").Y, "A branch is drawn below the line it leaves.");
     }
 
     [TestMethod]
@@ -522,8 +520,8 @@ public class TopologyLayoutTests
     {
         var diagram = TopologyDiagram.Build(CreateTimetable("A B C D E F G H I J", "B P Q R S T", "C X"));
 
-        Assert.AreEqual(3, diagram.Nodes.Select(n => Math.Round(n.Y, 3)).Distinct().Count());
-        Assert.IsTrue(Node(diagram, "X").Y > Node(diagram, "A").Y, "Both branches are drawn below the main line.");
+        Assert.HasCount(3, diagram.Nodes.Select(n => Math.Round(n.Y, 3)).Distinct());
+        Assert.IsGreaterThan(Node(diagram, "A").Y, Node(diagram, "X").Y, "Both branches are drawn below the main line.");
         Assert.AreNotEqual(Math.Round(Node(diagram, "X").Y, 3), Math.Round(Node(diagram, "P").Y, 3),
             "Branches that overlap horizontally cannot share a row.");
     }

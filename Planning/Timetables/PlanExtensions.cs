@@ -1003,7 +1003,8 @@ public static class PlanExtensions
         {
             ArgumentNullException.ThrowIfNull(train);
             ArgumentNullException.ThrowIfNull(call);
-            var previous = train.CallsInRunOrder.LastOrDefault();
+            var calls = train.CallsInRunOrder;
+            var previous = calls.Count > 0 ? calls[^1] : null;
             train.AddLast(call);
             Tellurian.Trains.Models.Timetables.StopRules.ApplyStopRules(plan);
             if (previous is null || plan.StretchBetween(previous.OperationLocation, call.OperationLocation) is not { } stretch) return call;
@@ -1032,7 +1033,8 @@ public static class PlanExtensions
         {
             ArgumentNullException.ThrowIfNull(train);
             ArgumentNullException.ThrowIfNull(call);
-            var next = train.CallsInRunOrder.FirstOrDefault();
+            var calls = train.CallsInRunOrder;
+            var next = calls.Count > 0 ? calls[0] : null;
             train.AddFirst(call);
             Tellurian.Trains.Models.Timetables.StopRules.ApplyStopRules(plan);
             if (next is null || plan.StretchBetween(call.OperationLocation, next.OperationLocation) is not { } stretch) return call;

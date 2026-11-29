@@ -1,3 +1,4 @@
+using System.Globalization;
 using Tellurian.Trains.Planning.Components.Scheduling;
 
 namespace Tellurian.Trains.Planning.Components.Tests;
@@ -16,9 +17,9 @@ public class GraphStationSpacingTests
     {
         var layout = new Layout { Name = "Test" };
         var a = new Station(1, "Alpha", "A");
-        for (var t = 0; t < firstTrackCount; t++) a.Add(new StationTrack(10 + t, (t + 1).ToString()));
+        for (var t = 0; t < firstTrackCount; t++) a.Add(new StationTrack(10 + t, (t + 1).ToString(CultureInfo.InvariantCulture)));
         var b = new Station(2, "Beta", "B");
-        for (var t = 0; t < secondTrackCount; t++) b.Add(new StationTrack(20 + t, (t + 1).ToString()));
+        for (var t = 0; t < secondTrackCount; t++) b.Add(new StationTrack(20 + t, (t + 1).ToString(CultureInfo.InvariantCulture)));
         layout.Add(a);
         layout.Add(b);
         var stretch = new TrackStretch(1, a, b, distance, 1);

@@ -66,9 +66,11 @@ Full workflow: user-level `local-nuget-development` skill.
 
 ## Language & Framework
 
-- C# with nullable reference types and implicit usings enabled.
-- The target framework is set only in `Directory.Build.props`.
-- Test projects use MSTest.Sdk (version in `global.json`) with the Microsoft.Testing.Platform runner.
+- C# (`LangVersion` latest) with nullable reference types and implicit usings enabled.
+- The target framework is set only in `Directory.Build.props` (`AppTargetFramework`), and the SDK in `global.json`.
+- Strict build: `AnalysisLevel` latest-all, `EnforceCodeStyleInBuild`, `MSTestAnalysisMode` All and `TreatWarningsAsErrors`, so any warning fails the build. A rule is configured off only with a written reason: for the whole repository in `.globalconfig` (which also reaches the code generated from `.razor` files), for test projects in `.editorconfig`. A single exception uses `[SuppressMessage(..., Justification = "...")]` on the narrowest scope. Never `<NoWarn>`.
+- Nothing here is packable, so no project generates XML documentation.
+- Test projects use MSTest.Sdk (version in `global.json`) with the Microsoft.Testing.Platform runner. Planning.Tests and Planning.Components.Tests run in parallel per method; Planning.App.Tests runs serially (`_AssemblySettings.cs`).
 
 ## Code Review
 

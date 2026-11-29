@@ -11,22 +11,22 @@ namespace Tellurian.Trains.Planning.Components.Services;
 /// </summary>
 public sealed class ModuleRegistryUploadService(HttpClient http)
 {
-    /// <summary>The outcome of an upload attempt.</summary>
-    /// <param name="Success">Whether the service accepted the plan.</param>
-    /// <param name="Message">A human-readable result or error message.</param>
-    public readonly record struct UploadResult(bool Success, string Message);
+    /// <summary>The endpoint configured in the Integration settings, or <c>null</c> when it is missing or not an absolute address.</summary>
+    /// <param name="configured">The configured address, as text.</param>
+    public static Uri? EndpointOf(string? configured) =>
+        !string.IsNullOrWhiteSpace(configured) && Uri.TryCreate(configured, UriKind.Absolute, out var endpoint) ? endpoint : null;
 
     /// <summary>
     /// POSTs the plan JSON to the configured ModuleRegistry URL. Never throws — network and
-    /// non-success responses are returned as a failed <see cref="UploadResult"/>.
+    /// non-success responses are returned as a failed <see cref="ModuleRegistryUploadResult"/>.
     /// </summary>
-    /// <param name="url">The ModuleRegistry endpoint URL (from Integration settings).</param>
+    /// <param name="endpoint">The ModuleRegistry endpoint (see <see cref="EndpointOf"/>), or <c>null</c> when none is configured.</param>
     /// <param name="apiKey">The API key, sent as a bearer token when present.</param>
     /// <param name="json">The serialised plan.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    public async Task<UploadResult> UploadJsonAsync(string? url, string? apiKey, string json, CancellationToken cancellationToken = default)
+    public async Task<ModuleRegistryUploadResult> UploadJsonAsync(Uri? endpoint, string? apiKey, string json, CancellationToken cancellationToken = default)
     {
-        if (string.IsNullOrWhiteSpace(url) || !Uri.TryCreate(url, UriKind.Absolute, out var endpoint))
+        if (endpoint is null)
             return new(false, "MissingUrl");
 
         try
@@ -43,7 +43,7 @@ public sealed class ModuleRegistryUploadService(HttpClient http)
                 ? new(true, "UploadSucceeded")
                 : new(false, $"{(int)response.StatusCode} {response.ReasonPhrase}");
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or InvalidOperationException)
         {
             return new(false, ex.Message);
         }

@@ -27,7 +27,7 @@ public static class ListItemExtensions
     public static IEnumerable<ListboxItem> ToListItems<TKey>(this IEnumerable<Train> trains, Func<Train, TKey> sorting) =>
         trains.OrderBy(sorting).Select(ToItem);
 
-    private static ListboxItem ToItem(Train train) => new(train.Id.ToString(), train.ListLabel);
+    private static ListboxItem ToItem(Train train) => new(train.Id.ToString(CultureInfo.InvariantCulture), train.ListLabel);
 
     // ---- StationCall ----
     // A call is shown as "Sti 14:30", and which of the call's two times that is depends on what the list
@@ -42,7 +42,7 @@ public static class ListItemExtensions
     public static IEnumerable<ListboxItem> ToListItems(this IEnumerable<StationCall> calls) =>
         SortedByDescription(calls.Select(call => ToItem(call, call.SortTime)));
 
-    private static ListboxItem ToItem(StationCall call, Time time) => new(call.Id.ToString(), $"{call.OperationLocation.Name} {time.HHMM()}");
+    private static ListboxItem ToItem(StationCall call, Time time) => new(call.Id.ToString(CultureInfo.InvariantCulture), $"{call.OperationLocation.Name} {time.HHMM()}");
 
     // ---- CargoFlowOptions (cargo descriptions) ----
     public static IEnumerable<ListboxItem> ToListItems(this IEnumerable<CargoFlowOptions> descriptions) =>
@@ -51,7 +51,7 @@ public static class ListItemExtensions
     public static IEnumerable<ListboxItem> ToListItems<TKey>(this IEnumerable<CargoFlowOptions> descriptions, Func<CargoFlowOptions, TKey> sorting) =>
         descriptions.OrderBy(sorting).Select(ToItem);
 
-    private static ListboxItem ToItem(CargoFlowOptions description) => new(description.Id.ToString(), description.OnlyWagonClasses);
+    private static ListboxItem ToItem(CargoFlowOptions description) => new(description.Id.ToString(CultureInfo.InvariantCulture), description.OnlyWagonClasses);
 
     // Label describing the routing, leading with the wagon-class filter when set:
     //   classes + origins -> "U,Z from <origins> to <destinations>"
@@ -75,7 +75,7 @@ public static class ListItemExtensions
             hasOrigins               ? string.Format(CultureInfo.CurrentCulture, translator("WagonsFromTo"), origins, destinations) :
             hasClasses               ? string.Format(CultureInfo.CurrentCulture, translator("WagonClassesTo"), classes, destinations) :
                                        string.Format(CultureInfo.CurrentCulture, translator("WagonsToDestinations"), destinations);
-        return new(description.Id.ToString(), label);
+        return new(description.Id.ToString(CultureInfo.InvariantCulture), label);
     }
 
     // ---- OperationLocation (stations and other places); also covers IEnumerable<Station> by covariance ----
@@ -85,7 +85,7 @@ public static class ListItemExtensions
     public static IEnumerable<ListboxItem> ToListItems<TKey>(this IEnumerable<OperationLocation> locations, Func<OperationLocation, TKey> sorting) =>
         locations.OrderBy(sorting).Select(ToItem);
 
-    private static ListboxItem ToItem(OperationLocation location) => new(location.Id.ToString(), $"{location.Name} ({location.Signature})");
+    private static ListboxItem ToItem(OperationLocation location) => new(location.Id.ToString(CultureInfo.InvariantCulture), $"{location.Name} ({location.Signature})");
 
     // ---- Company ----
     public static IEnumerable<ListboxItem> ToListItems(this IEnumerable<Company> companies) =>
@@ -94,7 +94,7 @@ public static class ListItemExtensions
     public static IEnumerable<ListboxItem> ToListItems<TKey>(this IEnumerable<Company> companies, Func<Company, TKey> sorting) =>
         companies.OrderBy(sorting).Select(ToItem);
 
-    private static ListboxItem ToItem(Company company) => new(company.Id.ToString(), company.ChoiceText);
+    private static ListboxItem ToItem(Company company) => new(company.Id.ToString(CultureInfo.InvariantCulture), company.ChoiceText);
 
     // ---- TrainCategory ----
     public static IEnumerable<ListboxItem> ToListItems(this IEnumerable<TrainCategory> categories) =>
@@ -103,7 +103,7 @@ public static class ListItemExtensions
     public static IEnumerable<ListboxItem> ToListItems<TKey>(this IEnumerable<TrainCategory> categories, Func<TrainCategory, TKey> sorting) =>
         categories.OrderBy(sorting).Select(ToItem);
 
-    private static ListboxItem ToItem(TrainCategory category) => new(category.Id.ToString(), category.Name);
+    private static ListboxItem ToItem(TrainCategory category) => new(category.Id.ToString(CultureInfo.InvariantCulture), category.Name);
 
     // ---- StationTrack (the label names the track and what it is used for, so a Translator is required
     //      for the localised word for "track" and the word order) ----
@@ -121,12 +121,12 @@ public static class ListItemExtensions
         var label = usage.Length > 0
             ? string.Format(CultureInfo.CurrentCulture, translator("StationTrackOptionWithUsage"), track.Number, usage)
             : string.Format(CultureInfo.CurrentCulture, translator("StationTrackOption"), track.Number);
-        return new(track.Id.ToString(), label);
+        return new(track.Id.ToString(CultureInfo.InvariantCulture), label);
     }
 
     // ---- Country (label is the localised name, so a Translator is required) ----
     public static IEnumerable<ListboxItem> ToListItems(this IEnumerable<Country> countries, Translator translator) =>
-        countries.Select(c => new ListboxItem(c.Id.ToString(), translator(c.ResourceKey)))
+        countries.Select(c => new ListboxItem(c.Id.ToString(CultureInfo.InvariantCulture), translator(c.ResourceKey)))
                  .OrderBy(i => i.LocalizedDescription, StringComparer.CurrentCulture);
 
     // The default order: by the text the user actually sees, using the current culture's rules.

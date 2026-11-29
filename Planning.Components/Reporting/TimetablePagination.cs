@@ -259,7 +259,7 @@ public static class TimetablePaginator
     // page — covering a direction broken across pages both horizontally (column groups) and vertically
     // (row slices). This is the sole authority for ShowTitle/IsContinued; any provisional values from
     // tiling are overwritten here.
-    private static IReadOnlyList<TimetablePage> NormalizeHeadings(List<TimetablePage> pages)
+    private static List<TimetablePage> NormalizeHeadings(List<TimetablePage> pages)
     {
         var seenOnEarlierPage = new HashSet<string>();
         var result = new List<TimetablePage>(pages.Count);

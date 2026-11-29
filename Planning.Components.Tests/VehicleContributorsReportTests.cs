@@ -68,7 +68,7 @@ public class VehicleContributorsReportTests
         return plan;
     }
 
-    private static OperationLocation NewStation(int id, string name, string signature)
+    private static Station NewStation(int id, string name, string signature)
     {
         var station = new Station(id, name, signature) { IsManned = true };
         station.Add(new StationTrack(id * 10, "1"));
@@ -98,7 +98,7 @@ public class VehicleContributorsReportTests
     private static IReadOnlyList<VehicleContributorsGroup> Groups(Plan plan, VehicleContributorsGrouping grouping) =>
         VehicleContributorsList.Create(plan, grouping, Settings);
 
-    private static string[] Classes(VehicleContributorsGroup group) => [.. group.Lines.Select(line => line.Vehicle.Class)];
+    private static string?[] Classes(VehicleContributorsGroup group) => [.. group.Lines.Select(line => line.Vehicle?.Class)];
 
     [TestMethod]
     public void A_wagonset_lifted_on_before_departure_is_set_up_on_the_table_not_on_its_track()
@@ -120,14 +120,14 @@ public class VehicleContributorsReportTests
     {
         var groups = Groups(CreatePlan(), VehicleContributorsGrouping.OperationLocation);
 
-        CollectionAssert.AreEqual(new[] { "Munkeröd", "Stenungsund", null }, groups.Select(group => group.Name).ToArray());
+        Assert.AreSequenceEqual(["Munkeröd", "Stenungsund", null], groups.Select(group => group.Name).ToArray());
         // Both on track 1: the X2 leaving at 07:00, though only from session 2, before the Rc leaving at 09:00.
-        CollectionAssert.AreEqual(new[] { "X2", "Rc", "Rc" }, Classes(groups[0]));
+        Assert.AreSequenceEqual(["X2", "Rc", "Rc"], Classes(groups[0]));
         var rc = groups[0].Lines[1];
         Assert.AreEqual("Bert", rc.OwnerName);
         Assert.AreEqual("Primary", Cells.TextOf(rc, VehicleContributorsColumn.Role));
         Assert.AreEqual(1234, rc.Contributor!.DccAddress, "A station page gives the address of the unit set up there.");
-        CollectionAssert.AreEqual(new[] { "Needs a sound decoder" }, rc.Notes.ToArray());
+        Assert.AreSequenceEqual(["Needs a sound decoder"], rc.Notes.ToArray());
     }
 
     [TestMethod]
@@ -145,7 +145,7 @@ public class VehicleContributorsReportTests
 
         var lines = Groups(plan, VehicleContributorsGrouping.OperationLocation)[0].Lines;
 
-        CollectionAssert.AreEqual(new[] { "1", "1", "1", "2", "10" }, lines.Select(line => line.Start!.Track.Number).ToArray());
+        Assert.AreSequenceEqual(["1", "1", "1", "2", "10"], lines.Select(line => line.Start!.Track.Number).ToArray());
     }
 
     private static Train AddTrainFrom(Timetable timetable, int number, StationTrack from, OperationLocation to, Time departure)
@@ -170,8 +170,8 @@ public class VehicleContributorsReportTests
         Assert.AreEqual("Missing", Cells.TextOf(spare, VehicleContributorsColumn.DccAddress), "Her address is still to be provided.");
         Assert.AreEqual(VehicleContributorShade.Grey, spare.Shade, "As on the owner's page.");
         Assert.AreEqual(VehicleContributorShade.None, munkerod.Lines[1].Shade, "The primary Rc is in operation on every session.");
-        CollectionAssert.AreEqual(new[] { "Arrives on Saturday", "Needs a sound decoder" }, spare.Notes.ToArray());
-        CollectionAssert.Contains(munkerod.Kind.Columns.ToArray(), VehicleContributorsColumn.Role);
+        Assert.AreSequenceEqual(["Arrives on Saturday", "Needs a sound decoder"], spare.Notes.ToArray());
+        Assert.Contains(VehicleContributorsColumn.Role, munkerod.Kind.Columns);
     }
 
     [TestMethod]
@@ -191,7 +191,7 @@ public class VehicleContributorsReportTests
         Assert.AreEqual("Munkeröd", Cells.TextOf(line, VehicleContributorsColumn.Station));
         Assert.AreEqual("Shunter, diesel", Cells.TextOf(line, VehicleContributorsColumn.Type));
         Assert.AreEqual("65", Cells.TextOf(line, VehicleContributorsColumn.DccAddress));
-        CollectionAssert.DoesNotContain(groups[^1].Lines.Select(l => l.Vehicle).ToList(), shunter, "It is not 'not in operation'.");
+        Assert.DoesNotContain(shunter, groups[^1].Lines.Select(l => l.Vehicle), "It is not 'not in operation'.");
     }
 
     [TestMethod]
@@ -201,11 +201,11 @@ public class VehicleContributorsReportTests
 
         var last = groups[^1];
         Assert.AreEqual(VehicleContributorsGroupKind.NotInOperation, last.Kind);
-        CollectionAssert.AreEqual(new[] { "B" }, Classes(last));
+        Assert.AreSequenceEqual(["B"], Classes(last));
         Assert.IsNull(last.Lines[0].OwnerName);
         Assert.AreEqual(VehicleContributorCells.Nobody, Cells.TextOf(last.Lines[0], VehicleContributorsColumn.Owner));
         Assert.AreEqual("3", Cells.TextOf(last.Lines[0], VehicleContributorsColumn.Count));
-        CollectionAssert.DoesNotContain(last.Kind.Columns.ToArray(), VehicleContributorsColumn.Departure);
+        Assert.DoesNotContain(VehicleContributorsColumn.Departure, last.Kind.Columns);
     }
 
     [TestMethod]
@@ -214,21 +214,21 @@ public class VehicleContributorsReportTests
         var groups = Groups(CreatePlan(), VehicleContributorsGrouping.Contributor);
 
         // The items nobody has booked come first; Cecilia brings nothing, so she gets no page.
-        CollectionAssert.AreEqual(new[] { null, "Anna", "Bert" }, groups.Select(group => group.Name).ToArray());
+        Assert.AreSequenceEqual([null, "Anna", "Bert"], groups.Select(group => group.Name).ToArray());
         Assert.AreEqual(VehicleContributorsGroupKind.NotYetBooked, groups[0].Kind);
-        CollectionAssert.AreEqual(new[] { "B" }, Classes(groups[0]));
+        Assert.AreSequenceEqual(["B"], Classes(groups[0]));
 
         // Both of Anna's from session 1: Munkeröd before Stenungsund, though the Da leaves earlier.
-        CollectionAssert.AreEqual(new[] { "Rc", "Da" }, Classes(groups[1]));
+        Assert.AreSequenceEqual(["Rc", "Da"], Classes(groups[1]));
         // Bert's X2 leaves at 07:00, but only from session 2.
-        CollectionAssert.AreEqual(new[] { "Rc", "X2" }, Classes(groups[2]));
+        Assert.AreSequenceEqual(["Rc", "X2"], Classes(groups[2]));
         var spare = groups[1].Lines[0];
         Assert.IsFalse(spare.IsPrimary);
         Assert.AreEqual("Spare", Cells.TextOf(spare, VehicleContributorsColumn.Role));
         Assert.AreEqual("Missing", Cells.TextOf(spare, VehicleContributorsColumn.DccAddress), "Her address is still to be provided.");
         Assert.AreEqual("Munkeröd", Cells.TextOf(spare, VehicleContributorsColumn.Station));
-        CollectionAssert.AreEqual(new[] { "Arrives on Saturday", "Needs a sound decoder" }, spare.Notes.ToArray());
-        CollectionAssert.DoesNotContain(groups[1].Kind.Columns.ToArray(), VehicleContributorsColumn.Owner);
+        Assert.AreSequenceEqual(["Arrives on Saturday", "Needs a sound decoder"], spare.Notes.ToArray());
+        Assert.DoesNotContain(VehicleContributorsColumn.Owner, groups[1].Kind.Columns);
     }
 
     [TestMethod]
@@ -240,11 +240,11 @@ public class VehicleContributorsReportTests
         locomotive.TractionType = TractionType.Electric;
         locomotive.Company = company;
         var munkerod = Groups(plan, VehicleContributorsGrouping.OperationLocation)[0];
-        var (rc, x2) = (munkerod.Lines.First(line => line.Vehicle.Class == "Rc"), munkerod.Lines.Single(line => line.Vehicle.Class == "X2"));
+        var (rc, x2) = (munkerod.Lines.First(line => line.Vehicle?.Class == "Rc"), munkerod.Lines.Single(line => line.Vehicle?.Class == "X2"));
         var wagons = Groups(plan, VehicleContributorsGrouping.OperationLocation)[^1].Lines[0];
 
-        CollectionAssert.AreEqual(
-            new[] { VehicleContributorsColumn.Type, VehicleContributorsColumn.Turnus, VehicleContributorsColumn.VehicleNumber, VehicleContributorsColumn.Count },
+        Assert.AreSequenceEqual(
+            [VehicleContributorsColumn.Type, VehicleContributorsColumn.Turnus, VehicleContributorsColumn.VehicleNumber, VehicleContributorsColumn.Count],
             munkerod.Kind.Columns.SkipWhile(column => column != VehicleContributorsColumn.Type).Take(4).ToArray());
         Assert.AreEqual("Locomotive, electric", Cells.TextOf(rc, VehicleContributorsColumn.Type));
         Assert.AreEqual("Trainset", Cells.TextOf(x2, VehicleContributorsColumn.Type), "Not stated: left out rather than Any.");
@@ -252,6 +252,7 @@ public class VehicleContributorsReportTests
         Assert.AreEqual("SJ 01 Rc", Cells.TextOf(rc, VehicleContributorsColumn.Turnus), "As the Schedules tab names it.");
         Assert.AreEqual("Turnus", Cells.HeadingOf(VehicleContributorsColumn.Turnus));
 
+        Assert.IsNotNull(x2.Vehicle);
         x2.Vehicle.TractionType = TractionType.Diesel;
         Assert.AreEqual("Trainset, diesel", Cells.TextOf(x2, VehicleContributorsColumn.Type));
     }
@@ -291,7 +292,7 @@ public class VehicleContributorsReportTests
         var plan = CreatePlan();
         var da = VehicleContributorsList.Create(plan, VehicleContributorsGrouping.OperationLocation, days)
             .SelectMany(group => group.Lines)
-            .Single(line => line.Vehicle.Class == "Da");
+            .Single(line => line.Vehicle?.Class == "Da");
 
         var original = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         try
@@ -317,12 +318,14 @@ public class VehicleContributorsReportTests
         var all = Groups(plan, VehicleContributorsGrouping.DccAddress).Single();
 
         Assert.AreEqual(VehicleContributorsGroupKind.AllUnits, all.Kind);
-        CollectionAssert.AreEqual(
-            new[] { "3", "7", "1234", "Missing", "" },
+        Assert.AreSequenceEqual(
+            ["3", "7", "1234", "Missing", ""],
             all.Lines.Select(line => Cells.TextOf(line, VehicleContributorsColumn.DccAddress)).ToArray());
-        CollectionAssert.AreEqual(new[] { "Anna", "Bert", "Bert", "Anna", null }, all.Lines.Select(line => line.OwnerName).ToArray());
-        Assert.AreEqual("Ma", all.Lines[^1].Vehicle.Class, "The locomotive nobody brings comes last.");
-        Assert.IsTrue(all.Lines.All(line => line.Vehicle.ObjectType != ScheduledObjectType.Wagonset), "A wagonset takes no address, booked or not.");
+        Assert.AreSequenceEqual(["Anna", "Bert", "Bert", "Anna", null], all.Lines.Select(line => line.OwnerName).ToArray());
+        var lastVehicle = all.Lines[^1].Vehicle;
+        Assert.IsNotNull(lastVehicle);
+        Assert.AreEqual("Ma", lastVehicle.Class, "The locomotive nobody brings comes last.");
+        Assert.IsTrue(all.Lines.All(line => line.Vehicle?.ObjectType != ScheduledObjectType.Wagonset), "A wagonset takes no address, booked or not.");
     }
 
     [TestMethod]
@@ -331,8 +334,8 @@ public class VehicleContributorsReportTests
         var plan = PlanFactory.CreatePlan("Wagons", "en");
         plan.AddContributor(plan.CreateVehicle(ScheduledObjectType.Wagonset, "B", 1, null), plan.FindOrAddParticipant("Anna")!, null);
 
-        Assert.AreEqual(0, Groups(plan, VehicleContributorsGrouping.DccAddress).Count);
-        Assert.AreEqual(1, Groups(plan, VehicleContributorsGrouping.Contributor).Count, "Anna's page, and none for the unbooked.");
+        Assert.IsEmpty(Groups(plan, VehicleContributorsGrouping.DccAddress));
+        Assert.HasCount(1, Groups(plan, VehicleContributorsGrouping.Contributor), "Anna's page, and none for the unbooked.");
     }
 
     [TestMethod]
@@ -344,7 +347,7 @@ public class VehicleContributorsReportTests
 
         var shades = Groups(plan, VehicleContributorsGrouping.Contributor)
             .SelectMany(group => group.Lines)
-            .ToDictionary(line => $"{line.Vehicle.Class} {line.OwnerName}", line => line.Shade);
+            .ToDictionary(line => $"{line.Vehicle?.Class} {line.OwnerName}", line => line.Shade);
 
         Assert.AreEqual(VehicleContributorShade.None, shades["Rc Bert"], "In operation on every session.");
         Assert.AreEqual(VehicleContributorShade.Grey, shades["Rc Anna"]);
@@ -363,7 +366,7 @@ public class VehicleContributorsReportTests
 
         var shades = Groups(plan, VehicleContributorsGrouping.OperationLocation)
             .SelectMany(group => group.Lines)
-            .ToDictionary(line => $"{line.Vehicle.Class} {line.OwnerName}", line => line.Shade);
+            .ToDictionary(line => $"{line.Vehicle?.Class} {line.OwnerName}", line => line.Shade);
 
         Assert.AreEqual(VehicleContributorShade.None, shades["Rc Bert"], "In operation on every session.");
         Assert.AreEqual(VehicleContributorShade.Grey, shades["Rc Anna"]);
@@ -387,7 +390,7 @@ public class VehicleContributorsReportTests
 
         var lines = Groups(plan, VehicleContributorsGrouping.Contributor)
             .SelectMany(group => group.Lines)
-            .ToDictionary(line => $"{line.Vehicle.Class} {line.OwnerName}");
+            .ToDictionary(line => $"{line.Vehicle?.Class} {line.OwnerName}");
 
         Assert.IsTrue(lines["Rc Anna"].IsDccAddressMissing, "0: still to be provided.");
         Assert.IsTrue(lines["Gbs Bert"].IsDccAddressMissing, "No address at all.");
@@ -395,10 +398,9 @@ public class VehicleContributorsReportTests
         Assert.IsFalse(lines["B Bert"].IsDccAddressMissing, "A wagonset is not driven, so it needs none.");
         Assert.AreEqual("", Cells.TextOf(lines["B Bert"], VehicleContributorsColumn.DccAddress));
         Assert.IsFalse(lines["Rc Bert"].IsDccAddressMissing);
-        CollectionAssert.AreEqual(
-            new[] { "Da Anna", "X2 Bert", "Rc Bert", "Rc Anna", "Gbs Bert" },
-            Groups(plan, VehicleContributorsGrouping.DccAddress).Single().Lines.Select(line => $"{line.Vehicle.Class} {line.OwnerName}").ToArray(),
-            "The missing addresses after the known ones.");
+        Assert.AreSequenceEqual(
+            ["Da Anna", "X2 Bert", "Rc Bert", "Rc Anna", "Gbs Bert"],
+            Groups(plan, VehicleContributorsGrouping.DccAddress).Single().Lines.Select(line => $"{line.Vehicle?.Class} {line.OwnerName}").ToArray(), "The missing addresses after the known ones.");
     }
 
     [TestMethod]
@@ -407,7 +409,7 @@ public class VehicleContributorsReportTests
         var plan = PlanFactory.CreatePlan("Empty", "en");
 
         foreach (var grouping in Enum.GetValues<VehicleContributorsGrouping>())
-            Assert.AreEqual(0, Groups(plan, grouping).Count, grouping.ToString());
+            Assert.IsEmpty(Groups(plan, grouping), grouping.ToString());
     }
 
     [TestMethod]
@@ -420,9 +422,9 @@ public class VehicleContributorsReportTests
         var pages = VehicleContributorsPaginator.BuildPages(Groups(plan, VehicleContributorsGrouping.Contributor), Geometry);
 
         // Anna: the spare Rc, the Da and five wagonsets — seven rows; the Rc's two notes leave room for three.
-        CollectionAssert.AreEqual(new[] { null, "Anna", "Anna", "Bert" }, pages.Select(page => page.Group.Name).ToArray());
-        CollectionAssert.AreEqual(new[] { 1, 3, 4, 2 }, pages.Select(page => page.Lines.Count).ToArray());
-        CollectionAssert.AreEqual(new[] { false, false, true, false }, pages.Select(page => page.IsContinued).ToArray());
+        Assert.AreSequenceEqual([null, "Anna", "Anna", "Bert"], pages.Select(page => page.Group.Name).ToArray());
+        Assert.AreSequenceEqual([1, 3, 4, 2], pages.Select(page => page.Lines.Count).ToArray());
+        Assert.AreSequenceEqual([false, false, true, false], pages.Select(page => page.IsContinued).ToArray());
     }
 
     [TestMethod]
@@ -446,8 +448,8 @@ public class VehicleContributorsReportTests
 
         var line = Groups(plan, VehicleContributorsGrouping.OperationLocation)[^1].Lines.Single();
 
-        CollectionAssert.AreEqual(new[] { "A", "B", "Fv" }, line.Wagons.Select(wagon => wagon.Class).ToArray());
-        CollectionAssert.AreEqual(new[] { "5101", null, "3301" }, line.Wagons.Select(wagon => wagon.Number).ToArray());
+        Assert.AreSequenceEqual(["A", "B", "Fv"], line.Wagons.Select(wagon => wagon.Class).ToArray());
+        Assert.AreSequenceEqual(["5101", null, "3301"], line.Wagons.Select(wagon => wagon.Number).ToArray());
         Assert.AreEqual(1, VehicleContributorsPaginator.WagonLinesOf(line, Geometry));
         Assert.AreEqual(5, VehicleContributorsPaginator.HeightMmOf(line, Geometry), "One line of wagons and no notes.");
     }
@@ -484,7 +486,7 @@ public class VehicleContributorsReportTests
         plan.AddOtherVehicle(OtherVehicleType.Locomotive, "Museum loco", anna, "42", DccAddresses.ToBeProvided);
 
         var page = Groups(plan, VehicleContributorsGrouping.Contributor).Single(group => group.Name == "Anna");
-        var line = page.Lines.Last();
+        var line = page.Lines[^1];
 
         Assert.IsNotNull(line.Other);
         Assert.AreEqual("Museum loco", Cells.TextOf(line, VehicleContributorsColumn.Turnus));
@@ -492,7 +494,7 @@ public class VehicleContributorsReportTests
         Assert.AreEqual("Missing", Cells.TextOf(line, VehicleContributorsColumn.DccAddress));
         Assert.IsNull(line.Start);
         Assert.AreEqual(string.Empty, Cells.TextOf(line, VehicleContributorsColumn.Role));
-        Assert.IsFalse(Groups(plan, VehicleContributorsGrouping.OperationLocation).SelectMany(group => group.Lines).Any(l => l.Other is not null),
+        Assert.DoesNotContain(l => l.Other is not null, Groups(plan, VehicleContributorsGrouping.OperationLocation).SelectMany(group => group.Lines),
             "A vehicle with no station is on no station's page.");
     }
 }

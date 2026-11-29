@@ -6,6 +6,8 @@ namespace Tellurian.Trains.Planning.App.Tests;
 [TestClass]
 public sealed class StartupDiagnostics : PlaywrightTestBase
 {
+    public TestContext TestContext { get; set; } = default!;
+
     [TestMethod]
     public async Task Capture_startup_console()
     {
@@ -16,7 +18,7 @@ public sealed class StartupDiagnostics : PlaywrightTestBase
         await Page.GotoAsync("/", new PageGotoOptions { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForTimeoutAsync(4000);
 
-        await File.WriteAllLinesAsync(ScreenshotPath("startup-console.txt"), lines);
+        await File.WriteAllLinesAsync(ScreenshotPath("startup-console.txt"), lines, TestContext.CancellationToken);
         await Page.ScreenshotAsync(new PageScreenshotOptions { Path = ScreenshotPath("startup.png"), FullPage = true });
     }
 }

@@ -129,7 +129,7 @@ public class TrainCompositionTests
 
         var groups = DeparturesAt(fixture, fixture.Start).Single().Groups;
 
-        CollectionAssert.AreEqual(new[] { 1, 2, 0 }, groups.Select(group => group.Position).ToArray());
+        Assert.AreSequenceEqual([1, 2, 0], groups.Select(group => group.Position).ToArray());
     }
 
     [TestMethod]
@@ -144,11 +144,8 @@ public class TrainCompositionTests
 
         var groups = DeparturesAt(fixture, fixture.Start).Single().Groups.Cast<CargoPositionComposition>().ToArray();
 
-        CollectionAssert.AreEqual(new[] { (1, 1), (1, 2), (1, 0), (2, 2) },
-            groups.Select(group => (group.Position, group.DestinationPosition)).ToArray(),
-            "By the flow's position first, then by the destination's within it, with anywhere last at each level.");
-        CollectionAssert.AreEqual(new[] { "End", "Middle", "End", "End" },
-            groups.Select(group => group.Destinations.Single().Text).ToArray());
+        Assert.AreSequenceEqual([(1, 1), (1, 2), (1, 0), (2, 2)], groups.Select(group => (group.Position, group.DestinationPosition)).ToArray(), "By the flow's position first, then by the destination's within it, with anywhere last at each level.");
+        Assert.AreSequenceEqual(["End", "Middle", "End", "End"], groups.Select(group => group.Destinations.Single().Text).ToArray());
     }
 
     [TestMethod]
@@ -162,8 +159,7 @@ public class TrainCompositionTests
         var cargo = (CargoPositionComposition)DeparturesAt(fixture, fixture.Start).Single().Groups.Single();
 
         Assert.AreEqual(1, cargo.DestinationPosition);
-        CollectionAssert.AreEqual(new[] { "End", "Middle" }, cargo.Destinations.Select(d => d.Text).ToArray(),
-            "They are one unit of wagons, so they are listed in one rectangle.");
+        Assert.AreSequenceEqual(["End", "Middle"], cargo.Destinations.Select(d => d.Text).ToArray(), "They are one unit of wagons, so they are listed in one rectangle.");
     }
 
     [TestMethod]
@@ -177,9 +173,7 @@ public class TrainCompositionTests
 
         var cargo = (CargoPositionComposition)DeparturesAt(fixture, fixture.Start).Single().Groups.Single();
 
-        CollectionAssert.AreEqual(new[] { "End, Middle", "Middle and beyond", "East" },
-            cargo.Destinations.Select(destination => destination.Text).ToArray(),
-            "The local destinations are named, not summed up, and the regions follow all the places.");
+        Assert.AreSequenceEqual(["End, Middle", "Middle and beyond", "East"], cargo.Destinations.Select(destination => destination.Text).ToArray(), "The local destinations are named, not summed up, and the regions follow all the places.");
         Assert.Contains("background-color: #CC0000", cargo.Destinations[2].Html.Value, "The region is a coloured chip.");
     }
 
@@ -194,9 +188,7 @@ public class TrainCompositionTests
 
         var cargo = (CargoPositionComposition)DeparturesAt(fixture, fixture.Start).Single().Groups.Single();
 
-        CollectionAssert.AreEqual(new[] { "End", "Middle", "East" },
-            cargo.Destinations.Select(destination => destination.Text).ToArray(),
-            "End takes any number, so the unit as a whole is not limited.");
+        Assert.AreSequenceEqual(["End", "Middle", "East"], cargo.Destinations.Select(destination => destination.Text).ToArray(), "End takes any number, so the unit as a whole is not limited.");
     }
 
     [TestMethod]
@@ -210,8 +202,7 @@ public class TrainCompositionTests
 
         var cargo = (CargoPositionComposition)DeparturesAt(fixture, fixture.Start).Single().Groups.Single();
 
-        CollectionAssert.AreEqual(new[] { "End", "Middle", "East 8■" },
-            cargo.Destinations.Select(destination => destination.Text).ToArray());
+        Assert.AreSequenceEqual(["End", "Middle", "East 8■"], cargo.Destinations.Select(destination => destination.Text).ToArray());
         Assert.IsNull(cargo.Destinations[0].Limit.Wagons);
         Assert.AreEqual(8, cargo.Destinations[2].Limit.Wagons, "The total is drawn last, after the regions.");
     }
@@ -225,8 +216,7 @@ public class TrainCompositionTests
 
         var cargo = (CargoPositionComposition)DeparturesAt(fixture, fixture.Start).Single().Groups.Single();
 
-        CollectionAssert.AreEqual(new[] { "End", "Middle" }, cargo.Destinations.Select(d => d.Text).ToArray(),
-            "A destination named by both flows is listed once.");
+        Assert.AreSequenceEqual(["End", "Middle"], cargo.Destinations.Select(d => d.Text).ToArray(), "A destination named by both flows is listed once.");
     }
 
     [TestMethod]
@@ -252,10 +242,8 @@ public class TrainCompositionTests
         var atStart = DeparturesAt(fixture, fixture.Start).Single().Groups;
         var atMiddle = DeparturesAt(fixture, fixture.Middle).Single(departure => !departure.IsArrival).Groups;
 
-        CollectionAssert.AreEqual(new[] { 1, 2 }, atStart.Select(group => group.Position).ToArray(),
-            "Both flows are gathered at Start.");
-        CollectionAssert.AreEqual(new[] { 3 }, atMiddle.Select(group => group.Position).ToArray(),
-            "Middle gathers the wagons of one flow; the others only arrive there or end there.");
+        Assert.AreSequenceEqual([1, 2], atStart.Select(group => group.Position).ToArray(), "Both flows are gathered at Start.");
+        Assert.AreSequenceEqual([3], atMiddle.Select(group => group.Position).ToArray(), "Middle gathers the wagons of one flow; the others only arrive there or end there.");
     }
 
     [TestMethod]
@@ -282,7 +270,7 @@ public class TrainCompositionTests
 
         var group = (WagonsetComposition)DeparturesAt(fixture, fixture.Start).Single().Groups.Single();
 
-        CollectionAssert.AreEqual(new[] { "AB", "B", "A" }, group.Wagons.Select(wagon => wagon.Class).ToArray());
+        Assert.AreSequenceEqual(["AB", "B", "A"], group.Wagons.Select(wagon => wagon.Class).ToArray());
         Assert.AreEqual("B-1", group.Wagons[1].Number);
         Assert.IsNull(group.Sessions, "A wagonset in the train on all its sessions says nothing more.");
     }
@@ -323,9 +311,8 @@ public class TrainCompositionTests
         var atStart = DeparturesAt(fixture, fixture.Start).Single().Groups.Cast<WagonsetComposition>();
         var atMiddle = DeparturesAt(fixture, fixture.Middle).Single().Groups.Cast<WagonsetComposition>();
 
-        CollectionAssert.AreEqual(new[] { fromStart }, atStart.Select(group => group.Wagonset).ToArray());
-        CollectionAssert.AreEqual(new[] { fromStart, fromMiddle }, atMiddle.Select(group => group.Wagonset).ToArray(),
-            "Without the rake from Start, the one coupled at Middle would read as the whole train.");
+        Assert.AreSequenceEqual([fromStart], atStart.Select(group => group.Wagonset).ToArray());
+        Assert.AreSequenceEqual([fromStart, fromMiddle], atMiddle.Select(group => group.Wagonset).ToArray(), "Without the rake from Start, the one coupled at Middle would read as the whole train.");
     }
 
     [TestMethod]
@@ -371,8 +358,8 @@ public class TrainCompositionTests
 
         var groups = DeparturesAt(fixture, fixture.Start).Single().Groups.Cast<WagonsetComposition>().ToArray();
 
-        CollectionAssert.AreEqual(new[] { front, rear }, groups.Select(group => group.Wagonset).ToArray());
-        CollectionAssert.AreEqual(new[] { 1, 2 }, groups.Select(group => group.Position).ToArray());
+        Assert.AreSequenceEqual([front, rear], groups.Select(group => group.Wagonset).ToArray());
+        Assert.AreSequenceEqual([1, 2], groups.Select(group => group.Position).ToArray());
     }
 
     [TestMethod]
@@ -386,8 +373,8 @@ public class TrainCompositionTests
         var groups = departure.Groups.Cast<WagonsetComposition>().ToList();
 
         Assert.HasCount(2, groups);
-        CollectionAssert.AreEqual(new byte[] { 1, 3, 5 }, groups[0].Sessions!.Value.Numbers);
-        CollectionAssert.AreEqual(new byte[] { 2, 4, 6 }, groups[1].Sessions!.Value.Numbers);
+        Assert.AreSequenceEqual(new byte[] { 1, 3, 5 }, groups[0].Sessions!.Value.Numbers);
+        Assert.AreSequenceEqual(new byte[] { 2, 4, 6 }, groups[1].Sessions!.Value.Numbers);
         Assert.AreEqual("1,3,5", groups[0].SessionsText);
         Assert.AreEqual("2,4,6", groups[1].SessionsText);
     }
@@ -446,7 +433,7 @@ public class TrainCompositionTests
         var departures = DeparturesAt(fixture, fixture.Start);
 
         // Track 1 before track 2, where the 06:00 train leaves from; on track 1 the 07:00 before the 08:00.
-        CollectionAssert.AreEqual(new[] { 3, 2, 4711 }, departures.Select(d => d.Call.Train.Number).ToArray());
+        Assert.AreSequenceEqual([3, 2, 4711], departures.Select(d => d.Call.Train.Number).ToArray());
     }
 
     [TestMethod]
@@ -579,8 +566,7 @@ public class TrainCompositionTests
 
         var cargo = (CargoPositionComposition)DeparturesAt(fixture, fixture.Start).Single().Groups.Single();
 
-        CollectionAssert.AreEqual(new[] { "End 13■" }, cargo.Destinations.Select(d => d.Text).ToArray(),
-            "The same place under the same limit counts once; under another limit it adds to the total.");
+        Assert.AreSequenceEqual(["End 13■"], cargo.Destinations.Select(d => d.Text).ToArray(), "The same place under the same limit counts once; under another limit it adds to the total.");
     }
 
     [TestMethod]
@@ -678,14 +664,14 @@ public class TrainCompositionTests
         Assert.HasCount(2, pages);
         Assert.AreEqual(CompositionView.AsDrawn, pages[0].View);
         Assert.AreEqual(CompositionView.Mirrored, pages[1].View);
-        CollectionAssert.AreEqual(pages[0].Departures.ToArray(), pages[1].Departures.ToArray());
+        Assert.AreSequenceEqual(pages[0].Departures.ToArray(), pages[1].Departures.ToArray());
         var departure = pages[0].Departures.Single();
         Assert.AreEqual(CompositionHeading.Rightwards, pages[0].HeadingOf(departure));
         Assert.AreEqual(CompositionHeading.Leftwards, pages[1].HeadingOf(departure), "Seen from the other side.");
-        CollectionAssert.AreEqual(new[] { fixture.Start }, pages[0].LeftNeighbours.ToArray());
-        CollectionAssert.AreEqual(new[] { fixture.End }, pages[0].RightNeighbours.ToArray());
-        CollectionAssert.AreEqual(new[] { fixture.End }, pages[1].LeftNeighbours.ToArray(), "The ends change places too.");
-        CollectionAssert.AreEqual(new[] { fixture.Start }, pages[1].RightNeighbours.ToArray());
+        Assert.AreSequenceEqual([fixture.Start], pages[0].LeftNeighbours.ToArray());
+        Assert.AreSequenceEqual([fixture.End], pages[0].RightNeighbours.ToArray());
+        Assert.AreSequenceEqual([fixture.End], pages[1].LeftNeighbours.ToArray(), "The ends change places too.");
+        Assert.AreSequenceEqual([fixture.Start], pages[1].RightNeighbours.ToArray());
     }
 
     [TestMethod]
@@ -722,7 +708,7 @@ public class TrainCompositionTests
         Assert.AreEqual(CompositionHeading.Rightwards, station.Departures.Single(d => d.IsArrival).Heading, "Arriving along Start to Middle.");
         Assert.AreEqual(CompositionHeading.Leftwards, station.Departures.Single(d => !d.IsArrival).Heading, "Departing against End to Middle.");
         // A train leaves for either of them against its stretch's direction, so both are named at the left.
-        CollectionAssert.AreEquivalent(new[] { fixture.Start, fixture.End }, station.LeftNeighbours.ToArray());
+        Assert.AreSequenceEqual([fixture.Start, fixture.End], station.LeftNeighbours.ToArray(), SequenceOrder.InAnyOrder);
         Assert.IsEmpty(station.RightNeighbours);
     }
 
@@ -780,11 +766,8 @@ public class TrainCompositionTests
         Assert.IsNull(arrival.DepartureTime, "The train ends its run here.");
         Assert.AreEqual("Start", arrival.EndName, "An arrival names where the train came from.");
         var groups = arrival.Groups.Cast<ArrivingCargoComposition>().ToArray();
-        CollectionAssert.AreEqual(new[] { 1, 2 }, groups.Select(group => group.Position).ToArray(),
-            "Front first; the unit at anywhere names nothing new, so it is not drawn.");
-        CollectionAssert.AreEqual(new[] { "Middle", "Start" },
-            groups.Select(group => string.Join(", ", group.Origins)).ToArray(),
-            "The flow's own from-station, then the origins it forwards, each named only in the front-most rectangle.");
+        Assert.AreSequenceEqual([1, 2], groups.Select(group => group.Position).ToArray(), "Front first; the unit at anywhere names nothing new, so it is not drawn.");
+        Assert.AreSequenceEqual(["Middle", "Start"], groups.Select(group => string.Join(", ", group.Origins)).ToArray(), "The flow's own from-station, then the origins it forwards, each named only in the front-most rectangle.");
     }
 
     [TestMethod]
@@ -834,9 +817,7 @@ public class TrainCompositionTests
 
         var cargo = (CargoPositionComposition)DeparturesAt(fixture, fixture.Middle).Single().Groups.Single();
 
-        CollectionAssert.AreEqual(new[] { (false, "End"), (true, "Start") },
-            cargo.Destinations.Select(entry => (entry.IsOrigins, entry.Text)).ToArray(),
-            "The forwarded wagons are named by where they came from, after the places.");
+        Assert.AreSequenceEqual([(false, "End"), (true, "Start")], cargo.Destinations.Select(entry => (entry.IsOrigins, entry.Text)).ToArray(), "The forwarded wagons are named by where they came from, after the places.");
     }
 
     [TestMethod]
@@ -862,8 +843,7 @@ public class TrainCompositionTests
 
         var rows = DeparturesAt(fixture, fixture.Middle);
 
-        CollectionAssert.AreEqual(new[] { CompositionMovement.Arriving, CompositionMovement.Departing },
-            rows.Select(row => row.Movement).ToArray(), "Uncoupled before anything is coupled.");
+        Assert.AreSequenceEqual([CompositionMovement.Arriving, CompositionMovement.Departing], rows.Select(row => row.Movement).ToArray(), "Uncoupled before anything is coupled.");
         Assert.AreEqual(Time.FromHourAndMinute(6, 25), rows[0].DepartureTime,
             "The train runs on, so its arrival row says when it leaves: when the wagons must be off.");
         Assert.IsEmpty(rows[0].LimitText, "Nothing is made up on arrival, so no limit is printed.");

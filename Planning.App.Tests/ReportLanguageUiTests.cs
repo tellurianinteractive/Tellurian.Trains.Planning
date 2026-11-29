@@ -93,7 +93,7 @@ public sealed class ReportLanguageUiTests : PlaywrightTestBase
         return Tellurian.Trains.Models.Timetables.Json.PlanFile.Write(plan);
     }
 
-    private static OperationLocation NewStation(int id, string name, string signature)
+    private static Station NewStation(int id, string name, string signature)
     {
         var station = new Station(id, name, signature) { IsManned = true };
         station.Add(new StationTrack(id * 10, "1") { DisplayOrder = 1 });

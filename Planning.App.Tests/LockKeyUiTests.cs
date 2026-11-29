@@ -47,7 +47,7 @@ public sealed class LockKeyUiTests : PlaywrightTestBase
         await Expect(Page.Locator("table")).ToContainTextAsync("A1 (G)");
         await Page.ScreenshotAsync(new PageScreenshotOptions { Path = ScreenshotPath("lockkey-list.png"), FullPage = true });
 
-        Assert.AreEqual(0, pageErrors.Count, "Uncaught JS errors: " + string.Join(" | ", pageErrors));
+        Assert.IsEmpty(pageErrors, "Uncaught JS errors: " + string.Join(" | ", pageErrors));
     }
 
     [TestMethod]

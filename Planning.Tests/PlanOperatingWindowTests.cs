@@ -54,7 +54,7 @@ public class PlanOperatingWindowTests
         var train = plan.Create(Passenger, Location(plan, "M2"), Location(plan, "Hm"), Start);
 
         Assert.IsNull(train);
-        Assert.AreEqual(0, plan.Timetable.Trains.Count);
+        Assert.IsEmpty(plan.Timetable.Trains);
     }
 
     [TestMethod]
@@ -87,7 +87,7 @@ public class PlanOperatingWindowTests
         var moved = plan.Move(train, minutes);
 
         Assert.IsNotNull(moved);
-        Assert.IsTrue(train.DriverEndTime.Value >= TimeSpan.FromHours(24),
+        Assert.IsGreaterThanOrEqualTo(TimeSpan.FromHours(24), train.DriverEndTime.Value,
             "The moved train should spill over midnight.");
     }
 
@@ -102,8 +102,8 @@ public class PlanOperatingWindowTests
         var clone = plan.Clone(train, minutes);
 
         Assert.IsNotNull(clone);
-        Assert.AreEqual(2, plan.Timetable.Trains.Count);
-        Assert.IsTrue(clone.DriverEndTime.Value >= TimeSpan.FromHours(24),
+        Assert.HasCount(2, plan.Timetable.Trains);
+        Assert.IsGreaterThanOrEqualTo(TimeSpan.FromHours(24), clone.DriverEndTime.Value,
             "The cloned train should spill over midnight.");
     }
 
@@ -119,8 +119,8 @@ public class PlanOperatingWindowTests
         var train = plan.Create(Passenger, Location(plan, "M2"), Location(plan, "Hm"), Start);
 
         Assert.IsNotNull(train);
-        Assert.AreEqual(1, plan.Timetable.Trains.Count);
-        Assert.IsTrue(plan.Timetable.Settings.General.EndTime >= train.DriverEndTime.Value,
+        Assert.HasCount(1, plan.Timetable.Trains);
+        Assert.IsGreaterThanOrEqualTo(train.DriverEndTime.Value, plan.Timetable.Settings.General.EndTime,
             "EndTime should have been widened to cover the train.");
     }
 
@@ -137,7 +137,7 @@ public class PlanOperatingWindowTests
         var moved = plan.Move(train, minutes);
 
         Assert.IsNotNull(moved);
-        Assert.IsTrue(plan.Timetable.Settings.General.EndTime >= train.DriverEndTime.Value,
+        Assert.IsGreaterThanOrEqualTo(train.DriverEndTime.Value, plan.Timetable.Settings.General.EndTime,
             "EndTime should have been widened to cover the moved train.");
     }
 

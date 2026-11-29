@@ -52,7 +52,7 @@ public sealed class DockLayoutState
                 ? null
                 : DockTree.PruneUnknown(JsonSerializer.Deserialize<DockNode?>(json), KnownViewIds());
         }
-        catch (Exception)
+        catch (Exception exception) when (exception is JSException or JsonException or NotSupportedException)
         {
             Root = null; // corrupt/incompatible data → empty Workspace
         }

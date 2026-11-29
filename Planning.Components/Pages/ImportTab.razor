@@ -74,7 +74,6 @@
         _messages.Clear();
         _hasErrors = false;
         _isImporting = true;
-        StateHasChanged();
 
         try
         {
@@ -92,7 +91,7 @@
             }
 
             var result = file.Name.EndsWith(".json", StringComparison.OrdinalIgnoreCase)
-                ? await ImportService.ImportFromJsonAsync(ms, file.Name)
+                ? await ScheduleImportService.ImportFromJsonAsync(ms, file.Name)
                 : await ImportService.ImportFromXplnAsync(ms, file.Name);
 
             _messages = [.. result.Messages];
@@ -118,7 +117,7 @@
     // then the planner chooses. The changes a planner must confirm are listed below (LayoutChangesList).
     private async Task ImportLayout(ILayoutImporter importer, Stream stream, string fileName)
     {
-        var read = await ImportService.ReadLayoutAsync(importer, stream, fileName);
+        var read = await ScheduleImportService.ReadLayoutAsync(importer, stream, fileName);
         _messages = [.. read.Messages];
         _hasErrors = read.IsFailure;
         if (read.IsFailure) return;

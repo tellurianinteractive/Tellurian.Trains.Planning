@@ -44,8 +44,7 @@ public class TrainSortingTests
     {
         var actual = SortedNumbers("2", TrainGraphDirection.Upward);
         var prefix = actual.Take(ExpectedStretch2Upward.Length).ToArray();
-        CollectionAssert.AreEqual(ExpectedStretch2Upward, prefix,
-            $"Actual upward order: {string.Join(", ", actual)}");
+        Assert.AreSequenceEqual(ExpectedStretch2Upward, prefix, $"Actual upward order: {string.Join(", ", actual)}");
     }
 
     [TestMethod]
@@ -53,8 +52,7 @@ public class TrainSortingTests
     {
         var actual = SortedNumbers("2", TrainGraphDirection.Downward);
         var prefix = actual.Take(ExpectedStretch2Downward.Length).ToArray();
-        CollectionAssert.AreEqual(ExpectedStretch2Downward, prefix,
-            $"Actual downward order: {string.Join(", ", actual)}");
+        Assert.AreSequenceEqual(ExpectedStretch2Downward, prefix, $"Actual downward order: {string.Join(", ", actual)}");
     }
 
     [TestMethod]

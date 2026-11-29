@@ -54,7 +54,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ScheduleImportService>();
         services.AddScoped<LayoutRevisionState>();
         services.AddLayoutImporter<HallPlanLayoutImporter>();
-        services.AddScoped<ScheduleExportService>();
+        services.AddScoped<IScheduleExportService>(_ => new ScheduleExportService());
         services.AddScoped<ModuleRegistryUploadService>();
         services.AddScoped<HelpContentService>();
 

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Tellurian.Trains.Models.Timetables;
 
 namespace Tellurian.Trains.Planning.Components.Scheduling;
@@ -30,7 +31,7 @@ public static class TrainGraphExtensions
             parts.Add(prefix);
         // The XPLN import identifies trains by ExternalId and may leave Number at 0; fall back to the
         // external id so the label reads sensibly instead of showing "0".
-        parts.Add(train.Number != 0 ? train.Number.ToString() : train.ExternalId);
+        parts.Add(train.Number != 0 ? train.Number.ToString(CultureInfo.CurrentCulture) : train.ExternalId);
         if (settings.ShowTrainCategory && train.Category?.Suffix is { Length: > 0 } suffix)
             parts.Add(suffix);
         if (train.GraphSessionsLabel(settings) is { } sessions)

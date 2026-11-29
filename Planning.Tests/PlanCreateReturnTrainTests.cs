@@ -31,8 +31,8 @@ public class PlanCreateReturnTrainTests
         var back = plan.CreateReturn(train);
 
         Assert.IsNotNull(back);
-        CollectionAssert.AreEqual(
-            new[] { "Hm", "E", "Lu", "M2" },
+        Assert.AreSequenceEqual(
+            ["Hm", "E", "Lu", "M2"],
             back.Calls.Select(c => c.OperationLocation.Signature).ToArray());
     }
 
@@ -88,7 +88,8 @@ public class PlanCreateReturnTrainTests
         var back = plan.CreateReturn(train);
 
         Assert.IsNotNull(back);
-        Assert.AreEqual(Passenger.Id, back.Category?.Id);
+        Assert.IsNotNull(back.Category);
+        Assert.AreEqual(Passenger.Id, back.Category.Id);
         Assert.AreEqual(80, back.MaxSpeed);
         // M2 → Hm runs upward and takes the next even number; the return runs downward and takes the next odd one.
         Assert.AreEqual(2, train.Number);
@@ -106,7 +107,7 @@ public class PlanCreateReturnTrainTests
         var back = plan.CreateReturn(train, Time.FromHourAndMinute(19, 55));
 
         Assert.IsNull(back);
-        Assert.AreEqual(1, plan.Timetable.Trains.Count);
+        Assert.HasCount(1, plan.Timetable.Trains);
     }
 
     [TestMethod]
@@ -116,8 +117,8 @@ public class PlanCreateReturnTrainTests
 
         var trains = plan.CreateWithReturn(Passenger, Location(plan, "M2"), Location(plan, "Hm"), Start);
 
-        Assert.AreEqual(2, trains.Count);
-        Assert.AreEqual(2, plan.Timetable.Trains.Count);
+        Assert.HasCount(2, trains);
+        Assert.HasCount(2, plan.Timetable.Trains);
         Assert.AreEqual("M2", trains[0].CallsInRunOrder[0].OperationLocation.Signature);
         Assert.AreEqual("Hm", trains[1].CallsInRunOrder[0].OperationLocation.Signature);
     }
@@ -130,8 +131,8 @@ public class PlanCreateReturnTrainTests
         var trains = plan.CreateWithReturn(Passenger, Location(plan, "M2"), Location(plan, "Hm"), Start,
             returnTime: Time.FromHourAndMinute(19, 55));
 
-        Assert.AreEqual(0, trains.Count);
-        Assert.AreEqual(0, plan.Timetable.Trains.Count);
+        Assert.IsEmpty(trains);
+        Assert.IsEmpty(plan.Timetable.Trains);
     }
 
     [TestMethod]
@@ -142,8 +143,8 @@ public class PlanCreateReturnTrainTests
 
         var trains = plan.CreateWithReturn(Passenger, same, same, Start);
 
-        Assert.AreEqual(0, trains.Count);
-        Assert.AreEqual(0, plan.Timetable.Trains.Count);
+        Assert.IsEmpty(trains);
+        Assert.IsEmpty(plan.Timetable.Trains);
     }
 
     [TestMethod]
@@ -157,13 +158,13 @@ public class PlanCreateReturnTrainTests
             Passenger, Location(plan, "M2"), Location(plan, "Hm"),
             Start, Time.FromHourAndMinute(12, 0), intervalMinutes: 120);
 
-        Assert.AreEqual(trains.Count, plan.Timetable.Trains.Count);
+        Assert.HasCount(trains.Count, plan.Timetable.Trains);
         var outbound = trains.Where(t => t.CallsInRunOrder[0].OperationLocation.Signature == "M2").ToList();
         var back = trains.Where(t => t.CallsInRunOrder[0].OperationLocation.Signature == "Hm").ToList();
-        Assert.AreEqual(3, outbound.Count);
-        Assert.AreEqual(2, back.Count);
-        CollectionAssert.AreEqual(
-            new[] { 8 * 60.0, 10 * 60, 12 * 60 },
+        Assert.HasCount(3, outbound);
+        Assert.HasCount(2, back);
+        Assert.AreSequenceEqual(
+            [8 * 60.0, 10 * 60, 12 * 60],
             outbound.Select(t => Departure(t).Value.TotalMinutes).ToArray());
     }
 
@@ -180,8 +181,8 @@ public class PlanCreateReturnTrainTests
         // and their returns the odd ones, pairing up as 2/1, 4/3, 6/5.
         var outbound = trains.Where(t => t.CallsInRunOrder[0].OperationLocation.Signature == "M2").ToList();
         var back = trains.Where(t => t.CallsInRunOrder[0].OperationLocation.Signature == "Hm").ToList();
-        CollectionAssert.AreEqual(new[] { 2, 4, 6 }, outbound.Select(t => t.Number).ToArray());
-        CollectionAssert.AreEqual(new[] { 1, 3 }, back.Select(t => t.Number).ToArray());
+        Assert.AreSequenceEqual([2, 4, 6], outbound.Select(t => t.Number).ToArray());
+        Assert.AreSequenceEqual([1, 3], back.Select(t => t.Number).ToArray());
     }
 
     [TestMethod]
@@ -194,8 +195,8 @@ public class PlanCreateReturnTrainTests
             Start, Time.FromHourAndMinute(12, 0), intervalMinutes: 120,
             returnTime: Time.FromHourAndMinute(19, 55));
 
-        Assert.AreEqual(0, trains.Count);
-        Assert.AreEqual(0, plan.Timetable.Trains.Count);
+        Assert.IsEmpty(trains);
+        Assert.IsEmpty(plan.Timetable.Trains);
     }
 
     [TestMethod]

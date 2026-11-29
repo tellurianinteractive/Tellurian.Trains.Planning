@@ -119,7 +119,7 @@ public static class ReportFonts
     public static string FamilyName(string? familyName) =>
         string.IsNullOrWhiteSpace(familyName)
             ? ""
-            : new string([.. familyName.Trim().Where(c => !char.IsControl(c) && !Forbidden.Contains(c))]);
+            : new string([.. familyName.Trim().Where(c => !char.IsControl(c) && !Forbidden.Contains(c, StringComparison.Ordinal))]);
 
     /// <summary>
     /// The CSS <c>font-family</c> value for a chosen family: the family itself, then the generic family

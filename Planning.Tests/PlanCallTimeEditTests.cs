@@ -190,7 +190,7 @@ public class PlanCallTimeEditTests
         var result = plan.SetDeparture(edited, edited.Departure.AddMinutes(pastTheWindow));
 
         Assert.IsNull(result, "The train would run past the end of the operating window.");
-        Assert.AreEqual(before.Length, TimesOf(train).Length);
+        Assert.HasCount(before.Length, TimesOf(train));
         for (var i = 0; i < before.Length; i++)
         {
             Assert.AreEqual(before[i].Arrival, TimesOf(train)[i].Arrival, $"Arrival of call {i} is untouched.");
@@ -251,7 +251,7 @@ public class PlanCallTimeEditTests
 
         plan.SetArrival(passThrough, passThrough.Arrival.AddMinutes(40));
 
-        CollectionAssert.AreEqual(route, train.CallsInRunOrder.ToArray(), "The route is the planner's; times do not reorder it.");
+        Assert.AreSequenceEqual(route, train.CallsInRunOrder.ToArray(), "The route is the planner's; times do not reorder it.");
     }
 
     [TestMethod]
@@ -264,7 +264,7 @@ public class PlanCallTimeEditTests
         plan.SetDeparture(route[1], route[1].Departure.AddMinutes(20));
         plan.SetDeparture(route[1], route[1].Departure.AddMinutes(-90));
 
-        CollectionAssert.AreEqual(route, train.CallsInRunOrder.ToArray());
+        Assert.AreSequenceEqual(route, train.CallsInRunOrder.ToArray());
     }
 
     // A time is entered as a clock time; on a train running past midnight it belongs to the next day, so that
@@ -294,7 +294,7 @@ public class PlanCallTimeEditTests
         Assert.AreEqual(Time.FromHourAndMinute(23, 50), origin.Departure, "01:00 set to 23:50 is 70 minutes earlier, the evening before.");
         Assert.AreEqual(preparation, train.PreparationMinutes, "The driver still prepares for as long as before.");
         Assert.AreEqual(span, train.DriverEndTime.Value - train.DriverStartTime.Value, "The train takes as long as it did.");
-        CollectionAssert.AreEqual(route, train.CallsInRunOrder.ToArray());
+        Assert.AreSequenceEqual(route, train.CallsInRunOrder.ToArray());
         Assert.IsTrue(train.DriverStartTime.Value >= TimeSpan.Zero && train.DriverStartTime.Value < TimeSpan.FromDays(1));
     }
 
@@ -309,8 +309,8 @@ public class PlanCallTimeEditTests
         var result = plan.SetArrival(edited, edited.Arrival.AddMinutes(-40));
 
         Assert.IsNotNull(result, "The start moves to 23:40, the evening before, which a 24-hour timetable allows.");
-        Assert.IsTrue(train.DriverStartTime.Value >= TimeSpan.FromHours(23));
-        CollectionAssert.AreEqual(route, train.CallsInRunOrder.ToArray());
+        Assert.IsGreaterThanOrEqualTo(TimeSpan.FromHours(23), train.DriverStartTime.Value);
+        Assert.AreSequenceEqual(route, train.CallsInRunOrder.ToArray());
     }
 
     [TestMethod]
@@ -325,7 +325,7 @@ public class PlanCallTimeEditTests
 
         Assert.IsNotNull(result);
         Assert.AreEqual(Time.FromDayHourMinute(1, 0, 5), edited.Departure, "00:05 after a call before midnight is 24:05.");
-        CollectionAssert.AreEqual(callsBefore, train.CallsInRunOrder.ToArray(), "The calls stay in the order the train runs them.");
+        Assert.AreSequenceEqual(callsBefore, train.CallsInRunOrder.ToArray(), "The calls stay in the order the train runs them.");
         for (var i = 2; i < callsBefore.Length; i++)
             Assert.IsTrue(callsBefore[i].Arrival >= edited.Departure, $"Call {i} still comes after the edited departure.");
     }
@@ -336,7 +336,7 @@ public class PlanCallTimeEditTests
         var plan = OverMidnightPlan();
         var train = plan.Create(Passenger, Location(plan, "M2"), Location(plan, "Hm"), Time.FromHourAndMinute(23, 50))!;
         var edited = train.CallsInRunOrder[^1];
-        Assert.IsTrue(edited.Arrival.Value >= TimeSpan.FromDays(1), "The test needs a train arriving after midnight.");
+        Assert.IsGreaterThanOrEqualTo(TimeSpan.FromDays(1), edited.Arrival.Value, "The test needs a train arriving after midnight.");
         var expected = edited.Arrival.AddMinutes(2);
 
         var result = plan.SetArrival(edited, ClockTime(expected));

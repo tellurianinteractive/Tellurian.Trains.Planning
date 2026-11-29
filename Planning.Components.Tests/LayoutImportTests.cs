@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Logging.Abstractions;
 using Tellurian.Trains.Models.Timetables;
 using Tellurian.Trains.Planning.Components.Services;
 
@@ -27,9 +26,6 @@ public class LayoutImportTests
         layout.TrackStretches.Add(new TrackStretch(1, tellby, ytterby, distance) { Layout = layout });
         return layout;
     }
-
-    private static ScheduleImportService Service(ILayoutImporter importer) =>
-        new(null!, null!, NullLoggerFactory.Instance, [importer]);
 
     private static readonly FakeImporter Importer = new(() => new Layout());
 
@@ -84,7 +80,7 @@ public class LayoutImportTests
     {
         var importer = new FakeImporter(() => Layout(SourceId, 3));
 
-        var read = await Service(importer).ReadLayoutAsync(importer, Stream.Null, "meeting.json", TestContext.CancellationToken);
+        var read = await ScheduleImportService.ReadLayoutAsync(importer, Stream.Null, "meeting.json", TestContext.CancellationToken);
 
         Assert.IsTrue(read.IsSuccess);
         Assert.AreEqual(3, read.Item.SourceRevision);
@@ -95,7 +91,7 @@ public class LayoutImportTests
     {
         var importer = new FakeImporter(() => throw new InvalidOperationException("Broken"));
 
-        var read = await Service(importer).ReadLayoutAsync(importer, Stream.Null, "meeting.json", TestContext.CancellationToken);
+        var read = await ScheduleImportService.ReadLayoutAsync(importer, Stream.Null, "meeting.json", TestContext.CancellationToken);
 
         Assert.IsTrue(read.IsFailure);
         Assert.AreEqual("Broken", read.Messages.Single().Text);

@@ -41,7 +41,7 @@ public class DispatchDirectionTests
         return (timetable, middle);
     }
 
-    private static OperationLocation NewStation(int id, string name, string signature)
+    private static Station NewStation(int id, string name, string signature)
     {
         var station = new Station(id, name, signature) { IsManned = true };
         station.Add(new StationTrack(id * 10, "1"));
@@ -120,7 +120,7 @@ public class DispatchDirectionTests
         var directions = middle.Layout!.DispatchDirectionsAt(middle);
 
         Assert.HasCount(2, directions);
-        Assert.IsTrue(directions.Single(d => d.Adjacent.Any(l => l.Name == East)).Adjacent.Any(l => l.Name == "Siding"));
+        Assert.Contains(l => l.Name == "Siding", directions.Single(d => d.Adjacent.Any(l => l.Name == East)).Adjacent);
     }
 
     [TestMethod]
@@ -131,7 +131,7 @@ public class DispatchDirectionTests
         var directions = middle.Layout!.DispatchDirectionsAt(middle);
 
         Assert.HasCount(2, directions);
-        Assert.IsTrue(directions.Single(d => d.Adjacent.Any(l => l.Name == West)).Adjacent.Any(l => l.Name == "Siding"));
+        Assert.Contains(l => l.Name == "Siding", directions.Single(d => d.Adjacent.Any(l => l.Name == West)).Adjacent);
     }
 
     [TestMethod]
@@ -147,9 +147,9 @@ public class DispatchDirectionTests
         var lists = DispatchList.CreateAll(middle, timetable.Trains, Settings, new Plan("Test", timetable));
 
         Assert.HasCount(2, lists);
-        var east = lists.Single(l => l.Direction!.Contains(East));
+        var east = lists.Single(l => l.Direction!.Contains(East, StringComparison.Ordinal));
         Assert.AreEqual("Siding", east.Neighbours.Single(n => n.PhoneNumber == 42).Name);
-        Assert.IsFalse(lists.Single(l => l != east).Neighbours.Any(n => n.PhoneNumber == 42));
+        Assert.DoesNotContain(n => n.PhoneNumber == 42, lists.Single(l => l != east).Neighbours);
     }
 
     [TestMethod]

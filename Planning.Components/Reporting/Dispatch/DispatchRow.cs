@@ -125,11 +125,11 @@ public sealed class DispatchRow
 
     /// <summary>Where the train started its run, or <c>null</c> where it started here.</summary>
     public string? OriginName =>
-        Call.IsTrainOrigin ? null : NameOf(Call.Train.CallsInRunOrder.FirstOrDefault());
+        Call.IsTrainOrigin ? null : NameOf(Call.Train.CallsInRunOrder is [var first, ..] ? first : null);
 
     /// <summary>Where the train ends its run, or <c>null</c> where it ends here.</summary>
     public string? DestinationName =>
-        Call.IsTrainDestination ? null : NameOf(Call.Train.CallsInRunOrder.LastOrDefault());
+        Call.IsTrainDestination ? null : NameOf(Call.Train.CallsInRunOrder is [.., var last] ? last : null);
 
     /// <summary>
     /// True when this is the train's only row here, so it stands for everything done with that train at

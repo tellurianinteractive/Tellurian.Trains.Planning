@@ -5,7 +5,7 @@ namespace Tellurian.Trains.Planning.App.Translations;
 /// <summary>
 /// Service for localization support
 /// </summary>
-public class LanguageService
+public static class LanguageService
 {
     /// <summary>
     /// The language the markdown content files carrying no language suffix are written in.

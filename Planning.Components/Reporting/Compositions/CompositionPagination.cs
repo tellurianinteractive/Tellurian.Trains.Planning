@@ -1,4 +1,5 @@
-﻿using Tellurian.Trains.Planning.Components.Reporting.Dispatch;
+﻿using System.Globalization;
+using Tellurian.Trains.Planning.Components.Reporting.Dispatch;
 
 namespace Tellurian.Trains.Planning.Components.Reporting.Compositions;
 
@@ -369,7 +370,7 @@ public static class CompositionPaginator
             text += geometry.WagonTextGapMm + (sessions.Length * geometry.CharacterWidthMm);
         // " x 12" after the turnus where the wagons are only counted.
         if (wagonset.UnlistedWagonCount > 0)
-            text += geometry.WagonTextGapMm + ((3 + wagonset.UnlistedWagonCount.ToString().Length) * geometry.CharacterWidthMm);
+            text += geometry.WagonTextGapMm + ((3 + wagonset.UnlistedWagonCount.ToString(CultureInfo.CurrentCulture).Length) * geometry.CharacterWidthMm);
         return geometry.TurnusChromeWidthMm + text;
     }
 

@@ -68,7 +68,7 @@ public sealed class VehicleContributorsReportUiTests : PlaywrightTestBase
         Assert.AreEqual("1", addresses[0]);
         Assert.AreEqual("Specify!", addresses[LocomotiveCount]);
         // Only what a DCC address applies to: thirty locomotives and Bert's spare, and no wagonset.
-        Assert.AreEqual(LocomotiveCount + 1, addresses.Count);
+        Assert.HasCount(LocomotiveCount + 1, addresses);
         await Expect(Page.Locator("table.contributors td.type", new() { HasText = "Wagonset" })).ToHaveCountAsync(0);
         await Page.ScreenshotAsync(new PageScreenshotOptions { Path = ScreenshotPath("vehicle-contributors-by-dcc.png"), FullPage = true });
         await AssertNoPageOverflowsAsync();
@@ -110,7 +110,7 @@ public sealed class VehicleContributorsReportUiTests : PlaywrightTestBase
                 })
                 .map(cell => `${cell.className}: ${cell.textContent.trim()}`)
             """);
-        Assert.AreEqual(0, cutShort.Length, $"Cut short: {string.Join(", ", cutShort)}");
+        Assert.IsEmpty(cutShort, $"Cut short: {string.Join(", ", cutShort)}");
 
         var overflows = await Page.EvaluateAsync<string[]>(
             """
@@ -128,7 +128,7 @@ public sealed class VehicleContributorsReportUiTests : PlaywrightTestBase
                 ];
             })
             """);
-        Assert.AreEqual(0, overflows.Length, $"Overflowing: {string.Join(", ", overflows)}");
+        Assert.IsEmpty(overflows, $"Overflowing: {string.Join(", ", overflows)}");
     }
 
     // Thirty locomotives each working a train from Munkeröd, and a wagonset working one from Stenungsund. Anna Berg
@@ -183,7 +183,7 @@ public sealed class VehicleContributorsReportUiTests : PlaywrightTestBase
         return vehicle;
     }
 
-    private static OperationLocation NewStation(int id, string name, string signature)
+    private static Station NewStation(int id, string name, string signature)
     {
         var station = new Station(id, name, signature) { IsManned = true };
         station.Add(new StationTrack(id * 10, "1"));

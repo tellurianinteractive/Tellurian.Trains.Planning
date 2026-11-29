@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -60,6 +61,7 @@ public sealed class ErrorReports
     /// <param name="source">Where the error was reported from, such as a logger category.</param>
     /// <param name="message">What was logged.</param>
     /// <param name="exception">The exception, whose text and stack trace are kept; may be null.</param>
+    [SuppressMessage("Design", "CA1031:Do not catch general exception types", Justification = "This is where errors are kept: one raised while keeping another has nowhere left to go.")]
     public void Add(string source, string message, Exception? exception)
     {
         if (_adding) return; // an error while keeping an error is not kept again
@@ -79,7 +81,7 @@ public sealed class ErrorReports
         }
         catch
         {
-            // Nothing sensible is left to do.
+            // Nothing sensible is left to do: this is where errors are kept, so one here can't be reported.
         }
         finally
         {
@@ -94,7 +96,7 @@ public sealed class ErrorReports
         {
             _reports = [];
             _loaded = true;
-            try { _js?.InvokeVoid("localStorage.removeItem", StorageKey); } catch { /* memory is cleared anyway */ }
+            try { _js?.InvokeVoid("localStorage.removeItem", StorageKey); } catch (JSException) { /* memory is cleared anyway */ }
         }
         Changed?.Invoke();
     }
@@ -130,7 +132,7 @@ public sealed class ErrorReports
             if (!string.IsNullOrEmpty(json))
                 _reports = [.. JsonSerializer.Deserialize(json, ErrorReportsJsonContext.Default.ListErrorReport) ?? [], .. _reports];
         }
-        catch
+        catch (Exception exception) when (exception is JSException or JsonException or NotSupportedException)
         {
             // Unreadable reports from an older version are dropped.
         }
@@ -143,7 +145,7 @@ public sealed class ErrorReports
         {
             _js.InvokeVoid("localStorage.setItem", StorageKey, JsonSerializer.Serialize(_reports, ErrorReportsJsonContext.Default.ListErrorReport));
         }
-        catch
+        catch (JSException)
         {
             // Kept in memory still; storage may be full or unavailable.
         }

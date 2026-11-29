@@ -54,7 +54,7 @@ public class ReportFontsTests
     public void TheCatalogueIsFreeOfDuplicatesAndOrderedByGroup()
     {
         var names = ReportFonts.Candidates.Select(f => f.Name).ToList();
-        Assert.AreEqual(names.Count, names.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+        Assert.HasCount(names.Count, names.Distinct(StringComparer.OrdinalIgnoreCase));
 
         // The drop-down groups in catalogue order, so a family filed out of order would split its
         // group into two headings.
@@ -81,6 +81,6 @@ public class ReportFontsTests
         Assert.IsGreaterThan(10, ReportFonts.Candidates.Count(f => f.Group == ReportFontGroup.Railway));
     }
 
-    private static int CountRuns(IReadOnlyList<ReportFontGroup> groups) =>
+    private static int CountRuns(List<ReportFontGroup> groups) =>
         groups.Count == 0 ? 0 : 1 + groups.Zip(groups.Skip(1)).Count(pair => pair.First != pair.Second);
 }

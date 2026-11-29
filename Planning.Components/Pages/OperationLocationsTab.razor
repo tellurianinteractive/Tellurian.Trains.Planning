@@ -878,7 +878,7 @@ else
     // carries over the shared state and repoints all references; the form rebinds to it.
     private void OnTypeChanged(ChangeEventArgs e)
     {
-        if (Editing is null || Layout is null) return;
+        if (Editing is null || Layout is null || Timetable is not { } timetable) return;
         var kind = (string?)e.Value switch
         {
             "SignalControlledLocation" => OperationLocationKind.SignalControlled,
@@ -889,8 +889,8 @@ else
         Editing = Layout.ChangeOperationLocationType(Editing, kind);
         if (!_isNew)
         {
-            Timetable!.ConformPlanningTo(Editing);
-            Planning = Timetable.EnsurePlanningOf(Editing);
+            timetable.ConformPlanningTo(Editing);
+            Planning = timetable.EnsurePlanningOf(Editing);
         }
         else
         {
@@ -961,7 +961,7 @@ else
             return;
         }
         Layout.Add(Editing);
-        if (Timetable!.FindPlanningOf(Editing.Id) is null) Timetable.LocationPlanning.Add(Planning);
+        if (Timetable is { } timetable && timetable.FindPlanningOf(Editing.Id) is null) timetable.LocationPlanning.Add(Planning);
         ScheduleState.SaveAndNotify();
         BackToList();
     }

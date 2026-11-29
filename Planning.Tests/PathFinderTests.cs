@@ -18,7 +18,7 @@ public class PathFinderTests
         var path = PathFinder.FindShortestPath(layout, malmö, eslöv);
 
         Assert.IsNotNull(path);
-        Assert.AreEqual(2, path.Segments.Count);
+        Assert.HasCount(2, path.Segments);
         Assert.AreEqual(18, path.TotalDistance); // 10 + 8
         Assert.AreEqual("M2", path.From.Signature);
         Assert.AreEqual("E", path.To.Signature);
@@ -34,7 +34,7 @@ public class PathFinderTests
         var path = PathFinder.FindShortestPath(layout, malmö, kävlinge);
 
         Assert.IsNotNull(path);
-        Assert.AreEqual(2, path.Segments.Count);
+        Assert.HasCount(2, path.Segments);
         Assert.AreEqual(16, path.TotalDistance); // 10 + 6
     }
 
@@ -80,7 +80,7 @@ public class PathFinderTests
         Assert.AreEqual("Vö", path.To.Signature);
         // Direction change must happen at Munkeröd (the only permitted station on this route)
         var changes = path.DirectionChanges.ToList();
-        Assert.AreEqual(1, changes.Count);
+        Assert.HasCount(1, changes);
         Assert.AreEqual("Mkd", changes[0].Signature);
     }
 
@@ -96,7 +96,7 @@ public class PathFinderTests
         Assert.IsNotNull(path);
         // Direction change at Rise (backward from Steinsnes, then forward to Froland)
         var changes = path.DirectionChanges.ToList();
-        Assert.IsTrue(changes.Any(c => c.Signature == "Ris"));
+        Assert.Contains(c => c.Signature == "Ris", changes);
     }
 
     [TestMethod]
@@ -110,7 +110,7 @@ public class PathFinderTests
 
         Assert.IsNotNull(path);
         Assert.IsTrue(path.Segments.All(s => s.Direction == TrainPathDirection.Forward));
-        Assert.IsFalse(path.DirectionChanges.Any());
+        Assert.IsEmpty(path.DirectionChanges);
         // Bjørkåsen→Rise→Froland→Gården→Mohult→Loudden→Växjö
         Assert.AreEqual(8 + 7 + 4 + 11 + 8 + 6, path.TotalDistance); // 44
     }
@@ -125,7 +125,7 @@ public class PathFinderTests
         var path = PathFinder.FindShortestPath(layout, lysekil, malmö);
 
         Assert.IsNotNull(path);
-        Assert.IsFalse(path.DirectionChanges.Any());
+        Assert.IsEmpty(path.DirectionChanges);
     }
 
     [TestMethod]
@@ -139,7 +139,7 @@ public class PathFinderTests
 
         Assert.IsNotNull(path);
         var locations = path.Locations.ToList();
-        Assert.AreEqual(4, locations.Count);
+        Assert.HasCount(4, locations);
         Assert.AreEqual("M2", locations[0].Signature);
         Assert.AreEqual("Lu", locations[1].Signature);
         Assert.AreEqual("E", locations[2].Signature);
@@ -160,7 +160,7 @@ public class PathFinderTests
 
         Assert.IsNotNull(path);
         var changes = path.DirectionChanges.ToList();
-        Assert.AreEqual(2, changes.Count);
+        Assert.HasCount(2, changes);
         Assert.AreEqual("Mkd", changes[0].Signature); // Munkeröd
         Assert.AreEqual("Mot", changes[1].Signature); // Mohult
     }

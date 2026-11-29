@@ -26,7 +26,7 @@ public class ShuntingTaskReportTests
         IsShunting = true,
     };
 
-    private static OperationLocation NewStation(int id, string name, string signature)
+    private static Station NewStation(int id, string name, string signature)
     {
         var station = new Station(id, name, signature);
         station.Add(new StationTrack(id * 10, "1"));
@@ -98,7 +98,7 @@ public class ShuntingTaskReportTests
         // This alone decides which of the two last blocks of a duty page prints: ShuntingTaskView takes
         // the task's rows and leaves a train's, and TrainPartView the other way round.
         Assert.IsTrue(taskRows.All(r => r.IsShuntingTask));
-        Assert.IsFalse(trainRows.Any(r => r.IsShuntingTask));
+        Assert.DoesNotContain(r => r.IsShuntingTask, trainRows);
     }
 
     [TestMethod]

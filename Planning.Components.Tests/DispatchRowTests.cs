@@ -54,7 +54,7 @@ public class DispatchRowTests
         return train;
     }
 
-    private static OperationLocation NewStation(int id, string name, string signature)
+    private static Station NewStation(int id, string name, string signature)
     {
         var station = new Station(id, name, signature) { IsManned = true };
         station.Add(new StationTrack(id * 10, "1"));
@@ -242,8 +242,8 @@ public class DispatchRowTests
 
         // Time order, not train order: the sheet is worked down the page as the clock runs, and the
         // train that passes falls between the two clearances of the train that stands.
-        Assert.AreSequenceEqual(new[] { "12:10", "12:25", "12:40" }, rows.Select(r => r.Time.HHMM()).ToArray());
-        Assert.AreEqual(5678.ToString(), rows[1].TrainIdentity);
+        Assert.AreSequenceEqual(["12:10", "12:25", "12:40"], rows.Select(r => r.Time.HHMM()).ToArray());
+        Assert.AreEqual("5678", rows[1].TrainIdentity);
     }
 
     [TestMethod]
@@ -388,7 +388,7 @@ public class DispatchRowTests
 
         // An empty note still renders an element, which as a line of its own is blank space the reader
         // cannot see but the page still pays for.
-        Assert.AreEqual(row.Notes.Count - 2, row.PrintingNotes.Count);
+        Assert.HasCount(row.Notes.Count - 2, row.PrintingNotes);
         Assert.Contains("real", row.PrintingNotes.Select(note => note.ToText).ToList());
     }
 
@@ -495,7 +495,7 @@ public class DispatchRowTests
         Assert.IsNull(row.ArrivalTime);
         Assert.IsNull(row.DepartureTime);
         var note = row.Notes.OfType<ShuntingTaskNote>().Single();
-        StringAssert.Contains(note.ToText, "14:00-14:45");
+        Assert.Contains("14:00-14:45", note.ToText);
         Assert.AreSame(note, row.Notes[0], "The task note leads the row's notes.");
         Assert.HasCount(3, row.Notes);
     }
@@ -510,6 +510,6 @@ public class DispatchRowTests
 
         // A shadow yard is always worked by somebody, so trains are cleared on and off the modelled
         // railway there like anywhere else.
-        Assert.AreSequenceEqual(new[] { "Manned", "Fiddle yard" }, layout.DispatchEndpoints.Select(s => s.Name).ToArray());
+        Assert.AreSequenceEqual(["Manned", "Fiddle yard"], layout.DispatchEndpoints.Select(s => s.Name).ToArray());
     }
 }

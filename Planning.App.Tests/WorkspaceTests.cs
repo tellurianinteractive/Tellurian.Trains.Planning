@@ -24,7 +24,7 @@ public sealed class WorkspaceTests : PlaywrightTestBase
         await Expect(Page.GetByRole(AriaRole.Link, new PageGetByRoleOptions { Name = "Workspace" })).ToBeVisibleAsync();
         await Page.ScreenshotAsync(new PageScreenshotOptions { Path = ScreenshotPath("home.png"), FullPage = true });
 
-        Assert.AreEqual(0, pageErrors.Count, "Uncaught JS errors: " + string.Join(" | ", pageErrors));
+        Assert.IsEmpty(pageErrors, "Uncaught JS errors: " + string.Join(" | ", pageErrors));
     }
 
     [TestMethod]

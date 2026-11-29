@@ -39,7 +39,7 @@ public class GraphClipTests
         // Train runs 12:00 -> 14:00; only 12:00 -> 13:00 is inside the window.
         var segments = graph.TrainBetweenStationsLine(0, 0, 1, 0, Time.FromHourAndMinute(12, 0), Time.FromHourAndMinute(14, 0)).ToList();
 
-        Assert.AreEqual(1, segments.Count);
+        Assert.HasCount(1, segments);
         Assert.AreEqual(graph.TimeOffset(TimeSpan.FromHours(12)).X, segments[0].Start.X, "Starts at 12:00.");
         Assert.AreEqual(graph.MaxTimeOffset().X, segments[0].End.X, "Ends clipped at the window end (13:00), not at 0.");
         Assert.AreNotEqual(0, segments[0].End.X, "The clipped end must not collapse to the axis origin.");
@@ -56,7 +56,7 @@ public class GraphClipTests
     {
         var graph = CreateGraph(TimeSpan.FromHours(6), TimeSpan.FromHours(13));
         var segments = graph.TrainBetweenStationsLine(0, 0, 1, 0, Time.FromHourAndMinute(14, 0), Time.FromHourAndMinute(15, 0)).ToList();
-        Assert.AreEqual(0, segments.Count, "A line entirely after the window end draws nothing.");
+        Assert.IsEmpty(segments, "A line entirely after the window end draws nothing.");
     }
 
     [TestMethod]
@@ -64,7 +64,7 @@ public class GraphClipTests
     {
         var graph = CreateGraph(TimeSpan.FromHours(6), TimeSpan.FromHours(20));
         var segments = graph.TrainBetweenStationsLine(0, 0, 1, 0, Time.FromHourAndMinute(8, 0), Time.FromHourAndMinute(8, 30)).ToList();
-        Assert.AreEqual(1, segments.Count);
+        Assert.HasCount(1, segments);
         Assert.AreEqual(graph.TimeOffset(TimeSpan.FromHours(8)).X, segments[0].Start.X);
         Assert.AreEqual(graph.TimeOffset(Time.FromHourAndMinute(8, 30).Value).X, segments[0].End.X);
         Assert.AreEqual(graph.Y(0, 0), segments[0].Start.Y);

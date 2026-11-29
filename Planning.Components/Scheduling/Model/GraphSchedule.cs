@@ -73,7 +73,7 @@ public class GraphSchedule
     public GraphHalf Half { get; }
     public TimeAxisDirection AxisDirection => GraphSettings.AxisDirection;
     public string Description => TimetableStretch.ForwardDescription;
-    public OperationLocation[] Stations { get; }
+    public IReadOnlyList<OperationLocation> Stations { get; }
 
     /// <summary>
     /// The tracks of each station, in the same order as <see cref="Stations"/>, laid out in the order the
@@ -81,9 +81,9 @@ public class GraphSchedule
     /// the track lines, their numbers, and the endpoints of every train line and label — indexes into these
     /// arrays, so they all agree on which track is which and follow a reordering in the tracks table.
     /// </summary>
-    public StationTrack[][] StationTracks { get; }
-    public TrackStretch[] TrackStretches { get; }
-    public Train[] Trains { get; }
+    public IReadOnlyList<StationTrack[]> StationTracks { get; }
+    public IReadOnlyList<TrackStretch> TrackStretches { get; }
+    public IReadOnlyList<Train> Trains { get; }
 
     /// <summary>Where vehicles stand on the tracks between their trains, drawn as dashed lines on the track.
     /// Empty unless the plan counts a vehicle's stay as occupying the track.</summary>

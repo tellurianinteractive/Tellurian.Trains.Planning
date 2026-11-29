@@ -65,7 +65,7 @@ public class GraphWrappingTests
     {
         var graph = CreateGraph(Time.FromHourAndMinute(8, 0), Time.FromHourAndMinute(8, 30));
         var segments = graph.TrainBetweenStationsLine(0, 0, 1, 0, Time.FromHourAndMinute(8, 0), Time.FromHourAndMinute(8, 30)).ToList();
-        Assert.AreEqual(1, segments.Count);
+        Assert.HasCount(1, segments);
         Assert.AreEqual(graph.TimeOffset(TimeSpan.FromHours(8)).X, segments[0].Start.X);
     }
 
@@ -78,7 +78,7 @@ public class GraphWrappingTests
 
         var segments = graph.TrainBetweenStationsLine(0, 0, 1, 0, dep, arr).ToList();
 
-        Assert.AreEqual(2, segments.Count, "A line crossing 24:00 should split into two segments.");
+        Assert.HasCount(2, segments, "A line crossing 24:00 should split into two segments.");
 
         var leftEdgeX = graph.TimeOffset(TimeSpan.Zero).X;
         var rightEdgeX = graph.MaxTimeOffset().X;
@@ -109,7 +109,7 @@ public class GraphWrappingTests
 
         var segments = graph.TrainAtStationLine(0, 0, stop).ToList();
 
-        Assert.AreEqual(2, segments.Count);
+        Assert.HasCount(2, segments);
         var y = graph.Y(0, 0);
         // A stop stays on one track, so every endpoint is at that track's height.
         Assert.IsTrue(segments.All(s => s.Start.Y == y && s.End.Y == y));

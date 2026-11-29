@@ -262,3 +262,17 @@ dotnet_naming_style.begins_with__.required_prefix = _
 dotnet_naming_style.begins_with__.required_suffix = 
 dotnet_naming_style.begins_with__.word_separator = 
 dotnet_naming_style.begins_with__.capitalization = camel_case
+
+#### Analyzer rules configured off in test projects ####
+# AnalysisLevel latest-all turns every CA rule on (Directory.Build.props). Rules configured off for
+# the whole repository are in .globalconfig, which also reaches the code generated from .razor files.
+[*.Tests/**.cs]
+
+# Test method names are sentences with underscores, read as such in test reports. They are not
+# a public API.
+dotnet_diagnostic.CA1707.severity = none
+
+# Types internal in executables: MSTest discovers and creates test classes by reflection, so they
+# stay public as MSTest expects; made internal they would instead be reported as never
+# instantiated (CA1812).
+dotnet_diagnostic.CA1515.severity = none

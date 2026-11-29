@@ -93,8 +93,8 @@ public class TrainPartCargoRowTests
         Assert.HasCount(2, rows);
         Assert.HasCount(2, rows[0].Flows);
         var to = ToCell(rows[0]);
-        Assert.IsLessThan(to.IndexOf("Gamma"), to.IndexOf("Delta"), "The places keep the order the flows name them.");
-        Assert.IsGreaterThan(to.IndexOf("Gamma"), to.IndexOf("North"), "The regions follow all the places.");
+        Assert.IsLessThan(to.IndexOf("Gamma", StringComparison.Ordinal), to.IndexOf("Delta", StringComparison.Ordinal), "The places keep the order the flows name them.");
+        Assert.IsGreaterThan(to.IndexOf("Gamma", StringComparison.Ordinal), to.IndexOf("North", StringComparison.Ordinal), "The regions follow all the places.");
     }
 
     [TestMethod]

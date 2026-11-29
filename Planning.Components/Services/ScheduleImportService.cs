@@ -26,7 +26,7 @@ public sealed class ScheduleImportService(
     /// <see cref="NewPlan"/> or <see cref="Update"/>, once it is known which. Whatever the importer throws is reported
     /// as a failure, since an importer may come from elsewhere.
     /// </summary>
-    public async Task<ImportResult<Layout>> ReadLayoutAsync(ILayoutImporter importer, Stream stream, string fileName, CancellationToken cancellationToken = default)
+    public static async Task<ImportResult<Layout>> ReadLayoutAsync(ILayoutImporter importer, Stream stream, string fileName, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(importer);
         try
@@ -56,7 +56,7 @@ public sealed class ScheduleImportService(
         return new(importer, layout, current, current.UpdateFromHallPlan(layout));
     }
 
-    public async Task<ImportResult<Plan>> ImportFromJsonAsync(Stream stream, string name)
+    public static async Task<ImportResult<Plan>> ImportFromJsonAsync(Stream stream, string name)
     {
         try
         {
@@ -87,7 +87,7 @@ public sealed class ScheduleImportService(
             if (result.IsSuccess) result.Item.Layout.EnsurePlatforms();
             return result;
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is not OperationCanceledException)
         {
             return ImportResult<Plan>.Failure(Message.System($"XPLN import error: {ex.Message}"));
         }

@@ -3,7 +3,7 @@
 @using Tellurian.Trains.Planning.Components.Reporting.Odt
 
 @inject ScheduleStateService ScheduleState
-@inject ScheduleExportService Exporter
+@inject IScheduleExportService Exporter
 @inject ModuleRegistryUploadService Uploader
 @inject IJSRuntime JS
 @inject Translator Translator
@@ -191,7 +191,7 @@
         {
             var integration = ScheduleState.Timetable?.Settings.Integration;
             var json = Exporter.ToJson(plan);
-            var result = await Uploader.UploadJsonAsync(integration?.ModuleRegistryApiUrl, integration?.ModuleRegistryApiKey, json);
+            var result = await Uploader.UploadJsonAsync(ModuleRegistryUploadService.EndpointOf(integration?.ModuleRegistryApiUrl), integration?.ModuleRegistryApiKey, json);
             _resultOk = result.Success;
             _result = result.Success
                 ? Translator("UploadSucceeded")

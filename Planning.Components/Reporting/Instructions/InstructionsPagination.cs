@@ -273,8 +273,8 @@ public static class InstructionsPagination
             var text = line.TrimStart();
             if (text.StartsWith("```", StringComparison.Ordinal) || text.StartsWith("~~~", StringComparison.Ordinal))
                 inFence = !inFence;
-            var startsHeading = !inFence && text.StartsWith('#');
-            var previousIsHeading = current.Count > 0 && current[^1].TrimStart().StartsWith('#');
+            var startsHeading = !inFence && text.StartsWith('#', StringComparison.Ordinal);
+            var previousIsHeading = current.Count > 0 && current[^1].TrimStart().StartsWith('#', StringComparison.Ordinal);
             // A heading stays with the lines under it; only one that follows body text starts a new block.
             if (startsHeading && current.Count > 0 && !previousIsHeading)
             {
@@ -288,7 +288,7 @@ public static class InstructionsPagination
 
     /// <summary>Whether a paragraph is headings and nothing else.</summary>
     private static bool IsHeadingOnly(string paragraph) =>
-        paragraph.Split('\n').All(line => line.TrimStart().StartsWith('#'));
+        paragraph.Split('\n').All(line => line.TrimStart().StartsWith('#', StringComparison.Ordinal));
 
     // Estimated, never measured: each source line charged its rendered height, wrapping charged per
     // character, and the block's own bottom margin added once.
@@ -308,7 +308,7 @@ public static class InstructionsPagination
         var placed = InstructionsPlaceholders.PlaceholderOf(line);
         if (placed is InstructionsPlaceholder.ShuntingYards) return ShuntingYardsHeight(shuntingYards);
         if (placed is InstructionsPlaceholder.Interchanges) return InterchangesHeight(passengerInterchanges);
-        if (text.StartsWith('#')) return HeadingHeight;
+        if (text.StartsWith('#', StringComparison.Ordinal)) return HeadingHeight;
 
         var wrapped = 1 + line.Length / CharactersPerLine;
         // A list item carries a bottom margin of its own; its wrapped continuation lines do not.

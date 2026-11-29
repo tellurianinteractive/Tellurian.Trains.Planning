@@ -77,7 +77,7 @@ public sealed class OperationLocationsReportUiTests : PlaywrightTestBase
                     .map(part => `${sheet.querySelector('h1')?.textContent.trim()} ${part.tagName}.${part.className} by ${(part.getBoundingClientRect().right - limit).toFixed(1)} px`);
             })
             """);
-        Assert.AreEqual(0, wide.Length, $"A sheet has something wider than its margins: {string.Join(", ", wide)}");
+        Assert.IsEmpty(wide, $"A sheet has something wider than its margins: {string.Join(", ", wide)}");
 
         await Page.ScreenshotAsync(new PageScreenshotOptions { Path = ScreenshotPath("operation-locations.png"), FullPage = true });
     }

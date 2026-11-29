@@ -51,8 +51,7 @@ public sealed class TrainCompositionsReportUiTests : PlaywrightTestBase
         // The track is named once, where its departures begin, and again at the top of the next page.
         var tracks = await first.Locator("td.track").AllInnerTextsAsync();
         Assert.AreEqual("1", tracks[0]);
-        CollectionAssert.AreEqual(new[] { "1", "2" }, tracks.Where(track => track.Length > 0).ToArray(),
-            $"Tracks: {string.Join(",", tracks)}");
+        Assert.AreSequenceEqual(["1", "2"], tracks.Where(track => track.Length > 0).ToArray(), $"Tracks: {string.Join(",", tracks)}");
         await Expect(Page.Locator(".compositions-page").Nth(2).Locator("td.track").First).ToHaveTextAsync("2");
 
         // The passenger train leaves first, with its wagonset wagon by wagon in rake order. It starts its run
@@ -65,7 +64,7 @@ public sealed class TrainCompositionsReportUiTests : PlaywrightTestBase
         Assert.AreNotEqual(heading, mirroredHeading);
         var loco = (await passenger.Locator(".loco").BoundingBoxAsync())!;
         var wagon = (await passenger.Locator(".wagon").First.BoundingBoxAsync())!;
-        Assert.AreEqual(heading!.Contains("rightwards"), loco.X > wagon.X, $"The loco leads the train: {heading}");
+        Assert.AreEqual(heading!.Contains("rightwards", StringComparison.Ordinal), loco.X > wagon.X, $"The loco leads the train: {heading}");
         // The rake is named in a shaded rectangle at the front of its wagons; nothing captions them.
         await Expect(passenger.Locator(".wagonset .turnus .designation")).ToHaveTextAsync("01 B");
         // Nothing limits the passenger train, and its loco states no limit.
@@ -76,10 +75,10 @@ public sealed class TrainCompositionsReportUiTests : PlaywrightTestBase
         // Side by side on one line, and each wagon one line high with its number beside its class.
         var wagonTops = await passenger.Locator(".wagon").EvaluateAllAsync<double[]>(
             "wagons => wagons.map(wagon => Math.round(wagon.getBoundingClientRect().top))");
-        Assert.AreEqual(1, wagonTops.Distinct().Count(), "The wagons of a short rake stand on one line.");
+        Assert.HasCount(1, wagonTops.Distinct(), "The wagons of a short rake stand on one line.");
         var firstWagon = passenger.Locator(".wagon").First;
         var (classBox, numberBox) = (await firstWagon.Locator(".class").BoundingBoxAsync(), await firstWagon.Locator(".number").BoundingBoxAsync());
-        Assert.IsTrue(numberBox!.X > classBox!.X + classBox.Width - 0.5, "The number stands beside the class, not beneath it.");
+        Assert.IsGreaterThan(classBox!.X + classBox.Width - 0.5, numberBox!.X, "The number stands beside the class, not beneath it.");
 
         // A freight train's cargo positions front first, the one without a position last. Nothing names the
         // positions: the order of the rectangles is what says where the wagons go.
@@ -103,8 +102,7 @@ public sealed class TrainCompositionsReportUiTests : PlaywrightTestBase
         // Each rectangle is as wide as what it holds, so the one with the longest destination is the widest.
         var widths = await freight.Locator(".cargo").EvaluateAllAsync<double[]>(
             "boxes => boxes.map(box => box.getBoundingClientRect().width)");
-        CollectionAssert.AreEqual(widths.OrderByDescending(width => width).ToArray(), widths,
-            $"Widest first, as the destinations are longest first: {string.Join(", ", widths)}");
+        Assert.AreSequenceEqual(widths.OrderByDescending(width => width).ToArray(), widths, $"Widest first, as the destinations are longest first: {string.Join(", ", widths)}");
 
         // The train that only calls here on its way through shows when it arrives as well as when it leaves;
         // it is on this sheet because it gathers wagons here, not merely because it passes.
@@ -162,7 +160,7 @@ public sealed class TrainCompositionsReportUiTests : PlaywrightTestBase
                 ];
             })
             """);
-        Assert.AreEqual(0, overflows.Length, $"Overflowing: {string.Join(", ", overflows)}");
+        Assert.IsEmpty(overflows, $"Overflowing: {string.Join(", ", overflows)}");
     }
 
     // Munkeröd (manned, tracks 1 and 2) → Rubjerg (not manned) → Stilkøbing (manned), with Vig (not manned)
@@ -249,7 +247,7 @@ public sealed class TrainCompositionsReportUiTests : PlaywrightTestBase
         return train;
     }
 
-    private static OperationLocation NewStation(int id, string name, string signature, bool manned, params string[] tracks)
+    private static Station NewStation(int id, string name, string signature, bool manned, params string[] tracks)
     {
         var station = new Station(id, name, signature) { IsManned = manned };
         for (var i = 0; i < tracks.Length; i++)

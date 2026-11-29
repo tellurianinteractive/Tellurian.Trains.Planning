@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -60,6 +61,7 @@ public static partial class InstructionsLanguages
     /// <param name="defaultLanguage">The layout's default language.</param>
     /// <param name="isAvailable">Whether reports can be printed in a two-letter language.</param>
     /// <param name="texts">The authored texts the booklet prints.</param>
+    [SuppressMessage("Globalization", "CA1308:Normalize strings to uppercase", Justification = "Two-letter language codes are lower case, as in the culture names and the content file names.")]
     public static IReadOnlyList<string> BookletLanguages(string defaultLanguage, Func<string, bool> isAvailable, params string?[] texts)
     {
         var defaultCode = defaultLanguage.ToLowerInvariant();
@@ -106,12 +108,13 @@ public static partial class InstructionsLanguages
         {
             var language = match.Groups["language"].Value.ToUpperInvariant();
             var text = match.Groups["text"].Value.Trim();
-            return text.Contains('\n')
+            return text.Contains('\n', StringComparison.Ordinal)
                 ? $"\n\n<p class=\"report-language\">{WebUtility.HtmlEncode(language)}</p>\n\n{text}\n\n"
                 : $"<span class=\"report-language\">{WebUtility.HtmlEncode(language)}</span> {text}";
         });
     }
 
+    [SuppressMessage("Globalization", "CA1308:Normalize strings to uppercase", Justification = "Two-letter language codes are lower case, as in the culture names and the content file names.")]
     private static IEnumerable<Version> VersionsIn(string? markdown) =>
         string.IsNullOrEmpty(markdown)
             ? []

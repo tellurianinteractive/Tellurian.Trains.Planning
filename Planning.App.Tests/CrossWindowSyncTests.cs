@@ -18,7 +18,7 @@ public sealed class CrossWindowSyncTests
     [TestMethod]
     public async Task Creating_a_layout_in_one_window_appears_in_another()
     {
-        await using var context = await AppFixture.Browser.NewContextAsync(new BrowserNewContextOptions { BaseURL = AppFixture.BaseUrl });
+        await using var context = await AppFixture.Browser.NewContextAsync(new BrowserNewContextOptions { BaseURL = AppFixture.BaseUri.AbsoluteUri });
 
         var windowA = await context.NewPageAsync();
         var windowB = await context.NewPageAsync();

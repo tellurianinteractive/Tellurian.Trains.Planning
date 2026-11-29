@@ -1,3 +1,4 @@
+using System.Globalization;
 using Tellurian.Trains.Planning.Components.Scheduling;
 
 namespace Tellurian.Trains.Planning.Components.Tests;
@@ -20,7 +21,7 @@ public class GraphExtentTests
         a.Add(new StationTrack(11, "1"));
         a.Add(new StationTrack(12, "2"));
         var b = new Station(2, "Beta", "B");
-        for (var t = 0; t < terminalTrackCount; t++) b.Add(new StationTrack(20 + t, (t + 1).ToString()));
+        for (var t = 0; t < terminalTrackCount; t++) b.Add(new StationTrack(20 + t, (t + 1).ToString(CultureInfo.InvariantCulture)));
         layout.Add(a);
         layout.Add(b);
         var stretch = new TrackStretch(1, a, b, distance, 1);
@@ -38,7 +39,7 @@ public class GraphExtentTests
     public void ExtentMatchesTheLastStationsLastTrackPosition()
     {
         var graph = CreateGraph(TimeAxisDirection.Horisontal, distance: 2, kilometerSpacing: 1, terminalTrackCount: 6);
-        var lastStation = graph.Stations.Length - 1;
+        var lastStation = graph.Stations.Count - 1;
         var lastTrack = graph.Stations[lastStation].Tracks.Count - 1;
         Assert.AreEqual(graph.Y(lastStation, lastTrack), graph.MaxTrackOffset().Y);
     }
@@ -49,13 +50,13 @@ public class GraphExtentTests
         // Low KilometerSpacing makes the per-stretch spacing fall to the MinStationSpacing floor; the
         // terminal station's six-track fan-out must still be reserved beyond it.
         var horizontal = CreateGraph(TimeAxisDirection.Horisontal, distance: 1, kilometerSpacing: 1, terminalTrackCount: 6);
-        var lastStation = horizontal.Stations.Length - 1;
+        var lastStation = horizontal.Stations.Count - 1;
         var lastTrack = horizontal.Stations[lastStation].Tracks.Count - 1;
-        Assert.IsTrue(horizontal.Height() > horizontal.Y(lastStation, lastTrack),
+        Assert.IsGreaterThan(horizontal.Y(lastStation, lastTrack), horizontal.Height(),
             "Horizontal canvas height must extend past the last station's last track.");
 
         var vertical = CreateGraph(TimeAxisDirection.Vertical, distance: 1, kilometerSpacing: 1, terminalTrackCount: 6);
-        Assert.IsTrue(vertical.Width() > vertical.X(lastStation, lastTrack),
+        Assert.IsGreaterThan(vertical.X(lastStation, lastTrack), vertical.Width(),
             "Vertical canvas width must extend past the last station's last track.");
     }
 }

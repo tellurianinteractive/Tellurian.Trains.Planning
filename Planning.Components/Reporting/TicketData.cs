@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using Tellurian.Trains.Planning.App.Translations;
 
 namespace Tellurian.Trains.Planning.Components.Reporting;
@@ -114,6 +115,7 @@ public static class TicketDataExtensions
     private static int TicketsToSell(int stoppingTrains, int trainsPerTicket) =>
         (stoppingTrains + Math.Max(trainsPerTicket, 1) - 1) / Math.Max(trainsPerTicket, 1);
 
+    [SuppressMessage("Security", "CA5394:Do not use insecure randomness", Justification = "A seeded shuffle, so the same plan always prints the same tickets; nothing secret depends on it.")]
     private static List<OperationLocation> RandomDestinations(List<OperationLocation> candidates, int count, int seed)
     {
         var random = new Random(seed);

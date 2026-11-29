@@ -45,7 +45,7 @@ public class PlanMoveCloneTrainTests
         Assert.AreEqual(Time.FromHourAndMinute(23, 50), origin.Departure);
         Assert.IsTrue(train.DriverStartTime.Value >= TimeSpan.Zero && train.DriverStartTime.Value < TimeSpan.FromDays(1));
         Assert.AreEqual(span, train.DriverEndTime.Value - train.DriverStartTime.Value, "The train takes as long as it did.");
-        Assert.IsTrue(train.DriverEndTime.Value >= TimeSpan.FromDays(1), "It runs on past midnight.");
+        Assert.IsGreaterThanOrEqualTo(TimeSpan.FromDays(1), train.DriverEndTime.Value, "It runs on past midnight.");
     }
 
     [TestMethod]
@@ -134,15 +134,15 @@ public class PlanMoveCloneTrainTests
 
         Assert.IsNotNull(clone);
         Assert.AreNotSame(train, clone);
-        Assert.IsTrue(plan.Timetable.Trains.Contains(clone));
-        Assert.AreEqual(2, plan.Timetable.Trains.Count);
+        Assert.Contains(clone, plan.Timetable.Trains);
+        Assert.HasCount(2, plan.Timetable.Trains);
         Assert.AreEqual(train.Id + 1, clone.Id);
         // A clone runs the same route, so it keeps the source's parity: the next free even number, +2.
         Assert.AreEqual(train.Number + 2, clone.Number);
         Assert.AreEqual(train.Category, clone.Category);
         Assert.AreEqual(train.Sessions, clone.Sessions);
 
-        Assert.AreEqual(train.Calls.Count, clone.Calls.Count);
+        Assert.HasCount(train.Calls.Count, clone.Calls);
         for (var i = 0; i < clone.Calls.Count; i++)
         {
             Assert.AreEqual(train.Calls[i].Arrival.AddMinutes(60), clone.Calls[i].Arrival);
@@ -162,7 +162,7 @@ public class PlanMoveCloneTrainTests
 
         Assert.IsNotNull(clone);
         var originalIds = train.Calls.Select(c => c.Id).ToHashSet();
-        Assert.IsFalse(clone.Calls.Any(c => originalIds.Contains(c.Id)));
+        Assert.DoesNotContain(c => originalIds.Contains(c.Id), clone.Calls);
     }
 
     [TestMethod]
@@ -188,6 +188,6 @@ public class PlanMoveCloneTrainTests
         var clone = plan.Clone(train, -10 * 60);
 
         Assert.IsNull(clone);
-        Assert.AreEqual(1, plan.Timetable.Trains.Count);
+        Assert.HasCount(1, plan.Timetable.Trains);
     }
 }

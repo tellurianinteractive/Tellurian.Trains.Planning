@@ -1,4 +1,5 @@
-﻿using Tellurian.Trains.Models.Timetables;
+﻿using System.Globalization;
+using Tellurian.Trains.Models.Timetables;
 
 namespace Tellurian.Trains.Planning.Components.Scheduling;
 
@@ -133,7 +134,7 @@ public static class GraphScheduleDrawingExtensions
 
         int StationIndexOf(OperationLocation station)
         {
-            for (var i = 0; i < me.Stations.Length; i++)
+            for (var i = 0; i < me.Stations.Count; i++)
                 if (me.Stations[i].Equals(station)) return i;
             return -1;
         }
@@ -205,7 +206,7 @@ public static class GraphScheduleDrawingExtensions
         return new MinuteLabel(point, text, anchor, baseline);
     }
 
-    public static string MinutesText(this Time time) => time.Value.Minutes.ToString("D2");
+    public static string MinutesText(this Time time) => time.Value.Minutes.ToString("D2", CultureInfo.CurrentCulture);
 
     /// <summary>
     /// Returns the two endpoints of the inter-station train line running from
@@ -303,7 +304,7 @@ public static class GraphScheduleDrawingExtensions
 
         int StationIndexOf(OperationLocation station)
         {
-            for (var i = 0; i < me.Stations.Length; i++)
+            for (var i = 0; i < me.Stations.Count; i++)
                 if (me.Stations[i].Equals(station)) return i;
             return -1;
         }
@@ -681,7 +682,7 @@ public static class GraphScheduleDrawingExtensions
     // fan-out when KilometerSpacing was low, clipping the last station. Height()/Width() add EndMargin.
     public static Offset MaxTrackOffset(this GraphSchedule me)
     {
-        var lastStationIndex = me.Stations.Length - 1;
+        var lastStationIndex = me.Stations.Count - 1;
         var lastTrackIndex = me.StationTracks[lastStationIndex].Length - 1;
         return me.TrackOffset(lastStationIndex, lastTrackIndex);
     }

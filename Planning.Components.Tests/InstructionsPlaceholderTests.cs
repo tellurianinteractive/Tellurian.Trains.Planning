@@ -97,7 +97,7 @@ public class InstructionsPlaceholderTests
 
         Assert.Contains("<h1>Where the wagons go</h1>", rendered[0]);
         Assert.Contains("<p>And so on.</p>", rendered[1]);
-        Assert.IsFalse(rendered.Any(html => html.Contains("ShuntingYards", StringComparison.OrdinalIgnoreCase)),
+        Assert.DoesNotContain(html => html.Contains("ShuntingYards", StringComparison.OrdinalIgnoreCase), rendered,
             "The tag must never reach the rendered markdown, where it would show as an element the browser drops.");
     }
 
@@ -135,7 +135,7 @@ public class InstructionsPlaceholderTests
     {
         var yards = Yards(6);
 
-        Assert.IsTrue(InstructionsPagination.ShuntingYardsHeight(yards) > 8,
+        Assert.IsGreaterThan(8, InstructionsPagination.ShuntingYardsHeight(yards),
             "A table of six yards costs far more than the one line its tag occupies.");
     }
 
@@ -162,7 +162,7 @@ public class InstructionsPlaceholderTests
         var one = InstructionsPagination.ShuntingYardsHeight(Yards(4, locationsEach: 1));
         var many = InstructionsPagination.ShuntingYardsHeight(Yards(4, locationsEach: 6));
 
-        Assert.IsTrue(many > one, $"A wrapping list must cost more than a short one ({many} against {one}).");
+        Assert.IsGreaterThan(one, many, $"A wrapping list must cost more than a short one ({many} against {one}).");
     }
 
     [TestMethod]
@@ -199,7 +199,7 @@ public class InstructionsPlaceholderTests
     public void AnInterchangesPlaceholderIsChargedTheHeightOfTheListAndNotOfItsLine()
     {
         // Heading, the paragraph of names, and the gap below it: more than the one line the tag occupies.
-        Assert.IsTrue(InstructionsPagination.InterchangesHeight(Interchanges(3)) > 2);
+        Assert.IsGreaterThan(2, InstructionsPagination.InterchangesHeight(Interchanges(3)));
     }
 
     [TestMethod]
@@ -208,7 +208,7 @@ public class InstructionsPlaceholderTests
         var few = InstructionsPagination.InterchangesHeight(Interchanges(2));
         var many = InstructionsPagination.InterchangesHeight(Interchanges(12));
 
-        Assert.IsTrue(many > few, $"A wrapping paragraph must cost more than a short one ({many} against {few}).");
+        Assert.IsGreaterThan(few, many, $"A wrapping paragraph must cost more than a short one ({many} against {few}).");
     }
 
     [TestMethod]

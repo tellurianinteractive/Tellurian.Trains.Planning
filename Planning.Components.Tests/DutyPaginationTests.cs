@@ -102,8 +102,8 @@ public class DutyPaginationTests
         var pages = Pages(CreateDuty(partCount: 3));
 
         var partPages = pages.Where(p => p.Kind == DutyPageKind.Part).ToList();
-        Assert.IsTrue(partPages.Sum(p => p.Parts.Count) == 3, "Every part is placed exactly once.");
-        Assert.IsTrue(partPages.Count < 3, "Short parts share a page rather than each taking one.");
+        Assert.AreEqual(3, partPages.Sum(p => p.Parts.Count), "Every part is placed exactly once.");
+        Assert.IsLessThan(3, partPages.Count, "Short parts share a page rather than each taking one.");
     }
 
     [TestMethod]
@@ -174,7 +174,7 @@ public class DutyPaginationTests
 
         var sides = DutyPagination.Impose(pages);
 
-        Assert.AreEqual(pages.Count / 2, sides.Count);
+        Assert.HasCount(pages.Count / 2, sides);
         // The outermost sheet's front carries the last page on the left and the first on the right.
         Assert.AreEqual(pages.Count, sides[0].Left.PageNumber);
         Assert.AreEqual(1, sides[0].Right.PageNumber);
@@ -192,7 +192,7 @@ public class DutyPaginationTests
             foreach (var page in pages.Where(p => p.Parts.Count > 0 && !p.IsSplitFirstHalf && !p.IsTimetableContinuation))
             {
                 var used = page.Parts.Sum(p => DutyPagination.HeightOf(p));
-                Assert.IsTrue(used <= DutyPagination.PageBudget,
+                Assert.IsLessThanOrEqualTo(DutyPagination.PageBudget, used,
                     $"Page {page.PageNumber} holds {used:F2} row units of a {DutyPagination.PageBudget} budget.");
             }
         }

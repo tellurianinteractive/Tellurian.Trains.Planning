@@ -121,8 +121,10 @@ public class PlanReversalDwellTests
         var back = plan.CreateReturn(train);
         var clone = plan.Clone(train, 60);
 
-        Assert.IsTrue(back?.IsReversible);
-        Assert.IsTrue(clone?.IsReversible);
+        Assert.IsNotNull(back);
+        Assert.IsNotNull(clone);
+        Assert.IsTrue(back.IsReversible);
+        Assert.IsTrue(clone.IsReversible);
     }
 
     [TestMethod]
@@ -150,7 +152,7 @@ public class PlanReversalDwellTests
         var warning = ReversibleTrainWarnings(plan).Single();
 
         Assert.AreEqual(Tellurian.Trains.Models.Layouts.Severity.Warning, warning.Message.Severity);
-        CollectionAssert.AreEqual(new[] { train }, warning.Trains.ToArray());
+        Assert.AreSequenceEqual([train], warning.Trains.ToArray());
         Assert.AreEqual(ValidationScope.Train, warning.Scope);
     }
 
@@ -163,7 +165,7 @@ public class PlanReversalDwellTests
         var train = CreateReversing(plan, reversible: true);
         Assign(plan, train, type, reversibleLoco);
 
-        Assert.IsFalse(ReversibleTrainWarnings(plan).Any());
+        Assert.IsEmpty(ReversibleTrainWarnings(plan));
     }
 
     [TestMethod]
@@ -172,7 +174,7 @@ public class PlanReversalDwellTests
         var plan = TestLayoutFactory.CreatePlan();
         CreateReversing(plan, reversible: true);
 
-        Assert.IsFalse(ReversibleTrainWarnings(plan).Any());
+        Assert.IsEmpty(ReversibleTrainWarnings(plan));
     }
 
     [TestMethod]
@@ -182,7 +184,7 @@ public class PlanReversalDwellTests
         var train = CreateReversing(plan, reversible: false);
         Assign(plan, train, ScheduledObjectType.Locomotive);
 
-        Assert.IsFalse(ReversibleTrainWarnings(plan).Any());
+        Assert.IsEmpty(ReversibleTrainWarnings(plan));
     }
 
     [TestMethod]

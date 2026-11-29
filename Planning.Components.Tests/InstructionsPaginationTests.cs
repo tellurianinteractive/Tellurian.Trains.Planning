@@ -37,7 +37,7 @@ public class InstructionsPaginationTests
 
         var pages = InstructionsPagination.BuildPages(text);
 
-        Assert.IsTrue(pages.Count(p => p.Kind == InstructionsPageKind.Content) > 1,
+        Assert.IsGreaterThan(1, pages.Count(p => p.Kind == InstructionsPageKind.Content),
             "One unbroken text must continue overleaf rather than be clipped at the foot.");
     }
 
@@ -46,7 +46,7 @@ public class InstructionsPaginationTests
     {
         var pages = InstructionsPagination.BuildPages(Paragraphs(60));
 
-        Assert.IsTrue(pages.Count(p => p.Kind == InstructionsPageKind.Content) > 1,
+        Assert.IsGreaterThan(1, pages.Count(p => p.Kind == InstructionsPageKind.Content),
             "The flow must fill pages rather than overflow one.");
     }
 
@@ -119,7 +119,7 @@ public class InstructionsPaginationTests
         var pages = InstructionsPagination.BuildPages(Paragraphs(60));
         var contentPages = pages.Where(p => p.Kind == InstructionsPageKind.Content).ToList();
 
-        Assert.IsTrue(contentPages.Count > 1, "Need several content pages to test this meaningfully.");
+        Assert.IsGreaterThan(1, contentPages.Count, "Need several content pages to test this meaningfully.");
         Assert.IsTrue(contentPages[0].IsFirstOfSection);
         Assert.IsTrue(contentPages.Skip(1).All(p => !p.IsFirstOfSection));
     }
@@ -184,11 +184,11 @@ public class InstructionsPaginationTests
         var pages = InstructionsPagination.BuildPages(markdown, includeOverview: false);
 
         var contentPages = pages.Where(p => p.Kind == InstructionsPageKind.Content).ToList();
-        Assert.IsTrue(contentPages.Count > 1, "Need several content pages to test this meaningfully.");
+        Assert.IsGreaterThan(1, contentPages.Count, "Need several content pages to test this meaningfully.");
         foreach (var page in contentPages)
         {
             var lastLine = page.Markdown.Split('\n').Last(l => l.Trim().Length > 0);
-            Assert.IsFalse(lastLine.TrimStart().StartsWith('#'),
+            Assert.IsFalse(lastLine.TrimStart().StartsWith('#', StringComparison.Ordinal),
                 $"Page {page.PageNumber} ends on the heading '{lastLine}'.");
         }
     }
@@ -203,7 +203,7 @@ public class InstructionsPaginationTests
 
         var pages = InstructionsPagination.BuildPages(Paragraphs(perPage), includeOverview: false);
 
-        Assert.IsTrue(pages.Count(p => p.Kind == InstructionsPageKind.Content) > 1,
+        Assert.IsGreaterThan(1, pages.Count(p => p.Kind == InstructionsPageKind.Content),
             "A full page of text must not be crammed onto the page that also carries the section title.");
     }
 
@@ -223,7 +223,7 @@ public class InstructionsPaginationTests
 
         var sides = BookletImposition.Impose(pages);
 
-        Assert.AreEqual(pages.Count / 2, sides.Count);
+        Assert.HasCount(pages.Count / 2, sides);
         Assert.AreEqual(pages.Count, sides[0].Left.PageNumber);
         Assert.AreEqual(1, sides[0].Right.PageNumber);
     }

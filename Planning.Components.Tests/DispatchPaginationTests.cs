@@ -53,7 +53,7 @@ public class DispatchPaginationTests
         return timetable;
     }
 
-    private static OperationLocation NewStation(int id, string name, string signature)
+    private static Station NewStation(int id, string name, string signature)
     {
         var station = new Station(id, name, signature) { IsManned = true };
         station.Add(new StationTrack(id * 10, "1"));
@@ -186,7 +186,7 @@ public class DispatchPaginationTests
         var geometry = DispatchPageGeometry.A4Landscape;
 
         // Every tick-off column is taken off the notes, which take whatever the grid leaves.
-        Assert.IsTrue(geometry.CharactersPerNoteLine(14) < geometry.CharactersPerNoteLine(4));
+        Assert.IsLessThan(geometry.CharactersPerNoteLine(4), geometry.CharactersPerNoteLine(14));
     }
 
     [TestMethod]
@@ -216,7 +216,7 @@ public class DispatchPaginationTests
         var timetable = CreateTimetable(6);
         var pages = Paginate(ListFor(timetable, "Munkeröd"), ListFor(timetable, "Slokärr"));
 
-        Assert.AreSequenceEqual(new[] { 1, 2, 3, 4 }, pages.Select(p => p.PageNumber).ToArray());
+        Assert.AreSequenceEqual([1, 2, 3, 4], pages.Select(p => p.PageNumber).ToArray());
     }
 
     [TestMethod]
@@ -249,7 +249,9 @@ public class DispatchPaginationTests
         var page = Paginate(ListFor(CreateTimetable(3), "Munkeröd")).Single();
 
         // The heading states it, which is how a reader finds the right sheet in a station's pile.
-        Assert.AreEqual("08:00", page.FirstTime?.HHMM());
-        Assert.AreEqual("09:00", page.LastTime?.HHMM());
+        Assert.IsNotNull(page.FirstTime);
+        Assert.IsNotNull(page.LastTime);
+        Assert.AreEqual("08:00", page.FirstTime.Value.HHMM());
+        Assert.AreEqual("09:00", page.LastTime.Value.HHMM());
     }
 }

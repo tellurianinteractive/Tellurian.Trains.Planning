@@ -74,6 +74,6 @@ public class WagonOrderingTests
         Assert.AreEqual(from, leg.From.OperationLocation.Signature, "from");
         Assert.AreEqual(to, leg.To.OperationLocation.Signature, "to");
         Assert.AreEqual(order, leg.Order, $"order on {from}-{to}");
-        CollectionAssert.AreEqual(wagonOrder, leg.Wagons.Select(w => w.Position).ToArray(), $"wagons on {from}-{to}");
+        Assert.AreSequenceEqual(wagonOrder, leg.Wagons.Select(w => w.Position).ToArray(), $"wagons on {from}-{to}");
     }
 }

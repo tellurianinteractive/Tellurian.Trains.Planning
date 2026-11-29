@@ -38,8 +38,7 @@ public class PlanUpdateTimingsTests
 
         Assert.AreEqual(LegMinutes(reference, "E", "Hm"), LegMinutes(train, "E", "Hm"));
         Assert.IsTrue(added.Departure > added.Arrival, "The new last call stops for the standard dwell.");
-        CollectionAssert.AreEqual(before, train.Calls.Where(c => c.Id != 9999).Select(c => (c.Arrival, c.Departure)).ToList(),
-            "The calls the train already had keep their times.");
+        Assert.AreSequenceEqual(before, train.Calls.Where(c => c.Id != 9999).Select(c => (c.Arrival, c.Departure)).ToList(), "The calls the train already had keep their times.");
     }
 
     [TestMethod]

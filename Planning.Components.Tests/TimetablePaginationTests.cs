@@ -1,3 +1,4 @@
+using System.Globalization;
 using Tellurian.Trains.Planning.Components.Reporting;
 
 namespace Tellurian.Trains.Planning.Components.Tests;
@@ -20,7 +21,7 @@ public class TimetablePaginationTests
         TableNumber = tableNumber,
         Columns = [.. Enumerable.Range(0, columns).Select(i => new TimetableTableColumn($"T{i}", IsPassenger: false, Sessions.All))],
         Rows = [.. Enumerable.Range(0, rows).Select(i =>
-            new TimetableTableRow(i.ToString(), $"S{i}",
+            new TimetableTableRow(i.ToString(CultureInfo.InvariantCulture), $"S{i}",
                 [.. Enumerable.Repeat(TimetableTimeCell.Empty, columns)]))],
     };
 
@@ -37,8 +38,8 @@ public class TimetablePaginationTests
             [Table(columns: 10, rows: 18, title: "1: A-B"), Table(columns: 10, rows: 18, title: "1: B-A")],
             Geometry);
 
-        Assert.AreEqual(1, pages.Count, "Both directions of an 18-row stretch fit one page.");
-        Assert.AreEqual(2, pages[0].Tiles.Count);
+        Assert.HasCount(1, pages, "Both directions of an 18-row stretch fit one page.");
+        Assert.HasCount(2, pages[0].Tiles);
     }
 
     [TestMethod]
@@ -49,7 +50,7 @@ public class TimetablePaginationTests
             [Table(columns: 10, rows: 30, title: "1: A-B"), Table(columns: 10, rows: 30, title: "1: B-A")],
             Geometry);
 
-        Assert.AreEqual(2, pages.Count);
+        Assert.HasCount(2, pages);
         Assert.AreEqual("1: A-B", pages[0].Tiles.Single().Table.Title);
         Assert.AreEqual("1: B-A", pages[1].Tiles.Single().Table.Title);
     }
@@ -68,7 +69,7 @@ public class TimetablePaginationTests
                 foreach (var page in pages)
                 {
                     var height = PackedHeight(page);
-                    Assert.IsTrue(height <= Geometry.UsableHeightMm + 1e-9,
+                    Assert.IsLessThanOrEqualTo(Geometry.UsableHeightMm + 1e-9, height,
                         $"{columns} columns × {rows} rows packed a page to {height:F1} mm, over the {Geometry.UsableHeightMm:F1} mm a page has.");
                 }
             }
@@ -83,8 +84,8 @@ public class TimetablePaginationTests
         // the first. The third has nowhere left to go and opens a new page.
         var pages = TimetablePaginator.BuildPages(Stretches(count: 3, columns: 5, rows: 10), Geometry);
 
-        Assert.AreEqual(2, pages.Count);
-        Assert.AreEqual(2, pages[0].Columns.Count, "The second stretch should stand beside the first.");
+        Assert.HasCount(2, pages);
+        Assert.HasCount(2, pages[0].Columns, "The second stretch should stand beside the first.");
         Assert.AreEqual("1: A-B", pages[0].Columns[0].Tiles[0].Table.Title);
         Assert.AreEqual("2: A-B", pages[0].Columns[1].Tiles[0].Table.Title);
         Assert.AreEqual("3: A-B", pages[1].Columns.Single().Tiles[0].Table.Title);
@@ -97,13 +98,13 @@ public class TimetablePaginationTests
         // one is opened beside it — which is what keeps the blocks in stretch order when read column by column.
         var pages = TimetablePaginator.BuildPages(Stretches(count: 4, columns: 5, rows: 6), Geometry);
 
-        Assert.AreEqual(1, pages.Count);
-        Assert.AreEqual(2, pages[0].Columns.Count);
-        CollectionAssert.AreEqual(
-            new[] { "1: A-B", "1: B-A", "2: A-B", "2: B-A" },
+        Assert.HasCount(1, pages);
+        Assert.HasCount(2, pages[0].Columns);
+        Assert.AreSequenceEqual(
+            ["1: A-B", "1: B-A", "2: A-B", "2: B-A"],
             pages[0].Columns[0].Tiles.Select(tile => tile.Table.Title).ToArray());
-        CollectionAssert.AreEqual(
-            new[] { "3: A-B", "3: B-A", "4: A-B", "4: B-A" },
+        Assert.AreSequenceEqual(
+            ["3: A-B", "3: B-A", "4: A-B", "4: B-A"],
             pages[0].Columns[1].Tiles.Select(tile => tile.Table.Title).ToArray());
     }
 
@@ -122,11 +123,11 @@ public class TimetablePaginationTests
             Table(columns: 5, rows: 6, tableNumber: 3, title: "3: F-E"),
         ], Geometry);
 
-        Assert.AreEqual(4, pages.Count);
-        CollectionAssert.AreEqual(new[] { "1: A-B", "1: B-A" }, Titles(pages[0]));
-        CollectionAssert.AreEqual(new[] { "2: C-D" }, Titles(pages[1]));
-        CollectionAssert.AreEqual(new[] { "2: D-C" }, Titles(pages[2]));
-        CollectionAssert.AreEqual(new[] { "3: E-F", "3: F-E" }, Titles(pages[3]));
+        Assert.HasCount(4, pages);
+        Assert.AreSequenceEqual(["1: A-B", "1: B-A"], Titles(pages[0]));
+        Assert.AreSequenceEqual(["2: C-D"], Titles(pages[1]));
+        Assert.AreSequenceEqual(["2: D-C"], Titles(pages[2]));
+        Assert.AreSequenceEqual(["3: E-F", "3: F-E"], Titles(pages[3]));
     }
 
     [TestMethod]
@@ -144,12 +145,12 @@ public class TimetablePaginationTests
                 {
                     var width = page.Columns.Sum(column => column.WidthMm)
                         + Geometry.ColumnGapMm * (page.Columns.Count - 1);
-                    Assert.IsTrue(width <= Geometry.PrintableWidthMm + 1e-9,
+                    Assert.IsLessThanOrEqualTo(Geometry.PrintableWidthMm + 1e-9, width,
                         $"{columns} columns × {rows} rows packed a page {width:F1} mm wide, over the {Geometry.PrintableWidthMm:F1} mm a page has.");
-                    Assert.IsTrue(PackedHeight(page) <= Geometry.UsableHeightMm + 1e-9,
+                    Assert.IsLessThanOrEqualTo(Geometry.UsableHeightMm + 1e-9, PackedHeight(page),
                         $"{columns} columns × {rows} rows packed a page to {PackedHeight(page):F1} mm, over the {Geometry.UsableHeightMm:F1} mm a page has.");
                     foreach (var column in page.Columns)
-                        Assert.IsTrue(column.Tiles.Max(TileWidthMm) <= column.WidthMm + 1e-9,
+                        Assert.IsLessThanOrEqualTo(column.WidthMm + 1e-9, column.Tiles.Max(TileWidthMm),
                             "A column must reserve the width of its widest tile.");
                 }
             }
@@ -179,7 +180,7 @@ public class TimetablePaginationTests
         // new page.
         var pages = TimetablePaginator.BuildPages([Table(columns: 20, rows: 26)], Geometry);
 
-        Assert.AreEqual(2, pages.Count, "The two column groups should occupy two pages.");
+        Assert.HasCount(2, pages, "The two column groups should occupy two pages.");
         Assert.IsTrue(pages[0].Tiles[0].ShowTitle);
         Assert.IsFalse(pages[0].Tiles[0].IsContinued, "The first page heading is not a continuation.");
         Assert.IsTrue(pages[1].Tiles[0].ShowTitle);
@@ -193,8 +194,8 @@ public class TimetablePaginationTests
         // the second tile's repeated heading is suppressed (no ", continued").
         var pages = TimetablePaginator.BuildPages([Table(columns: 20, rows: 5)], Geometry);
 
-        Assert.AreEqual(1, pages.Count);
-        Assert.AreEqual(2, pages[0].Tiles.Count);
+        Assert.HasCount(1, pages);
+        Assert.HasCount(2, pages[0].Tiles);
         Assert.IsTrue(pages[0].Tiles[0].ShowTitle);
         Assert.IsFalse(pages[0].Tiles[1].ShowTitle, "The stacked second column group reuses the heading.");
         Assert.IsFalse(pages[0].Tiles[1].IsContinued);
@@ -220,8 +221,8 @@ public class TimetablePaginationTests
 
         var pages = TimetablePaginator.BuildPages([Table(columns: 20, rows: 7)], geometry);
 
-        Assert.AreEqual(1, pages.Count, "The heading is charged once, so the two blocks fit one page.");
-        Assert.AreEqual(2, pages[0].Tiles.Count);
+        Assert.HasCount(1, pages, "The heading is charged once, so the two blocks fit one page.");
+        Assert.HasCount(2, pages[0].Tiles);
     }
 
     // What a packed page measures: the tallest of its columns. Within a column every tile costs its own

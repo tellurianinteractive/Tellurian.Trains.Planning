@@ -10,15 +10,16 @@ namespace Tellurian.Trains.Planning.Components.Tests;
 /// localStorage, and the report text carries the stack trace.
 /// </summary>
 [TestClass]
-public class ErrorReportsTests
+public partial class ErrorReportsTests
 {
     [TestMethod]
     public void AnErrorLoggedWithAnExceptionIsKept()
     {
         var reports = new ErrorReports(new FakeBrowser());
-        var logger = new ErrorReportLoggerProvider(reports).CreateLogger("Validation");
+        using var provider = new ErrorReportLoggerProvider(reports);
+        var logger = provider.CreateLogger("Validation");
 
-        logger.LogError(Thrown(), "Validation failed");
+        LogValidationFailed(logger, Thrown());
 
         Assert.HasCount(1, reports.Reports);
         Assert.AreEqual("Validation", reports.Reports[0].Source);
@@ -30,10 +31,11 @@ public class ErrorReportsTests
     public void AnErrorWithoutExceptionOrAWarningIsNotKept()
     {
         var reports = new ErrorReports(new FakeBrowser());
-        var logger = new ErrorReportLoggerProvider(reports).CreateLogger("Any");
+        using var provider = new ErrorReportLoggerProvider(reports);
+        var logger = provider.CreateLogger("Any");
 
-        logger.LogError("No exception");
-        logger.LogWarning(Thrown(), "Only a warning");
+        LogNoException(logger);
+        LogOnlyAWarning(logger, Thrown());
 
         Assert.IsFalse(reports.Any);
     }
@@ -98,11 +100,20 @@ public class ErrorReportsTests
         Assert.HasCount(1, reports.Reports);
     }
 
-    private static Exception Thrown()
+    private static InvalidOperationException Thrown()
     {
         try { throw new InvalidOperationException("Boom"); }
-        catch (Exception ex) { return ex; }
+        catch (InvalidOperationException ex) { return ex; }
     }
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Validation failed")]
+    private static partial void LogValidationFailed(ILogger logger, Exception exception);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "No exception")]
+    private static partial void LogNoException(ILogger logger);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Only a warning")]
+    private static partial void LogOnlyAWarning(ILogger logger, Exception exception);
 
     /// <summary>Stands in for the browser's in-process JS runtime, with localStorage as a dictionary.</summary>
     private sealed class FakeBrowser : IJSInProcessRuntime

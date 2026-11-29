@@ -68,7 +68,7 @@ public class DispatchRemoteLocationTests
 
         var list = DispatchList.Create(a, ownTrainsOnly, Settings);
 
-        Assert.IsFalse(list.Rows.Any(row => row.IsRemote));
+        Assert.DoesNotContain(row => row.IsRemote, list.Rows);
         Assert.IsEmpty(list.RemoteLocations);
         Assert.AreEqual("Alpha", list.Title);
     }
@@ -82,7 +82,7 @@ public class DispatchRemoteLocationTests
             .Where(row => row.TrainIdentity.EndsWith("202", StringComparison.Ordinal)).ToList();
 
         Assert.IsNotEmpty(rows, "Alpha's own train departs from Alpha.");
-        Assert.IsFalse(rows.Any(row => row.IsRemote), "It is already cleared at Alpha, so its junction rows would only repeat it.");
+        Assert.DoesNotContain(row => row.IsRemote, rows, "It is already cleared at Alpha, so its junction rows would only repeat it.");
     }
 
     [TestMethod]
@@ -100,8 +100,8 @@ public class DispatchRemoteLocationTests
     {
         var (timetable, a, c) = CreateJunction();
 
-        Assert.AreSequenceEqual(new[] { "Charlie", "Delta" }, DispatchList.Create(a, timetable.Trains, Settings).Neighbours.Select(n => n.Name).ToArray());
-        Assert.AreSequenceEqual(new[] { "Alpha" }, DispatchList.Create(c, timetable.Trains, Settings).Neighbours.Select(n => n.Name).ToArray());
+        Assert.AreSequenceEqual(["Charlie", "Delta"], DispatchList.Create(a, timetable.Trains, Settings).Neighbours.Select(n => n.Name).ToArray());
+        Assert.AreSequenceEqual(["Alpha"], DispatchList.Create(c, timetable.Trains, Settings).Neighbours.Select(n => n.Name).ToArray());
     }
 
     [TestMethod]
@@ -111,7 +111,7 @@ public class DispatchRemoteLocationTests
 
         var list = DispatchList.Create(c, timetable.Trains, Settings);
 
-        Assert.IsFalse(list.Rows.Any(row => row.IsRemote));
+        Assert.DoesNotContain(row => row.IsRemote, list.Rows);
         Assert.AreEqual("Charlie", list.Title);
     }
 }

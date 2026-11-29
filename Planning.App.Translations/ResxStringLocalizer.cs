@@ -44,7 +44,7 @@ public sealed class ResxStringLocalizer<T> : IStringLocalizer<T>
             var translated = this[name];
             return new LocalizedString(
                 name,
-                string.Format(CultureInfo.CurrentUICulture, translated.Value, arguments),
+                string.Format(CultureInfo.CurrentCulture, translated.Value, arguments),
                 translated.ResourceNotFound);
         }
     }

@@ -37,7 +37,6 @@ public class StationDispatchOdtTests
     private const string Middle = "Slokärr";
     private const string Terminus = "Stilkøbing";
 
-    private static readonly XNamespace Office = "urn:oasis:names:tc:opendocument:xmlns:office:1.0";
     private static readonly XNamespace Style = "urn:oasis:names:tc:opendocument:xmlns:style:1.0";
     private static readonly XNamespace Table = "urn:oasis:names:tc:opendocument:xmlns:table:1.0";
     private static readonly XNamespace Text = "urn:oasis:names:tc:opendocument:xmlns:text:1.0";
@@ -71,7 +70,7 @@ public class StationDispatchOdtTests
         return timetable;
     }
 
-    private static OperationLocation NewStation(int id, string name, string signature)
+    private static Station NewStation(int id, string name, string signature)
     {
         var station = new Station(id, name, signature) { IsManned = true };
         station.Add(new StationTrack(id * 10, "1"));
@@ -124,8 +123,6 @@ public class StationDispatchOdtTests
 
     // Column order, as written by StationDispatchOdt.
     private const int Train = 0;
-    private const int Runs = 1;
-    private const int Track = 2;
     private const int Arrival = 3;
     private const int From = 4;
     private const int Departure = 5;
@@ -149,8 +146,9 @@ public class StationDispatchOdtTests
 
         using var archive = new ZipArchive(new MemoryStream(odt), ZipArchiveMode.Read);
         var first = archive.Entries[0];
+        using var reader = new StreamReader(first.Open());
         Assert.AreEqual("mimetype", first.FullName);
-        Assert.AreEqual(OdtPackage.MediaType, new StreamReader(first.Open()).ReadToEnd());
+        Assert.AreEqual(OdtPackage.MediaType, reader.ReadToEnd());
 
         // Stored, not deflated, so the media type sits at a fixed offset for a file-type sniffer to read
         // without unzipping. LibreOffice opens the document either way, which is why nothing but a test
@@ -218,14 +216,14 @@ public class StationDispatchOdtTests
         // Declared as a font face and named in Standard, which every other style inherits from — so the
         // whole document follows the setting rather than only the paragraphs that happen to name a font.
         var face = styles.Descendants(Style + "font-face").Single();
-        Assert.AreEqual("Georgia", face.Attribute(Style + "name")?.Value);
+        Assert.AreEqual("Georgia", (string?)face.Attribute(Style + "name"));
         var standard = styles.Descendants(Style + "style")
             .Single(style => style.Attribute(Style + "name")?.Value == "Standard");
-        Assert.AreEqual("Georgia", standard.Descendants(Style + "text-properties").Single()
-            .Attribute(Style + "font-name")?.Value);
+        Assert.AreEqual("Georgia", (string?)standard.Descendants(Style + "text-properties").Single()
+            .Attribute(Style + "font-name"));
 
         // And it falls back within its own kind: a reader without Georgia gets a serif, not a grotesque.
-        Assert.AreEqual("roman", face.Attribute(Style + "font-family-generic")?.Value);
+        Assert.AreEqual("roman", (string?)face.Attribute(Style + "font-family-generic"));
     }
 
     [TestMethod]
@@ -238,7 +236,7 @@ public class StationDispatchOdtTests
 
             // Liberation Sans ships with LibreOffice, so an unconfigured document is set in a font the
             // recipient is certain to have.
-            Assert.AreEqual("Liberation Sans", face.Attribute(Style + "name")?.Value);
+            Assert.AreEqual("Liberation Sans", (string?)face.Attribute(Style + "name"));
         }
     }
 
@@ -258,8 +256,8 @@ public class StationDispatchOdtTests
     {
         var layout = StylesOf(ListAt(Middle)).Descendants(Style + "page-layout-properties").Single();
 
-        Assert.AreEqual("297mm", layout.Attribute(XNamespace.Get("urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0") + "page-width")?.Value);
-        Assert.AreEqual("landscape", layout.Attribute(Style + "print-orientation")?.Value);
+        Assert.AreEqual("297mm", (string?)layout.Attribute(XNamespace.Get("urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0") + "page-width"));
+        Assert.AreEqual("landscape", (string?)layout.Attribute(Style + "print-orientation"));
     }
 
     [TestMethod]
@@ -272,7 +270,7 @@ public class StationDispatchOdtTests
         var columns = content.Descendants(Table + "table-column").Count();
         Assert.AreEqual(7 + SessionsFormatting.PositionsOf(Settings).Count + 1, columns);
         foreach (var row in content.Descendants(Table + "table-row"))
-            Assert.AreEqual(columns, row.Elements(Table + "table-cell").Count());
+            Assert.HasCount(columns, row.Elements(Table + "table-cell"));
     }
 
     [TestMethod]
@@ -284,7 +282,7 @@ public class StationDispatchOdtTests
                 .Single(style => style.Attribute(Style + "name")?.Value == column.Attribute(Table + "style-name")!.Value)
                 .Descendants(Style + "table-column-properties").Single()
                 .Attribute(Style + "column-width")!.Value)
-            .Select(width => double.Parse(width.Replace("mm", ""), System.Globalization.CultureInfo.InvariantCulture))
+            .Select(width => double.Parse(width.Replace("mm", "", StringComparison.Ordinal), System.Globalization.CultureInfo.InvariantCulture))
             .Sum();
 
         // The notes column takes whatever the others leave, so widening one of them silently narrows the
@@ -365,7 +363,7 @@ public class StationDispatchOdtTests
         // The train runs sessions 1 and 3 of four; the boxes are left empty either way, to be ticked by
         // hand as each session is worked.
         Assert.AreSequenceEqual(
-            new[] { "DispatchArrivalTick", "DispatchTickOff", "DispatchArrivalTick", "DispatchTickOff" },
+            ["DispatchArrivalTick", "DispatchTickOff", "DispatchArrivalTick", "DispatchTickOff"],
             ticks.ToArray());
         Assert.IsTrue(Enumerable.Range(FirstTick, 4).All(index => CellAt(row, index).Text.Length == 0));
     }
@@ -430,7 +428,7 @@ public class StationDispatchOdtTests
         // edits it without touching anybody else's.
         using var archive = new ZipArchive(new MemoryStream(zip), ZipArchiveMode.Read);
         Assert.AreSequenceEqual(
-            new[] { "Mkd Munkeröd.odt", "Slk Slokärr.odt", "Stk Stilkøbing.odt" },
+            ["Mkd Munkeröd.odt", "Slk Slokärr.odt", "Stk Stilkøbing.odt"],
             archive.Entries.Select(entry => entry.FullName).ToArray());
 
         // And each is a whole document, not a fragment.
@@ -461,7 +459,7 @@ public class StationDispatchOdtTests
         using var archive = new ZipArchive(new MemoryStream(zip), ZipArchiveMode.Read);
         // A duplicate name in a zip is not an error, so the second file would silently be the one the
         // recipient opens for both stations.
-        Assert.AreEqual(2, archive.Entries.Select(entry => entry.FullName).Distinct().Count());
+        Assert.HasCount(2, archive.Entries.Select(entry => entry.FullName).Distinct());
     }
 
     [TestMethod]

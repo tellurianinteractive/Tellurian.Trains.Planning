@@ -83,7 +83,7 @@ public class DriverDutyPartTests
 
         var row = PartOf(fixture).TractionData.Vehicles[0];
 
-        CollectionAssert.AreEqual(new byte[] { 2, 3 }, row.Sessions.Numbers);
+        Assert.AreSequenceEqual(new byte[] { 2, 3 }, row.Sessions.Numbers);
     }
 
     [TestMethod]

@@ -44,11 +44,11 @@ public class PlanCloneTrainTests
         var clone = plan.Clone(train, 30, CloneDirection.Opposite);
 
         Assert.IsNotNull(clone);
-        CollectionAssert.AreEqual(
-            new[] { "M2", "Lu", "E", "Hm" },
+        Assert.AreSequenceEqual(
+            ["M2", "Lu", "E", "Hm"],
             train.CallsInRunOrder.Select(c => c.OperationLocation.Signature).ToArray());
-        CollectionAssert.AreEqual(
-            new[] { "Hm", "E", "Lu", "M2" },
+        Assert.AreSequenceEqual(
+            ["Hm", "E", "Lu", "M2"],
             clone.CallsInRunOrder.Select(c => c.OperationLocation.Signature).ToArray());
     }
 
@@ -138,7 +138,7 @@ public class PlanCloneTrainTests
         Assert.AreEqual(train.Sessions, clone.Sessions);
 
         var originalCallIds = train.Calls.Select(c => c.Id).ToHashSet();
-        Assert.IsFalse(clone.Calls.Any(c => originalCallIds.Contains(c.Id)));
+        Assert.DoesNotContain(c => originalCallIds.Contains(c.Id), clone.Calls);
     }
 
     [TestMethod]
@@ -151,7 +151,7 @@ public class PlanCloneTrainTests
         var clone = plan.Clone(train, 12 * 60, CloneDirection.Opposite);
 
         Assert.IsNull(clone);
-        Assert.AreEqual(1, plan.Timetable.Trains.Count);
+        Assert.HasCount(1, plan.Timetable.Trains);
     }
 
     [TestMethod]
@@ -166,7 +166,7 @@ public class PlanCloneTrainTests
         var clone = plan.Clone(train, 30, CloneDirection.Opposite);
 
         Assert.IsNull(clone);
-        Assert.AreEqual(1, plan.Timetable.Trains.Count);
+        Assert.HasCount(1, plan.Timetable.Trains);
     }
 
     [TestMethod]
@@ -178,12 +178,12 @@ public class PlanCloneTrainTests
         // 08:00 train, first copy at +30 = 08:30, then every hour up to 11:00 → 08:30, 09:30, 10:30.
         var clones = plan.CloneRepeating(train, 30, Time.FromHourAndMinute(11, 0), intervalMinutes: 60);
 
-        Assert.AreEqual(3, clones.Count);
-        CollectionAssert.AreEqual(
-            new[] { 8 * 60.0 + 30, 9 * 60 + 30, 10 * 60 + 30 },
+        Assert.HasCount(3, clones);
+        Assert.AreSequenceEqual(
+            [8 * 60.0 + 30, 9 * 60 + 30, 10 * 60 + 30],
             clones.Select(t => Departure(t).Value.TotalMinutes).ToArray());
         // The train itself is not one of them, so the timetable holds it and its copies.
-        Assert.AreEqual(4, plan.Timetable.Trains.Count);
+        Assert.HasCount(4, plan.Timetable.Trains);
     }
 
     [TestMethod]
@@ -194,8 +194,8 @@ public class PlanCloneTrainTests
 
         var clones = plan.CloneRepeating(train, 90, Time.FromHourAndMinute(9, 0), intervalMinutes: 60);
 
-        Assert.AreEqual(0, clones.Count);
-        Assert.AreEqual(1, plan.Timetable.Trains.Count);
+        Assert.IsEmpty(clones);
+        Assert.HasCount(1, plan.Timetable.Trains);
     }
 
     [TestMethod]
@@ -207,9 +207,9 @@ public class PlanCloneTrainTests
 
         var clones = plan.CloneRepeating(train, 20, back.AddMinutes(90), intervalMinutes: 60, CloneDirection.Opposite);
 
-        Assert.AreEqual(2, clones.Count);
-        CollectionAssert.AreEqual(
-            new[] { back.AddMinutes(20), back.AddMinutes(80) },
+        Assert.HasCount(2, clones);
+        Assert.AreSequenceEqual(
+            [back.AddMinutes(20), back.AddMinutes(80)],
             clones.Select(Departure).ToArray());
         // Every copy runs the train's route backwards.
         Assert.IsTrue(clones.All(c => c.CallsInRunOrder[0].OperationLocation.Signature == "Hm"));

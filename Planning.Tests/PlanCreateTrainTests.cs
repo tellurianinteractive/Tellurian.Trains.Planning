@@ -36,8 +36,8 @@ public class PlanCreateTrainTests
 
         Assert.IsNotNull(train);
         // M2 → Lund → Eslöv → Hässleholm
-        CollectionAssert.AreEqual(
-            new[] { "M2", "Lu", "E", "Hm" },
+        Assert.AreSequenceEqual(
+            ["M2", "Lu", "E", "Hm"],
             train.Calls.Select(c => c.OperationLocation.Signature).ToArray());
     }
 
@@ -70,7 +70,7 @@ public class PlanCreateTrainTests
         var train = plan.Create(Passenger, Location(plan, "M2"), Location(plan, "Hm"), Start);
 
         Assert.IsNotNull(train);
-        Assert.IsTrue(plan.Timetable.Trains.Contains(train));
+        Assert.Contains(train, plan.Timetable.Trains);
         Assert.AreEqual(1, train.Id);
         // M2 → Hm runs upward (Start → End of each stretch), so the passenger train takes the next free
         // even number from the category's start number of 1: 2.
@@ -229,7 +229,7 @@ public class PlanCreateTrainTests
         var train = plan.Create(Passenger, malmö, malmö, Start);
 
         Assert.IsNull(train);
-        Assert.AreEqual(0, plan.Timetable.Trains.Count);
+        Assert.IsEmpty(plan.Timetable.Trains);
     }
 
     [TestMethod]
@@ -373,8 +373,8 @@ public class PlanCreateTrainTests
         var train = plan.Create(Passenger, Location(plan, "M2"), Location(plan, "Hm"), Start);
 
         Assert.IsNotNull(train);
-        CollectionAssert.AreEqual(
-            new[] { "1", "1", "2", "1" },
+        Assert.AreSequenceEqual(
+            ["1", "1", "2", "1"],
             train.Calls.Select(call => call.Track.Number).ToArray());
     }
 
@@ -508,8 +508,8 @@ public class PlanCreateTrainTests
         var train = plan.Create(Passenger, Location(plan, "M2"), Location(plan, "Hm"), Start);
 
         Assert.IsNotNull(train);
-        CollectionAssert.AreEqual(
-            new[] { "2", "2", "1", "2" },
+        Assert.AreSequenceEqual(
+            ["2", "2", "1", "2"],
             train.Calls.Select(call => call.Track.Number).ToArray());
     }
 }

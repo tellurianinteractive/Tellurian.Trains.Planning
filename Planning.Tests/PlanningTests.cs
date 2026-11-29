@@ -9,21 +9,21 @@ public class PlanningTests
     public void SimpleLayoutHas5Stations()
     {
         var layout = TestLayoutFactory.CreateSimpleLayout();
-        Assert.AreEqual(5, layout.OperationLocations.Count);
+        Assert.HasCount(5, layout.OperationLocations);
     }
 
     [TestMethod]
     public void SimpleLayoutHas4TrackStretches()
     {
         var layout = TestLayoutFactory.CreateSimpleLayout();
-        Assert.AreEqual(4, layout.TrackStretches.Count);
+        Assert.HasCount(4, layout.TrackStretches);
     }
 
     [TestMethod]
     public void SimpleLayoutHas2TimetableStretches()
     {
         var layout = TestLayoutFactory.CreateSimpleLayout();
-        Assert.AreEqual(2, TestLayoutFactory.TimetableStretchesOf(layout).Count);
+        Assert.HasCount(2, TestLayoutFactory.TimetableStretchesOf(layout));
     }
 
     // Full layout tests
@@ -32,41 +32,41 @@ public class PlanningTests
     public void LayoutHas28Locations()
     {
         var layout = TestLayoutFactory.CreateLayout();
-        Assert.AreEqual(28, layout.OperationLocations.Count);
+        Assert.HasCount(28, layout.OperationLocations);
     }
 
     [TestMethod]
     public void LayoutHas16Stations()
     {
         var layout = TestLayoutFactory.CreateLayout();
-        Assert.AreEqual(16, layout.OperationLocations.OfType<Station>().Count());
+        Assert.HasCount(16, layout.OperationLocations.OfType<Station>());
     }
 
     [TestMethod]
     public void LayoutHas6SignalControlledLocations()
     {
         var layout = TestLayoutFactory.CreateLayout();
-        Assert.AreEqual(5, layout.OperationLocations.OfType<SignalControlledLocation>().Count());
+        Assert.HasCount(5, layout.OperationLocations.OfType<SignalControlledLocation>());
     }
 
     [TestMethod]
     public void LayoutHas7OtherLocations()
     {
         var layout = TestLayoutFactory.CreateLayout();
-        Assert.AreEqual(7, layout.OperationLocations.OfType<OtherLocation>().Count());
+        Assert.HasCount(7, layout.OperationLocations.OfType<OtherLocation>());
     }
 
     [TestMethod]
     public void LayoutHas27TrackStretches()
     {
         var layout = TestLayoutFactory.CreateLayout();
-        Assert.AreEqual(27, layout.TrackStretches.Count);
+        Assert.HasCount(27, layout.TrackStretches);
     }
 
     [TestMethod]
     public void LayoutHas5TimetableStretches()
     {
         var layout = TestLayoutFactory.CreateLayout();
-        Assert.AreEqual(5, TestLayoutFactory.TimetableStretchesOf(layout).Count);
+        Assert.HasCount(5, TestLayoutFactory.TimetableStretchesOf(layout));
     }
 }

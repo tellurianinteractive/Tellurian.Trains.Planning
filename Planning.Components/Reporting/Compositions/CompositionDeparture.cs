@@ -89,9 +89,11 @@ public sealed class CompositionDeparture
     /// The far end of the train's run as the row sees it: where it ends its run on a departure, where it
     /// started it on an arrival. The column marks which, so it is never read the wrong way round.
     /// </summary>
-    public string? EndName => (IsArrival
-        ? Call.Train.CallsInRunOrder.FirstOrDefault()
-        : Call.Train.CallsInRunOrder.LastOrDefault())?.OperationLocation.Name;
+    public string? EndName => Call.Train.CallsInRunOrder switch
+    {
+        [] => null,
+        var calls => (IsArrival ? calls[0] : calls[^1]).OperationLocation.Name,
+    };
 
     /// <summary>
     /// The most the train may be made up of. Unspecified where it is not restricted, and then nothing is
@@ -357,7 +359,7 @@ public sealed class CompositionDeparture
     // rectangle is one unit in the train, so its limit is the sum of its destinations' limits, said once, last.
     // A flow forwarding wagons from origins of its own names those origins instead of its destinations, each
     // list once, after the places; its destinations still count towards the limit.
-    private static IReadOnlyList<CompositionDestination> DestinationsOf(
+    private static List<CompositionDestination> DestinationsOf(
         IReadOnlyList<(CargoFlowTrainPart Flow, Destination Destination)> unit)
     {
         var destinations = unit.Select(entry => entry.Destination).ToList();

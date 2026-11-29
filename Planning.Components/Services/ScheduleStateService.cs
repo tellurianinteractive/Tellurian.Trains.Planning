@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using Tellurian.Trains.Models.Timetables;
 using Tellurian.Trains.Models.Timetables.Json;
 
@@ -12,7 +13,7 @@ namespace Tellurian.Trains.Planning.Components.Services;
 /// A save also broadcasts to other windows on the same origin (<see cref="CrossWindowSyncService"/>),
 /// which reload the plan from storage and refresh their own views.
 /// </summary>
-public sealed class ScheduleStateService(BrowserStorageService storage, CrossWindowSyncService sync, ILogger<ScheduleStateService> logger)
+public sealed partial class ScheduleStateService(BrowserStorageService storage, CrossWindowSyncService sync, ILogger<ScheduleStateService> logger) : IDisposable
 {
     private const string ScheduleStorageKey = "planning.schedule.v2";
     private const string SelectedStretchesStorageKey = "planning.schedule.selectedStretches.v2";
@@ -47,7 +48,7 @@ public sealed class ScheduleStateService(BrowserStorageService storage, CrossWin
     public Plan? Schedule
     {
         get => _schedule;
-        set { _schedule = value; Reconcile(_schedule); CancelPendingSave(); ResetSelectionToFirstStretch(); PersistSchedule(); NotifyChanged(); }
+        set { _schedule = value; Reconcile(_schedule); CancelPendingSave(); ResetSelectionToFirstStretch(); PersistScheduleInBackground(); NotifyChanged(); }
     }
 
     /// <summary>
@@ -176,7 +177,7 @@ public sealed class ScheduleStateService(BrowserStorageService storage, CrossWin
     {
         if (!_savePending) return;
         CancelPendingSave();
-        PersistSchedule();
+        PersistScheduleInBackground();
     }
 
     private void ScheduleDebouncedSave()
@@ -199,7 +200,7 @@ public sealed class ScheduleStateService(BrowserStorageService storage, CrossWin
             return; // superseded by a newer edit, or flushed synchronously
         }
         _savePending = false;
-        PersistSchedule();
+        PersistScheduleInBackground();
     }
 
     private void CancelPendingSave()
@@ -210,7 +211,7 @@ public sealed class ScheduleStateService(BrowserStorageService storage, CrossWin
         _savePending = false;
     }
 
-    private void PersistSchedule()
+    private void PersistScheduleInBackground()
     {
         if (!_loaded) return; // don't write back while still restoring
         _ = PersistScheduleAsync();
@@ -221,6 +222,7 @@ public sealed class ScheduleStateService(BrowserStorageService storage, CrossWin
     // break persistence with no trace — exactly the failure this logging is here to prevent. The
     // planner is told as well (see SaveError); a log line in the browser console is not something
     // anyone sees while they work.
+    [SuppressMessage("Design", "CA1031:Do not catch general exception types", Justification = "Whatever stops the plan being saved is logged and shown to the planner (SaveError).")]
     private async Task PersistScheduleAsync()
     {
         try
@@ -234,7 +236,7 @@ public sealed class ScheduleStateService(BrowserStorageService storage, CrossWin
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Failed to persist the schedule to browser storage.");
+            LogPersistFailed(logger, ex);
             SetSaveError(ex.Message);
         }
     }
@@ -251,6 +253,7 @@ public sealed class ScheduleStateService(BrowserStorageService storage, CrossWin
     /// and refreshes subscribers. Unlike the <see cref="Schedule"/> setter, this does not reset the
     /// selected stretches or re-persist/re-broadcast, since the change already came from storage.
     /// </summary>
+    [SuppressMessage("Design", "CA1031:Do not catch general exception types", Justification = "An event handler: what goes wrong is logged instead of escaping an async void method.")]
     private async void OnRemoteScheduleChanged(string key)
     {
         if (key != ScheduleStorageKey) return;
@@ -263,7 +266,7 @@ public sealed class ScheduleStateService(BrowserStorageService storage, CrossWin
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Failed to apply a cross-window schedule update.");
+            LogRemoteUpdateFailed(logger, ex);
         }
     }
 
@@ -282,7 +285,7 @@ public sealed class ScheduleStateService(BrowserStorageService storage, CrossWin
         }
         catch (PlanFileException ex)
         {
-            logger.LogError(ex, "The plan in browser storage can't be read: {Error}", ex.Error);
+            LogStoredPlanUnreadable(logger, ex, ex.Error);
             return null;
         }
     }
@@ -294,4 +297,15 @@ public sealed class ScheduleStateService(BrowserStorageService storage, CrossWin
             ? storage.SetStringAsync(SelectedStretchesStorageKey, string.Join(',', _selectedStretchIds.Select(id => id.ToString(CultureInfo.InvariantCulture))))
             : storage.RemoveAsync(SelectedStretchesStorageKey);
     }
+
+    public void Dispose() => _saveDebounceCts?.Dispose();
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Failed to persist the schedule to browser storage.")]
+    private static partial void LogPersistFailed(ILogger logger, Exception exception);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Failed to apply a cross-window schedule update.")]
+    private static partial void LogRemoteUpdateFailed(ILogger logger, Exception exception);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "The plan in browser storage can't be read: {Error}")]
+    private static partial void LogStoredPlanUnreadable(ILogger logger, Exception exception, PlanFileError error);
 }

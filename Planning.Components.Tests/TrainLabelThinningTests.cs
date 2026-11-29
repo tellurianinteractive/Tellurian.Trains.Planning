@@ -54,7 +54,7 @@ public class TrainLabelThinningTests
         AddTrain(timetable, line, 1, Time.FromHourAndMinute(8, 0), Time.FromHourAndMinute(12, 0), Time.FromHourAndMinute(16, 0));
         var graph = new GraphSchedule(line, timetable);
 
-        Assert.AreEqual(graph.TrainLabels().Count(), graph.VisibleTrainLabels().Count());
+        Assert.HasCount(graph.TrainLabels().Count(), graph.VisibleTrainLabels());
     }
 
     // Adds a train that runs the line in reverse station order (last station first), so in vertical mode its
@@ -100,10 +100,10 @@ public class TrainLabelThinningTests
         var graph = new GraphSchedule(line, timetable);
         var visible = graph.VisibleTrainLabels().ToList();
 
-        Assert.IsTrue(visible.Any(v => v.Train == interior), "The interior sole-survivor keeps its label.");
-        Assert.IsTrue(visible.Any(v => v.Train == meeting), "The meeting sole-survivor keeps its label.");
-        Assert.AreEqual(1, visible.Count(v => v.Train == through),
-            "The long train yields both its conflicting labels (interior + endpoint), keeping only the clear one.");
+        Assert.Contains(v => v.Train == interior, visible, "The interior sole-survivor keeps its label.");
+        Assert.Contains(v => v.Train == meeting, visible, "The meeting sole-survivor keeps its label.");
+        Assert.ContainsSingle(v => v.Train == through,
+visible, "The long train yields both its conflicting labels (interior + endpoint), keeping only the clear one.");
     }
 
     [TestMethod]
@@ -118,9 +118,9 @@ public class TrainLabelThinningTests
         // The renderer and the thinning both read these exact tuples, so proving the flip is applied here proves
         // the removal algorithm positions the flipped labels exactly where they are drawn.
         var labels = graph.TrainLabels().ToList();
-        Assert.AreEqual(2, labels.Count, "A three-station reverse train produces two section labels.");
+        Assert.HasCount(2, labels, "A three-station reverse train produces two section labels.");
         foreach (var label in labels)
-            Assert.IsTrue(label.End.X >= label.Start.X,
+            Assert.IsGreaterThanOrEqualTo(label.Start.X, label.End.X,
                 $"Flipped label segment must point rightward (upright); got Start.X={label.Start.X}, End.X={label.End.X}.");
     }
 
@@ -134,11 +134,11 @@ public class TrainLabelThinningTests
         var second = AddTrain(timetable, line, 2, times);
         var graph = new GraphSchedule(line, timetable);
 
-        Assert.AreEqual(4, graph.TrainLabels().Count(), "Two trains over two sections produce four raw labels.");
+        Assert.HasCount(4, graph.TrainLabels(), "Two trains over two sections produce four raw labels.");
 
         var visible = graph.VisibleTrainLabels().ToList();
-        Assert.AreEqual(2, visible.Count, "Each section keeps one of its two coincident labels.");
-        Assert.IsTrue(visible.Any(v => v.Train == first), "The first train keeps at least one label.");
-        Assert.IsTrue(visible.Any(v => v.Train == second), "The second train keeps at least one label.");
+        Assert.HasCount(2, visible, "Each section keeps one of its two coincident labels.");
+        Assert.Contains(v => v.Train == first, visible, "The first train keeps at least one label.");
+        Assert.Contains(v => v.Train == second, visible, "The second train keeps at least one label.");
     }
 }

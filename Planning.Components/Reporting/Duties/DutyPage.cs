@@ -43,7 +43,8 @@ public sealed class DutyPage
     public DriverDuty? Duty { get; }
 
     /// <summary>The train parts on this page, in working order. Empty except on a part page.</summary>
-    public List<DriverDutyPart> Parts { get; } = [];
+    public IReadOnlyList<DriverDutyPart> Parts => _parts;
+    private readonly List<DriverDutyPart> _parts = [];
 
     /// <summary>
     /// When true this page shows only the timetable of <see cref="Parts"/>' single part, whose header and
@@ -70,7 +71,7 @@ public sealed class DutyPage
     public static DutyPage Part(int number, DriverDuty duty, IEnumerable<DriverDutyPart> parts)
     {
         var page = new DutyPage(number, DutyPageKind.Part, duty);
-        page.Parts.AddRange(parts);
+        page._parts.AddRange(parts);
         return page;
     }
 
@@ -78,7 +79,7 @@ public sealed class DutyPage
     public static DutyPage SplitTables(int number, DriverDuty duty, DriverDutyPart part)
     {
         var page = new DutyPage(number, DutyPageKind.Part, duty) { IsSplitFirstHalf = true };
-        page.Parts.Add(part);
+        page._parts.Add(part);
         return page;
     }
 
@@ -86,7 +87,7 @@ public sealed class DutyPage
     public static DutyPage SplitTimetable(int number, DriverDuty duty, DriverDutyPart part)
     {
         var page = new DutyPage(number, DutyPageKind.Part, duty) { IsTimetableContinuation = true };
-        page.Parts.Add(part);
+        page._parts.Add(part);
         return page;
     }
 }

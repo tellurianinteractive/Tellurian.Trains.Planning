@@ -48,7 +48,7 @@ public sealed class StopPatternUiTests : PlaywrightTestBase
         await Expect(locations.First.Locator("input")).Not.ToBeCheckedAsync();
         await Expect(clear).ToBeDisabledAsync();
 
-        Assert.AreEqual(0, pageErrors.Count, "Uncaught JS errors: " + string.Join(" | ", pageErrors));
+        Assert.IsEmpty(pageErrors, "Uncaught JS errors: " + string.Join(" | ", pageErrors));
     }
 
     [TestMethod]

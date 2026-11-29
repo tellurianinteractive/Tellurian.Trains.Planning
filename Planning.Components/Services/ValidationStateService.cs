@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Tellurian.Trains.Models.Timetables;
 
 namespace Tellurian.Trains.Planning.Components.Services;
@@ -8,7 +9,7 @@ namespace Tellurian.Trains.Planning.Components.Services;
 /// recompute is triggered by <see cref="ScheduleStateService.OnChanged"/> and debounced, so rapid edits
 /// coalesce into a single pass once the user pauses. Subscribers re-render via <see cref="OnValidationChanged"/>.
 /// </summary>
-public sealed class ValidationStateService : IDisposable
+public sealed partial class ValidationStateService : IDisposable
 {
     // An edit fires OnChanged immediately, but validating on every keystroke is wasteful; coalesce to a
     // single pass once the user pauses. Shorter than the persistence debounce: feedback should feel live.
@@ -116,6 +117,7 @@ public sealed class ValidationStateService : IDisposable
     // Validation must never take the UI down: a throwing rule is logged and leaves an empty error set,
     // exactly as the persistence path guards its fire-and-forget serialize. The failure is kept, so the
     // GUI says the plan could not be checked instead of showing a clean plan.
+    [SuppressMessage("Design", "CA1031:Do not catch general exception types", Justification = "A throwing rule is logged and kept as CheckFailure, which the GUI shows.")]
     private void Recompute()
     {
         _hasComputed = true;
@@ -128,9 +130,12 @@ public sealed class ValidationStateService : IDisposable
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Validation of the schedule failed; clearing the error list.");
+            LogValidationFailed(_logger, ex);
             _errors = [];
             CheckFailure = ex.ToString();
         }
     }
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Validation of the schedule failed; clearing the error list.")]
+    private static partial void LogValidationFailed(ILogger logger, Exception exception);
 }

@@ -22,7 +22,7 @@ public record TurnusData
     public Sessions Sessions { get; init; }
     public string Remark { get; init; } = string.Empty;
     public IEnumerable<ScheduledTrainPart> TrainParts { get; init; } = [];
-    public bool TurnForNextSession { get; init; } = false;
+    public bool TurnForNextSession { get; init; }
 
     /// <summary>The first weekday of the operating week, used to name the operating days on the card.</summary>
     public DayOfWeek StartDay { get; init; } = DayOfWeek.Monday;
@@ -93,7 +93,7 @@ public static class TurnusDataExtensions
             var key = data.Sessions.ShortDayNamesResourceKey(data.StartDay);
             var keys = key.Split(['-', ','], StringSplitOptions.TrimEntries);
             if (keys.Length > 1)
-                return key.Contains(',')
+                return key.Contains(',', StringComparison.Ordinal)
                     ? string.Join(",", keys.Select(rk => translator(rk)))
                     : string.Join("-", keys.Select(rk => translator(rk)));
             return translator(key);

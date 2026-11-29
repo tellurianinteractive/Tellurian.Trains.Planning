@@ -107,7 +107,7 @@ public sealed class LayoutChangesUiTests : PlaywrightTestBase
                 """,
                 ScheduleStorageKey);
             // The stored JSON escapes non-ASCII letters, so both forms are looked for.
-            if (json is not null && (json.Contains(text) || json.Contains(JsonSerializer.Serialize(text.Trim('"'))))) return;
+            if (json is not null && (json.Contains(text, StringComparison.Ordinal) || json.Contains(JsonSerializer.Serialize(text.Trim('"')), StringComparison.Ordinal))) return;
             await Task.Delay(200);
         }
         Assert.Fail($"The plan was not stored with {text} within ten seconds.");

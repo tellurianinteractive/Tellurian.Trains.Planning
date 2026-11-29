@@ -44,7 +44,7 @@ public class VehicleAllocationReportTests
         return (plan, schedule);
     }
 
-    private static OperationLocation Station(int id, string name, string signature)
+    private static Station Station(int id, string name, string signature)
     {
         var station = new Station(id, name, signature);
         station.Add(new StationTrack(id * 10, "1"));
@@ -92,8 +92,8 @@ public class VehicleAllocationReportTests
 
         var groups = report.Pages[0].Groups;
         Assert.IsTrue(report.HasCompanies);
-        CollectionAssert.AreEqual(new[] { "Alpha Rail", "Beta Rail", null }, groups.Select(g => g.Company?.Name).ToArray());
-        CollectionAssert.AreEqual(new[] { 3, 4 }, groups[0].Rows.Select(r => r.Vehicle.Number).ToArray());
+        Assert.AreSequenceEqual(["Alpha Rail", "Beta Rail", null], groups.Select(g => g.Company?.Name).ToArray());
+        Assert.AreSequenceEqual([3, 4], groups[0].Rows.Select(r => r.Vehicle.Number).ToArray());
     }
 
     [TestMethod]
@@ -105,7 +105,7 @@ public class VehicleAllocationReportTests
 
         var report = VehicleAllocation.Create(plan.ScheduledObjects, Settings(breakTime), AllocationGeometry.A4);
 
-        Assert.AreEqual(2, report.Pages.Count);
+        Assert.HasCount(2, report.Pages);
         Assert.AreEqual(breakTime, report.Pages[0].To, "The first sheet ends at the break time.");
         Assert.AreEqual(breakTime, report.Pages[1].From, "The second begins at it: no sheet straddles the break.");
     }

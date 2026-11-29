@@ -31,7 +31,7 @@ public sealed class TurnusCardsReportTests : PlaywrightTestBase
         var renderErrors = new List<string>();
         Page.Console += (_, msg) =>
         {
-            if (msg.Type == "error" && msg.Text.Contains("Unhandled exception rendering component"))
+            if (msg.Type == "error" && msg.Text.Contains("Unhandled exception rendering component", StringComparison.Ordinal))
                 renderErrors.Add(msg.Text);
         };
 
@@ -47,6 +47,6 @@ public sealed class TurnusCardsReportTests : PlaywrightTestBase
         await Page.GetByRole(AriaRole.Link, new() { Name = "Turnus cards" }).ClickAsync();
 
         await Expect(Page.Locator(".pocket.frame")).ToHaveCountAsync(12, new() { Timeout = 15_000 });
-        Assert.AreEqual(0, renderErrors.Count, "Render errors: " + string.Join(" | ", renderErrors));
+        Assert.IsEmpty(renderErrors, "Render errors: " + string.Join(" | ", renderErrors));
     }
 }

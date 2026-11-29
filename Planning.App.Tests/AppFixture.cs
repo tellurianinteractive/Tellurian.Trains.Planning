@@ -15,8 +15,10 @@ public static class AppFixture
     private static Process? _appProcess;
     private static IPlaywright? _playwright;
 
-    /// <summary>The base URL the tests navigate to.</summary>
-    public static string BaseUrl { get; private set; } = "http://localhost:5097";
+    private static readonly Uri DefaultBaseUri = new("http://localhost:5097");
+
+    /// <summary>The base address the tests navigate to.</summary>
+    public static Uri BaseUri { get; private set; } = DefaultBaseUri;
 
     /// <summary>The shared headless browser; each test creates its own isolated context.</summary>
     public static IBrowser Browser { get; private set; } = default!;
@@ -27,15 +29,15 @@ public static class AppFixture
         var configured = Environment.GetEnvironmentVariable("PLANNING_APP_BASEURL");
         if (!string.IsNullOrWhiteSpace(configured))
         {
-            BaseUrl = configured.TrimEnd('/');
+            BaseUri = new Uri(configured.TrimEnd('/'));
         }
         else
         {
-            BaseUrl = "http://localhost:5097";
+            BaseUri = DefaultBaseUri;
             _appProcess = StartApp();
         }
 
-        await WaitForServerAsync(BaseUrl, TimeSpan.FromMinutes(2));
+        await WaitForServerAsync(BaseUri, TimeSpan.FromMinutes(2), context.CancellationToken);
 
         _playwright = await Playwright.CreateAsync();
         Browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Headless = true });
@@ -48,7 +50,10 @@ public static class AppFixture
         _playwright?.Dispose();
         if (_appProcess is { HasExited: false })
         {
-            try { _appProcess.Kill(entireProcessTree: true); } catch { /* best effort */ }
+            // Best effort: the app may exit by itself between the check and the kill.
+            try { _appProcess.Kill(entireProcessTree: true); }
+            catch (InvalidOperationException) { }
+            catch (System.ComponentModel.Win32Exception) { }
         }
     }
 
@@ -71,24 +76,28 @@ public static class AppFixture
         return process;
     }
 
-    private static async Task WaitForServerAsync(string baseUrl, TimeSpan timeout)
+    private static async Task WaitForServerAsync(Uri baseUri, TimeSpan timeout, CancellationToken cancellationToken)
     {
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
-        var deadline = DateTime.UtcNow + timeout;
-        while (DateTime.UtcNow < deadline)
+        var waited = Stopwatch.StartNew();
+        while (waited.Elapsed < timeout)
         {
             try
             {
-                var response = await http.GetAsync(baseUrl);
+                using var response = await http.GetAsync(baseUri, cancellationToken);
                 if (response.IsSuccessStatusCode) return;
             }
-            catch
+            catch (HttpRequestException)
             {
                 // Server not accepting connections yet.
             }
-            await Task.Delay(1000);
+            catch (TaskCanceledException) when (!cancellationToken.IsCancellationRequested)
+            {
+                // The request timed out: the server is still starting.
+            }
+            await Task.Delay(1000, cancellationToken);
         }
-        throw new TimeoutException($"Planning.App did not become ready at {baseUrl} within {timeout}.");
+        throw new TimeoutException($"Planning.App did not become ready at {baseUri} within {timeout}.");
     }
 
     private static string FindRepoRoot()

@@ -51,7 +51,7 @@ public class TrackOccupancyBoardTests
         var board = Board();
 
         Assert.HasCount(1, RowOf(board, "1").Blocks);
-        Assert.HasCount(0, RowOf(board, "2").Blocks);
+        Assert.IsEmpty(RowOf(board, "2").Blocks);
     }
 
     [TestMethod]
@@ -63,7 +63,7 @@ public class TrackOccupancyBoardTests
         var row = RowOf(Board(), "1");
 
         Assert.AreEqual(2, row.Lanes);
-        Assert.AreEqual(2, row.Blocks.Select(b => b.Lane).Distinct().Count(), "The two trains must not share a line.");
+        Assert.HasCount(2, row.Blocks.Select(b => b.Lane).Distinct(), "The two trains must not share a line.");
     }
 
     [TestMethod]
@@ -96,7 +96,7 @@ public class TrackOccupancyBoardTests
         Assert.IsTrue(call.MoveTo(_station["2"]));
         var board = Board();
 
-        Assert.HasCount(0, RowOf(board, "1").Blocks);
+        Assert.IsEmpty(RowOf(board, "1").Blocks);
         Assert.HasCount(1, RowOf(board, "2").Blocks);
     }
 

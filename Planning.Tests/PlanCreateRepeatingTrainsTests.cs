@@ -28,8 +28,8 @@ public class PlanCreateRepeatingTrainsTests
             Passenger, Location(plan, "M2"), Location(plan, "Hm"),
             Start, Time.FromHourAndMinute(11, 0), intervalMinutes: 60);
 
-        Assert.AreEqual(4, trains.Count);
-        Assert.AreEqual(4, plan.Timetable.Trains.Count);
+        Assert.HasCount(4, trains);
+        Assert.HasCount(4, plan.Timetable.Trains);
     }
 
     [TestMethod]
@@ -45,8 +45,8 @@ public class PlanCreateRepeatingTrainsTests
         var departures = trains
             .Select(t => t.Calls.First(c => c.IsDeparture).Departure.Value.TotalMinutes)
             .ToList();
-        CollectionAssert.AreEqual(
-            new[] { 8 * 60.0, 8 * 60 + 30, 9 * 60.0, 9 * 60 + 30, 10 * 60.0 },
+        Assert.AreSequenceEqual(
+            [8 * 60.0, 8 * 60 + 30, 9 * 60.0, 9 * 60 + 30, 10 * 60.0],
             departures);
     }
 
@@ -60,7 +60,7 @@ public class PlanCreateRepeatingTrainsTests
             Passenger, Location(plan, "M2"), Location(plan, "Hm"),
             Start, Time.FromHourAndMinute(9, 0), intervalMinutes: 45);
 
-        Assert.AreEqual(2, trains.Count);
+        Assert.HasCount(2, trains);
     }
 
     [TestMethod]
@@ -72,11 +72,13 @@ public class PlanCreateRepeatingTrainsTests
             Passenger, Location(plan, "M2"), Location(plan, "Hm"),
             Start, Time.FromHourAndMinute(10, 0), intervalMinutes: 60);
 
-        CollectionAssert.AreEqual(
-            new[] { 1, 2, 3 }, trains.Select(t => t.Id).ToArray());
+        Assert.AreSequenceEqual(
+            [1, 2, 3],
+            trains.Select(t => t.Id).ToArray());
         // M2 → Hm runs upward, so every train in the series takes the next free even number.
-        CollectionAssert.AreEqual(
-            new[] { 2, 4, 6 }, trains.Select(t => t.Number).ToArray());
+        Assert.AreSequenceEqual(
+            [2, 4, 6],
+            trains.Select(t => t.Number).ToArray());
     }
 
     [TestMethod]
@@ -88,7 +90,7 @@ public class PlanCreateRepeatingTrainsTests
             Passenger, Location(plan, "M2"), Location(plan, "Hm"),
             Start, Time.FromHourAndMinute(8, 30), intervalMinutes: 60);
 
-        Assert.AreEqual(1, trains.Count);
+        Assert.HasCount(1, trains);
     }
 
     [TestMethod]
@@ -100,8 +102,8 @@ public class PlanCreateRepeatingTrainsTests
         var trains = plan.CreateRepeating(
             Passenger, same, same, Start, Time.FromHourAndMinute(10, 0), intervalMinutes: 60);
 
-        Assert.AreEqual(0, trains.Count);
-        Assert.AreEqual(0, plan.Timetable.Trains.Count);
+        Assert.IsEmpty(trains);
+        Assert.IsEmpty(plan.Timetable.Trains);
     }
 
     [TestMethod]

@@ -47,8 +47,8 @@ public sealed class TimetableTableStopFilterTests
 
         // A train never stops at a signal controlled location, so Kristineberg and Kyrkeby Östra —
         // which the train does run through — are left out.
-        CollectionAssert.AreEqual(
-            new[] { "Lysekil", "Göransberg", "Furudalen", "Munkeröd", "Devsjö", "Lekby", "Rotebro", "Malmö" },
+        Assert.AreSequenceEqual(
+            ["Lysekil", "Göransberg", "Furudalen", "Munkeröd", "Devsjö", "Lekby", "Rotebro", "Malmö"],
             RowNames().ToArray());
     }
 
@@ -88,6 +88,6 @@ public sealed class TimetableTableStopFilterTests
         var upward = RowNames();
         var downward = RowNames(TrainGraphDirection.Downward);
         Assert.Contains("Göransberg", upward);
-        CollectionAssert.AreEqual(upward.Reverse().ToArray(), downward.ToArray());
+        Assert.AreSequenceEqual(upward.Reverse().ToArray(), downward.ToArray());
     }
 }

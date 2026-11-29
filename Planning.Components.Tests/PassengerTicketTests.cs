@@ -36,10 +36,8 @@ public class PassengerTicketTests
 
         var tickets = timetable.ToPassengerTickets();
 
-        CollectionAssert.AreEquivalent(
-            new[] { $"{Alvesta}-{Nassjo}", $"{Nassjo}-{Alvesta}" },
-            tickets.Select(ticket => $"{ticket.Origin}-{ticket.Destination}").ToArray(),
-            "Each location sells one ticket per stopping train, home from where it was bought, and nothing is sold to or from a location that takes no passengers.");
+        Assert.AreSequenceEqual(
+            new[] { $"{Alvesta}-{Nassjo}", $"{Nassjo}-{Alvesta}" }, tickets.Select(ticket => $"{ticket.Origin}-{ticket.Destination}").ToArray(), SequenceOrder.InAnyOrder, "Each location sells one ticket per stopping train, home from where it was bought, and nothing is sold to or from a location that takes no passengers.");
     }
 
     [TestMethod]
@@ -73,7 +71,7 @@ public class PassengerTicketTests
         var timetable = CreateTimetable();
         AddTrain(timetable, 1, Passenger, Sj, Alvesta, Nassjo, 8);
 
-        CollectionAssert.AreEqual(timetable.ToPassengerTickets().ToList(), timetable.ToPassengerTickets().ToList());
+        Assert.AreSequenceEqual(timetable.ToPassengerTickets().ToList(), timetable.ToPassengerTickets().ToList());
     }
 
     [TestMethod]
@@ -83,7 +81,7 @@ public class PassengerTicketTests
         AddTrain(timetable, 1, Passenger, Sj, Alvesta, Nassjo, 8);
         LocationNamed(timetable, Nassjo).HasPassengerExchange = false;
 
-        Assert.AreEqual(0, timetable.ToPassengerTickets().Count,
+        Assert.IsEmpty(timetable.ToPassengerTickets(),
             "One location on its own has nowhere to travel to, so there is nothing to sell.");
     }
 
@@ -194,7 +192,7 @@ public class PassengerTicketTests
         return timetable;
     }
 
-    private static OperationLocation NewStation(int id, string name, string signature)
+    private static Station NewStation(int id, string name, string signature)
     {
         var station = new Station(id, name, signature);
         station.Add(new StationTrack(id * 10, "1"));

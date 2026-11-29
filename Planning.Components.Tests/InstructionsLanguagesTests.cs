@@ -15,7 +15,7 @@ public class InstructionsLanguagesTests
     [TestMethod]
     public void TextWithoutTagsIsPrintedOnceInTheDefaultLanguage()
     {
-        CollectionAssert.AreEqual(new[] { "sv" }, InstructionsLanguages.BookletLanguages("sv", IsAvailable, "Plain text").ToArray());
+        Assert.AreSequenceEqual(["sv"], InstructionsLanguages.BookletLanguages("sv", IsAvailable, "Plain text").ToArray());
         Assert.AreEqual("Plain text", InstructionsLanguages.Resolve("Plain text", "sv", "sv"));
     }
 
@@ -23,14 +23,14 @@ public class InstructionsLanguagesTests
     public void EveryTaggedLanguageGetsABookletDefaultFirst()
     {
         var languages = InstructionsLanguages.BookletLanguages("sv", IsAvailable, "[nb]Norsk[/nb][sv]Svensk[/sv]", "[DA]Dansk[/DA]");
-        CollectionAssert.AreEqual(new[] { "sv", "nb", "da" }, languages.ToArray());
+        Assert.AreSequenceEqual(["sv", "nb", "da"], languages.ToArray());
     }
 
     [TestMethod]
     public void ALanguageTheAppCannotPrintGetsNoBooklet()
     {
         var languages = InstructionsLanguages.BookletLanguages("sv", IsAvailable, "[sv]Svensk[/sv][nl]Nederlands[/nl]");
-        CollectionAssert.AreEqual(new[] { "sv" }, languages.ToArray());
+        Assert.AreSequenceEqual(["sv"], languages.ToArray());
     }
 
     [TestMethod]
@@ -89,7 +89,7 @@ public class InstructionsLanguagesTests
     public void ThePreviewLabelsEveryVersion()
     {
         var preview = InstructionsLanguages.ToPreviewMarkdown("[sv]Svensk[/sv][nb]Norsk[/nb]");
-        StringAssert.Contains(preview, "<span class=\"report-language\">SV</span> Svensk");
-        StringAssert.Contains(preview, "<span class=\"report-language\">NB</span> Norsk");
+        Assert.Contains("<span class=\"report-language\">SV</span> Svensk", preview);
+        Assert.Contains("<span class=\"report-language\">NB</span> Norsk", preview);
     }
 }

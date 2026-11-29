@@ -42,7 +42,7 @@ public class TimetableRowTests
         return train;
     }
 
-    private static OperationLocation NewStation(int id, string name, string signature)
+    private static Station NewStation(int id, string name, string signature)
     {
         var station = new Station(id, name, signature);
         station.Add(new StationTrack(id * 10, "1"));
@@ -254,7 +254,8 @@ public class TimetableRowTests
 
         // An empty note still renders a span, and as a stacked row that is a blank line the reader
         // cannot see but the row still grows by — which is what made call rows uneven on paper.
-        Assert.AreEqual("real", arrival.InlineNote?.ToText,
+        Assert.IsNotNull(arrival.InlineNote);
+        Assert.AreEqual("real", arrival.InlineNote.ToText,
             "An empty note must not take the note column and push a real note into a stacked row.");
         Assert.IsEmpty(arrival.StackedNotes, "An empty note must not occupy a row of its own.");
     }
