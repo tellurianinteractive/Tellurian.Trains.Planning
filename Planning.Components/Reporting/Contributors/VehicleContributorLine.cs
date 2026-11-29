@@ -1,6 +1,6 @@
-using Tellurian.Trains.Schedules.Planning.Components.Reporting.Compositions;
+using Tellurian.Trains.Planning.Components.Reporting.Compositions;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Contributors;
+namespace Tellurian.Trains.Planning.Components.Reporting.Contributors;
 
 /// <summary>
 /// One row of the Vehicle contributors report: a rolling stock item, where it is to be set up, and — when

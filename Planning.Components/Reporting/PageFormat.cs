@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Components;
-using Tellurian.Trains.Schedules.Planning.App.Translations;
+using Tellurian.Trains.Planning.App.Translations;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting;
+namespace Tellurian.Trains.Planning.Components.Reporting;
 
 /// <summary>
 /// Base class for printable page wrappers (e.g. <c>A4LPage</c> landscape, <c>A4PPage</c> portrait).

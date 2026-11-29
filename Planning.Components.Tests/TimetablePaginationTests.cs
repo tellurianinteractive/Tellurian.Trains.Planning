@@ -1,6 +1,6 @@
-using Tellurian.Trains.Schedules.Planning.Components.Reporting;
+using Tellurian.Trains.Planning.Components.Reporting;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Verifies how <see cref="TimetablePaginator"/> fills a page and how it assigns headings across pages:

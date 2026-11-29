@@ -1,8 +1,8 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Tellurian.Trains.Schedules.Planning.Components.Reporting.Duties;
+using Tellurian.Trains.Planning.Components.Reporting.Duties;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Covers the vehicle blocks of a duty's train part page: the traction unit the driver is handed and

@@ -2,9 +2,9 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Tellurian.Trains.Models.Timetables.Json;
 using Tellurian.Trains.Models.Timetables.Xpln;
 using Tellurian.Trains.Models.Timetables.Xpln.DataSetProviders;
-using Tellurian.Trains.Schedules.Planning.Timetables;
+using Tellurian.Trains.Planning.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Tests;
+namespace Tellurian.Trains.Planning.Tests;
 
 [TestClass]
 public class TrainSortingTests

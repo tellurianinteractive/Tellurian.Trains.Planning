@@ -1,7 +1,7 @@
 ﻿@page "/settings"
 @using System.Globalization
 @using Tellurian.Trains.Models.Timetables
-@using Tellurian.Trains.Schedules.Planning.Components.Reporting.Instructions
+@using Tellurian.Trains.Planning.Components.Reporting.Instructions
 @using LayoutModel = Tellurian.Trains.Models.Layouts.Layout
 @using Theme = Tellurian.Trains.Models.Layouts.Theme
 @using Scale = Tellurian.Trains.Models.Layouts.Scale
@@ -711,7 +711,7 @@ else
     {
         if (!firstRender) return;
         var module = await JS.InvokeAsync<IJSObjectReference>(
-            "import", "./_content/Tellurian.Trains.Schedules.Planning.Components/js/fonts.js");
+            "import", "./_content/Tellurian.Trains.Planning.Components/js/fonts.js");
         var names = await module.InvokeAsync<string[]>("installed", ReportFonts.Candidates.Select(f => f.Name));
         // An empty answer means the check could not tell (a browser that resists fingerprinting, say),
         // not that the device has no fonts — so keep the full list rather than emptying the drop-down.

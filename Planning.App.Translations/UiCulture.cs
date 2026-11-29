@@ -1,7 +1,7 @@
 using System.Globalization;
 using Tellurian.Localization;
 
-namespace Tellurian.Trains.Schedules.Planning.App.Translations;
+namespace Tellurian.Trains.Planning.App.Translations;
 
 /// <summary>
 /// Persistence and resolution of the selected user-interface culture, over the languages

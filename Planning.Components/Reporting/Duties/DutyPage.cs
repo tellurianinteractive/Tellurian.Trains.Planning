@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Duties;
+namespace Tellurian.Trains.Planning.Components.Reporting.Duties;
 
 /// <summary>The four kinds of page a duty booklet is built from.</summary>
 public enum DutyPageKind

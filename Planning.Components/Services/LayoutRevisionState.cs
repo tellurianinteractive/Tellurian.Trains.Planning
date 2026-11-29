@@ -1,6 +1,6 @@
 using Tellurian.Trains.Models.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Services;
+namespace Tellurian.Trains.Planning.Components.Services;
 
 /// <summary>
 /// The changes left from loading a newer revision of the layout a plan was made from: those the planner confirms one by

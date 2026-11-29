@@ -1,6 +1,6 @@
-using Tellurian.Trains.Schedules.Planning.Timetables;
+using Tellurian.Trains.Planning.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Tests;
+namespace Tellurian.Trains.Planning.Tests;
 
 [TestClass]
 public class WagonOrderingTests

@@ -1,4 +1,4 @@
-﻿namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Compositions;
+﻿namespace Tellurian.Trains.Planning.Components.Reporting.Compositions;
 
 /// <summary>
 /// One station's train compositions: every departure leaving with cargo flow wagons or a wagonset, and every arrival uncoupling cargo flow wagons, in track order and then in time order.

@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Instructions;
+namespace Tellurian.Trains.Planning.Components.Reporting.Instructions;
 
 /// <summary>A report part the author may place inside their own instructions text.</summary>
 public enum InstructionsPlaceholder

@@ -1,7 +1,7 @@
 using Tellurian.Trains.Models.Timetables;
-using Tellurian.Trains.Schedules.Planning.App.Translations;
+using Tellurian.Trains.Planning.App.Translations;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Shared;
+namespace Tellurian.Trains.Planning.Components.Shared;
 
 /// <summary>
 /// The unit written after a real duration that is entered as minutes or seconds depending on its size (see

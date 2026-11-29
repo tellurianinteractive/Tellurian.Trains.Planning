@@ -1,7 +1,7 @@
 using Tellurian.Trains.Models.Timetables;
-using Tellurian.Trains.Schedules.Planning.Components.Reporting.Allocation;
+using Tellurian.Trains.Planning.Components.Reporting.Allocation;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Covers the vehicle allocation report: the box a train part gets on a vehicle's line (the run in the train's colour,

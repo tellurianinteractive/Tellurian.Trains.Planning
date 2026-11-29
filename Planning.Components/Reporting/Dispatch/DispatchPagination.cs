@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Dispatch;
+namespace Tellurian.Trains.Planning.Components.Reporting.Dispatch;
 
 /// <summary>
 /// Page geometry for a station dispatch list. Measurements are millimetres; the values are deliberately

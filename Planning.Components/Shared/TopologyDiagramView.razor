@@ -1,4 +1,4 @@
-@namespace Tellurian.Trains.Schedules.Planning.Components.Shared
+@namespace Tellurian.Trains.Planning.Components.Shared
 @using System.Globalization
 @inject IJSRuntime JS
 @inject ScheduleStateService ScheduleState
@@ -157,7 +157,7 @@
     {
         if (firstRender && Editable)
             _module = await JS.InvokeAsync<IJSObjectReference>(
-                "import", "./_content/Tellurian.Trains.Schedules.Planning.Components/js/topology.js");
+                "import", "./_content/Tellurian.Trains.Planning.Components/js/topology.js");
     }
 
     private async Task StartDrag(PointerEventArgs e, TopologyNode node)

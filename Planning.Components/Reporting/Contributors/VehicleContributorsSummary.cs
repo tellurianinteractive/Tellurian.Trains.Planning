@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Contributors;
+namespace Tellurian.Trains.Planning.Components.Reporting.Contributors;
 
 /// <summary>One row of the summary page: a participant or an operation location, with what it comes to.</summary>
 /// <param name="Name">The name of the participant or the operation location.</param>

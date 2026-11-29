@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Docking;
+namespace Tellurian.Trains.Planning.Components.Docking;
 
 /// <summary>
 /// A node in the dockable Workspace layout tree. Either a <see cref="DockSplit"/>

@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Scheduling;
+namespace Tellurian.Trains.Planning.Components.Scheduling;
 
 public struct Offset(int x, int y)
 {

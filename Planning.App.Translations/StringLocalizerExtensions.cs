@@ -1,9 +1,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using Tellurian.Localization;
-using Tellurian.Trains.Schedules.Planning.App.Translations.Resources;
+using Tellurian.Trains.Planning.App.Translations.Resources;
 
-namespace Tellurian.Trains.Schedules.Planning.App.Translations;
+namespace Tellurian.Trains.Planning.App.Translations;
 
 /// <summary>
 /// Resolves the localized label for <paramref name="key"/> in the current UI culture, falling back

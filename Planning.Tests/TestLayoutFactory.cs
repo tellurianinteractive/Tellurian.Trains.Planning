@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Tests;
+namespace Tellurian.Trains.Planning.Tests;
 
 /// <summary>
 /// Creates a test layout based on an exported model railway network.

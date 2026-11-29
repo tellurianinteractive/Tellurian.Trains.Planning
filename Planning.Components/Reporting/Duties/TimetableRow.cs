@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Duties;
+namespace Tellurian.Trains.Planning.Components.Reporting.Duties;
 
 /// <summary>Which half of a call a timetable row shows.</summary>
 public enum CallHalf

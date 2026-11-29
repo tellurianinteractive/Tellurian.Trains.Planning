@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Contributors;
+namespace Tellurian.Trains.Planning.Components.Reporting.Contributors;
 
 /// <summary>
 /// The background a row of the Vehicle contributors report is printed on. What a colour means is up to the

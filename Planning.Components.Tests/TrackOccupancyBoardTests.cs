@@ -1,6 +1,6 @@
-using Tellurian.Trains.Schedules.Planning.Components.Scheduling;
+using Tellurian.Trains.Planning.Components.Scheduling;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Covers the track occupancy board: calls on their tracks, trains stacked when they share a track at the

@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Docking;
+namespace Tellurian.Trains.Planning.Components.Docking;
 
 /// <summary>
 /// Where a dragged view is dropped relative to a target pane.

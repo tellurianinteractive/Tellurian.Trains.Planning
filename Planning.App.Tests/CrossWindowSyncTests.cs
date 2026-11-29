@@ -1,7 +1,7 @@
 using Microsoft.Playwright;
 using static Microsoft.Playwright.Assertions;
 
-namespace Tellurian.Trains.Schedules.Planning.App.Tests;
+namespace Tellurian.Trains.Planning.App.Tests;
 
 /// <summary>
 /// Verifies that a schedule change made in one browser window is picked up by another window on

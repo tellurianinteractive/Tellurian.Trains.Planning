@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Shared;
+namespace Tellurian.Trains.Planning.Components.Shared;
 
 public static class TabRegistry
 {

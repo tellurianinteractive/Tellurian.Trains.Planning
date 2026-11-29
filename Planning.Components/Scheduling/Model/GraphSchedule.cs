@@ -1,6 +1,6 @@
 ﻿using Tellurian.Trains.Models.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Scheduling;
+namespace Tellurian.Trains.Planning.Components.Scheduling;
 
 /// <summary>
 /// A view model that combines a <see cref="TimetableStretch"/> with trains from a <see cref="Timetable"/>

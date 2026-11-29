@@ -1,17 +1,17 @@
 using Microsoft.JSInterop;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Services;
+namespace Tellurian.Trains.Planning.Components.Services;
 
 /// <summary>
 /// Broadcasts and receives lightweight "this key changed" notifications between browser tabs/windows
-/// on the same origin, via the JS <c>BroadcastChannel</c> API (see <c>_content/Tellurian.Trains.Schedules.Planning.Components/js/crosswindow.js</c>).
+/// on the same origin, via the JS <c>BroadcastChannel</c> API (see <c>_content/Tellurian.Trains.Planning.Components/js/crosswindow.js</c>).
 /// BroadcastChannel never delivers a message back to the window that posted it, so no self-filtering
 /// is needed on the .NET side. Registered as a singleton; the JS module and channel are set up once
 /// on first use. Best-effort: if BroadcastChannel is unavailable, sync is silently skipped.
 /// </summary>
 public sealed class CrossWindowSyncService(IJSRuntime js) : IAsyncDisposable
 {
-    private const string ModulePath = "./_content/Tellurian.Trains.Schedules.Planning.Components/js/crosswindow.js";
+    private const string ModulePath = "./_content/Tellurian.Trains.Planning.Components/js/crosswindow.js";
     private Task<IJSObjectReference>? _moduleTask;
     private DotNetObjectReference<CrossWindowSyncService>? _selfRef;
     private bool _subscribed;

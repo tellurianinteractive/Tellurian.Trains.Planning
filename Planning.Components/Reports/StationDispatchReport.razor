@@ -1,7 +1,7 @@
 @page "/station-dispatch-report"
 @layout PrintLayout
 
-@using Tellurian.Trains.Schedules.Planning.Components.Reporting.Dispatch
+@using Tellurian.Trains.Planning.Components.Reporting.Dispatch
 
 @inject IJSRuntime JS
 @inject Translator Translator
@@ -116,7 +116,7 @@ else
         {
             var list = words.ToList();
             await using var module = await JS.InvokeAsync<IJSObjectReference>(
-                "import", "./_content/Tellurian.Trains.Schedules.Planning.Components/js/text-width.js");
+                "import", "./_content/Tellurian.Trains.Planning.Components/js/text-width.js");
             var font = ReportFonts.CssFontFamily(ScheduleState.Timetable?.Settings.General.ReportFontFamily);
             var widths = await module.InvokeAsync<double[]>("measure", font, DispatchPageGeometry.FontSizePt, list);
             if (widths.Length != list.Count + 1) return null;

@@ -1,6 +1,6 @@
-using Tellurian.Trains.Schedules.Planning.Components.Reporting.Compositions;
+using Tellurian.Trains.Planning.Components.Reporting.Compositions;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Contributors;
+namespace Tellurian.Trains.Planning.Components.Reporting.Contributors;
 
 /// <summary>
 /// Page geometry for the Vehicle contributors report on A4 landscape. Measurements are millimetres, and

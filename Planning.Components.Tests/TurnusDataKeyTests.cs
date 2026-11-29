@@ -1,9 +1,9 @@
 using System.Globalization;
-using Tellurian.Trains.Schedules.Planning.App.Translations;
-using Tellurian.Trains.Schedules.Planning.App.Translations.Resources;
-using Tellurian.Trains.Schedules.Planning.Components.Reporting;
+using Tellurian.Trains.Planning.App.Translations;
+using Tellurian.Trains.Planning.App.Translations.Resources;
+using Tellurian.Trains.Planning.Components.Reporting;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Guards the turnus-card identity used to de-duplicate/merge cards in <c>ToTurnusData</c>. Regression:

@@ -1,6 +1,6 @@
-using Tellurian.Trains.Schedules.Planning.Components.Reporting.Dispatch;
+using Tellurian.Trains.Planning.Components.Reporting.Dispatch;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// A dispatcher who works a junction from afar clears its trains too, so they are in the same list:

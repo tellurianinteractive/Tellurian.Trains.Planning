@@ -1,7 +1,7 @@
 using System.Net.Http.Headers;
 using System.Text;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Services;
+namespace Tellurian.Trains.Planning.Components.Services;
 
 /// <summary>
 /// Sends an exported plan (JSON) to the ModuleRegistry web API, which converts and distributes it

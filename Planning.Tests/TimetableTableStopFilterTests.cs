@@ -1,7 +1,7 @@
-using Tellurian.Trains.Schedules.Planning.Components.Reporting;
-using Tellurian.Trains.Schedules.Planning.Timetables;
+using Tellurian.Trains.Planning.Components.Reporting;
+using Tellurian.Trains.Planning.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Tests;
+namespace Tellurian.Trains.Planning.Tests;
 
 /// <summary>
 /// Covers which operation locations earn a row in a timetable table. Only a location where at least one

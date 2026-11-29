@@ -1,6 +1,6 @@
 ﻿using Tellurian.Localization;
 
-namespace Tellurian.Trains.Schedules.Planning.App.Translations;
+namespace Tellurian.Trains.Planning.App.Translations;
 
 /// <summary>
 /// Service for localization support

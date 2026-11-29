@@ -1,4 +1,4 @@
-﻿namespace Tellurian.Trains.Schedules.Planning.Components;
+﻿namespace Tellurian.Trains.Planning.Components;
 
 /// <summary>
 /// This should be reused whene ever itens are displayed in a HTML select-options 

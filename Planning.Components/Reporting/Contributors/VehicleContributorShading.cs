@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Contributors;
+namespace Tellurian.Trains.Planning.Components.Reporting.Contributors;
 
 /// <summary>
 /// The rules deciding the background of a row of the Vehicle contributors report. Each arrangement has its own,

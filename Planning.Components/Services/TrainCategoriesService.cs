@@ -1,6 +1,6 @@
 using Tellurian.Trains.Models.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Services;
+namespace Tellurian.Trains.Planning.Components.Services;
 
 public sealed class TrainCategoriesService(HttpClient http) : ITrainCategoriesService
 {
@@ -8,7 +8,7 @@ public sealed class TrainCategoriesService(HttpClient http) : ITrainCategoriesSe
     {
         try
         {
-            var csv = await http.GetStringAsync("_content/Tellurian.Trains.Schedules.Planning.Components/data/TrainCategories.csv");
+            var csv = await http.GetStringAsync("_content/Tellurian.Trains.Planning.Components/data/TrainCategories.csv");
             var categories = new List<TrainCategory>();
             bool isHeader = true;
             foreach (var line in csv.Split('\n', StringSplitOptions.RemoveEmptyEntries))

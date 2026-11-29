@@ -1,6 +1,6 @@
 using Tellurian.Trains.Models.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Scheduling;
+namespace Tellurian.Trains.Planning.Components.Scheduling;
 
 /// <summary>What a block on the track occupancy board stands for.</summary>
 public enum OccupancyKind

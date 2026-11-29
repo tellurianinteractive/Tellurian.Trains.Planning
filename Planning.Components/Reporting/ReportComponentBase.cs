@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Components;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting;
+namespace Tellurian.Trains.Planning.Components.Reporting;
 
 /// <summary>
 /// Base class of every component a report is printed with, so it prints in the language of the report

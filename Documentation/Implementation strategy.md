@@ -694,8 +694,8 @@ content files:
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>Tellurian.Trains.Schedules.Planning.App.Translations</AssemblyName>
-    <RootNamespace>Tellurian.Trains.Schedules.Planning.App.Translations</RootNamespace>
+    <AssemblyName>Tellurian.Trains.Planning.App.Translations</AssemblyName>
+    <RootNamespace>Tellurian.Trains.Planning.App.Translations</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Tellurian.Localization" Version="*" />
@@ -726,8 +726,8 @@ builder.Services.Configure<Tellurian.Localization.Settings>(options =>
     };
     options.ResxTypeNames = new[]
     {
-        "Tellurian.Trains.Schedules.Planning.App.Translations.Resources.Labels, Planning.App.Translations",
-        "Tellurian.Trains.Schedules.Planning.App.Translations.Resources.NoteActions, Planning.App.Translations",
+        "Tellurian.Trains.Planning.App.Translations.Resources.Labels, Planning.App.Translations",
+        "Tellurian.Trains.Planning.App.Translations.Resources.NoteActions, Planning.App.Translations",
     };
     options.MarkdownFilesBasePath = "Content";
 });

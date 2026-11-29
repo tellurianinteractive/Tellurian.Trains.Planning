@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Docking;
+namespace Tellurian.Trains.Planning.Components.Docking;
 
 /// <summary>
 /// The orientation of a <see cref="SplitPane"/> / dock split.

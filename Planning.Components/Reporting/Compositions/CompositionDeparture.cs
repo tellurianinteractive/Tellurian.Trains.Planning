@@ -1,6 +1,6 @@
 ﻿using System.Globalization;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Compositions;
+namespace Tellurian.Trains.Planning.Components.Reporting.Compositions;
 
 /// <summary>
 /// One departure of a train from a station, with the composition it leaves with — or one arrival, with the

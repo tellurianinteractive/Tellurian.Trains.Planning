@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Runtime.InteropServices.JavaScript;
 using System.Runtime.Versioning;
 
-namespace Tellurian.Trains.Schedules.Planning.App.Translations;
+namespace Tellurian.Trains.Planning.App.Translations;
 
 /// <summary>
 /// Makes the translations of every supported language available in the browser, not only those of the

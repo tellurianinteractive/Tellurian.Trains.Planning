@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Duties;
+namespace Tellurian.Trains.Planning.Components.Reporting.Duties;
 
 /// <summary>
 /// The rows of a vehicle block on a train part page — traction units or wagonsets.

@@ -1,6 +1,6 @@
 using Tellurian.Trains.Models.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Layouts;
+namespace Tellurian.Trains.Planning.Layouts;
 
 /// <summary>
 /// The direction of travel along a <see cref="TrackStretch"/>.

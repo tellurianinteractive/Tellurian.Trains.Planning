@@ -3,7 +3,7 @@ using Microsoft.Playwright;
 using Tellurian.Trains.Models.Timetables;
 using static Microsoft.Playwright.Assertions;
 
-namespace Tellurian.Trains.Schedules.Planning.App.Tests;
+namespace Tellurian.Trains.Planning.App.Tests;
 
 /// <summary>
 /// End-to-end cover for the language reports are printed in: the layout's default language rather than the
@@ -60,7 +60,7 @@ public sealed class ReportLanguageUiTests : PlaywrightTestBase
         await Page.EvaluateAsync(
             """
             async ([key, json]) => {
-                const module = await import('/_content/Tellurian.Trains.Schedules.Planning.Components/js/storage.js');
+                const module = await import('/_content/Tellurian.Trains.Planning.Components/js/storage.js');
                 await module.set(key, json);
             }
             """,

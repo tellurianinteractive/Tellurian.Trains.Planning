@@ -1,10 +1,10 @@
 using System.Globalization;
 using Tellurian.Trains.Models.Timetables;
 
-using Tellurian.Trains.Schedules.Planning.App.Translations;
+using Tellurian.Trains.Planning.App.Translations;
 using Tellurian.Utilities;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting;
+namespace Tellurian.Trains.Planning.Components.Reporting;
 
 public record TurnusData
 {

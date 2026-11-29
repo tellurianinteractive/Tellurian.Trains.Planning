@@ -1,6 +1,6 @@
-using Tellurian.Trains.Schedules.Planning.Components.Reporting.Dispatch;
+using Tellurian.Trains.Planning.Components.Reporting.Dispatch;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Covers how a station's dispatch list is broken into printed pages: what a row costs, where the break

@@ -3,7 +3,7 @@ using Microsoft.Playwright;
 using Tellurian.Trains.Models.Timetables;
 using static Microsoft.Playwright.Assertions;
 
-namespace Tellurian.Trains.Schedules.Planning.App.Tests;
+namespace Tellurian.Trains.Planning.App.Tests;
 
 /// <summary>
 /// End-to-end cover for the remark on a call in the Trains tab: which half of the call a note may be
@@ -79,7 +79,7 @@ public sealed class CallNoteUiTests : PlaywrightTestBase
         await Page.EvaluateAsync(
             """
             async ([key, json]) => {
-                const module = await import('/_content/Tellurian.Trains.Schedules.Planning.Components/js/storage.js');
+                const module = await import('/_content/Tellurian.Trains.Planning.Components/js/storage.js');
                 await module.set(key, json);
             }
             """,
@@ -97,7 +97,7 @@ public sealed class CallNoteUiTests : PlaywrightTestBase
             var json = await Page.EvaluateAsync<string?>(
                 """
                 async key => {
-                    const module = await import('/_content/Tellurian.Trains.Schedules.Planning.Components/js/storage.js');
+                    const module = await import('/_content/Tellurian.Trains.Planning.Components/js/storage.js');
                     return await module.get(key);
                 }
                 """,

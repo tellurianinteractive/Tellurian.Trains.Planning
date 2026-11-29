@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Services;
+namespace Tellurian.Trains.Planning.Components.Services;
 
 /// <summary>
 /// Identifies and parses <see cref="Sessions"/> patterns for the session catalogue drop-downs.

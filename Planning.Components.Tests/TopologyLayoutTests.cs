@@ -1,7 +1,7 @@
 using System.Globalization;
-using Tellurian.Trains.Schedules.Planning.Components.Shared;
+using Tellurian.Trains.Planning.Components.Shared;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Verifies how the topology diagram places a layout's track. Above all else, every operation location is

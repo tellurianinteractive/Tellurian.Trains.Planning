@@ -1,10 +1,10 @@
 using System.Reflection;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
-using Tellurian.Trains.Schedules.Planning.App;
-using Tellurian.Trains.Schedules.Planning.App.Translations;
-using Tellurian.Trains.Schedules.Planning.Components;
-using Tellurian.Trains.Schedules.Planning.Components.Services;
+using Tellurian.Trains.Planning.App;
+using Tellurian.Trains.Planning.App.Translations;
+using Tellurian.Trains.Planning.Components;
+using Tellurian.Trains.Planning.Components.Services;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");

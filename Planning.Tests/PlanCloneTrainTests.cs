@@ -1,6 +1,6 @@
-using Tellurian.Trains.Schedules.Planning.Timetables;
+using Tellurian.Trains.Planning.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Tests;
+namespace Tellurian.Trains.Planning.Tests;
 
 /// <summary>
 /// Covers copying a train that already exists: backwards along its own route, and repeatedly.

@@ -5,12 +5,12 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Tellurian.Trains.Models.Timetables;
 using Tellurian.Trains.Models.Drawings.Json;
 using Tellurian.Trains.Models.Timetables.Json;
-using Tellurian.Trains.Schedules.Planning.App.Translations;
-using Tellurian.Trains.Schedules.Planning.App.Translations.Resources;
-using Tellurian.Trains.Schedules.Planning.Components.Docking;
-using Tellurian.Trains.Schedules.Planning.Components.Services;
+using Tellurian.Trains.Planning.App.Translations;
+using Tellurian.Trains.Planning.App.Translations.Resources;
+using Tellurian.Trains.Planning.Components.Docking;
+using Tellurian.Trains.Planning.Components.Services;
 
-namespace Tellurian.Trains.Schedules.Planning.Components;
+namespace Tellurian.Trains.Planning.Components;
 
 /// <summary>
 /// Registers everything the components in this library need, so that any host — the WebAssembly
@@ -64,7 +64,7 @@ public static class ServiceCollectionExtensions
         services.AddLanguageService(LanguageService.SupportedLanguages);
         services.AddResxResourceProviders([typeof(Labels)]);
         services.AddHttpMarkdownResourceProvider(
-            "_content/Tellurian.Trains.Schedules.Planning.App.Translations/Content",
+            "_content/Tellurian.Trains.Planning.App.Translations/Content",
             LanguageService.NeutralLanguage);
         services.AddObjectResourceProvider();
         services.AddScoped<TranslationService>();

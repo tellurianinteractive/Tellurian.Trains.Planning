@@ -5,7 +5,7 @@ using Tellurian.Trains.Models.Timetables;
 using Tellurian.Trains.Models.Drawings;
 using static Microsoft.Playwright.Assertions;
 
-namespace Tellurian.Trains.Schedules.Planning.App.Tests;
+namespace Tellurian.Trains.Planning.App.Tests;
 
 /// <summary>
 /// End-to-end cover for a hall plan whose track stretches are worked out from its lines (<c>ModelHarmonisation.md</c>

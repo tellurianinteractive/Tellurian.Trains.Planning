@@ -3,7 +3,7 @@ using Microsoft.Playwright;
 using Tellurian.Trains.Models.Timetables;
 using static Microsoft.Playwright.Assertions;
 
-namespace Tellurian.Trains.Schedules.Planning.App.Tests;
+namespace Tellurian.Trains.Planning.App.Tests;
 
 /// <summary>
 /// End-to-end cover for the Vehicle Owners tab: where a vehicle is to stand, picking an owner by typing part of
@@ -93,7 +93,7 @@ public sealed class VehicleOwnersUiTests : PlaywrightTestBase
         await Page.EvaluateAsync(
             """
             async ([key, json]) => {
-                const module = await import('/_content/Tellurian.Trains.Schedules.Planning.Components/js/storage.js');
+                const module = await import('/_content/Tellurian.Trains.Planning.Components/js/storage.js');
                 await module.set(key, json);
             }
             """,
@@ -110,7 +110,7 @@ public sealed class VehicleOwnersUiTests : PlaywrightTestBase
             var json = await Page.EvaluateAsync<string?>(
                 """
                 async key => {
-                    const module = await import('/_content/Tellurian.Trains.Schedules.Planning.Components/js/storage.js');
+                    const module = await import('/_content/Tellurian.Trains.Planning.Components/js/storage.js');
                     return await module.get(key);
                 }
                 """,

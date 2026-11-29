@@ -1,6 +1,6 @@
-using Tellurian.Trains.Schedules.Planning.Components.Scheduling;
+using Tellurian.Trains.Planning.Components.Scheduling;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Verifies that train lines are clipped to the visible time window rather than collapsing to the axis

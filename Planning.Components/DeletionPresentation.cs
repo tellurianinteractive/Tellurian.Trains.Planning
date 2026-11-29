@@ -1,8 +1,8 @@
 using System.Globalization;
 using Tellurian.Trains.Models.Timetables;
-using Tellurian.Trains.Schedules.Planning.App.Translations;
+using Tellurian.Trains.Planning.App.Translations;
 
-namespace Tellurian.Trains.Schedules.Planning.Components;
+namespace Tellurian.Trains.Planning.Components;
 
 /// <summary>
 /// GUI presentation helpers for the Model's <see cref="DeletionResult"/>.

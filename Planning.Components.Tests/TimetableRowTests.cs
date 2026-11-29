@@ -1,6 +1,6 @@
-﻿using Tellurian.Trains.Schedules.Planning.Components.Reporting.Duties;
+﻿using Tellurian.Trains.Planning.Components.Reporting.Duties;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Covers the row structure of a duty booklet's train timetable: how many rows a call gets, which half

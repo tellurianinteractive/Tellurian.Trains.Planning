@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Timetables;
+namespace Tellurian.Trains.Planning.Timetables;
 
 /// <summary>Which way a cloned train runs compared with the train it was copied from.</summary>
 public enum CloneDirection

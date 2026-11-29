@@ -1,6 +1,6 @@
 using Tellurian.Trains.Models.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting;
+namespace Tellurian.Trains.Planning.Components.Reporting;
 
 /// <summary>
 /// Paper geometry for a printed graphical timetable. Both orientations use the same numbers: a graph with a

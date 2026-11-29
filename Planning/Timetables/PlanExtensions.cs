@@ -1,7 +1,7 @@
 using Tellurian.Trains.Models.Timetables;
-using Tellurian.Trains.Schedules.Planning.Layouts;
+using Tellurian.Trains.Planning.Layouts;
 
-namespace Tellurian.Trains.Schedules.Planning.Timetables;
+namespace Tellurian.Trains.Planning.Timetables;
 
 /// <summary>
 /// Provides extension methods for planning operations on trains and timetable stretches.

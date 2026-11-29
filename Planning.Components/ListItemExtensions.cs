@@ -1,8 +1,8 @@
 using System.Globalization;
 using Tellurian.Trains.Models.Timetables;
-using Tellurian.Trains.Schedules.Planning.App.Translations;
+using Tellurian.Trains.Planning.App.Translations;
 
-namespace Tellurian.Trains.Schedules.Planning.Components;
+namespace Tellurian.Trains.Planning.Components;
 
 /// <summary>
 /// Projects sequences of model objects to <see cref="ListboxItem"/>s for HTML select/options. One

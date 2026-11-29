@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Trains;
+namespace Tellurian.Trains.Planning.Components.Trains;
 
 /// <summary>
 /// What the call note field hands back when a note is written: the text, and the half of the call it is

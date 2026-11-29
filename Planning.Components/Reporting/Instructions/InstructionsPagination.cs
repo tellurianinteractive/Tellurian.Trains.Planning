@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Instructions;
+namespace Tellurian.Trains.Planning.Components.Reporting.Instructions;
 
 /// <summary>What one page of the general instructions booklet holds.</summary>
 public enum InstructionsPageKind

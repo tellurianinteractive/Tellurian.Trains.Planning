@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components;
+namespace Tellurian.Trains.Planning.Components;
 
 /// <summary>
 /// Reusable predicates for filtering trains in drop-downs, kept in one place and exposed as static

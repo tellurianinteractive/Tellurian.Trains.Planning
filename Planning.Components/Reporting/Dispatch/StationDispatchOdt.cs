@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.Text;
 
-using Tellurian.Trains.Schedules.Planning.App.Translations;
-using Tellurian.Trains.Schedules.Planning.Components.Reporting.Odt;
+using Tellurian.Trains.Planning.App.Translations;
+using Tellurian.Trains.Planning.Components.Reporting.Odt;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Dispatch;
+namespace Tellurian.Trains.Planning.Components.Reporting.Dispatch;
 
 /// <summary>
 /// One station's dispatch list as an editable OpenDocument text document.

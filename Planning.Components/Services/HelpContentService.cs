@@ -1,7 +1,7 @@
 using System.Globalization;
 using Tellurian.Localization;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Services;
+namespace Tellurian.Trains.Planning.Components.Services;
 
 /// <summary>
 /// Loads and caches the per-tab "About this tab" help, rendered from the localised markdown

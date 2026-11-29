@@ -1,7 +1,7 @@
 ﻿using System.Globalization;
-using Tellurian.Trains.Schedules.Planning.App.Translations;
+using Tellurian.Trains.Planning.App.Translations;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting;
+namespace Tellurian.Trains.Planning.Components.Reporting;
 
 /// <summary>
 /// One printed return ticket: the journey out from <see cref="Origin"/> to <see cref="Destination"/>

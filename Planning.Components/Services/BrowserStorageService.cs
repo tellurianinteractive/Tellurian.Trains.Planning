@@ -1,11 +1,11 @@
 using System.Text.Json;
 using Microsoft.JSInterop;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Services;
+namespace Tellurian.Trains.Planning.Components.Services;
 
 /// <summary>
 /// Reads and writes strings and JSON-serialisable objects from/to a persistent browser
-/// key/value store backed by IndexedDB (via <c>_content/Tellurian.Trains.Schedules.Planning.Components/js/storage.js</c>). IndexedDB is used
+/// key/value store backed by IndexedDB (via <c>_content/Tellurian.Trains.Planning.Components/js/storage.js</c>). IndexedDB is used
 /// instead of localStorage because a serialised schedule can exceed the ~5 MB localStorage
 /// quota. Registered as a singleton; the JS module is imported once on first use. All
 /// operations are best-effort: a storage failure (e.g. private-browsing mode, exceeded quota)
@@ -13,7 +13,7 @@ namespace Tellurian.Trains.Schedules.Planning.Components.Services;
 /// </summary>
 public sealed class BrowserStorageService(IJSRuntime js) : IAsyncDisposable
 {
-    private const string ModulePath = "./_content/Tellurian.Trains.Schedules.Planning.Components/js/storage.js";
+    private const string ModulePath = "./_content/Tellurian.Trains.Planning.Components/js/storage.js";
     private Task<IJSObjectReference>? _moduleTask;
 
     private Task<IJSObjectReference> ModuleAsync() =>

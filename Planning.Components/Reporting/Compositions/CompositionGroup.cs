@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Components;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Compositions;
+namespace Tellurian.Trains.Planning.Components.Reporting.Compositions;
 
 /// <summary>
 /// One place in a departing train's composition: a wagonset with its wagons, or the cargo flow wagons

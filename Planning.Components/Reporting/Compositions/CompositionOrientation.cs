@@ -1,4 +1,4 @@
-﻿namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Compositions;
+﻿namespace Tellurian.Trains.Planning.Components.Reporting.Compositions;
 
 /// <summary>Which way a train travels across a printed composition sheet, and so which end its loco is drawn at.</summary>
 public enum CompositionHeading

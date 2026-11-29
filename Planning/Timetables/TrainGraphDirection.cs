@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Timetables;
+namespace Tellurian.Trains.Planning.Timetables;
 
 /// <summary>The direction a train travels along a timetable stretch in the graphical timetable.</summary>
 public enum TrainGraphDirection

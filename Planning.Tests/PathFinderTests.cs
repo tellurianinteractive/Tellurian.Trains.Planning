@@ -1,7 +1,7 @@
 using Tellurian.Trains.Models.Timetables;
-using Tellurian.Trains.Schedules.Planning.Layouts;
+using Tellurian.Trains.Planning.Layouts;
 
-namespace Tellurian.Trains.Schedules.Planning.Tests;
+namespace Tellurian.Trains.Planning.Tests;
 
 [TestClass]
 public class PathFinderTests

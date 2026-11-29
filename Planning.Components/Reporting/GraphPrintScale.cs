@@ -1,7 +1,7 @@
 using Tellurian.Trains.Models.Timetables;
-using Tellurian.Trains.Schedules.Planning.Components.Scheduling;
+using Tellurian.Trains.Planning.Components.Scheduling;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting;
+namespace Tellurian.Trains.Planning.Components.Reporting;
 
 /// <summary>
 /// Turns the layout's print settings into the <see cref="GraphSettings"/> a graphical timetable is drawn with on

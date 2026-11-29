@@ -4,7 +4,7 @@ using Tellurian.Trains.Models.Timetables.Xpln;
 using Tellurian.Trains.Models.Timetables.Xpln.DataSetProviders;
 using Tellurian.Trains.Models.Timetables.Json;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Services;
+namespace Tellurian.Trains.Planning.Components.Services;
 
 public sealed class ScheduleImportService(
     ICompaniesService companiesService,

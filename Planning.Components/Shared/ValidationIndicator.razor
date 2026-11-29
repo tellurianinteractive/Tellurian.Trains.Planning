@@ -67,7 +67,7 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
-            _clipboard = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Tellurian.Trains.Schedules.Planning.Components/js/clipboard.js");
+            _clipboard = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Tellurian.Trains.Planning.Components/js/clipboard.js");
     }
 
     // Copy every conflict message, most severe first, one per line.

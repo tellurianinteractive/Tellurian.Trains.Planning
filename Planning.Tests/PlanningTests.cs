@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Tests;
+namespace Tellurian.Trains.Planning.Tests;
 
 [TestClass]
 public class PlanningTests

@@ -1,8 +1,8 @@
 ﻿using Tellurian.Trains.Models.Timetables;
-using Tellurian.Trains.Schedules.Planning.Components.Reporting;
-using Tellurian.Trains.Schedules.Planning.Components.Scheduling;
+using Tellurian.Trains.Planning.Components.Reporting;
+using Tellurian.Trains.Planning.Components.Scheduling;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Covers how a printed graphical timetable is divided into sheets: the time-axis slicing (break time first,

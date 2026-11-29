@@ -3,7 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.JSInterop;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Services;
+namespace Tellurian.Trains.Planning.Components.Services;
 
 /// <summary>One error the app ran into: when, where it was logged from, and the full exception text.</summary>
 /// <param name="Time">When the error happened, in UTC.</param>

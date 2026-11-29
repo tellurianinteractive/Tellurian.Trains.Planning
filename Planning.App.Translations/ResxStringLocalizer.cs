@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Resources;
 using Microsoft.Extensions.Localization;
 
-namespace Tellurian.Trains.Schedules.Planning.App.Translations;
+namespace Tellurian.Trains.Planning.App.Translations;
 
 /// <summary>
 /// An <see cref="IStringLocalizer{T}"/> backed by the .NET <see cref="ResourceManager"/> for the

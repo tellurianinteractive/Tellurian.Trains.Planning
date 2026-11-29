@@ -2,7 +2,7 @@
 using Tellurian.Trains.Models.Timetables;
 using Tellurian.Trains.Models.Timetables.Json;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Services;
+namespace Tellurian.Trains.Planning.Components.Services;
 
 /// <summary>
 /// Holds the currently loaded <see cref="Plan"/> and the selected timetable stretch, shared

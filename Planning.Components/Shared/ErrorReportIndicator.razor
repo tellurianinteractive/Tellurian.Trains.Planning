@@ -1,4 +1,4 @@
-@using Tellurian.Trains.Schedules.Planning.Components.Services
+@using Tellurian.Trains.Planning.Components.Services
 @inject ErrorReports Reports
 @inject AppInfoSettings AppInfo
 @inject Translator Translator
@@ -59,7 +59,7 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
-            _clipboard = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Tellurian.Trains.Schedules.Planning.Components/js/clipboard.js");
+            _clipboard = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Tellurian.Trains.Planning.Components/js/clipboard.js");
     }
 
     private string ReportText => Reports.ToText(Translator("AppName"), AppInfo.Version);

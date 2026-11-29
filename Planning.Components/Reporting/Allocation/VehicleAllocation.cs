@@ -1,8 +1,8 @@
 using Tellurian.Trains.Models.Timetables;
-using Tellurian.Trains.Schedules.Planning.Components.Scheduling;
+using Tellurian.Trains.Planning.Components.Scheduling;
 using Tellurian.Utilities.Web;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Allocation;
+namespace Tellurian.Trains.Planning.Components.Reporting.Allocation;
 
 /// <summary>
 /// One train part on a vehicle's line: the box of its running time, with the preparation before it and the

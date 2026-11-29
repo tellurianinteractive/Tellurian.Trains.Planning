@@ -1,6 +1,6 @@
-using Tellurian.Trains.Schedules.Planning.Layouts;
+using Tellurian.Trains.Planning.Layouts;
 
-namespace Tellurian.Trains.Schedules.Planning.Timetables;
+namespace Tellurian.Trains.Planning.Timetables;
 
 /// <summary>
 /// One segment of a wagonset's journey over which the wagon order is constant: a maximal run in one

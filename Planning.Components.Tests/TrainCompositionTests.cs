@@ -1,7 +1,7 @@
 ﻿using System.Globalization;
-using Tellurian.Trains.Schedules.Planning.Components.Reporting.Compositions;
+using Tellurian.Trains.Planning.Components.Reporting.Compositions;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Covers the Train compositions report: which departures a station's sheet lists, in which order, what each

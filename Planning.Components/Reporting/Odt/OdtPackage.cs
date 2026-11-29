@@ -1,7 +1,7 @@
 using System.IO.Compression;
 using System.Text;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Odt;
+namespace Tellurian.Trains.Planning.Components.Reporting.Odt;
 
 /// <summary>
 /// Writes an OpenDocument Text package: the zip container, its manifest, and the four XML parts a

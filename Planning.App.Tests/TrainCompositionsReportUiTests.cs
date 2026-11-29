@@ -4,7 +4,7 @@ using Microsoft.Playwright;
 using Tellurian.Trains.Models.Timetables;
 using static Microsoft.Playwright.Assertions;
 
-namespace Tellurian.Trains.Schedules.Planning.App.Tests;
+namespace Tellurian.Trains.Planning.App.Tests;
 
 /// <summary>
 /// End-to-end cover for the Train compositions report: a page per manned station with departures to show, the
@@ -134,7 +134,7 @@ public sealed class TrainCompositionsReportUiTests : PlaywrightTestBase
         await Page.EvaluateAsync(
             """
             async ([key, json]) => {
-                const module = await import('/_content/Tellurian.Trains.Schedules.Planning.Components/js/storage.js');
+                const module = await import('/_content/Tellurian.Trains.Planning.Components/js/storage.js');
                 await module.set(key, json);
             }
             """,

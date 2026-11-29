@@ -1,7 +1,7 @@
 using System.Net;
-using Tellurian.Trains.Schedules.Planning.Components.Reporting.Duties;
+using Tellurian.Trains.Planning.Components.Reporting.Duties;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Covers the rows of a duty page's cargo block: ordered by the station the wagons are coupled at and

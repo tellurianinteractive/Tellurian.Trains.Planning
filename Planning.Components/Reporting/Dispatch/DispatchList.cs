@@ -1,6 +1,6 @@
 using Tellurian.Trains.Models.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Dispatch;
+namespace Tellurian.Trains.Planning.Components.Reporting.Dispatch;
 
 /// <summary>
 /// A neighbouring station a dispatcher can ring, with the number they reach it on.

@@ -1,6 +1,6 @@
 using Tellurian.Trains.Models.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Timetables;
+namespace Tellurian.Trains.Planning.Timetables;
 
 /// <summary>
 /// Computes how many loco drivers a timetable actually requires at each minute of the operating window,

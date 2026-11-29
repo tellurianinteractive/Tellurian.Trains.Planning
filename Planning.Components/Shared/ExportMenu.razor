@@ -1,6 +1,6 @@
 @using System.Globalization
-@using Tellurian.Trains.Schedules.Planning.Components.Reporting.Dispatch
-@using Tellurian.Trains.Schedules.Planning.Components.Reporting.Odt
+@using Tellurian.Trains.Planning.Components.Reporting.Dispatch
+@using Tellurian.Trains.Planning.Components.Reporting.Odt
 
 @inject ScheduleStateService ScheduleState
 @inject ScheduleExportService Exporter
@@ -111,7 +111,7 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
-            _downloadModule = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Tellurian.Trains.Schedules.Planning.Components/js/download.js");
+            _downloadModule = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/Tellurian.Trains.Planning.Components/js/download.js");
     }
 
     private void OpenSaveAs()

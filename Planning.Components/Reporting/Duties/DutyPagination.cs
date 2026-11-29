@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Duties;
+namespace Tellurian.Trains.Planning.Components.Reporting.Duties;
 
 /// <summary>
 /// Builds a duty's logical pages and imposes them onto printed sheets.

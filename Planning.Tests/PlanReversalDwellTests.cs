@@ -1,7 +1,7 @@
 using Tellurian.Trains.Models.Timetables;
-using Tellurian.Trains.Schedules.Planning.Timetables;
+using Tellurian.Trains.Planning.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Tests;
+namespace Tellurian.Trains.Planning.Tests;
 
 /// <summary>
 /// The dwell a train is given where its route reverses. A locomotive has to be run round to the other

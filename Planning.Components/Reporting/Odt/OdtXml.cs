@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Odt;
+namespace Tellurian.Trains.Planning.Components.Reporting.Odt;
 
 /// <summary>
 /// Turns plain strings into OpenDocument XML text content.

@@ -1,7 +1,7 @@
-﻿using Tellurian.Trains.Schedules.Planning.App.Translations;
-using Tellurian.Trains.Schedules.Planning.Components.Reporting;
+﻿using Tellurian.Trains.Planning.App.Translations;
+using Tellurian.Trains.Planning.Components.Reporting;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Covers which passenger tickets a timetable yields and who is printed as selling them: a location sells

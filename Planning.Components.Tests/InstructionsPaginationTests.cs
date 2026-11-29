@@ -1,7 +1,7 @@
-using Tellurian.Trains.Schedules.Planning.Components.Reporting;
-using Tellurian.Trains.Schedules.Planning.Components.Reporting.Instructions;
+using Tellurian.Trains.Planning.Components.Reporting;
+using Tellurian.Trains.Planning.Components.Reporting.Instructions;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Covers the general instructions booklet: splitting a single markdown flow across pages, and the

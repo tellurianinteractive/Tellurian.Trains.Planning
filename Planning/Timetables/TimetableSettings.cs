@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Timetables;
+namespace Tellurian.Trains.Planning.Timetables;
 
 /// <summary>
 /// Represents configuration parameters for calculating train runtimes and scheduling operations.

@@ -1,9 +1,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using Tellurian.Localization;
 using Tellurian.Localization.Implementatioms;
-using Tellurian.Trains.Schedules.Planning.App.Translations.Resources;
+using Tellurian.Trains.Planning.App.Translations.Resources;
 
-namespace Tellurian.Trains.Schedules.Planning.App.Translations;
+namespace Tellurian.Trains.Planning.App.Translations;
 
 /// <summary>
 /// Provides localized UI labels from the <see cref="Labels"/> resx resources for the current

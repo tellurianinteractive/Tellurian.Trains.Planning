@@ -1,6 +1,6 @@
 using Tellurian.Trains.Models.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Dispatch;
+namespace Tellurian.Trains.Planning.Components.Reporting.Dispatch;
 
 /// <summary>Which clearance a dispatch-list row stands for.</summary>
 public enum DispatchRowKind

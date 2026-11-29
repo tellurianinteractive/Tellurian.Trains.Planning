@@ -1,7 +1,7 @@
 using System.Net;
 using Microsoft.AspNetCore.Components;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Duties;
+namespace Tellurian.Trains.Planning.Components.Reporting.Duties;
 
 /// <summary>
 /// The rows of the cargo-wagons block on a train part page.

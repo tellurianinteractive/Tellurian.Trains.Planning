@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Services;
+namespace Tellurian.Trains.Planning.Components.Services;
 
 /// <summary>
 /// App-wide user-interface preferences persisted in browser storage, distinct from a layout's own

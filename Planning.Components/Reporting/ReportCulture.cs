@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting;
+namespace Tellurian.Trains.Planning.Components.Reporting;
 
 /// <summary>
 /// The culture a part of a report is printed in, cascaded from the report page to every report component

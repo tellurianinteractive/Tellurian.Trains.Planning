@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components.Shared;
+namespace Tellurian.Trains.Planning.Components.Shared;
 
 /// <summary>
 /// Which side of its circle a location's signature is printed on. Over the circle is the house style and

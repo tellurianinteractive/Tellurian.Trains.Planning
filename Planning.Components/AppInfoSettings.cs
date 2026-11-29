@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Components;
+namespace Tellurian.Trains.Planning.Components;
 
 /// <summary>
 /// Facts about the hosting application that the components display but cannot know themselves.

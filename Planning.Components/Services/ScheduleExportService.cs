@@ -1,6 +1,6 @@
 using Tellurian.Trains.Models.Timetables.Json;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Services;
+namespace Tellurian.Trains.Planning.Components.Services;
 
 /// <summary>
 /// Serialises the loaded <see cref="Plan"/> for download. JSON today; SQLite (.db) to follow,

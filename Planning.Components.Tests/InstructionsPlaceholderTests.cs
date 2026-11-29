@@ -1,6 +1,6 @@
-﻿using Tellurian.Trains.Schedules.Planning.Components.Reporting.Instructions;
+﻿using Tellurian.Trains.Planning.Components.Reporting.Instructions;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Covers the placeholder tags an author may write in the general instructions, and what the booklet's

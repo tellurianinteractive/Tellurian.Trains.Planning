@@ -1,7 +1,7 @@
 using System.Net.Http.Json;
 using Tellurian.Trains.Models.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Services;
+namespace Tellurian.Trains.Planning.Components.Services;
 
 public sealed class CompaniesService(HttpClient http) : ICompaniesService
 {
@@ -9,7 +9,7 @@ public sealed class CompaniesService(HttpClient http) : ICompaniesService
     {
         try
         {
-            var records = await http.GetFromJsonAsync<IEnumerable<CompanyRecord>>("_content/Tellurian.Trains.Schedules.Planning.Components/data/OperatingCompanies.json") ?? [];
+            var records = await http.GetFromJsonAsync<IEnumerable<CompanyRecord>>("_content/Tellurian.Trains.Planning.Components/data/OperatingCompanies.json") ?? [];
             // The seed file stores an ISO country code; the model references a country by its stable
             // Country.Id, so map the code through the catalogue (unknown codes become null).
             return [.. records.Select(r => new Company(r.Id, r.Name, r.Signature, Country.ByCountryCode(r.CountryCode ?? "")?.Id))];

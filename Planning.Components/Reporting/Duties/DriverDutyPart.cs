@@ -1,6 +1,6 @@
-using Tellurian.Trains.Schedules.Planning.Timetables;
+using Tellurian.Trains.Planning.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Duties;
+namespace Tellurian.Trains.Planning.Components.Reporting.Duties;
 
 /// <summary>
 /// One train part of a duty, shaped for printing: the header facts, the three vehicle and cargo blocks,

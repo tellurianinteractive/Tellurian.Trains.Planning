@@ -1,8 +1,8 @@
 using System.Text.Json;
 using Microsoft.JSInterop;
-using Tellurian.Trains.Schedules.Planning.Components.Shared;
+using Tellurian.Trains.Planning.Components.Shared;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Docking;
+namespace Tellurian.Trains.Planning.Components.Docking;
 
 /// <summary>
 /// Holds and mutates the dockable Workspace layout (a <see cref="DockNode"/> tree),

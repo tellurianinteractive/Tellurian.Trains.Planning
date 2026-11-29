@@ -1,11 +1,11 @@
 using System.IO.Compression;
 using System.Xml.Linq;
 
-using Tellurian.Trains.Schedules.Planning.App.Translations;
-using Tellurian.Trains.Schedules.Planning.Components.Reporting.Dispatch;
-using Tellurian.Trains.Schedules.Planning.Components.Reporting.Odt;
+using Tellurian.Trains.Planning.App.Translations;
+using Tellurian.Trains.Planning.Components.Reporting.Dispatch;
+using Tellurian.Trains.Planning.Components.Reporting.Odt;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Covers the station dispatch list as an OpenDocument text document.

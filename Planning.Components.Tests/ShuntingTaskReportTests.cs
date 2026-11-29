@@ -1,8 +1,8 @@
 ﻿using System.Net;
-using Tellurian.Trains.Schedules.Planning.Components.Reporting.Duties;
-using Tellurian.Trains.Schedules.Planning.Components.Scheduling;
+using Tellurian.Trains.Planning.Components.Reporting.Duties;
+using Tellurian.Trains.Planning.Components.Scheduling;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Covers how a shunting task reads in the reports: two rows for its one call — the start time and the

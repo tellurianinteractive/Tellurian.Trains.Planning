@@ -1,9 +1,9 @@
 using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.Logging;
 using Microsoft.JSInterop;
-using Tellurian.Trains.Schedules.Planning.Components.Services;
+using Tellurian.Trains.Planning.Components.Services;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Verifies that errors are kept for reporting: logged ones are caught, they survive a reload through

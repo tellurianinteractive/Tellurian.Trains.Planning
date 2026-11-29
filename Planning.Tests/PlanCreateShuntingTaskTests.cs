@@ -1,6 +1,6 @@
-﻿using Tellurian.Trains.Schedules.Planning.Timetables;
+﻿using Tellurian.Trains.Planning.Timetables;
 
-namespace Tellurian.Trains.Schedules.Planning.Tests;
+namespace Tellurian.Trains.Planning.Tests;
 
 /// <summary>
 /// Creating a shunting task: a train of a shunting category with the one call that carries the span of

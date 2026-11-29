@@ -2,7 +2,7 @@ using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Instructions;
+namespace Tellurian.Trains.Planning.Components.Reporting.Instructions;
 
 /// <summary>
 /// Recognises the language tags an author may write in the programme and the general instructions, and

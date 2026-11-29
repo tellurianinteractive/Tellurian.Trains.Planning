@@ -1,6 +1,6 @@
-using Tellurian.Trains.Schedules.Planning.Components.Reporting.Instructions;
+using Tellurian.Trains.Planning.Components.Reporting.Instructions;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Covers the language tags an author may write in the programme and the general instructions, and the

@@ -1,4 +1,4 @@
-namespace Tellurian.Trains.Schedules.Planning.Timetables;
+namespace Tellurian.Trains.Planning.Timetables;
 
 /// <summary>
 /// A slice of a train as it appears in one graphical timetable column. When a train is

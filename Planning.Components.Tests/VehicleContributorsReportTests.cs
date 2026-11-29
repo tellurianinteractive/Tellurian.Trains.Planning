@@ -1,9 +1,9 @@
 using System.Globalization;
 using Tellurian.Trains.Models.Timetables;
-using Tellurian.Trains.Schedules.Planning.App.Translations;
-using Tellurian.Trains.Schedules.Planning.Components.Reporting.Contributors;
+using Tellurian.Trains.Planning.App.Translations;
+using Tellurian.Trains.Planning.Components.Reporting.Contributors;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Tests;
+namespace Tellurian.Trains.Planning.Components.Tests;
 
 /// <summary>
 /// Covers the Vehicle contributors report: every rolling stock item arranged for a station owner, for a

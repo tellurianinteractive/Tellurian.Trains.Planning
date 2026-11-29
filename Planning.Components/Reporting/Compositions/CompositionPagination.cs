@@ -1,6 +1,6 @@
-﻿using Tellurian.Trains.Schedules.Planning.Components.Reporting.Dispatch;
+﻿using Tellurian.Trains.Planning.Components.Reporting.Dispatch;
 
-namespace Tellurian.Trains.Schedules.Planning.Components.Reporting.Compositions;
+namespace Tellurian.Trains.Planning.Components.Reporting.Compositions;
 
 /// <summary>
 /// Page geometry for the Train compositions report on A4 landscape. Measurements are millimetres, and
