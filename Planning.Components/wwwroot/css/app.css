@@ -1047,7 +1047,7 @@ code {
         white-space: nowrap;
     }
 
-    /* An input with a hint below it, e.g. the distance measured in the hall plan, kept in one cell of the grid. */
+    /* An input with a hint below it, e.g. the distance measured in the layout drawing, kept in one cell of the grid. */
     .form-grid .with-hint {
         display: flex;
         flex-direction: column;

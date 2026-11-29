@@ -180,13 +180,13 @@
 
     private void OnStateChanged() => InvokeAsync(StateHasChanged);
 
-    // Whether the layout was made from a hall plan with lines, so its stretches carry what the drawings measured.
+    // Whether the layout was made from a layout drawing with lines, so its stretches carry what the drawings measured.
     private bool HasLines => Layout?.StretchLines.Count > 0;
 
     private static (int, int) Pair(int a, int b) => (Math.Min(a, b), Math.Max(a, b));
 
-    // The stretch between the two locations when a line of the hall plan runs between them, with what was measured
-    // when the hall plan was read; null for a stretch entered by hand.
+    // The stretch between the two locations when a line of the layout drawing runs between them, with what was measured
+    // when the layout drawing was read; null for a stretch entered by hand.
     private TrackStretch? FromLines(int startId, int endId) =>
         Layout is { } layout && layout.StretchLines.Any(l => l.Legs.Any(leg => leg.Joins(startId, endId)))
             ? layout.TrackStretches.FirstOrDefault(s => Pair(s.StartId, s.EndId) == Pair(startId, endId))
@@ -195,7 +195,7 @@
     private string MeasuredText(TrackStretch stretch) =>
         FromLines(stretch.Start.Id, stretch.End.Id)?.MeasuredDistance is double measured ? measured.ToString("0.0", CultureInfo.CurrentCulture) : "";
 
-    // Taking the hall plan's figure makes it follow the hall plan again, rather than being the planner's.
+    // Taking the layout drawing's figure makes it follow the layout drawing again, rather than being the planner's.
     private void UseMeasured(double measured)
     {
         _distance = Math.Round(measured, 1);
@@ -262,7 +262,7 @@
             _error = Translator("TrackStretchSameEndpoints");
             return;
         }
-        // The order of the modules is the hall plan's (Module Draw): a stretch that follows them can be turned round,
+        // The order of the modules is the layout drawing's (Module Draw): a stretch that follows them can be turned round,
         // but not moved to other locations.
         if (_editing is not null && FromLines(_editing.StartId, _editing.EndId) is not null && Pair(_startId, _endId) != Pair(_editing.StartId, _editing.EndId))
         {
@@ -290,7 +290,7 @@
             _editing.StartId = start.Id;
             _editing.End = end;
             _editing.EndId = end.Id;
-            // A value the planner changes is theirs: a newer hall plan doesn't overwrite it (LayoutUpdate).
+            // A value the planner changes is theirs: a newer layout drawing doesn't overwrite it (LayoutUpdate).
             if (_editing.Distance != _distance) _editing.IsDistanceEntered = true;
             if (_editing.Speed != _speed) _editing.IsSpeedEntered = true;
             if (_editing.Time != _time) _editing.IsTimeEntered = true;

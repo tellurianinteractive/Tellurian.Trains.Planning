@@ -3191,8 +3191,8 @@
   <data name="LayoutRevisionUnchanged" xml:space="preserve">
     <value>{0}, revision {1}: ingen ændringer.</value>
   </data>
-  <data name="ModuleDrawHallPlan" xml:space="preserve">
-    <value>Hal-plan fra Modultegneren</value>
+  <data name="ModuleDrawLayoutDrawing" xml:space="preserve">
+    <value>Anlægstegning fra Modultegneren</value>
   </data>
   <data name="LayoutChangesFrom" xml:space="preserve">
     <value>Ændringer fra {0}, revision {1}</value>
@@ -3276,7 +3276,7 @@
     <value>Målt (m)</value>
   </data>
   <data name="MeasuredDistanceHint" xml:space="preserve">
-    <value>Målt i hal-planen: {0} m</value>
+    <value>Målt i anlægstegningen: {0} m</value>
   </data>
   <data name="UseMeasured" xml:space="preserve">
     <value>Brug målt</value>
@@ -3294,12 +3294,12 @@
     <value>Foreslå fra linjerne</value>
   </data>
   <data name="SuggestedTimetableStretches" xml:space="preserve">
-    <value>Køreplansstrækninger fra hal-planens linjer:</value>
+    <value>Køreplansstrækninger fra anlægstegningens linjer:</value>
   </data>
   <data name="NoSuggestedTimetableStretches" xml:space="preserve">
-    <value>Hal-planens linjer giver ingen køreplansstrækninger.</value>
+    <value>Anlægstegningens linjer giver ingen køreplansstrækninger.</value>
   </data>
   <data name="TrackStretchFollowsModules" xml:space="preserve">
-    <value>Strækningen følger hal-planens moduler: dens driftssteder kan kun bytte plads.</value>
+    <value>Strækningen følger anlægstegningens moduler: dens driftssteder kan kun bytte plads.</value>
   </data>
 </root>

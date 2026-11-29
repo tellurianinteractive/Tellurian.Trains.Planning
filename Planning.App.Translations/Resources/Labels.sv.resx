@@ -3191,8 +3191,8 @@
   <data name="LayoutRevisionUnchanged" xml:space="preserve">
     <value>{0}, revision {1}: inga ändringar.</value>
   </data>
-  <data name="ModuleDrawHallPlan" xml:space="preserve">
-    <value>Hallplan från Modulritaren</value>
+  <data name="ModuleDrawLayoutDrawing" xml:space="preserve">
+    <value>Banritning från Modulritaren</value>
   </data>
   <data name="LayoutChangesFrom" xml:space="preserve">
     <value>Ändringar från {0}, revision {1}</value>
@@ -3276,7 +3276,7 @@
     <value>Uppmätt (m)</value>
   </data>
   <data name="MeasuredDistanceHint" xml:space="preserve">
-    <value>Uppmätt i hallplanen: {0} m</value>
+    <value>Uppmätt i banritningen: {0} m</value>
   </data>
   <data name="UseMeasured" xml:space="preserve">
     <value>Använd uppmätt</value>
@@ -3294,12 +3294,12 @@
     <value>Föreslå från linjerna</value>
   </data>
   <data name="SuggestedTimetableStretches" xml:space="preserve">
-    <value>Tidtabellssträckor från hallplanens linjer:</value>
+    <value>Tidtabellssträckor från banritningens linjer:</value>
   </data>
   <data name="NoSuggestedTimetableStretches" xml:space="preserve">
-    <value>Hallplanens linjer ger inga tidtabellssträckor.</value>
+    <value>Banritningens linjer ger inga tidtabellssträckor.</value>
   </data>
   <data name="TrackStretchFollowsModules" xml:space="preserve">
-    <value>Sträckan följer hallplanens moduler: dess driftplatser kan bara byta plats.</value>
+    <value>Sträckan följer banritningens moduler: dess driftplatser kan bara byta plats.</value>
   </data>
 </root>

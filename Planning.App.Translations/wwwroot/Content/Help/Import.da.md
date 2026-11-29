@@ -4,14 +4,14 @@ Fanen **Importér** indlæser en plan eller en del af en plan i programmet.
 
 - **`.json`** – et planlægningsdokument, der tidligere er gemt fra Timetable Planner.
 - **`.ods` / `.xlsx`** – et XPLN-køreplansregneark, som importeres til planlægningsmodellen.
-- **`.json`** – en hal-plan fra Modultegneren, eller et anlæg, som et andet program har skrevet i samme form. Den bliver
-  en ny plan med hal-planens driftssteder, spor og strækninger; hver strækning får en køretid ud fra sin længde.
+- **`.json`** – en anlægstegning fra Modultegneren, eller et anlæg, som et andet program har skrevet i samme form. Den bliver
+  en ny plan med anlægstegningens driftssteder, spor og strækninger; hver strækning får en køretid ud fra sin længde.
 
 Vælg en fil med **Åbn køreplan**. Store filer (op til 50 MB) understøttes.
 
-### En nyere version af hal-planen
+### En nyere version af anlægstegningen
 
-Når den åbne plan blev lavet fra en hal-plan, og du åbner en anden version af samme hal-plan, vælger du: opdatér den
+Når den åbne plan blev lavet fra en anlægstegning, og du åbner en anden version af samme anlægstegning, vælger du: opdatér den
 åbne plan med den, eller lav en ny plan ud fra den. Ved opdatering overtages nye længder straks, og det samme gør
 køretider, medmindre du har angivet dine egne.
 

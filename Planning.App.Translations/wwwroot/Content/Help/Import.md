@@ -4,14 +4,14 @@ The **Import** tab loads a plan or part of a plan into the application.
 
 - **`.json`** — a planning document previously saved from Timetable Planner.
 - **`.ods` / `.xlsx`** — an XPLN timetable spreadsheet, which is imported into the planning model.
-- **`.json`** — a hall plan from Module Draw, or a layout written by another tool in the same form. It becomes a new
-  plan with the hall plan's operation locations, tracks and stretches; each stretch gets a running time from its distance.
+- **`.json`** — a layout drawing from Module Draw, or a layout written by another tool in the same form. It becomes a new
+  plan with the layout drawing's operation locations, tracks and stretches; each stretch gets a running time from its distance.
 
 Choose a file with **Open schedule**. Large files (up to 50 MB) are supported.
 
-### A newer revision of the hall plan
+### A newer revision of the layout drawing
 
-When the open plan was made from a hall plan and you open another revision of the same hall plan, you choose: update
+When the open plan was made from a layout drawing and you open another revision of the same layout drawing, you choose: update
 the open plan with it, or make a new plan from it. When updating, new distances are taken at once, and so are running
 times, unless you have entered your own.
 

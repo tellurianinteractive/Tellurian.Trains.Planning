@@ -3205,8 +3205,8 @@
   <data name="LayoutRevisionUnchanged" xml:space="preserve">
     <value>{0}, revision {1}: no changes.</value>
   </data>
-  <data name="ModuleDrawHallPlan" xml:space="preserve">
-    <value>Hall plan from Module Draw</value>
+  <data name="ModuleDrawLayoutDrawing" xml:space="preserve">
+    <value>Layout drawing from Module Draw</value>
   </data>
   <data name="LayoutChangesFrom" xml:space="preserve">
     <value>Changes from {0}, revision {1}</value>
@@ -3290,7 +3290,7 @@
     <value>Measured (m)</value>
   </data>
   <data name="MeasuredDistanceHint" xml:space="preserve">
-    <value>Measured in the hall plan: {0} m</value>
+    <value>Measured in the layout drawing: {0} m</value>
   </data>
   <data name="UseMeasured" xml:space="preserve">
     <value>Use measured</value>
@@ -3308,12 +3308,12 @@
     <value>Suggest from lines</value>
   </data>
   <data name="SuggestedTimetableStretches" xml:space="preserve">
-    <value>Timetable stretches from the hall plan's lines:</value>
+    <value>Timetable stretches from the layout drawing's lines:</value>
   </data>
   <data name="NoSuggestedTimetableStretches" xml:space="preserve">
-    <value>The hall plan's lines give no timetable stretches.</value>
+    <value>The layout drawing's lines give no timetable stretches.</value>
   </data>
   <data name="TrackStretchFollowsModules" xml:space="preserve">
-    <value>This stretch follows the hall plan's modules: its operation locations can only be swapped.</value>
+    <value>This stretch follows the layout drawing's modules: its operation locations can only be swapped.</value>
   </data>
 </root>

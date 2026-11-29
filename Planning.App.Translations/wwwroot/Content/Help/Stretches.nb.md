@@ -17,13 +17,13 @@ strekningene som er uenige – rett det ved å redigere én av dem slik at alle 
 En banestrekning som inngår i en ruteplanstrekning, kan ikke slettes før den er fjernet fra
 den ruteplanstrekningen.
 
-I en plan laget fra en hallplan, der modulene er satt sammen i linjer, lages banestrekningene ut
+I en plan laget fra en anleggstegning, der modulene er satt sammen i linjer, lages banestrekningene ut
 fra linjene: lengden er modulenes lengder fra midten av ett driftssted til det neste, og hastigheten
 er modulenes hastighetsgrenser, hver vektet etter lengden på sin modul. Kolonnen **Målt (m)** viser
-lengden målt i hallplanen. En lengde, hastighet eller tid du endrer, er din og beholdes når en nyere
-versjon av hallplanen leses inn; **Bruk målt** og **Bruk modulenes hastighet** får strekningen til å
-følge hallplanen igjen. En banestrekning uten hastighet gir en advarsel; togene kjører der med sin
-egen hastighet, høyst 200 km/t. En slik strekning kan snus ved at driftsstedene bytter plass, men ikke flyttes til andre: modulenes rekkefølge endres i hallplanen, i Modultegneren.
+lengden målt i anleggstegningen. En lengde, hastighet eller tid du endrer, er din og beholdes når en nyere
+versjon av anleggstegningen leses inn; **Bruk målt** og **Bruk modulenes hastighet** får strekningen til å
+følge anleggstegningen igjen. En banestrekning uten hastighet gir en advarsel; togene kjører der med sin
+egen hastighet, høyst 200 km/t. En slik strekning kan snus ved at driftsstedene bytter plass, men ikke flyttes til andre: modulenes rekkefølge endres i anleggstegningen, i Modultegneren.
 
 ### Togledelsesstrekninger
 
@@ -68,8 +68,8 @@ For å bygge én gir du den et nummer (og en valgfri beskrivelse) og legger dere
 én om gangen. Bare banestrekninger som fortsetter der traséen for øyeblikket slutter, tilbys, slik at
 traséen alltid forblir sammenhengende. Editoren viser de resulterende stasjonene og den samlede avstanden.
 
-I en plan laget fra en hallplan foreslår **Foreslå fra linjene** én ruteplanstrekning for hver av
-hallplanens linjer, der en sidelinje begynner ved driftsstedet den går ut fra. Ingenting legges til
+I en plan laget fra en anleggstegning foreslår **Foreslå fra linjene** én ruteplanstrekning for hver av
+anleggstegningens linjer, der en sidelinje begynner ved driftsstedet den går ut fra. Ingenting legges til
 før du velger **Legg til**: ruteplanstrekninger kan overlappe, og en lang linje deles ofte i kortere,
 så du kan også lage dem selv.
 

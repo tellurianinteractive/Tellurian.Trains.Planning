@@ -4,14 +4,14 @@ Fliken **Importera** läser in en plan, eller en del av en plan, i programmet.
 
 - **`.json`** – ett planeringsdokument som tidigare sparats från Timetable Planner.
 - **`.ods` / `.xlsx`** – ett XPLN-tidtabellskalkylblad, som importeras till planeringsmodellen.
-- **`.json`** – en hallplan från Modulritaren, eller en bana som ett annat program skrivit i samma form. Den blir en ny
-  plan med hallplanens driftplatser, spår och sträckor; varje sträcka får en gångtid utifrån sin längd.
+- **`.json`** – en banritning från Modulritaren, eller en bana som ett annat program skrivit i samma form. Den blir en ny
+  plan med banritningens driftplatser, spår och sträckor; varje sträcka får en gångtid utifrån sin längd.
 
 Välj en fil med **Öppna tidtabell**. Stora filer (upp till 50 MB) stöds.
 
-### En nyare version av hallplanen
+### En nyare version av banritningen
 
-När den öppna planen gjordes från en hallplan och du öppnar en annan version av samma hallplan väljer du: uppdatera
+När den öppna planen gjordes från en banritning och du öppnar en annan version av samma banritning väljer du: uppdatera
 den öppna planen med den, eller gör en ny plan av den. Vid uppdatering tas nya längder in direkt, och likaså gångtider,
 om du inte har angett egna.
 

@@ -4,15 +4,15 @@ Der Reiter **Import** lädt einen Plan oder einen Teil eines Plans in die Anwend
 
 - **`.json`** – ein Planungsdokument, das zuvor aus Timetable Planner gespeichert wurde.
 - **`.ods` / `.xlsx`** – eine XPLN-Fahrplantabelle, die in das Planungsmodell importiert wird.
-- **`.json`** – ein Hallenplan aus dem Modulzeichner oder eine Anlage, die ein anderes Programm in derselben Form
-  geschrieben hat. Daraus wird ein neuer Plan mit den Betriebsstellen, Gleisen und Strecken des Hallenplans; jeder
+- **`.json`** – eine Anlagenzeichnung aus dem Modulzeichner oder eine Anlage, die ein anderes Programm in derselben Form
+  geschrieben hat. Daraus wird ein neuer Plan mit den Betriebsstellen, Gleisen und Strecken der Anlagenzeichnung; jeder
   Streckenabschnitt erhält eine Fahrzeit aus seiner Länge.
 
 Wählen Sie eine Datei mit **Fahrplan öffnen**. Große Dateien (bis 50 MB) werden unterstützt.
 
-### Eine neuere Revision des Hallenplans
+### Eine neuere Revision der Anlagenzeichnung
 
-Wurde der geöffnete Plan aus einem Hallenplan erstellt und öffnen Sie eine andere Revision desselben Hallenplans,
+Wurde der geöffnete Plan aus einer Anlagenzeichnung erstellt und öffnen Sie eine andere Revision derselben Anlagenzeichnung,
 wählen Sie: den geöffneten Plan damit aktualisieren oder daraus einen neuen Plan erstellen. Beim Aktualisieren werden
 neue Längen sofort übernommen, ebenso Fahrzeiten, sofern Sie keine eigenen eingegeben haben.
 

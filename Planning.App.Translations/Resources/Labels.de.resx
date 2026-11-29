@@ -3191,8 +3191,8 @@
   <data name="LayoutRevisionUnchanged" xml:space="preserve">
     <value>{0}, Revision {1}: keine Änderungen.</value>
   </data>
-  <data name="ModuleDrawHallPlan" xml:space="preserve">
-    <value>Hallenplan aus dem Modulzeichner</value>
+  <data name="ModuleDrawLayoutDrawing" xml:space="preserve">
+    <value>Anlagenzeichnung aus dem Modulzeichner</value>
   </data>
   <data name="LayoutChangesFrom" xml:space="preserve">
     <value>Änderungen aus {0}, Revision {1}</value>
@@ -3276,7 +3276,7 @@
     <value>Gemessen (m)</value>
   </data>
   <data name="MeasuredDistanceHint" xml:space="preserve">
-    <value>Im Hallenplan gemessen: {0} m</value>
+    <value>In der Anlagenzeichnung gemessen: {0} m</value>
   </data>
   <data name="UseMeasured" xml:space="preserve">
     <value>Gemessenen Wert verwenden</value>
@@ -3294,12 +3294,12 @@
     <value>Aus den Linien vorschlagen</value>
   </data>
   <data name="SuggestedTimetableStretches" xml:space="preserve">
-    <value>Fahrplanabschnitte aus den Linien des Hallenplans:</value>
+    <value>Fahrplanabschnitte aus den Linien der Anlagenzeichnung:</value>
   </data>
   <data name="NoSuggestedTimetableStretches" xml:space="preserve">
-    <value>Die Linien des Hallenplans ergeben keine Fahrplanabschnitte.</value>
+    <value>Die Linien der Anlagenzeichnung ergeben keine Fahrplanabschnitte.</value>
   </data>
   <data name="TrackStretchFollowsModules" xml:space="preserve">
-    <value>Dieser Abschnitt folgt den Modulen des Hallenplans: seine Betriebsstellen können nur vertauscht werden.</value>
+    <value>Dieser Abschnitt folgt den Modulen der Anlagenzeichnung: seine Betriebsstellen können nur vertauscht werden.</value>
   </data>
 </root>
