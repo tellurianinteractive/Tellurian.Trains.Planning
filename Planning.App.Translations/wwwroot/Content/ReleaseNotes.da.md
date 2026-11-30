@@ -8,6 +8,7 @@ Ikke udgivet
 - **Hallplaner hedder nu anlægstegninger.** Det, Modultegneren laver til et træf, hedder en anlægstegning overalt i planlæggeren. Fanen Import åbner filer med anlægstegninger (`.layoutdrawing.json`) og også hallplaner gemt tidligere (`.hallplan.json`).
 - **Eksporterede dokumenter nævner planlæggeren.** Dokumenter eksporteret i OpenDocument-format (`.odt`) nævner Tellurian Trains Planning som det program, der lavede dem.
 - **XPLN-import gætter ikke længere på selskaber.** En XPLN-fil har ingen selskaber, så en plan importeret fra XPLN starter uden. Tilføj dem under fanen **Selskaber**, hvis anlægget har mere end ét.
+- **Vognsæt, der indsættes og afsættes undervejs, nævnes med nummer og klasse.** Hvor et vognsæt afsættes fra et tog undervejs, står der ved ankomsten *Afsæt vognsæt 05 Gbs.*, og hvor et indsættes, står der ved afgangen *Før afgang, indsæt vognsæt 05 Gbs.*, uden at vognsættets vogne og bemærkning gentages. Stationens togekspeditionsliste viser altid disse noter; om lokoførerens køreplan gør det, afgøres af den nye indstilling **Vis indsætning og afsætning af vognsæt for lokoførere?** under **Lokoførere**, der som standard er slået til. Hvor toget begynder eller slutter sin kørsel, siges intet om at indsætte eller afsætte vognsæt, da toget sættes sammen eller skilles ad der.
 
 ## Version 1.8.0
 Udgivet 2026-11-28

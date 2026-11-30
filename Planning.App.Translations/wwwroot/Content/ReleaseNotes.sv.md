@@ -8,6 +8,7 @@ Ej utgiven
 - **Hallplaner heter nu banritningar.** Det som Modulritaren gör till en träff heter en banritning överallt i planeraren. Fliken Import öppnar filer med banritningar (`.layoutdrawing.json`) och även hallplaner sparade tidigare (`.hallplan.json`).
 - **Exporterade dokument nämner planeraren.** Dokument som exporteras i OpenDocument-format (`.odt`) nämner Tellurian Trains Planning som programmet som gjorde dem.
 - **XPLN-import gissar inte längre på företag.** En XPLN-fil har inga företag, så en plan som importeras från XPLN börjar utan. Lägg till dem under fliken **Företag** om banan har fler än ett.
+- **Vagnsätt som sätts in och ställs av under vägen nämns med nummer och klass.** Där ett vagnsätt ställs av från ett tåg under vägen står det vid ankomsten *Ställ av vagnsätt 05 Gbs.*, och där ett sätts in står det vid avgången *Före avgång, sätt in vagnsätt 05 Gbs.*, utan att vagnsättets vagnar och anmärkning upprepas. Stationens tågklareringslista visar alltid dessa noter; om lokförarens tidtabell gör det avgörs av den nya inställningen **Visa insättning och avställning av vagnsätt för lokförare?** under **Lokförare**, som är påslagen som standard. Där tåget börjar eller slutar sin körning sägs inget om att sätta in eller ställa av vagnsätt, eftersom tåget sätts samman eller delas upp där.
 
 ## Version 1.8.0
 Utgiven 2026-11-28

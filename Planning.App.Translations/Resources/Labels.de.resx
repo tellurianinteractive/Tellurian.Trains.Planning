@@ -1299,6 +1299,12 @@
   <data name="UseObjectLanguageInReportsHelp" xml:space="preserve">
     <value>Berichte werden in der Standardsprache der Anlage gedruckt: der ersten Sprache ihres Standardlandes. Wenn aktiviert, wird stattdessen jedes Element in seiner eigenen Landessprache gedruckt: ein Lokführerdienst in der Sprache des Unternehmens, das ihn fährt, eine Umlaufkarte in der Sprache des Unternehmens des Fahrzeugs und die Zugmeldeliste eines Bahnhofs in der Sprache seines Landes. Ein Lokführerdienst oder eine Umlaufkarte ohne Unternehmen verwendet die Sprache der Betreiber seiner Züge, sofern sie alle dieselbe haben. Alles ohne eine Landessprache, in der die App drucken kann, behält die Standardsprache.</value>
   </data>
+  <data name="ShowWagonsetCouplingToLocoDrivers" xml:space="preserve">
+    <value>Beistellen und Absetzen von Wagengruppen für Lokführer anzeigen?</value>
+  </data>
+  <data name="ShowWagonsetCouplingToLocoDriversHelp" xml:space="preserve">
+    <value>Sagt dem Lokführer, wo unterwegs eine Wagengruppe dem Zug beigestellt oder von ihm abgesetzt wird. Der Bahnhof erfährt es immer. Wo der Zug seine Fahrt beginnt oder beendet, wird nichts gesagt: Dort wird der Zug gebildet oder aufgelöst.</value>
+  </data>
   <data name="ReportFontFamily" xml:space="preserve">
     <value>Schriftart für Berichte</value>
   </data>

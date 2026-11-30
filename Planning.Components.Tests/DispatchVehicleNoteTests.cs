@@ -19,6 +19,7 @@ public class DispatchVehicleNoteTests
 
     private const string Origin = "Munkeröd";
     private const string Terminus = "Stilkøbing";
+    private const string Halfway = "Mellby";
 
     [TestInitialize]
     public void UseInvariantCulture()
@@ -41,6 +42,32 @@ public class DispatchVehicleNoteTests
         var start = Time.FromHourAndMinute(12, 00);
         train.Add(new StationCall(10, first["1"], start.AddMinutes(-60), start));
         var end = start.AddMinutes(20);
+        var lastCall = train.Add(new StationCall(11, last["1"], end, end.AddMinutes(20)));
+        lastCall.IsArrival = true;
+        timetable.Add(train);
+
+        return (Plan.Create("Test", timetable), train);
+    }
+
+    // The same, but the train stops on the way at a third manned station, where wagonsets can be
+    // detached and attached.
+    private static (Plan Plan, Train Train) ArrangeWithStopOnTheWay()
+    {
+        var layout = new Layout { Name = "Test" };
+        var first = layout.Add(NewStation(1, Origin, "Mkd"));
+        var middle = layout.Add(NewStation(3, Halfway, "Mby"));
+        var last = layout.Add(NewStation(2, Terminus, "Stk"));
+        layout.Add(new TrackStretch(1, first, middle, 10));
+        layout.Add(new TrackStretch(2, middle, last, 10));
+
+        var timetable = new Timetable("Test", layout);
+        var train = new Train(1, 1234);
+        var start = Time.FromHourAndMinute(12, 00);
+        train.Add(new StationCall(10, first["1"], start.AddMinutes(-60), start));
+        var stop = train.Add(new StationCall(12, middle["1"], start.AddMinutes(15), start.AddMinutes(25)));
+        stop.IsArrival = true;
+        stop.IsDeparture = true;
+        var end = start.AddMinutes(40);
         var lastCall = train.Add(new StationCall(11, last["1"], end, end.AddMinutes(20)));
         lastCall.IsArrival = true;
         timetable.Add(train);
@@ -94,17 +121,37 @@ public class DispatchVehicleNoteTests
     }
 
     [TestMethod]
-    public void AWagonsetIsCoupledWhereItsPartStartsAndUncoupledWhereItEnds()
+    public void AWagonsetIsNotCoupledWhereTheTrainStartsNorUncoupledWhereItEnds()
     {
+        // The train is made up at its origin and broken up at its destination.
         var (plan, train) = Arrange();
         var schedule = plan.CreateSchedule();
         var part = schedule.Append(train.AsTrainPart).Value;
         part.WagonSetOptions = new WagonSetOptions();
-        var wagons = plan.CreateVehicle(ScheduledObjectType.Wagonset, "Bo", 7, null);
-        plan.AssignVehicle(schedule, wagons, Sessions.All);
+        plan.AssignVehicle(schedule, plan.CreateVehicle(ScheduledObjectType.Wagonset, "Bo", 7, null), Sessions.All);
 
-        Assert.Contains($"Couple {wagons} to train.", NoteTextsAt(plan, Origin));
-        Assert.Contains($"Uncouple {wagons} from train.", NoteTextsAt(plan, Terminus));
+        Assert.IsEmpty(RowsAt(plan, Origin).SelectMany(row => row.Notes).OfType<CoupleNote>());
+        Assert.IsEmpty(RowsAt(plan, Terminus).SelectMany(row => row.Notes).OfType<UncoupleNote>());
+    }
+
+    [TestMethod]
+    public void AWagonsetDetachedOnTheWayIsOnTheArrivalAndOneAttachedOnTheDeparture()
+    {
+        var (plan, train) = ArrangeWithStopOnTheWay();
+        var detached = plan.CreateSchedule();
+        detached.Append(train.AsTrainPart(0, 1)).Value.WagonSetOptions = new WagonSetOptions();
+        plan.AssignVehicle(detached, plan.CreateVehicle(ScheduledObjectType.Wagonset, "Bo", 7, null), Sessions.All);
+        var attached = plan.CreateSchedule();
+        attached.Append(train.AsTrainPart(1, 2)).Value.WagonSetOptions = new WagonSetOptions();
+        plan.AssignVehicle(attached, plan.CreateVehicle(ScheduledObjectType.Wagonset, "Gbs", 8, null), Sessions.All);
+
+        var rows = RowsAt(plan, Halfway);
+
+        Assert.Contains("Detach wagonset 07 Bo.", TextsOf(DispatchRowKind.Arrival));
+        Assert.Contains("Before departure, attach wagonset 08 Gbs.", TextsOf(DispatchRowKind.Departure));
+        Assert.DoesNotContain("Detach wagonset 07 Bo.", TextsOf(DispatchRowKind.Departure));
+
+        IEnumerable<string> TextsOf(DispatchRowKind kind) => rows.Single(row => row.Kind == kind).Notes.Select(note => note.ToText);
     }
 
     [TestMethod]

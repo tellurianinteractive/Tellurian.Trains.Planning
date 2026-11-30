@@ -131,6 +131,10 @@ else
                     <HelpLabel For="ExpectedLocoDrivers" />
                     <input type="number" min="0" max="99" @bind="g.ExpectedLocoDrivers" @bind:after="OnEdited" />
                 </div>
+                <div class="field">
+                    <HelpLabel For="ShowWagonsetCouplingToLocoDrivers" />
+                    <input type="checkbox" @bind="g.ShowWagonsetCouplingToLocoDrivers" @bind:after="OnEdited" />
+                </div>
 
                 <div class="group-heading">@Translator("Reports")</div>
                 <div class="field">

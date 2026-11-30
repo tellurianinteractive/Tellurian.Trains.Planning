@@ -957,6 +957,12 @@
   <data name="UseObjectLanguageInReportsHelp" xml:space="preserve">
     <value>Reports are printed in the layout's default language: the first language of its default country. When on, each item is printed in its own local language instead: a driver duty in the language of the company working it, a turnus card in the language of the vehicle's company, and a station's dispatch list in the language of the station's country. A driver duty or turnus card with no company falls back to the language of its trains' operators, if they all share one. Anything without a local language the app can print in keeps the default language.</value>
   </data>
+  <data name="ShowWagonsetCouplingToLocoDrivers" xml:space="preserve">
+    <value>Show wagonsets attached and detached to loco drivers?</value>
+  </data>
+  <data name="ShowWagonsetCouplingToLocoDriversHelp" xml:space="preserve">
+    <value>Tells the loco driver where a wagonset is attached to or detached from the train on the way. The station is always told. Where the train starts or ends its run, nothing is said: the train is made up or broken up there.</value>
+  </data>
   <data name="ReportFontFamily" xml:space="preserve">
     <value>Report font</value>
   </data>

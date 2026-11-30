@@ -1299,6 +1299,12 @@
   <data name="UseObjectLanguageInReportsHelp" xml:space="preserve">
     <value>Rapporter skrivs ut på banans standardspråk: det första språket i dess standardland. När detta är på skrivs i stället varje post ut på sitt eget lokala språk: en förartjänst på språket för företaget som kör den, ett omloppskort på språket för fordonets företag, och en stations tågklareringslista på språket för stationens land. En förartjänst eller ett omloppskort utan företag använder språket för tågens operatörer, om alla har samma språk. Allt utan ett lokalt språk som appen kan skriva ut på behåller standardspråket.</value>
   </data>
+  <data name="ShowWagonsetCouplingToLocoDrivers" xml:space="preserve">
+    <value>Visa insättning och avställning av vagnsätt för lokförare?</value>
+  </data>
+  <data name="ShowWagonsetCouplingToLocoDriversHelp" xml:space="preserve">
+    <value>Talar om för lokföraren var ett vagnsätt sätts in i eller ställs av från tåget under vägen. Stationen får alltid veta det. Där tåget börjar eller slutar sin körning sägs ingenting: tåget sätts samman eller delas upp där.</value>
+  </data>
   <data name="ReportFontFamily" xml:space="preserve">
     <value>Teckensnitt i rapporter</value>
   </data>

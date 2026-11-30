@@ -8,6 +8,7 @@ Noch nicht veröffentlicht
 - **Hallenpläne heißen jetzt Anlagenzeichnungen.** Was der Modulzeichner für ein Treffen erstellt, heißt im ganzen Planer Anlagenzeichnung. Der Reiter Import öffnet Dateien mit Anlagenzeichnungen (`.layoutdrawing.json`) und auch früher gespeicherte Hallenpläne (`.hallplan.json`).
 - **Exportierte Dokumente nennen den Planer.** Im OpenDocument-Format (`.odt`) exportierte Dokumente nennen Tellurian Trains Planning als das Programm, das sie erstellt hat.
 - **XPLN-Importe raten keine Gesellschaften mehr.** Eine XPLN-Datei hat keine Gesellschaften, daher beginnt ein aus XPLN importierter Plan ohne. Fügen Sie sie im Reiter **Gesellschaften** hinzu, wenn die Anlage mehr als eine hat.
+- **Unterwegs beigestellte und abgesetzte Wagengruppen werden mit Nummer und Klasse genannt.** Wo eine Wagengruppe unterwegs von einem Zug abgesetzt wird, steht bei der Ankunft *Wagengruppe 05 Gbs absetzen.*, und wo eine beigestellt wird, steht bei der Abfahrt *Vor Abfahrt Wagengruppe 05 Gbs beistellen.*, ohne die Wagen und die Bemerkung der Wagengruppe zu wiederholen. Die Zugmeldeliste des Bahnhofs zeigt diese Hinweise immer; ob der Fahrplan des Lokführers sie zeigt, bestimmt die neue Einstellung **Beistellen und Absetzen von Wagengruppen für Lokführer anzeigen?** unter **Lokführer**, standardmäßig eingeschaltet. Wo der Zug seine Fahrt beginnt oder beendet, wird kein Beistellen oder Absetzen genannt, da der Zug dort gebildet oder aufgelöst wird.
 
 ## Version 1.8.0
 Veröffentlicht am 2026-11-28

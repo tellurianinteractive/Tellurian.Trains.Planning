@@ -8,6 +8,7 @@ Unreleased
 - **Hall plans are now called layout drawings.** What Module Draw makes for a meeting is called a layout drawing, everywhere in the planner. The Import tab opens layout drawing files (`.layoutdrawing.json`) as well as hall plan files saved earlier (`.hallplan.json`).
 - **Exported documents name the planner.** Documents exported in OpenDocument format (`.odt`) name Tellurian Trains Planning as the program that made them.
 - **XPLN imports no longer guess operating companies.** An XPLN file has no operating companies, so a plan imported from XPLN starts without any. Add them in the **Companies** tab if the layout has more than one.
+- **Wagonsets attached and detached on the way are named by number and class.** Where a wagonset is detached from a train on its way, the arrival reads *Detach wagonset 05 Gbs.*, and where one is attached, the departure reads *Before departure, attach wagonset 05 Gbs.*, without repeating the wagons and the remark of the wagonset. The station's dispatch list always shows these notes; whether the loco driver's timetable does is the new setting **Show wagonsets attached and detached to loco drivers?** under **Loco drivers**, on by default. Where the train starts or ends its run, no wagonset is said to be attached or detached, since the train is made up or broken up there.
 
 ## Release 1.8.0
 Released 2026-11-28

@@ -1299,6 +1299,12 @@
   <data name="UseObjectLanguageInReportsHelp" xml:space="preserve">
     <value>Rapporter udskrives på banens standardsprog: det første sprog i dens standardland. Når dette er slået til, udskrives hvert element i stedet på sit eget lokale sprog: en førertjeneste på sproget for det selskab, der kører den, et omløbskort på sproget for køretøjets selskab, og en stations togekspeditionsliste på sproget for stationens land. En førertjeneste eller et omløbskort uden selskab bruger sproget for togenes operatører, hvis de alle har samme sprog. Alt uden et lokalt sprog, som appen kan udskrive på, beholder standardsproget.</value>
   </data>
+  <data name="ShowWagonsetCouplingToLocoDrivers" xml:space="preserve">
+    <value>Vis indsætning og afsætning af vognsæt for lokoførere?</value>
+  </data>
+  <data name="ShowWagonsetCouplingToLocoDriversHelp" xml:space="preserve">
+    <value>Fortæller lokoføreren, hvor et vognsæt indsættes i eller afsættes fra toget undervejs. Stationen får det altid at vide. Hvor toget begynder eller slutter sin kørsel, siges intet: toget sættes sammen eller skilles ad der.</value>
+  </data>
   <data name="ReportFontFamily" xml:space="preserve">
     <value>Skrifttype i rapporter</value>
   </data>
