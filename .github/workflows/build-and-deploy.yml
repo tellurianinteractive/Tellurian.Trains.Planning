@@ -125,7 +125,6 @@ jobs:
           action: upload
           app_location: app
           skip_app_build: true
-          skip_api_build: true
 
       - name: Tag and create GitHub release
         env:
