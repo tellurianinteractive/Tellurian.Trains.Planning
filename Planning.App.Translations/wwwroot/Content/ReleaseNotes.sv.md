@@ -1,7 +1,7 @@
 # Versionsnyheter
 
 ## Version 1.9.0
-Ej utgiven
+Utgiven 2026-11-30
 
 ### Ändringar
 
