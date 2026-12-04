@@ -462,6 +462,7 @@ else
                             }
                             <th>@Translator("Length")</th>
                             <th title="@Translator("IsStubHelp")">@Translator("IsStub")</th>
+                            <th title="@Translator("IsParkingHelp")">@Translator("IsParking")</th>
                             @if (Editing.HasPassengerExchange)
                             {
                                 <th>@Translator("PlatformLength")</th>
@@ -494,6 +495,7 @@ else
                                 }
                                 <td><input type="number" step="0.1" class="num" @bind="t.Length" @bind:after="OnEdited" /></td>
                                 <td><input type="checkbox" title="@Translator("IsStubHelp")" @bind="t.IsStub" @bind:after="OnEdited" /></td>
+                                <td><input type="checkbox" title="@Translator("IsParkingHelp")" checked="@Timetable!.PlanningOf(t).IsParking" @onchange="e => SetTrackParking(t, (bool)e.Value!)" /></td>
                                 @if (Editing.HasPassengerExchange)
                                 {
                                     <td><input type="number" step="0.1" min="0" class="num" @bind="t.PlatformLength" @bind:after="() => OnPlatformLengthEdited(t)" /></td>
@@ -696,6 +698,7 @@ else
                                 }
                                 <th>@Translator("Length")</th>
                                 <th title="@Translator("IsStubHelp")">@Translator("IsStub")</th>
+                                <th title="@Translator("IsParkingHelp")">@Translator("IsParking")</th>
                                 @if (_selected.HasPassengerExchange)
                                 {
                                     <th>@Translator("PlatformLength")</th>
@@ -721,6 +724,7 @@ else
                                     }
                                     <td>@(t.Length > 0 ? t.Length.ToString(Culture) : "—")</td>
                                     <td>@YesNo(t.IsStub)</td>
+                                    <td>@YesNo(Timetable!.PlanningOf(t).IsParking)</td>
                                     @if (_selected.HasPassengerExchange)
                                     {
                                         <td>@(t.HasPlatform ? t.PlatformLength.ToString("0.0", Culture) : "—")</td>
@@ -909,9 +913,15 @@ else
 
     private void BackToList()
     {
-        // A new location given up: the routes chosen for its tracks go with it.
+        // A new location given up: the routes and planning chosen for its tracks go with it.
         if (_isNew && Editing is not null && Layout?.OperationLocations.Contains(Editing) != true)
-            foreach (var track in Editing.Tracks) Timetable?.ForgetRouteOf(track);
+        {
+            foreach (var track in Editing.Tracks)
+            {
+                Timetable?.ForgetRouteOf(track);
+                Timetable?.ForgetPlanningOf(track);
+            }
+        }
         _mode = Mode.List;
         Editing = null;
         _selected = null;
@@ -1066,6 +1076,12 @@ else
     private void SetTrackBothWays(StationTrack track, bool bothWays)
     {
         Timetable!.EnsureRouteOf(track).AppliesInBothDirections = bothWays;
+        OnEdited();
+    }
+
+    private void SetTrackParking(StationTrack track, bool isParking)
+    {
+        Timetable!.EnsurePlanningOf(track).IsParking = isParking;
         OnEdited();
     }
 

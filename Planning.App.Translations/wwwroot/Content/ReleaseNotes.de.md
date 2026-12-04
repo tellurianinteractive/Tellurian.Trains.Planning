@@ -1,5 +1,12 @@
 # Versionshinweise
 
+## Version 1.10.0
+Veröffentlicht am 2026-12-04
+
+### Neue Funktionen
+
+- **Abstellgleise.** Ein Gleis hat die neue Option **Abstellgleis?** im Formular einer Stelle und auf dem Blatt der Stelle. Wagengruppen und Triebzüge, die auf einem Abstellgleis abgestellt werden, dürfen in beliebiger Reihenfolge kommen und gehen, da eine, die einer anderen im Weg steht, beiseite rangiert wird; daher wird nicht gewarnt, wenn eine eingesperrt ist. Was dort steht, muss trotzdem auf das Gleis passen.
+
 ## Version 1.9.0
 Veröffentlicht am 2026-11-30
 

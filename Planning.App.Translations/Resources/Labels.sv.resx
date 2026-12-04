@@ -3308,4 +3308,10 @@
   <data name="TrackStretchFollowsModules" xml:space="preserve">
     <value>Sträckan följer banritningens moduler: dess driftplatser kan bara byta plats.</value>
   </data>
+  <data name="IsParking" xml:space="preserve">
+    <value>Uppställningsspår?</value>
+  </data>
+  <data name="IsParkingHelp" xml:space="preserve">
+    <value>Vagnsätt och tågsätt ställs upp här mellan tågen. Ordningen de kommer och går i spelar ingen roll: står ett i vägen för ett annat växlas det undan, så ingen varning ges för det. Det som står här måste ändå få plats på spåret.</value>
+  </data>
 </root>

@@ -1,5 +1,12 @@
 ﻿# Release notes
 
+## Release 1.10.0
+Released 2026-12-04
+
+### New features
+
+- **Parking tracks.** A track has the new option **Parking track?**, on the location form and the location sheet. Wagonsets and trainsets left standing on a parking track may come and go in any order, since one standing in the way of another is moved aside by shunting, so no warning is given when one is blocked in. What stands there must still fit the track.
+
 ## Release 1.9.0
 Released 2026-11-30
 

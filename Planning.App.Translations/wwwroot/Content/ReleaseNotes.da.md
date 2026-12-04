@@ -1,5 +1,12 @@
 # Versionsnyheder
 
+## Version 1.10.0
+Udgivet 2026-12-04
+
+### Nye funktioner
+
+- **Opstillingsspor.** Et spor har den nye indstilling **Opstillingsspor?** i formularen for et sted og på stedets ark. Vognsæt og togsæt, der henstilles på et opstillingsspor, kan komme og køre i vilkårlig rækkefølge, da et, der står i vejen for et andet, rangeres til side, så der advares ikke, når et er spærret inde. Det, der står der, skal stadig kunne være på sporet.
+
 ## Version 1.9.0
 Udgivet 2026-11-30
 

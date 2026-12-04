@@ -3308,4 +3308,10 @@
   <data name="TrackStretchFollowsModules" xml:space="preserve">
     <value>Dieser Abschnitt folgt den Modulen der Anlagenzeichnung: seine Betriebsstellen können nur vertauscht werden.</value>
   </data>
+  <data name="IsParking" xml:space="preserve">
+    <value>Abstellgleis?</value>
+  </data>
+  <data name="IsParkingHelp" xml:space="preserve">
+    <value>Hier werden Wagengruppen und Triebzüge zwischen den Zügen abgestellt. Die Reihenfolge, in der sie kommen und gehen, spielt keine Rolle: steht eine einer anderen im Weg, wird sie beiseite rangiert, daher wird davor nicht gewarnt. Was hier steht, muss trotzdem auf das Gleis passen.</value>
+  </data>
 </root>

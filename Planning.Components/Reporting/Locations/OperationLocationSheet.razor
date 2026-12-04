@@ -78,6 +78,7 @@
                     {
                         <th class="flag">@Translator("IsLockable")</th>
                     }
+                    <th class="flag">@Translator("IsParking")</th>
                     <th class="length">@Translator("Length")</th>
                     @if (Location.HasPassengerExchange)
                     {
@@ -101,6 +102,7 @@
                         {
                             <td class="flag">@Check(track.IsLockable)</td>
                         }
+                        <td class="flag">@Check(Timetable!.PlanningOf(track).IsParking)</td>
                         <td class="length">@(track.Length > 0 ? track.Length.ToString("0.#", Culture) : "—")</td>
                         @if (Location.HasPassengerExchange)
                         {

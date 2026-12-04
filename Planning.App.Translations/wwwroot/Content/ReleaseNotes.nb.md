@@ -1,5 +1,12 @@
 # Versjonsnyheter
 
+## Versjon 1.10.0
+Utgitt 2026-12-04
+
+### Nye funksjoner
+
+- **Hensettingsspor.** Et spor har det nye valget **Hensettingsspor?** i skjemaet for et sted og på stedets ark. Vognsett og togsett som settes på et hensettingsspor kan komme og gå i hvilken som helst rekkefølge, siden ett som står i veien for et annet skiftes til side, så det varsles ikke når ett er sperret inne. Det som står der må likevel få plass på sporet.
+
 ## Versjon 1.9.0
 Utgitt 2026-11-30
 

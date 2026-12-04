@@ -1,5 +1,12 @@
 # Versionsnyheter
 
+## Version 1.10.0
+Utgiven 2026-12-04
+
+### Nyheter
+
+- **Uppställningsspår.** Ett spår har det nya valet **Uppställningsspår?** i formuläret för en plats och på platsens blad. Vagnsätt och tågsätt som ställs upp på ett uppställningsspår får komma och gå i vilken ordning som helst, eftersom ett som står i vägen för ett annat växlas undan, så ingen varning ges när ett är instängt. Det som står där måste ändå få plats på spåret.
+
 ## Version 1.9.0
 Utgiven 2026-11-30
 

@@ -3308,4 +3308,10 @@
   <data name="TrackStretchFollowsModules" xml:space="preserve">
     <value>Strekningen følger anleggstegningens moduler: driftsstedene kan bare bytte plass.</value>
   </data>
+  <data name="IsParking" xml:space="preserve">
+    <value>Hensettingsspor?</value>
+  </data>
+  <data name="IsParkingHelp" xml:space="preserve">
+    <value>Vognsett og togsett settes her mellom togene. Rekkefølgen de kommer og går i spiller ingen rolle: står ett i veien for et annet, skiftes det til side, så det varsles ikke om det. Det som står her må likevel få plass på sporet.</value>
+  </data>
 </root>

@@ -3322,4 +3322,10 @@
   <data name="TrackStretchFollowsModules" xml:space="preserve">
     <value>This stretch follows the layout drawing's modules: its operation locations can only be swapped.</value>
   </data>
+  <data name="IsParking" xml:space="preserve">
+    <value>Parking track?</value>
+  </data>
+  <data name="IsParkingHelp" xml:space="preserve">
+    <value>Wagonsets and trainsets are left standing here between trains. The order they come and go in does not matter: one standing in the way of another is moved aside by shunting, so no warning is given for it. What stands here must still fit the track.</value>
+  </data>
 </root>
