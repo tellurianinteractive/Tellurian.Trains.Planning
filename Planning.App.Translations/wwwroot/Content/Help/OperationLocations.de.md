@@ -23,6 +23,12 @@ Die hier definierten Gleise werden bei der Planung der Zughalte an Betriebsstell
 - Eine Betriebsstelle **muss** mindestens ein **Fahrplangleis** haben.
 - Die Gleiszuweisung für Züge wird validiert, sodass ein Gleis nur von einem Zug gleichzeitig belegt sein kann.
 
+Jedes Gleis kann eine **Höchstgeschwindigkeit** in Maßstabs-km/h haben. Ein Zug, der auf dem Gleis ankommt
+oder von ihm abfährt, fährt die Länge des Gleises mit höchstens dieser Geschwindigkeit, sodass ein langsames
+Nebengleis länger dauert als ein Hauptgleis; die Hälfte der Zeit zählt vor dem Halt, die Hälfte danach. Lass
+das Feld leer, wo das Gleis keine eigene Grenze hat. Neue Züge, **Zeiten aktualisieren** und das Verlegen
+eines Zuges auf ein anderes Gleis verwenden sie.
+
 #### Bahnsteige
 
 Wo eine Stelle **Reisende** austauscht, hat jedes Gleis auch eine **Bahnsteiglänge** in Metern, mit einer

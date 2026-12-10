@@ -23,6 +23,11 @@ Sporene du definerer her, brukes når du planlegger togoppholdene ved driftssted
 - Et driftssted **må** ha minst ett **ruteplanspor**.
 - Sporfordelingen for tog valideres, så et spor bare kan være opptatt av ett tog om gangen.
 
+Hvert spor kan ha en **fartsgrense** i skala-km/t. Et tog som ankommer til eller går fra sporet, kjører
+sporets lengde med høyst den farten, så et sakte sidespor tar lengre tid enn et hovedspor; halvparten av tiden
+teller før stoppet og halvparten etter. La feltet stå tomt der sporet ikke har sin egen grense. Nye tog,
+**Oppdater tider** og flytting av et tog til et annet spor bruker den.
+
 #### Plattformer
 
 Der et sted utveksler **passasjerer**, har hvert spor også en **plattformlengde** i meter, med én

@@ -18,7 +18,7 @@ Fliken har två vyer av samma uppehåll:
   öppnas och rullas fram här.
 - **Per driftplats** listar varje tåg som har uppehåll vid en plats, i den ordning de kommer
   dit: om det börjar, slutar, stannar eller passerar, varifrån det kommer och vart det går vidare, dess tider och
-  vilket spår det använder. Välj ett annat spår i listan för att flytta tåget dit. Det är vyn för att
+  vilket spår det använder. Välj ett annat spår i listan för att flytta tåget dit; dess tider följer det nya spåret direkt, eftersom ett långsamt sidospår tar längre tid än ett huvudspår, och en ändring som skulle föra tåget utanför planens start- eller sluttid avvisas med ett meddelande. Det är vyn för att
   reda ut spåren på en trafikerad station, där vyn per tåg skulle innebära att öppna varje tåg som har uppehåll
   där. En konflikt på platsen, till exempel två tåg på ett spår samtidigt, markeras på raden.
 

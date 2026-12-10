@@ -370,6 +370,7 @@ public static class PlanExtensions
 
             var nextCallId = plan.NextCallId;
             var previousDeparture = startTime;
+            StationTrack? previousTrack = null;
 
             for (var i = 0; i < locations.Count; i++)
             {
@@ -392,7 +393,7 @@ public static class PlanExtensions
                 else
                 {
                     var stretch = path.Segments[i - 1].TrackStretch;
-                    var runMinutes = train.ScheduledLegMinutes(stretch, settings, StandsAt(i - 1), StandsAt(i));
+                    var runMinutes = train.ScheduledLegMinutes(stretch, settings, StandsAt(i - 1), StandsAt(i), previousTrack, track);
                     arrival = previousDeparture.AddMinutes(runMinutes);
 
                     if (i == locations.Count - 1)
@@ -418,6 +419,7 @@ public static class PlanExtensions
                 call.IsArrival = isArrival;
                 call.IsDeparture = isDeparture;
                 previousDeparture = departure;
+                previousTrack = track;
             }
 
             // The finished train must fit the plan's operating window; if it runs outside it, undo the add.
@@ -1039,7 +1041,7 @@ public static class PlanExtensions
             if (previous is null || plan.StretchBetween(previous.OperationLocation, call.OperationLocation) is not { } stretch) return call;
 
             var settings = plan.Timetable.Settings.TimeAndSpeed;
-            var arrival = previous.Departure.AddMinutes(train.ScheduledLegMinutes(stretch, settings, previous.IsStop, standsAtEnd: true));
+            var arrival = previous.Departure.AddMinutes(train.ScheduledLegMinutes(stretch, settings, previous.IsStop, standsAtEnd: true, previous.Track, call.Track));
             var departure = arrival.AddMinutes(plan.DwellMinutes(call.OperationLocation, false));
             if (!plan.OperatingWindowContains(train.DriverStartTime, departure)) return call;
             call.Arrival = arrival;
@@ -1069,7 +1071,7 @@ public static class PlanExtensions
             if (next is null || plan.StretchBetween(call.OperationLocation, next.OperationLocation) is not { } stretch) return call;
 
             var settings = plan.Timetable.Settings.TimeAndSpeed;
-            var departure = next.Arrival.AddMinutes(-train.ScheduledLegMinutes(stretch, settings, standsAtStart: true, next.IsStop));
+            var departure = next.Arrival.AddMinutes(-train.ScheduledLegMinutes(stretch, settings, standsAtStart: true, next.IsStop, call.Track, next.Track));
             var arrival = departure.AddMinutes(-plan.DwellMinutes(call.OperationLocation, false));
             if (!plan.OperatingWindowContains(arrival, train.DriverEndTime)) return call;
             call.Arrival = arrival;
@@ -1142,7 +1144,7 @@ public static class PlanExtensions
 
             for (var i = 1; i < calls.Length; i++)
             {
-                var runMinutes = train.ScheduledLegMinutes(legs[i - 1].Stretch, settings, StandsAt(i - 1), StandsAt(i));
+                var runMinutes = train.ScheduledLegMinutes(legs[i - 1].Stretch, settings, StandsAt(i - 1), StandsAt(i), calls[i - 1].Track, calls[i].Track);
                 arrivals[i] = departures[i - 1].AddMinutes(runMinutes);
 
                 var call = calls[i];
@@ -1194,6 +1196,76 @@ public static class PlanExtensions
                 RunaroundMode.Never => false,
                 _ => reverses,
             };
+        }
+
+        /// <summary>
+        /// Puts <paramref name="call"/> on another <paramref name="track"/> and lets the train's times follow: the
+        /// running time of the legs into and out of the call is worked out again with the new track, and the
+        /// difference moves the call and every later call of the train. The origin's departure stays where it is.
+        /// </summary>
+        /// <remarks>
+        /// A train runs a station track at the lower of its own speed and the track's speed limit
+        /// (<c>TrainExtensions.ScheduledLegMinutes</c> with the tracks),
+        /// so moving a train to a slow siding can make it later. Only the change in running time is applied, so
+        /// times the planner has set by hand keep their offsets: a longer arriving leg moves the call's arrival and
+        /// departure, keeping its dwell, and a longer departing leg moves the calls after it. A leg not joined by a
+        /// track stretch keeps its time. The change is all-or-nothing on the same terms as <c>SetDeparture</c>: when
+        /// the new times would take the train outside the plan's operating window, the call stays on its track and
+        /// nothing changes. Only a track at the call's own location is accepted: a track at another location, or a
+        /// call that is not part of its train's run, is refused and nothing changes; moving a call to another location
+        /// is a change of route, not of track.
+        /// </remarks>
+        /// <param name="call">The call to move. Cannot be null.</param>
+        /// <param name="track">The track to put it on. Cannot be null.</param>
+        /// <returns>Whether the call moved, was already on the track, or the move was refused (outside the operating
+        /// window, or not a track at the call's location).</returns>
+        public TrackChangeOutcome MoveToTrack(StationCall call, StationTrack track)
+        {
+            ArgumentNullException.ThrowIfNull(call);
+            ArgumentNullException.ThrowIfNull(track);
+            if (ReferenceEquals(call.Track, track)) return TrackChangeOutcome.Unchanged;
+
+            var train = call.Train;
+            var calls = train.CallsInRunOrder;
+            var index = IndexOfCall(calls, call);
+            if (index < 0 || !track.Station.Equals(call.Track.Station)) return TrackChangeOutcome.Refused;
+
+            var settings = plan.Timetable.Settings.TimeAndSpeed;
+            var oldTrack = call.Track;
+            var arriving = index > 0 ? LegChange(index - 1, index) : 0;
+            var departing = index < calls.Count - 1 ? LegChange(index, index + 1) : 0;
+
+            var arrivals = new Time[calls.Count];
+            var departures = new Time[calls.Count];
+            for (var i = 0; i < calls.Count; i++)
+            {
+                var shift = i < index ? 0 : i == index ? arriving : arriving + departing;
+                arrivals[i] = calls[i].Arrival.AddMinutes(shift);
+                departures[i] = calls[i].Departure.AddMinutes(shift);
+            }
+            if ((arriving != 0 || departing != 0) && !plan.OperatingWindowContains(arrivals[0], departures[^1])) return TrackChangeOutcome.Refused;
+
+            call.MoveTo(track);
+            for (var i = 0; i < calls.Count; i++)
+            {
+                calls[i].Arrival = arrivals[i];
+                calls[i].Departure = departures[i];
+            }
+            return TrackChangeOutcome.Moved;
+
+            // How many minutes longer the leg between the calls at the two indices becomes with the new track at the
+            // moved call; zero where no stretch joins them.
+            int LegChange(int from, int to)
+            {
+                if (plan.StretchBetween(calls[from].OperationLocation, calls[to].OperationLocation) is not { } stretch) return 0;
+                var before = train.ScheduledLegMinutes(stretch, settings, StandsAt(from), StandsAt(to), TrackAt(from, oldTrack), TrackAt(to, oldTrack));
+                var after = train.ScheduledLegMinutes(stretch, settings, StandsAt(from), StandsAt(to), TrackAt(from, track), TrackAt(to, track));
+                return after - before;
+            }
+
+            StationTrack TrackAt(int i, StationTrack atMovedCall) => i == index ? atMovedCall : calls[i].Track;
+
+            bool StandsAt(int i) => i == 0 || i == calls.Count - 1 || calls[i].IsStop;
         }
 
         // Fast-clock dwell: the least time a train must stand, which is the longest of the minimum stop, the

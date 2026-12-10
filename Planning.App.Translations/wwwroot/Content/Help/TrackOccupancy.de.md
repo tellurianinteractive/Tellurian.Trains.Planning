@@ -22,6 +22,11 @@ Ziehe den Block eines Zuges auf ein anderes Gleis **desselben Bahnhofs** und las
 werden beim Ziehen grün markiert. Der Halt des Zuges verwendet dann das neue Gleis, und die Konflikte
 werden erneut geprüft. Zwischen Zügen stehende Fahrzeuge können nicht gezogen werden: Sie folgen den Zügen.
 
+Ein Zug befährt ein Bahnhofsgleis über dessen Länge mit der niedrigeren seiner eigenen Geschwindigkeit und der
+Höchstgeschwindigkeit des Gleises, sodass ein langsames Nebengleis ihn später machen kann. Seine Zeiten folgen sofort:
+Der Halt und alle späteren Halte verschieben sich um den Unterschied. Eine Verlegung, die den Zug außerhalb der Start-
+oder Endzeit des Plans brächte, wird mit einer Meldung abgelehnt, und der Zug bleibt, wo er war.
+
 ### Auswählen, was angezeigt wird
 
 Hake die anzuzeigenden **Bahnhöfe** an. Mit **Zoom** gibst du der Zeitachse mehr oder weniger Platz; die Tafel scrollt

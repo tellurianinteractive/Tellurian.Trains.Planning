@@ -3413,6 +3413,9 @@
   <data name="GraphTimeShiftRefused" xml:space="preserve">
     <value>Die neuen Zeiten lägen außerhalb der Start- oder Endzeit des Plans, deshalb wurde nichts geändert.</value>
   </data>
+  <data name="TrackChangeRefused" xml:space="preserve">
+    <value>Die Zeiten des Zuges auf diesem Gleis lägen außerhalb der Start- oder Endzeit des Plans, deshalb wurde das Gleis nicht geändert.</value>
+  </data>
   <data name="UndoSkippedChanged" xml:space="preserve">
     <value>Die Änderung wurde nicht rückgängig gemacht, weil der Zug seither erneut geändert wurde.</value>
   </data>
@@ -3424,5 +3427,11 @@
   </data>
   <data name="TrainMenu" xml:space="preserve">
     <value>Menü für Zug {0}</value>
+  </data>
+  <data name="TrackSpeedLimit" xml:space="preserve">
+    <value>Höchstgeschwindigkeit (km/h)</value>
+  </data>
+  <data name="TrackSpeedLimitHelp" xml:space="preserve">
+    <value>Die höchste Geschwindigkeit auf diesem Gleis in Maßstabs-km/h. Ein Zug, der auf diesem Gleis ankommt oder von ihm abfährt, fährt die Länge des Gleises mit höchstens dieser Geschwindigkeit, sodass ein langsames Nebengleis länger dauert als ein Hauptgleis. Lass das Feld leer, wenn das Gleis keine eigene Grenze hat.</value>
   </data>
 </root>

@@ -1,7 +1,7 @@
 # Tidtabellplanerare
 
 **Tidtabellplaneraren** är en applikation för planering av modelljärnvägsdrift
-baserad på tidtabeller. Den är främst avsedd för FREMO-modulträffar, men
+baserad på tidtabeller. Den är främst avsedd för modulträffar, men
 fungerar även för fasta klubbanläggningar och hemmaanläggningar.
 
 ## Funktioner
@@ -23,4 +23,8 @@ fliken **Spårplan** och börja lägga till tåg under fliken **Tåg**.
 ## Om detta projekt
 
 Denna applikation är en del av Tellurian Trains verktygsserie för
-modelljärnvägsdrift. Den är öppen källkod och tillgänglig på GitHub.
+modelljärnvägsdrift. Den är öppen källkod och tillgänglig på [GitHub](https://github.com/tellurianinteractive/Tellurian.Trains.Planning).
+
+Tidtabellplaneraren har vuxit fram ur praktiken: mer än tio års
+tidtabellsplanering för en till fem modulträffar om året, och en prototyp där
+många av idéerna prövades innan de byggdes för alla planerare att använda.

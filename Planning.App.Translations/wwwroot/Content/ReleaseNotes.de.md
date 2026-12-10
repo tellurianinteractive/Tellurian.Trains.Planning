@@ -1,5 +1,19 @@
 # Versionshinweise
 
+## Version 1.13.0
+Veröffentlicht am 2026-12-10
+
+### Neue Funktionen
+
+- **Fahrzeiten berücksichtigen die Bahnhofsgleise.** Ein Zug, der auf einem Bahnhofsgleis ankommt oder von ihm abfährt, fährt jetzt die Länge des Gleises mit höchstens dessen Höchstgeschwindigkeit, sodass ein langsames Nebengleis länger dauert als ein Hauptgleis. Die Hälfte dieser Zeit zählt vor dem Halt, die Hälfte danach. Ein Gleis ohne Länge fügt nichts hinzu, und eines ohne eigene Höchstgeschwindigkeit wird mit der Geschwindigkeit der Strecke befahren. Neue Züge und **Zeiten aktualisieren** verwenden das.
+- **Höchstgeschwindigkeit für jedes Bahnhofsgleis.** Im Reiter **Betriebsstellen** hat jedes Gleis neben seiner Länge eine **Höchstgeschwindigkeit (km/h)**. Lass das Feld leer, wo das Gleis keine eigene Grenze hat.
+- **Das Verlegen eines Zuges auf ein anderes Gleis aktualisiert seine Zeiten.** Unter **Gleisbelegung**, in **Züge** und in der Liste der Halte einer Betriebsstelle berechnet das Verlegen auf ein anderes Gleis derselben Stelle die Zeiten des Zuges mit dem neuen Gleis neu und verschiebt seine späteren Zeiten um den Unterschied. Eine Änderung, die den Zug außerhalb der Start- oder Endzeit des Plans brächte, wird abgelehnt, und der Zug behält sein Gleis.
+
+### Änderungen
+
+- **Bestehende Pläne können etwas längere Fahrzeiten bekommen.** Wo Gleise schon eine Länge haben, etwa aus einem Import aus Module Draw, werden die Abschnitte eines Zuges um die Zeit entlang der Gleise länger, wenn seine Zeiten das nächste Mal berechnet werden, mit **Zeiten aktualisieren** oder einer Änderung seiner Halte.
+- **Über.** Die Seite **Über** erzählt, woher der Fahrplaner kommt, und verlinkt den Quellcode auf GitHub.
+
 ## Version 1.12.0
 Veröffentlicht am 2026-12-10
 

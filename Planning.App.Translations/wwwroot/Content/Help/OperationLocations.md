@@ -23,6 +23,11 @@ The tracks you define here are referenced when planning train calls at operation
 - An operation location **must** have at least one **timetabled** track.
 - Track allocation for trains will validated, so one track can only be occupied by one train at a time.
 
+Each track can have a **speed limit** in scale km/h. A train arriving on or leaving from the track runs its
+length at no more than that speed, so a slow siding takes longer than a main track; half of the time counts
+before the stop and half after it. Leave it empty where the track has no limit of its own. New trains,
+**Update timings** and moving a train to another track use it.
+
 #### Platforms
 
 Where a location exchanges **passengers**, each track also has a **platform length** in metres, to one

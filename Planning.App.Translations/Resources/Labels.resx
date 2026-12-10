@@ -3427,6 +3427,9 @@
   <data name="GraphTimeShiftRefused" xml:space="preserve">
     <value>The new times would fall outside the plan's start or end time, so nothing was changed.</value>
   </data>
+  <data name="TrackChangeRefused" xml:space="preserve">
+    <value>The train's times on that track would fall outside the plan's start or end time, so the track was not changed.</value>
+  </data>
   <data name="UndoSkippedChanged" xml:space="preserve">
     <value>That change was not undone, because the train has been changed again since.</value>
   </data>
@@ -3438,5 +3441,11 @@
   </data>
   <data name="TrainMenu" xml:space="preserve">
     <value>Menu of train {0}</value>
+  </data>
+  <data name="TrackSpeedLimit" xml:space="preserve">
+    <value>Speed limit (km/h)</value>
+  </data>
+  <data name="TrackSpeedLimitHelp" xml:space="preserve">
+    <value>The highest speed on this track, in scale km/h. A train arriving on or leaving from the track runs its length at no more than this, so a slow siding takes longer than a main track. Leave it empty for no limit of its own.</value>
   </data>
 </root>

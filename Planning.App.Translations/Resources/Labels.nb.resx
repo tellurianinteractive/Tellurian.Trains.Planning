@@ -3413,6 +3413,9 @@
   <data name="GraphTimeShiftRefused" xml:space="preserve">
     <value>De nye tidene ville havnet utenfor planens start- eller sluttid, så ingenting ble endret.</value>
   </data>
+  <data name="TrackChangeRefused" xml:space="preserve">
+    <value>Togets tider på det sporet ville falle utenfor planens start- eller sluttid, så sporet ble ikke endret.</value>
+  </data>
   <data name="UndoSkippedChanged" xml:space="preserve">
     <value>Endringen ble ikke angret, fordi toget har blitt endret igjen siden.</value>
   </data>
@@ -3424,5 +3427,11 @@
   </data>
   <data name="TrainMenu" xml:space="preserve">
     <value>Meny for tog {0}</value>
+  </data>
+  <data name="TrackSpeedLimit" xml:space="preserve">
+    <value>Fartsgrense (km/t)</value>
+  </data>
+  <data name="TrackSpeedLimitHelp" xml:space="preserve">
+    <value>Den høyeste farten på dette sporet i skala-km/t. Et tog som ankommer til eller går fra sporet, kjører sporets lengde med høyst denne farten, så et sakte sidespor tar lengre tid enn et hovedspor. La feltet stå tomt hvis sporet ikke har sin egen grense.</value>
   </data>
 </root>

@@ -1,5 +1,19 @@
 # Versionsnyheder
 
+## Version 1.13.0
+Udgivet 2026-12-10
+
+### Nye funktioner
+
+- **Køretider medregner stationssporene.** Et tog, der ankommer til eller afgår fra et stationsspor, kører nu sporets længde med højst sporets hastighedsgrænse, så et langsomt sidespor tager længere tid end et hovedspor. Halvdelen af tiden tæller før opholdet og halvdelen efter. Et spor uden længde lægger intet til, og et uden egen hastighedsgrænse køres med strækningens hastighed. Nye tog og **Opdatér tider** bruger det.
+- **Hastighedsgrænse for hvert stationsspor.** På fanen **Driftssteder** har hvert spor en **Hastighedsgrænse (km/t)** ved siden af længden. Lad feltet stå tomt, hvor sporet ikke har sin egen grænse.
+- **Flytning af et tog til et andet spor opdaterer dets tider.** Under **Sporbelægning**, i **Tog** og i et steds liste over ophold beregner flytning til et andet spor på samme sted togets tider igen med det nye spor og flytter de senere tider med forskellen. En ændring, der ville føre toget uden for planens start- eller sluttid, afvises, og toget beholder sit spor.
+
+### Ændringer
+
+- **Eksisterende planer kan få lidt længere køretider.** Hvor sporene allerede har en længde, for eksempel fra en import fra Module Draw, bliver et togs strækninger længere med tiden langs sporene, næste gang dets tider beregnes med **Opdatér tider** eller en ændring af dets ophold.
+- **Om.** Siden **Om** fortæller, hvor planlæggeren kommer fra, og linker til kildekoden på GitHub.
+
 ## Version 1.12.0
 Udgivet 2026-12-10
 

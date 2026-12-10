@@ -18,7 +18,7 @@
 		<!-- The one version of every project in this repository: shown in the app's top bar and
 		     headed in the release notes; bump both together. A push to master deploys when there
 		     is no tag v<Version> yet. -->
-		<Version>1.12.0</Version>
+		<Version>1.13.0</Version>
 		<!-- SourceLink would otherwise append "+<commit sha>" to the informational version. -->
 		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
 		<!-- Nothing in this repository is published to NuGet, and applications have no XML doc
@@ -28,7 +28,7 @@
 	</PropertyGroup>
 	<PropertyGroup>
 		<!-- The one version of all Tellurian.Trains.Models.* packages this repository uses. -->
-		<ModelsVersion>1.2.0</ModelsVersion>
+		<ModelsVersion>1.2.2</ModelsVersion>
 	</PropertyGroup>
 	<PropertyGroup>
 		<RepositoryType>Github</RepositoryType>

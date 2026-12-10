@@ -13,6 +13,10 @@ else
 {
     <div class="location-calls">
         <p class="hint">@Translator("LocationCallsDescription")</p>
+        @if (_trackChangeRefused)
+        {
+            <p class="error">@Translator("TrackChangeRefused")</p>
+        }
 
         <div class="toolbar">
             <label>@Translator("OperationLocation")</label>
@@ -83,7 +87,7 @@ else
                                 <td class="time">@call.Departure.HHMM()</td>
                                 <td>@next?.Signature</td>
                                 <td>
-                                    <ListBoxView Items="tracks" Value="call.TrackId" ValueChanged="id => SetTrack(call, id)" />
+                                    <ListBoxView @key="_trackEdits" Items="tracks" Value="call.TrackId" ValueChanged="id => SetTrack(call, id)" />
                                 </td>
                                 @* Display only: the traction units working the train, each with the sessions it
                                    works it on where that is not all the train's. *@
@@ -211,9 +215,27 @@ else
             e.IsShownOnTrains && e.Involves(call.Train) &&
             (e.FromTrack?.Station.Id == location.Id || e.ToTrack?.Station.Id == location.Id))];
 
+    // Another track can change the train's running time, so its times follow at once (Plan.MoveToTrack). A change
+    // that would take the train outside the plan's start or end time is refused: the call keeps its track, the list
+    // falls back to it (a new key rebuilds it from the model), and a message says why.
+    private bool _trackChangeRefused;
+    private int _trackEdits;
+
     private void SetTrack(StationCall call, int? id)
     {
-        if (call.OperationLocation.Tracks.FirstOrDefault(t => t.Id == id) is not { } track) return;
-        if (call.MoveTo(track)) ScheduleState.SaveAndNotify();
+        if (ScheduleState.Schedule is not { } plan || call.OperationLocation.Tracks.FirstOrDefault(t => t.Id == id) is not { } track) return;
+        switch (plan.MoveToTrack(call, track))
+        {
+            case TrackChangeOutcome.Moved:
+                _trackChangeRefused = false;
+                ScheduleState.SaveAndNotify();
+                break;
+            case TrackChangeOutcome.Refused:
+                _trackChangeRefused = true;
+                _trackEdits++;
+                break;
+            case TrackChangeOutcome.Unchanged:
+                break;
+        }
     }
 }

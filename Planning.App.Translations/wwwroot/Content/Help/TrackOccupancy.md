@@ -22,6 +22,11 @@ Drag a train's block onto another track **of the same station** and drop it. The
 on are marked green while you drag. The train's call then uses the new track, and the conflicts are
 checked again. Vehicles standing between trains cannot be dragged: they follow the trains.
 
+A train runs a station track at the lower of its own speed and the track's speed limit, over the track's length, so
+a slow siding can make it later. Its times follow at once: the call and every later call move by the difference. A
+move that would take the train outside the plan's start or end time is refused with a message, and the train stays
+where it was.
+
 ### Choosing what to show
 
 Tick the **stations** to show. Use **Zoom** to give the time axis more or less room; the board scrolls

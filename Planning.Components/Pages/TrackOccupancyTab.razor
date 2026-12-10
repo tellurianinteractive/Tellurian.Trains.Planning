@@ -59,6 +59,11 @@ else
         <span class="legend-item"><span class="swatch conflict"></span>@Translator("Conflicts")</span>
     </div>
 
+    @if (_trackChangeRefused)
+    {
+        <p class="error">@Translator("TrackChangeRefused")</p>
+    }
+
     <div class="occupancy-board @(_dragged is not null ? "dragging" : null)" style="@BoardStyle">
         <div class="axis">
             <div class="name-cell"></div>
@@ -219,9 +224,24 @@ else
     {
         var call = _dragged;
         OnDragEnd();
-        if (call is null || !call.Track.Station.Equals(row.Track.Station)) return;
-        if (call.MoveTo(row.Track)) ScheduleState.SaveAndNotify();
+        if (call is null || !call.Track.Station.Equals(row.Track.Station) || ScheduleState.Schedule is not { } plan) return;
+        // Another track can change the train's running time, so its times follow at once (Plan.MoveToTrack); a change
+        // that would take the train outside the plan's start or end time is refused, and the train stays where it was.
+        switch (plan.MoveToTrack(call, row.Track))
+        {
+            case TrackChangeOutcome.Moved:
+                _trackChangeRefused = false;
+                ScheduleState.SaveAndNotify();
+                break;
+            case TrackChangeOutcome.Refused:
+                _trackChangeRefused = true;
+                break;
+            case TrackChangeOutcome.Unchanged:
+                break;
+        }
     }
+
+    private bool _trackChangeRefused;
 
     private void OnStateChanged()
     {

@@ -1,5 +1,19 @@
 # Release notes
 
+## Release 1.13.0
+Released 2026-12-10
+
+### New features
+
+- **Running times count the station tracks.** A train arriving on or leaving from a station track now runs the track's length at no more than the track's speed limit, so a slow siding takes longer than a main track. Half of that time counts before the stop and half after it. A track without a length adds nothing, and one without a speed limit of its own is run at the speed of the line. New trains and **Update timings** use it.
+- **Speed limit for each station track.** On the **Operation locations** tab, each track has a **Speed limit (km/h)** next to its length. Leave it empty where the track has no limit of its own.
+- **Moving a train to another track updates its times.** On **Track occupancy**, in **Trains** and in a location's list of calls, putting a train on another track at the same location works out its times again with the new track and moves its later times by the difference. A change that would take the train outside the plan's start or end time is refused, and the train keeps its track.
+
+### Changes
+
+- **Existing plans may get slightly longer running times.** Where tracks already have lengths, for example from a Module Draw import, a train's legs grow by the time along the tracks the next time its times are worked out, by **Update timings** or a change of its stops.
+- **About.** The **About** page says where the planner comes from, and links to the source code on GitHub.
+
 ## Release 1.12.0
 Released 2026-12-10
 

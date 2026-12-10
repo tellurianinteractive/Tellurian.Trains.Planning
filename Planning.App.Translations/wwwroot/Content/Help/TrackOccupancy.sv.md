@@ -22,6 +22,11 @@ Dra ett tågs block till ett annat spår **på samma station** och släpp det. D
 på markeras gröna medan du drar. Tågets uppehåll använder sedan det nya spåret, och konflikterna
 kontrolleras på nytt. Fordon som står mellan tåg kan inte dras: de följer med tågen.
 
+Ett tåg kör ett stationsspår med den lägre av sin egen hastighet och spårets hastighetsgräns, över spårets längd,
+så ett långsamt sidospår kan göra det senare. Dess tider följer med direkt: uppehållet och alla senare uppehåll
+flyttas med skillnaden. En flytt som skulle föra tåget utanför planens start- eller sluttid avvisas med ett
+meddelande, och tåget stannar där det var.
+
 ### Välja vad som ska visas
 
 Kryssa i de **stationer** som ska visas. Använd **Zoom** för att ge tidsaxeln mer eller mindre plats; tavlan rullar

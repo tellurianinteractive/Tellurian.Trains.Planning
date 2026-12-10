@@ -504,6 +504,7 @@ else
                                 <th>@Translator("IsLockable")</th>
                             }
                             <th>@Translator("Length")</th>
+                            <th title="@Translator("TrackSpeedLimitHelp")">@Translator("TrackSpeedLimit")</th>
                             <th title="@Translator("IsStubHelp")">@Translator("IsStub")</th>
                             <th title="@Translator("IsParkingHelp")">@Translator("IsParking")</th>
                             @if (Editing.HasPassengerExchange)
@@ -537,6 +538,8 @@ else
                                     <td><input type="checkbox" @bind="t.IsLockable" @bind:after="OnEdited" /></td>
                                 }
                                 <td><input type="number" step="0.1" class="num" @bind="t.Length" @bind:after="OnEdited" /></td>
+                                @* Empty means no limit of its own: the train runs the track at its speed on the stretch. *@
+                                <td><input type="number" step="5" min="0" class="num" title="@Translator("TrackSpeedLimitHelp")" @bind="t.SpeedLimit" @bind:after="OnEdited" /></td>
                                 <td><input type="checkbox" title="@Translator("IsStubHelp")" @bind="t.IsStub" @bind:after="OnEdited" /></td>
                                 <td><input type="checkbox" title="@Translator("IsParkingHelp")" checked="@Timetable!.PlanningOf(t).IsParking" @onchange="e => SetTrackParking(t, (bool)e.Value!)" /></td>
                                 @if (Editing.HasPassengerExchange)
@@ -745,6 +748,7 @@ else
                                     <th>@Translator("IsLockable")</th>
                                 }
                                 <th>@Translator("Length")</th>
+                                <th title="@Translator("TrackSpeedLimitHelp")">@Translator("TrackSpeedLimit")</th>
                                 <th title="@Translator("IsStubHelp")">@Translator("IsStub")</th>
                                 <th title="@Translator("IsParkingHelp")">@Translator("IsParking")</th>
                                 @if (_selected.HasPassengerExchange)
@@ -771,6 +775,7 @@ else
                                         <td>@YesNo(t.IsLockable)</td>
                                     }
                                     <td>@(t.Length > 0 ? t.Length.ToString(Culture) : "—")</td>
+                                    <td>@(t.SpeedLimit is > 0 and var limit ? limit.ToString(Culture) : "—")</td>
                                     <td>@YesNo(t.IsStub)</td>
                                     <td>@YesNo(Timetable!.PlanningOf(t).IsParking)</td>
                                     @if (_selected.HasPassengerExchange)

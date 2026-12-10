@@ -23,6 +23,11 @@ De spor, du definerer her, bruges ved planlægning af togophold på driftssteder
 - Et driftssted **skal** have mindst ét **køreplansspor**.
 - Sporfordelingen for tog valideres, så et spor kun kan være optaget af ét tog ad gangen.
 
+Hvert spor kan have en **hastighedsgrænse** i skala-km/t. Et tog, der ankommer til eller afgår fra sporet,
+kører sporets længde med højst den hastighed, så et langsomt sidespor tager længere tid end et hovedspor;
+halvdelen af tiden tæller før opholdet og halvdelen efter. Lad feltet stå tomt, hvor sporet ikke har sin egen
+grænse. Nye tog, **Opdatér tider** og flytning af et tog til et andet spor bruger den.
+
 #### Perroner
 
 Hvor et sted udveksler **passagerer**, har hvert spor også en **perronlængde** i meter, med én

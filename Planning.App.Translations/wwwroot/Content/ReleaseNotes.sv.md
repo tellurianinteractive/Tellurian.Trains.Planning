@@ -1,5 +1,19 @@
 # Versionsnyheter
 
+## Version 1.13.0
+Utgiven 2026-12-10
+
+### Nya funktioner
+
+- **Gångtider räknar med stationsspåren.** Ett tåg som ankommer till eller avgår från ett stationsspår kör nu spårets längd med högst spårets hastighetsgräns, så ett långsamt sidospår tar längre tid än ett huvudspår. Halva tiden räknas före uppehållet och halva efter. Ett spår utan längd lägger inte till något, och ett utan egen hastighetsgräns körs med linjens hastighet. Nya tåg och **Uppdatera tider** använder det.
+- **Hastighetsgräns för varje stationsspår.** På fliken **Driftplatser** har varje spår en **Hastighetsgräns (km/h)** bredvid längden. Lämna fältet tomt där spåret inte har en egen gräns.
+- **Att flytta ett tåg till ett annat spår uppdaterar dess tider.** Under **Spårbeläggning**, i **Tåg** och i en plats lista över uppehåll räknar en flytt till ett annat spår på samma plats om tågets tider med det nya spåret och flyttar de senare tiderna med skillnaden. En ändring som skulle föra tåget utanför planens start- eller sluttid avvisas, och tåget behåller sitt spår.
+
+### Ändringar
+
+- **Befintliga planer kan få något längre gångtider.** Där spåren redan har en längd, till exempel från en import från Module Draw, blir ett tågs sträckor längre med tiden längs spåren nästa gång dess tider räknas fram, med **Uppdatera tider** eller en ändring av dess uppehåll.
+- **Om.** Sidan **Om** berättar var planeraren kommer ifrån och länkar till källkoden på GitHub.
+
 ## Version 1.12.0
 Utgiven 2026-12-10
 

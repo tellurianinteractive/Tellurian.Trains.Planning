@@ -22,6 +22,11 @@ Dra et togs blokk til et annet spor **på samme stasjon** og slipp den. Sporene 
 på, merkes grønne mens du drar. Togets opphold bruker deretter det nye sporet, og konfliktene
 kontrolleres på nytt. Kjøretøy som står mellom tog, kan ikke dras: de følger togene.
 
+Et tog kjører et stasjonsspor med den laveste av sin egen fart og sporets fartsgrense, over sporets lengde,
+slik at et sakte sidespor kan gjøre det senere. Tidene følger med med en gang: oppholdet og alle senere opphold
+flyttes med forskjellen. En flytting som ville føre toget utenfor planens start- eller sluttid, avvises med en
+melding, og toget blir der det var.
+
 ### Velge hva som vises
 
 Kryss av **stasjonene** som skal vises. Bruk **Zoom** for å gi tidsaksen mer eller mindre plass; tavlen ruller

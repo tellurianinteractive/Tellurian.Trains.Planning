@@ -1,7 +1,7 @@
 # Fahrplaner
 
 Der **Fahrplaner** ist eine Anwendung zur Planung des Modellbahnbetriebs
-auf Grundlage von Fahrplänen. Er ist in erster Linie für FREMO-Modultreffen
+auf Grundlage von Fahrplänen. Er ist in erster Linie für Modultreffen
 konzipiert, eignet sich aber auch für feste Vereinsanlagen und Heimanlagen.
 
 ## Funktionen
@@ -23,4 +23,8 @@ Anlage unter **Gleisplan** und beginne, Züge unter **Züge** hinzuzufügen.
 ## Über dieses Projekt
 
 Diese Anwendung ist Teil der Tellurian-Trains-Werkzeuge für den
-Modellbahnbetrieb. Sie ist Open Source und auf GitHub verfügbar.
+Modellbahnbetrieb. Sie ist Open Source und auf [GitHub](https://github.com/tellurianinteractive/Tellurian.Trains.Planning) verfügbar.
+
+Der Fahrplaner ist aus der Praxis entstanden: aus mehr als zehn Jahren
+Fahrplanung für ein bis fünf Modultreffen im Jahr und aus einem Prototyp, in dem
+viele der Ideen erprobt wurden, bevor sie für jeden Planer gebaut wurden.

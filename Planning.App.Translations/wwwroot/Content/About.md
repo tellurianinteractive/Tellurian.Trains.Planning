@@ -1,7 +1,7 @@
 # Timetable Planner
 
 The **Timetable Planner** is an application for planning model railway operations
-based on schedules. It is designed primarily for FREMO module meetings, but also
+based on schedules. It is designed primarily for module meetings, but also
 works for fixed club layouts and home layouts.
 
 ## Features
@@ -23,7 +23,11 @@ adding trains in the **Trains** tab.
 ## About this project
 
 This application is part of the Tellurian Trains suite of tools for model
-railway operations. It is open source and available on GitHub.
+railway operations. It is open source and available on [GitHub](https://github.com/tellurianinteractive/Tellurian.Trains.Planning).
+
+The Timetable Planner grew out of practice: more than ten years of planning
+timetables for one to five module meetings a year, and a prototype in which many
+of its concepts were tried out before they were built for any planner to use.
 
 ## Technical stuff
 The app is a *progressive web application* and can run offline. 

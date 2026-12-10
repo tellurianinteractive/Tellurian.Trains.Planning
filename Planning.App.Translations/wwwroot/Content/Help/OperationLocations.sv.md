@@ -23,6 +23,11 @@ De spår du definierar här används när du planerar tågens uppehåll vid drif
 - En driftplats **måste** ha minst ett **tidtabellsspår**.
 - Spårtilldelningen för tåg valideras, så ett spår kan bara vara upptaget av ett tåg åt gången.
 
+Varje spår kan ha en **hastighetsgräns** i skal-km/h. Ett tåg som ankommer till eller avgår från spåret kör
+spårets längd med högst den hastigheten, så ett långsamt sidospår tar längre tid än ett huvudspår; halva tiden
+räknas före uppehållet och halva efter. Lämna fältet tomt där spåret inte har en egen gräns. Nya tåg,
+**Uppdatera tider** och att flytta ett tåg till ett annat spår använder den.
+
 #### Plattformar
 
 Där en plats utbyter **resande** har varje spår också en **plattformslängd** i meter, med en

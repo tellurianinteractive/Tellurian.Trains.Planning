@@ -3413,6 +3413,9 @@
   <data name="GraphTimeShiftRefused" xml:space="preserve">
     <value>De nya tiderna skulle hamna utanför planens start- eller sluttid, så inget ändrades.</value>
   </data>
+  <data name="TrackChangeRefused" xml:space="preserve">
+    <value>Tågets tider på det spåret skulle hamna utanför planens start- eller sluttid, så spåret ändrades inte.</value>
+  </data>
   <data name="UndoSkippedChanged" xml:space="preserve">
     <value>Ändringen ångrades inte, eftersom tåget har ändrats igen sedan dess.</value>
   </data>
@@ -3424,5 +3427,11 @@
   </data>
   <data name="TrainMenu" xml:space="preserve">
     <value>Meny för tåg {0}</value>
+  </data>
+  <data name="TrackSpeedLimit" xml:space="preserve">
+    <value>Hastighetsgräns (km/h)</value>
+  </data>
+  <data name="TrackSpeedLimitHelp" xml:space="preserve">
+    <value>Den högsta hastigheten på det här spåret i skal-km/h. Ett tåg som ankommer till eller avgår från spåret kör spårets längd med högst denna hastighet, så ett långsamt sidospår tar längre tid än ett huvudspår. Lämna fältet tomt om spåret inte har en egen gräns.</value>
   </data>
 </root>

@@ -18,7 +18,7 @@ Fanen har to visninger af de samme ophold:
   åbnes og rulles frem her.
 - **Pr. driftssted** viser hvert tog, der har ophold ved ét sted, i den rækkefølge, de kommer
   dertil: om det begynder, slutter, standser eller passerer, hvorfra det kommer og hvor det kører videre til, dets tider og
-  det spor, det bruger. Vælg et andet spor på listen for at flytte toget dertil. Det er visningen til at
+  det spor, det bruger. Vælg et andet spor på listen for at flytte toget dertil; dets tider følger det nye spor med det samme, for et langsomt sidespor tager længere tid end et hovedspor, og en ændring, der ville føre toget uden for planens start- eller sluttid, afvises med en besked. Det er visningen til at
   få styr på sporene på en travl station, hvor visningen pr. tog ville kræve, at man åbnede hvert tog, der har ophold
   dér. En konflikt på stedet, for eksempel to tog på ét spor på samme tid, markeres på rækken.
 

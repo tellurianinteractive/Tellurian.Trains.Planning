@@ -18,7 +18,7 @@ Fanen har to visninger av de samme oppholdene:
   åpnes og rulles fram her.
 - **Per driftssted** lister hvert tog som har opphold ved ett sted, i den rekkefølgen de kommer
   dit: om det begynner, slutter, stopper eller passerer, hvor det kommer fra og hvor det går videre, tidene og
-  sporet det bruker. Velg et annet spor i listen for å flytte toget dit. Det er visningen for å
+  sporet det bruker. Velg et annet spor i listen for å flytte toget dit; tidene følger det nye sporet med en gang, for et sakte sidespor tar lengre tid enn et hovedspor, og en endring som ville føre toget utenfor planens start- eller sluttid, avvises med en melding. Det er visningen for å
   få orden på sporene på en travel stasjon, der visningen per tog ville kreve å åpne hvert tog som har opphold
   der. En konflikt på stedet, for eksempel to tog på ett spor samtidig, er markert på raden.
 

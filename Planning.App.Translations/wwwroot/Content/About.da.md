@@ -1,7 +1,7 @@
 # Køreplanlægger
 
 **Køreplanlæggeren** er en applikation til planlægning af modelbanedrift
-baseret på køreplaner. Den er primært designet til FREMO-modultræf, men
+baseret på køreplaner. Den er primært designet til modultræf, men
 fungerer også til faste klubanlæg og hjemmeanlæg.
 
 ## Funktioner
@@ -23,4 +23,8 @@ begynd at tilføje tog under fanen **Tog**.
 ## Om dette projekt
 
 Denne applikation er en del af Tellurian Trains-værktøjerne til
-modelbanedrift. Den er open source og tilgængelig på GitHub.
+modelbanedrift. Den er open source og tilgængelig på [GitHub](https://github.com/tellurianinteractive/Tellurian.Trains.Planning).
+
+Køreplanlæggeren er vokset ud af praksis: mere end ti års køreplanlægning til
+et til fem modultræf om året og en prototype, hvor mange af idéerne blev
+afprøvet, før de blev bygget, så enhver planlægger kan bruge dem.

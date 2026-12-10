@@ -18,7 +18,7 @@ The tab has two views of the same calls:
   and scrolled into view here.
 - **Per operation location** lists every train that calls at one location, in the order they come
   there: whether it starts, ends, stops or passes, where it comes from and goes on to, its times and
-  the track it uses. Pick another track in the list to move the train there. This is the view for
+  the track it uses. Pick another track in the list to move the train there; its times follow the new track at once, since a slow siding takes longer than a main track, and a change that would take the train outside the plan's start or end time is refused with a message. This is the view for
   sorting out the tracks of a busy station, where the per-train view would mean opening every train
   that calls there. A conflict at the location, such as two trains on one track at the same time, is
   marked on the row.

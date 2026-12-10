@@ -18,7 +18,7 @@ Der Reiter hat zwei Ansichten derselben Halte:
   aufgeklappt und in den sichtbaren Bereich gerollt.
 - **Pro Betriebsstelle** listet jeden Zug auf, der an einer Stelle hält, in der Reihenfolge, in der sie
   dort eintreffen: ob er beginnt, endet, hält oder durchfährt, woher er kommt und wohin er weiterfährt, seine Zeiten und
-  das Gleis, das er benutzt. Wähle in der Liste ein anderes Gleis, um den Zug dorthin zu verlegen. Das ist die Ansicht, um
+  das Gleis, das er benutzt. Wähle in der Liste ein anderes Gleis, um den Zug dorthin zu verlegen; seine Zeiten folgen dem neuen Gleis sofort, denn ein langsames Nebengleis dauert länger als ein Hauptgleis, und eine Änderung, die den Zug außerhalb der Start- oder Endzeit des Plans brächte, wird mit einer Meldung abgelehnt. Das ist die Ansicht, um
   die Gleise eines stark befahrenen Bahnhofs zu ordnen, wo die Ansicht pro Zug bedeuten würde, jeden Zug zu öffnen, der dort hält.
   Ein Konflikt an der Stelle, etwa zwei Züge gleichzeitig auf einem Gleis, ist in der Zeile markiert.
 

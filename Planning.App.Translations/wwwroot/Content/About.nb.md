@@ -1,7 +1,7 @@
 # Ruteplanlegger
 
 **Ruteplanleggeren** er en applikasjon for planlegging av modellbanedrift
-basert på ruteplaner. Den er primært utviklet for FREMO-modultreff, men
+basert på ruteplaner. Den er primært utviklet for modultreff, men
 fungerer også for faste klubbanlegg og hjemmeanlegg.
 
 ## Funksjoner
@@ -23,4 +23,8 @@ begynn å legge til tog under fanen **Tog**.
 ## Om dette prosjektet
 
 Denne applikasjonen er en del av Tellurian Trains-verktøyene for
-modellbanedrift. Den er åpen kildekode og tilgjengelig på GitHub.
+modellbanedrift. Den er åpen kildekode og tilgjengelig på [GitHub](https://github.com/tellurianinteractive/Tellurian.Trains.Planning).
+
+Ruteplanleggeren har vokst fram av praksis: mer enn ti års ruteplanlegging for
+ett til fem modultreff i året, og en prototype der mange av idéene ble prøvd ut
+før de ble bygget for enhver planlegger å bruke.

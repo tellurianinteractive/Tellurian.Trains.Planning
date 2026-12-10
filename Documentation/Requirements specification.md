@@ -779,7 +779,11 @@ the on-premise dispatch applications, so the inventory is complete without the p
 > the plan's operating window. **Not built:** locking individual times, and recomputing times
 > from the §4.3.1 travel-time calculation while editing — that calculation exists in
 > the model and is applied on demand by **update all timings** on the graphical
-> timetable, but a time typed by hand is shifted as typed, not recomputed.
+> timetable, but a time typed by hand is shifted as typed, not recomputed. Putting a call on
+> another track of the same location, in the Trains tab or on the track occupancy board, works the
+> running time of the legs into and out of the call out again with the new track (DM-4.3.6), and the
+> difference moves the call and every later call; it is refused as a whole, and the call keeps its
+> track, when it would take the train outside the plan's operating window.
 
 The system shall calculate travel times between station calls using:
 
@@ -789,6 +793,7 @@ The system shall calculate travel times between station calls using:
 - Station-specific operational times (see §4.3)
 - A minute at each end of a stretch where the train stands still, for getting away and
   braking (see DM-4.3.5)
+- The time along the station tracks at both ends, at the track's speed limit (see DM-4.3.6)
 
 When a user changes one time, subsequent times should shift accordingly,
 with an option to lock individual times.
@@ -1573,6 +1578,34 @@ the train passes without stopping adds nothing to either of its stretches.
 The allowance is quite separate from the minimum stop duration (see DM-4.3.3), which is
 the time the train stands at the location; this is time spent moving, on the stretches
 either side of it.
+
+#### DM-4.3.6 Time along a station track
+
+> **Status:** ✅ Implemented. Applied when a new train is created, when a train's timings are
+> updated, when a call is added first or last, and when a call is put on another track.
+
+A train arriving on or leaving from a siding usually runs slower than on a main track. The
+system shall count the time a train takes along the station track it uses: the track's
+**length** run at the lower of the train's speed on the adjoining stretch and the track's own
+**speed limit**, converted with the speed mapping and the fast clock like the stretch itself. A
+track without a limit of its own is run at the stretch speed; a track without a length adds
+nothing. The length and the speed limit are both edited with the station's tracks on the
+**Operation locations** tab, and both can also come from a Module Draw import.
+
+That time is split at the station's **midpoint**: the part before it is added to the leg
+arriving at the station, the part after it to the leg departing from it. The midpoint lies
+halfway along the track; a station drawn in Module Draw has a midpoint of its own, halfway by
+default, which can take its place later. A train's origin has no arriving leg and its terminus
+no departing one, so each counts one part only. The parts are added to the travel time of the
+stretch before it is rounded to whole minutes, and the minutes for standing still (DM-4.3.5)
+come on top.
+
+Because the track counts, **moving a train to another track can change its times**: a slower
+or longer track makes the legs into and out of the call longer, and the difference moves the
+call and every later call (§3.10).
+
+Running time through a station's internal connections, from entry and exit points, is not
+modelled yet; it needs a station model with those connections.
 
 ---
 
