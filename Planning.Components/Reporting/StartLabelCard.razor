@@ -33,7 +33,10 @@
             <div class="departure">@Item?.Time.HHMM()</div>
             @if (Item is { Traction.Count: > 0 })
             {
-                <div class="traction">@Translator(TractionKey(Item.Traction)) @string.Join(", ", Item.Traction.Select(vehicle => vehicle.Designation))</div>
+                <div class="traction">
+                    <div class="heading">@Translator(TractionKey(Item.Traction))</div>
+                    <div class="identity">@string.Join(", ", Item.Traction.Select(vehicle => vehicle.Designation))</div>
+                </div>
             }
             @if (Item is { Duties.Count: > 0 })
             {
@@ -41,7 +44,10 @@
             }
             @if (Item is { ArrivedAs.Count: > 0 })
             {
-                <div class="arrived">@Translator("ArrivedAs") @string.Join(", ", Item.ArrivedAs.Select(t => t.IdentityWithCompany))</div>
+                <div class="arrived">
+                    <div class="heading">@Translator("ArrivedAs")</div>
+                    <div class="identity">@string.Join(", ", Item.ArrivedAs.Select(t => t.IdentityWithCompany))</div>
+                </div>
             }
         </div>
     }

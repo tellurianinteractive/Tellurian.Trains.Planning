@@ -1,5 +1,12 @@
 # Versjonsnyheter
 
+## Versjon 1.11.1
+Utgitt 2026-12-10
+
+### Endringer
+
+- **Startlapper: lettere å lese fra den andre siden av sporet.** På en lapp under **Startlapper** står loket eller togsettet på en egen linje under overskriften, større og i svart. Toget trekkraftenheten ankom som, står likeledes på en egen linje under **Ankom som tog**, i svart.
+
 ## Versjon 1.11.0
 Utgitt 2026-12-10
 

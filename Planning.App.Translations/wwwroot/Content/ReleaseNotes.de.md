@@ -1,5 +1,12 @@
 # Versionshinweise
 
+## Version 1.11.1
+Veröffentlicht am 2026-12-10
+
+### Änderungen
+
+- **Startzettel: besser von der anderen Seite des Gleises zu lesen.** Auf einem Zettel unter **Startzettel** steht die Lokomotive oder der Triebzug in einer eigenen Zeile unter der Überschrift, größer und schwarz. Der Zug, als der das Triebfahrzeug angekommen ist, steht ebenso in einer eigenen Zeile unter **Angekommen als Zug**, schwarz.
+
 ## Version 1.11.0
 Veröffentlicht am 2026-12-10
 

@@ -1,5 +1,12 @@
 # Release notes
 
+## Release 1.11.1
+Released 2026-12-10
+
+### Changes
+
+- **Start labels: easier to read from across the track.** On a label in **Start labels**, the locomotive or trainset is named on its own line under the heading, larger and in black. The train the traction unit arrived as is likewise named on its own line under **Arrived as train**, in black.
+
 ## Release 1.11.0
 Released 2026-12-10
 

@@ -89,14 +89,34 @@
         color: #c00000;
     }
 
-    .traction,
     .duty {
         font-size: 10pt;
         line-height: 12pt;
     }
 
+    /* A heading (Locomotive, Trainset, Arrived as train) with the identities on the line below, in black so they
+       read from across the track. The traction units are what the loco driver looks for, so they are larger. */
+    .traction,
     .arrived {
-        font-size: 9pt;
-        line-height: 11pt;
+        margin-top: 1mm;
+
+        .heading {
+            font-size: 9pt;
+            line-height: 11pt;
+        }
+
+        .identity {
+            color: black;
+        }
+    }
+
+    .traction .identity {
+        font-size: 13pt;
+        line-height: 15pt;
+    }
+
+    .arrived .identity {
+        font-size: 10pt;
+        line-height: 12pt;
     }
 }

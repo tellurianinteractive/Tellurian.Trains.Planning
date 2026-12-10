@@ -1,5 +1,12 @@
 # Versionsnyheder
 
+## Version 1.11.1
+Udgivet 2026-12-10
+
+### Ændringer
+
+- **Startsedler: lettere at læse fra den anden side af sporet.** På en seddel under **Startsedler** står lokomotivet eller togsættet på sin egen linje under overskriften, større og i sort. Det tog, trækkraftenheden ankom som, står ligeledes på sin egen linje under **Ankom som tog**, i sort.
+
 ## Version 1.11.0
 Udgivet 2026-12-10
 

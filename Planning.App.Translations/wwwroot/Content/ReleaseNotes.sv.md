@@ -1,5 +1,12 @@
 # Versionsnyheter
 
+## Version 1.11.1
+Utgiven 2026-12-10
+
+### Ändringar
+
+- **Startlappar: lättare att läsa från andra sidan spåret.** På en lapp under **Startlappar** står loket eller tågsättet på en egen rad under rubriken, större och i svart. Tåget som dragfordonet ankom som står på samma sätt på en egen rad under **Ankom som tåg**, i svart.
+
 ## Version 1.11.0
 Utgiven 2026-12-10
 
