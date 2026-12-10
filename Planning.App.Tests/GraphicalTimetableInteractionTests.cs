@@ -187,6 +187,8 @@ public sealed class GraphicalTimetableInteractionTests : PlaywrightTestBase
 
         await TrainLabel(SecondTrainId).ClickAsync(new LocatorClickOptions { Button = MouseButton.Right });
         await Expect(Menu.Locator($"button.category[data-category-id='{categoryId}']")).ToHaveAttributeAsync("aria-checked", "true");
+        // Esc reaches the menu only once it has taken the focus, which it does just after it is drawn.
+        await Expect(Menu.Locator("button.edit")).ToBeFocusedAsync();
         await Page.Keyboard.PressAsync("Escape");
         await Expect(Menu).ToHaveCountAsync(0);
     }
