@@ -1,5 +1,21 @@
 # Versionshinweise
 
+## Version 1.12.0
+Veröffentlicht am 2026-12-10
+
+### Neue Funktionen
+
+- **Mit Zügen im Bildfahrplan arbeiten.** Im **Bildfahrplan** klickst du auf die Linie oder Beschriftung eines Zuges, um ihn auszuwählen: Er wird breiter und obenauf gezeichnet, die anderen Züge treten zurück. Ein Klick auf eine leere Stelle oder Esc hebt die Auswahl auf. Die Auswahl gilt auch in **Züge**, wo der Zug geöffnet und in den sichtbaren Bereich gescrollt wird, und wenn du unter **Konflikte** den Konflikt eines Zuges wählst, wird dieser Zug ausgewählt. Ein Doppelklick öffnet den Zug in **Züge** oder in einem Bereich **Züge** neben dem Bildfahrplan im **Arbeitsbereich**.
+- **Zeiten eines Zuges im Bildfahrplan ziehen.** Der ausgewählte Zug hat an jeder Ankunft und Abfahrt ein kleines Quadrat. Ziehe es entlang der Zeitachse, in ganzen Minuten: Eine Abfahrt nimmt alle späteren Zeiten mit, eine Ankunft alle früheren, wie in **Züge**. Die erste Ankunft allein ändert nur den Dienstbeginn, die letzte Abfahrt nur das Dienstende. Während du ziehst, wird der Zug so gezeichnet, wie er würde; Esc bricht ab, und der Plan ändert sich einmal, wenn du loslässt. Eine Änderung, die den Zug außerhalb der Start- oder Endzeit des Plans brächte, wird abgelehnt, außer die Planzeiten werden automatisch erweitert.
+- **Einen ganzen Zug im Bildfahrplan verschieben.** Ziehe die Linie des ausgewählten Zuges, um den ganzen Zug zeitlich zu verschieben, mit derselben Vorschau und der neuen ersten Abfahrt neben dem Zeiger.
+- **Rückgängig im Bildfahrplan.** **Rückgängig** in der Werkzeugleiste des Bildfahrplans oder Strg+Z macht die letzten Zeitänderungen im Bildfahrplan rückgängig, bis zu zehn. Der Tooltipp sagt, was rückgängig gemacht wird. Ein Zug, der seither erneut geändert wurde, etwa in **Züge**, bleibt, wie er ist.
+- **Das Menü eines Zuges.** Ein Rechtsklick auf einen Zug im Bildfahrplan bietet **Bearbeiten**, **Duplizieren…** (den Dialog zum Kopieren, mit dem Zug schon gewählt), **Löschen** und **Kategorie**. Ist ein Zug ausgewählt, öffnen auch Umschalt+F10 und die Menütaste das Menü.
+
+### Änderungen
+
+- **Schaltfläche Konflikte für Bildschirmleser.** Die Schaltfläche **Konflikte** in der oberen Leiste wird mit ihrem Namen vorgelesen, nicht mit der Zahl der Konflikte.
+- **Du statt Sie.** Die deutschen Texte der Anwendung und der Hilfe sprechen dich jetzt durchgehend mit du an, und es heißt überall Zugkategorie statt Zuggattung.
+
 ## Version 1.11.1
 Veröffentlicht am 2026-12-10
 

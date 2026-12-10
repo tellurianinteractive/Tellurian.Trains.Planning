@@ -1,5 +1,20 @@
 # Versionsnyheter
 
+## Version 1.12.0
+Utgiven 2026-12-10
+
+### Nya funktioner
+
+- **Arbeta med tåg i den grafiska tidtabellen.** I **Grafisk tidtabell** klickar du på ett tågs linje eller etikett för att välja det: det ritas bredare och överst, och de andra tågen tonas ned. Klicka på ett tomt ställe i grafen, eller tryck Esc, för att ta bort valet. Valet delas med **Tåg**, som öppnar tåget och rullar fram det, och väljer du ett tågs konflikt under **Konflikter** väljs tåget. Dubbelklicka på ett tåg för att öppna det i **Tåg**, eller i en **Tåg**-ruta bredvid grafen i **Arbetsyta**.
+- **Dra ett tågs tider i grafen.** Det valda tåget har en liten fyrkant vid varje ankomst och avgång. Dra en längs tidsaxeln, i hela minuter: en avgång tar med sig alla senare tider, en ankomst alla tidigare tider, som i **Tåg**. Den första ankomsten ensam ändrar bara tjänstens början, och den sista avgången bara tjänstens slut. Tåget som det skulle bli ritas medan du drar, Esc avbryter, och planen ändras en gång, när du släpper. En ändring som skulle föra tåget utanför planens start- eller sluttid avvisas, om inte plantiderna utökas automatiskt.
+- **Flytta ett helt tåg i grafen.** Dra det valda tågets linje för att flytta hela tåget i tid, med samma förhandsvisning och den nya första avgången visad vid pekaren.
+- **Ångra i grafen.** **Ångra** i grafens verktygsfält, eller Ctrl+Z, ångrar de senaste tidsändringarna i grafen, upp till tio. Verktygstipset säger vad den ångrar. Ett tåg som har ändrats igen sedan dess, till exempel i **Tåg**, lämnas som det är.
+- **Tågets meny.** Högerklicka på ett tåg i grafen för **Redigera**, **Duplicera…** (dialogen för kopiering, med tåget redan valt), **Ta bort** och **Kategori**. Med ett tåg valt öppnar Skift+F10 och menytangenten också menyn.
+
+### Ändringar
+
+- **Knappen Konflikter för skärmläsare.** Knappen **Konflikter** i toppfältet läses upp med sitt namn, inte med antalet konflikter.
+
 ## Version 1.11.1
 Utgiven 2026-12-10
 

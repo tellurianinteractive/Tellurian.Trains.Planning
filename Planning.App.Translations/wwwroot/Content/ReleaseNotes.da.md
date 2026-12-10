@@ -1,5 +1,20 @@
 # Versionsnyheder
 
+## Version 1.12.0
+Udgivet 2026-12-10
+
+### Nye funktioner
+
+- **Arbejd med tog i den grafiske køreplan.** I **Grafisk køreplan** klikker du på et togs linje eller etiket for at vælge det: det tegnes bredere og øverst, og de andre tog tones ned. Klik på et tomt sted i grafen, eller tryk Esc, for at fjerne valget. Valget deles med **Tog**, som åbner toget og ruller det frem, og vælger du et togs konflikt under **Konflikter**, vælges toget. Dobbeltklik på et tog for at åbne det i **Tog**, eller i en **Tog**-rude ved siden af grafen i **Arbejdsområde**.
+- **Træk et togs tider i grafen.** Det valgte tog har en lille firkant ved hver ankomst og afgang. Træk en langs tidsaksen, i hele minutter: en afgang tager alle senere tider med sig, en ankomst alle tidligere tider, som i **Tog**. Den første ankomst alene ændrer kun tjenestens start, og den sidste afgang kun tjenestens slutning. Toget, som det ville blive, tegnes mens du trækker, Esc annullerer, og planen ændres én gang, når du slipper. En ændring, der ville føre toget uden for planens start- eller sluttid, afvises, medmindre plantiderne udvides automatisk.
+- **Flyt et helt tog i grafen.** Træk det valgte togs linje for at flytte hele toget i tid, med samme forhåndsvisning og den nye første afgang vist ved markøren.
+- **Fortryd i grafen.** **Fortryd** i grafens værktøjslinje, eller Ctrl+Z, fortryder de seneste tidsændringer i grafen, op til ti. Værktøjstippet siger, hvad den fortryder. Et tog, der er ændret igen siden, for eksempel i **Tog**, lades, som det er.
+- **Togets menu.** Højreklik på et tog i grafen for **Rediger**, **Dupliker…** (dialogen til kopiering, med toget allerede valgt), **Slet** og **Kategori**. Med et tog valgt åbner Shift+F10 og menutasten også menuen.
+
+### Ændringer
+
+- **Knappen Konflikter for skærmlæsere.** Knappen **Konflikter** i topbjælken læses op med sit navn, ikke med antallet af konflikter.
+
 ## Version 1.11.1
 Udgivet 2026-12-10
 

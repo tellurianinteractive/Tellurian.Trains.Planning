@@ -1,5 +1,20 @@
 # Release notes
 
+## Release 1.12.0
+Released 2026-12-10
+
+### New features
+
+- **Work with trains in the graphical timetable.** In **Graphical timetable**, click a train's line or label to select it: it is drawn wider and on top, and the other trains are toned down. Click an empty part of the graph or press Esc to clear the selection. The selection is shared with **Trains**, which opens the train and scrolls it into view, and choosing a train's conflict under **Conflicts** selects that train. Double-click a train to open it in **Trains**, or in a **Trains** pane beside the graph in the **Workspace**.
+- **Drag a train's times in the graph.** The selected train has a small square at each arrival and departure. Drag one along the time axis, in whole minutes: a departure carries all later times with it, an arrival all earlier times, as in **Trains**. The first arrival alone changes only the start of duty, and the last departure only the end of duty. The train as it would be is drawn while you drag, Esc cancels, and the plan changes once, when you let go. A change that would take the train outside the plan's start or end time is refused, unless plan times are extended automatically.
+- **Move a whole train in the graph.** Drag the selected train's line to move the whole train in time, with the same preview and the new first departure shown beside the pointer.
+- **Undo in the graph.** **Undo** in the graph's toolbar, or Ctrl+Z, undoes the latest time changes made in the graph, up to ten. Its tooltip says what it will undo. A train that has been changed again since, in **Trains** say, is left as it is.
+- **The train's menu.** Right-click a train in the graph for **Edit**, **Duplicate…** (the dialog for cloning, with the train already chosen), **Delete** and **Category**. With a train selected, Shift+F10 and the menu key open the menu too.
+
+### Changes
+
+- **Conflicts button for screen readers.** The **Conflicts** button in the top bar is announced by its name, not by the number of conflicts.
+
 ## Release 1.11.1
 Released 2026-12-10
 
