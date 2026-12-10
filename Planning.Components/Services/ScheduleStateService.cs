@@ -13,7 +13,9 @@ namespace Tellurian.Trains.Planning.Components.Services;
 /// A save also broadcasts to other windows on the same origin (<see cref="CrossWindowSyncService"/>),
 /// which reload the plan from storage and refresh their own views.
 /// </summary>
-public sealed partial class ScheduleStateService(BrowserStorageService storage, CrossWindowSyncService sync, ILogger<ScheduleStateService> logger) : IDisposable
+// The train selection and the graph's undo history are optional so that a host or test without them still gets a
+// working plan state; so is the clock, which is the system clock unless a test gives one it moves itself.
+public sealed partial class ScheduleStateService(BrowserStorageService storage, CrossWindowSyncService sync, ILogger<ScheduleStateService> logger, ITrainSelectionService? selection = null, IGraphUndoService? graphUndo = null, TimeProvider? time = null) : IDisposable
 {
     private const string ScheduleStorageKey = "planning.schedule.v2";
     private const string SelectedStretchesStorageKey = "planning.schedule.selectedStretches.v2";
@@ -48,7 +50,7 @@ public sealed partial class ScheduleStateService(BrowserStorageService storage, 
     public Plan? Schedule
     {
         get => _schedule;
-        set { _schedule = value; Reconcile(_schedule); CancelPendingSave(); ResetSelectionToFirstStretch(); PersistScheduleInBackground(); NotifyChanged(); }
+        set { _schedule = value; Reconcile(_schedule); CancelPendingSave(); ResetSelectionToFirstStretch(); selection?.Select(null); graphUndo?.Clear(); PersistScheduleInBackground(); NotifyChanged(); }
     }
 
     /// <summary>
@@ -154,7 +156,18 @@ public sealed partial class ScheduleStateService(BrowserStorageService storage, 
     /// re-render. Call this after mutating the shared model through bound properties
     /// that do not notify on their own (settings, train edits, etc.).
     /// </summary>
-    public void NotifyChanged() => OnChanged?.Invoke();
+    public void NotifyChanged()
+    {
+        ClearSelectionOfMissingTrain();
+        graphUndo?.ForgetMissingTrains(Timetable);
+        OnChanged?.Invoke();
+    }
+
+    // A selected train that is no longer in the plan, deleted here or in another window, is not selected any more.
+    private void ClearSelectionOfMissingTrain()
+    {
+        if (selection?.SelectedTrainId is { } id && !(Timetable?.Trains.Any(t => t.Id == id) ?? false)) selection.Select(null);
+    }
 
     /// <summary>
     /// Notifies subscribers immediately (so views docked alongside the editor re-render at once) and
@@ -193,7 +206,7 @@ public sealed partial class ScheduleStateService(BrowserStorageService storage, 
     {
         try
         {
-            await Task.Delay(SaveDebounceMilliseconds, token);
+            await Task.Delay(TimeSpan.FromMilliseconds(SaveDebounceMilliseconds), time ?? TimeProvider.System, token);
         }
         catch (OperationCanceledException)
         {

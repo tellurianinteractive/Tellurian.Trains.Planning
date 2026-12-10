@@ -3398,4 +3398,22 @@
   <data name="DispatchListLayoutHelp" xml:space="preserve">
     <value>Hvordan togekspederingslistene for stasjoner og togledere viser et tog som ankommer og avgår. To rader: én rad for ankomsten ved ankomsttiden og én for avgangen ved avgangstiden, enten toget stopper eller ikke. Kompakt: én rad ved avgangstiden, uten ankomsttid. Et tog som begynner eller slutter sitt løp på stedet, har én rad uansett.</value>
   </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Angre</value>
+  </data>
+  <data name="UndoNothing" xml:space="preserve">
+    <value>Ingenting å angre</value>
+  </data>
+  <data name="UndoDeparture" xml:space="preserve">
+    <value>Angre: {0} avgang {1}</value>
+  </data>
+  <data name="UndoArrival" xml:space="preserve">
+    <value>Angre: {0} ankomst {1}</value>
+  </data>
+  <data name="GraphTimeShiftRefused" xml:space="preserve">
+    <value>De nye tidene ville havnet utenfor planens start- eller sluttid, så ingenting ble endret.</value>
+  </data>
+  <data name="UndoSkippedChanged" xml:space="preserve">
+    <value>Endringen ble ikke angret, fordi toget har blitt endret igjen siden.</value>
+  </data>
 </root>

@@ -825,6 +825,35 @@ public static class PlanExtensions
             return plan.ApplyCallTimes(call, arrival, call.Departure, MinutesBetween(call.Arrival, arrival), CallEditDirection.Backwards);
         }
 
+        /// <summary>
+        /// Moves one time of a call by whole minutes, the way a time handle in the graphical timetable is
+        /// dragged: a departure and every later time of the train move by the same amount (<c>SetDeparture</c>),
+        /// an arrival and every earlier time (<c>SetArrival</c>). At the origin the arrival is the start of the
+        /// loco driver's duty and moves alone; at the destination the departure is the end of duty and moves alone.
+        /// </summary>
+        /// <remarks>
+        /// The shift is limited so the call never departs before it arrives (<c>ClampTimeShift</c>). The change
+        /// is all-or-nothing on the same terms as <c>SetDeparture</c>; a time moved before midnight is refused
+        /// unless the plan runs round the clock.
+        /// </remarks>
+        /// <param name="call">The call whose time to move. Cannot be null.</param>
+        /// <param name="kind">Which of its times to move.</param>
+        /// <param name="minutes">How far; negative is earlier.</param>
+        /// <returns>The train, or <c>null</c> when the change would take it outside the operating window.</returns>
+        public Train? ShiftCallTime(StationCall call, CallTimeKind kind, int minutes)
+        {
+            ArgumentNullException.ThrowIfNull(call);
+            minutes = call.ClampTimeShift(kind, minutes);
+            var shifted = (kind == CallTimeKind.Departure ? call.Departure : call.Arrival).AddMinutes(minutes);
+            if (shifted.Value < TimeSpan.Zero && !plan.IsWrappingMidnight) return null;
+            return kind switch
+            {
+                CallTimeKind.Departure => plan.SetDeparture(call, shifted),
+                CallTimeKind.Arrival => plan.SetArrival(call, shifted),
+                _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
+            };
+        }
+
         // Writes new times to one call and moves the calls on one side of it by the same number of minutes, as
         // one all-or-nothing change: a departure edit carries the rest of the run with it, an arrival edit the
         // run leading up to it. The times are computed into buffers first so a result that leaves the operating

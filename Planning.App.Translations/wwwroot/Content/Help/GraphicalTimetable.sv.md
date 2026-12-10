@@ -38,6 +38,43 @@ Stationerna placeras längs den ena axeln och tiden längs den andra. Varje tåg
 efter sin kategori. Orientering, avstånd och etiketter styrs från
 **Inställningar › Grafisk tidtabell**.
 
+### Välja ett tåg
+
+Klicka på ett tågs linje eller etikett för att välja det. Det valda tåget ritas bredare och ovanpå de
+andra tågen, som tonas ned. Det blir valt i alla grafer som visas, och i fliken **Tåg** också. Klicka på
+en tom del av grafen, eller tryck **Esc**, för att ta bort valet.
+
+Dubbelklicka på ett tåg för att öppna det i fliken **Tåg**, med tåget utfällt och framrullat. När
+fliken **Tåg** är öppen bredvid grafen i **Arbetsyta** visas tåget där i stället, och grafen ligger kvar.
+
+Väljer du en konflikt om ett tåg i listan **Konflikter** blir det tåget också valt.
+
+### Ändra tider i grafen
+
+Det valda tåget har en liten fyrkant, ett **handtag**, vid var och en av sina ankomst- och avgångstider i
+grafen, också vid första ankomsten (när lokföraren börjar tjänstgöra) och sista avgången (när
+tjänstgöringen slutar). Ett ankomsthandtag sitter strax före sin tid och ett avgångshandtag strax efter,
+så ett tåg som passerar en station har två handtag bredvid varandra. Dra ett handtag längs tidsaxeln för
+att ändra den tiden i hela minuter. Medan du drar ritas det ändrade tåget streckat och den nya tiden
+visas bredvid handtaget; inget ändras förrän du släpper. Tryck **Esc** medan du drar för att avbryta.
+
+- Dra en **avgång**, så flyttas den avgången och alla senare tider för tåget lika mycket, också sista
+  avgången.
+- Dra en **ankomst**, så flyttas den ankomsten och alla tidigare tider lika mycket, också första
+  ankomsten.
+- Dra **första ankomsten**, så ändras bara när tjänstgöringen börjar.
+- Dra **sista avgången**, så ändras bara när tjänstgöringen slutar.
+
+En avgång kan inte dras till före tågets ankomst till samma station, och en ankomst inte till efter
+avgången. En ändring som skulle föra tåget utanför planens start- och sluttid görs inte, om inte
+**Utöka plantider automatiskt?** är ikryssad under **Inställningar › Allmänt**.
+
+**Ångra** i verktygsraden, eller **Ctrl+Z** medan grafen har fokus (klicka i den först), ångrar den
+senaste ändringen som gjorts i grafen; peka på knappen för att se vad den ångrar. De tio senaste
+ändringarna kan ångras, tills sidan laddas om eller en annan plan öppnas. En ändring av ett tåg som har
+ändrats igen sedan dess, till exempel i fliken **Tåg**, ångras inte, så att den senare ändringen behålls.
+En start- eller sluttid som utökades automatiskt förblir som den är.
+
 ### Lokförare som behövs
 
 När **Förväntat antal lokförare** är angivet under **Inställningar › Allmänt** följer en remsa med staplar

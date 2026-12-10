@@ -14,6 +14,8 @@ och så vidare).
 Fliken har två vyer av samma uppehåll:
 
 - **Per tåg** listar tågen efter kategori. Öppna ett tåg för att redigera dess uppehåll, ett tåg i taget.
+  Klickar du på ett tåg blir det valt i den grafiska tidtabellen också, och ett tåg som väljs där
+  öppnas och rullas fram här.
 - **Per driftplats** listar varje tåg som har uppehåll vid en plats, i den ordning de kommer
   dit: om det börjar, slutar, stannar eller passerar, varifrån det kommer och vart det går vidare, dess tider och
   vilket spår det använder. Välj ett annat spår i listan för att flytta tåget dit. Det är vyn för att

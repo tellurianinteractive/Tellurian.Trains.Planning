@@ -14,6 +14,8 @@ numbers and so on).
 The tab has two views of the same calls:
 
 - **Per train** lists the trains by category. Open a train to edit its calls, one train at a time.
+  Clicking a train selects it in the graphical timetable too, and a train selected there is opened
+  and scrolled into view here.
 - **Per operation location** lists every train that calls at one location, in the order they come
   there: whether it starts, ends, stops or passes, where it comes from and goes on to, its times and
   the track it uses. Pick another track in the list to move the train there. This is the view for

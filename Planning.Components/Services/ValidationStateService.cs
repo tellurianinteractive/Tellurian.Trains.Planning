@@ -19,14 +19,17 @@ public sealed partial class ValidationStateService : IDisposable
 
     private readonly ScheduleStateService _schedule;
     private readonly ILogger<ValidationStateService> _logger;
+    private readonly TimeProvider _time;
     private CancellationTokenSource? _debounceCts;
     private IReadOnlyList<ValidationError> _errors = [];
     private bool _hasComputed;
 
-    public ValidationStateService(ScheduleStateService schedule, ILogger<ValidationStateService> logger)
+    // The clock is optional: the app uses the system clock, and a test gives one it moves itself.
+    public ValidationStateService(ScheduleStateService schedule, ILogger<ValidationStateService> logger, TimeProvider? time = null)
     {
         _schedule = schedule;
         _logger = logger;
+        _time = time ?? TimeProvider.System;
         _schedule.OnChanged += OnScheduleChanged;
     }
 
@@ -86,7 +89,7 @@ public sealed partial class ValidationStateService : IDisposable
     private async Task RunInitialComputeAsync()
     {
         // Lets the browser paint what has been rendered so far; the pass below blocks the thread.
-        await Task.Delay(InitialComputeDelayMilliseconds);
+        await Task.Delay(TimeSpan.FromMilliseconds(InitialComputeDelayMilliseconds), _time);
         if (!_hasComputed) Recompute();
         IsComputing = false;
         OnValidationChanged?.Invoke();
@@ -104,7 +107,7 @@ public sealed partial class ValidationStateService : IDisposable
     {
         try
         {
-            await Task.Delay(RecomputeDebounceMilliseconds, token);
+            await Task.Delay(TimeSpan.FromMilliseconds(RecomputeDebounceMilliseconds), _time, token);
         }
         catch (OperationCanceledException)
         {

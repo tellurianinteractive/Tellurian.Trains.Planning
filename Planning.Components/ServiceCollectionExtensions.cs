@@ -57,6 +57,8 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IScheduleExportService>(_ => new ScheduleExportService());
         services.AddScoped<ModuleRegistryUploadService>();
         services.AddScoped<HelpContentService>();
+        services.AddTrainSelection();
+        services.AddGraphUndo();
 
         // Localisation — language service, RESX and Markdown providers. Registered one by one rather
         // than through AddTellurianLocalization, which registers the file-based markdown provider; a

@@ -158,6 +158,12 @@
         box-shadow: inset 3px 0 0 #d9a406;
     }
 
+    /* The train selected here or in the graph: framed, so it shows over the expanded and conflict tints. */
+    table.trains > tbody > tr.train.selected {
+        outline: 2px solid var(--primary);
+        outline-offset: -2px;
+    }
+
     /* A leading conflict column, opened only while something in the table has a conflict: one narrow cell
        per row holding that row's badge. Kept a column of its own so the expander arrows line up down the
        table whether or not the row beside them carries a badge, which is what makes the two levels of

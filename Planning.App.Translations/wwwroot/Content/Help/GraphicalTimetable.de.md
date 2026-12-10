@@ -38,6 +38,48 @@ Die Bahnhöfe sind entlang der einen Achse verteilt und die Zeit entlang der and
 nach seiner Kategorie. Ausrichtung, Abstände und Beschriftungen werden unter
 **Einstellungen › Bildfahrplan** gesteuert.
 
+### Einen Zug auswählen
+
+Klicke auf die Linie oder die Beschriftung eines Zuges, um ihn auszuwählen. Der ausgewählte Zug wird
+breiter und über den anderen Zügen gezeichnet, die abgeschwächt werden. Er ist in jedem angezeigten
+Bildfahrplan ausgewählt und auch im Reiter **Züge**. Klicke auf eine leere Stelle des Bildfahrplans oder
+drücke **Esc**, um die Auswahl aufzuheben.
+
+Doppelklicke auf einen Zug, um ihn im Reiter **Züge** zu öffnen, aufgeklappt und in den sichtbaren
+Bereich gerollt. Ist ein Reiter **Züge** neben dem Bildfahrplan im **Arbeitsbereich** geöffnet, wird der
+Zug stattdessen dort gezeigt, und der Bildfahrplan bleibt stehen.
+
+Wählst du in der Liste **Konflikte** einen Konflikt zu einem Zug, wird dieser Zug ebenfalls ausgewählt.
+
+### Zeiten im Bildfahrplan ändern
+
+Der ausgewählte Zug hat an jeder seiner Ankunfts- und Abfahrtszeiten im Bildfahrplan ein kleines Quadrat,
+einen **Griff**, auch an der ersten Ankunft (wenn der Triebfahrzeugführer den Dienst beginnt) und an der
+letzten Abfahrt (wenn der Dienst endet). Ein Ankunftsgriff sitzt kurz vor seiner Zeit, ein Abfahrtsgriff
+kurz danach, sodass ein Zug, der einen Bahnhof durchfährt, zwei Griffe nebeneinander hat. Ziehe einen
+Griff entlang der Zeitachse, um diese Zeit in ganzen Minuten zu ändern. Während du ziehst, wird der
+geänderte Zug gestrichelt gezeichnet und die neue Zeit neben dem Griff angezeigt; geändert wird erst,
+wenn du loslässt. Drücke beim Ziehen **Esc**, um abzubrechen.
+
+- Ziehst du eine **Abfahrt**, verschieben sich diese Abfahrt und alle späteren Zeiten des Zuges um
+  denselben Betrag, auch die letzte Abfahrt.
+- Ziehst du eine **Ankunft**, verschieben sich diese Ankunft und alle früheren Zeiten um denselben
+  Betrag, auch die erste Ankunft.
+- Ziehst du die **erste Ankunft**, ändert sich nur der Dienstbeginn.
+- Ziehst du die **letzte Abfahrt**, ändert sich nur das Dienstende.
+
+Eine Abfahrt lässt sich nicht vor die Ankunft des Zuges im selben Bahnhof ziehen und eine Ankunft nicht
+hinter dessen Abfahrt. Eine Änderung, die den Zug aus der Start- und Endzeit des Plans hinausführen würde,
+wird nicht vorgenommen, es sei denn, unter **Einstellungen › Allgemein** ist **Planzeiten automatisch
+erweitern?** angekreuzt.
+
+**Rückgängig** in der Werkzeugleiste oder **Strg+Z**, während der Bildfahrplan den Fokus hat (zuerst
+hineinklicken), macht die letzte im Bildfahrplan vorgenommene Änderung rückgängig; zeige auf die
+Schaltfläche, um zu sehen, was rückgängig gemacht wird. Die letzten zehn Änderungen lassen sich rückgängig
+machen, bis die Seite neu geladen oder ein anderer Plan geöffnet wird. Eine Änderung an einem Zug, der
+seither erneut geändert wurde, etwa im Reiter **Züge**, wird nicht rückgängig gemacht, damit die spätere
+Änderung erhalten bleibt. Eine automatisch erweiterte Start- oder Endzeit bleibt, wie sie ist.
+
 ### Benötigte Triebfahrzeugführer
 
 Ist unter **Einstellungen › Allgemein** **Erwartete Triebfahrzeugführer** festgelegt, folgt ein Streifen aus Balken der

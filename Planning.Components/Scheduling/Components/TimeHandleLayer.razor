@@ -1,0 +1,128 @@
+@namespace Tellurian.Trains.Planning.Components.Scheduling
+@using Tellurian.Trains.Planning.Timetables
+@inject IJSRuntime JS
+@inject Translator Translator
+@implements IAsyncDisposable
+
+@* The handles of the selected train, drawn above everything else in the graph. While one is dragged, the train's
+   line as it would be after the change is drawn dashed over the graph, with the new time beside the handle; only
+   this layer is drawn again as the pointer moves, never the graph under it. *@
+<g class="@Schedule.AxisDirection.OrientationCss("time-handles")" data-train-id="@TrainId" @ref="_layer">
+    @if (_drag is { Minutes: not 0 } ghost)
+    {
+        <g class="ghost">
+            @foreach (var (start, end) in ghost.Lines)
+            {
+                <line stroke="@Stroke" stroke-width="@StrokeWidth" x1="@start.X" y1="@start.Y" x2="@end.X" y2="@end.Y"></line>
+            }
+        </g>
+    }
+    @foreach (var handle in Handles)
+    {
+        var dragging = _drag is { } d && IsHandleOf(d, handle) ? d : null;
+        var box = dragging?.Box ?? Schedule.HandleBoxAt(handle.Kind, handle.Point);
+        var css = dragging is null ? $"handle {KindCss(handle.Kind)}" : $"handle {KindCss(handle.Kind)} dragging";
+        <rect class="@css" data-call-id="@handle.Call.Id" data-kind="@KindCss(handle.Kind)"
+              x="@box.X" y="@box.Y" width="@box.Size" height="@box.Size" stroke="@Stroke"
+              @onpointerdown="e => StartDragAsync(e, handle)" @onpointerdown:preventDefault="true" @onpointerdown:stopPropagation="true"
+              @onclick:stopPropagation="true" @ondblclick:stopPropagation="true"><title>@HandleTitle(handle)</title></rect>
+    }
+    @if (_drag is { } drag)
+    {
+        <g class="drag-label">
+            <text class="drag-time" filter="url(#minutebackground)" x="@drag.LabelPoint.X" y="@drag.LabelPoint.Y">@drag.TimeText</text>
+        </g>
+    }
+</g>
+
+@code {
+    /// <summary>The graph the handles are drawn in.</summary>
+    [Parameter, EditorRequired] public GraphSchedule Schedule { get; set; } = default!;
+
+    /// <summary>The handles of the selected train in this graph.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<TimeHandle> Handles { get; set; } = [];
+
+    /// <summary>The id of the train the handles belong to.</summary>
+    [Parameter] public int TrainId { get; set; }
+
+    /// <summary>The colour of the train's line, for the handles' outline and the line drawn while dragging.</summary>
+    [Parameter] public string Stroke { get; set; } = "#000000";
+
+    /// <summary>The width of the train's line.</summary>
+    [Parameter] public string StrokeWidth { get; set; } = "1";
+
+    /// <summary>A handle was dragged to another minute and released.</summary>
+    [Parameter] public EventCallback<CallTimeShift> OnShifted { get; set; }
+
+    private const string EscapeKey = "Escape";
+
+    private ElementReference _layer;
+    private TimeHandleDragInterop? _interop;
+    private DotNetObjectReference<TimeHandleLayer>? _self;
+    private TimeHandleDrag? _drag;
+    private int _dragToken;
+
+    // The handles are made anew whenever the plan changes, so the dragged one is recognised by what it stands for.
+    private static bool IsHandleOf(TimeHandleDrag drag, TimeHandle handle) =>
+        ReferenceEquals(drag.Handle.Call, handle.Call) && drag.Handle.Kind == handle.Kind;
+
+    private static string KindCss(CallTimeKind kind) => kind == CallTimeKind.Arrival ? "arrival" : "departure";
+
+    private string HandleTitle(TimeHandle handle) =>
+        $"{Translator(handle.Kind == CallTimeKind.Arrival ? "Arrival" : "Departure")} {handle.Call.Track.Station.Name} {handle.Time.HHMM()}";
+
+    private async Task StartDragAsync(PointerEventArgs e, TimeHandle handle)
+    {
+        if (e.Button != 0) return;
+        _drag = new TimeHandleDrag(Schedule, handle);
+        _interop ??= new TimeHandleDragInterop(JS);
+        _self ??= DotNetObjectReference.Create(this);
+        await _interop.StartDragAsync(_layer, _self, ++_dragToken, e.PointerId, e.ClientX, e.ClientY);
+    }
+
+    // A report about a drag that has since been replaced by another is ignored.
+    private TimeHandleDrag? DragFor(int token) => token == _dragToken ? _drag : null;
+
+    /// <summary>Called from the drag script as the pointer moves, with how far it has moved in drawing units.</summary>
+    [JSInvokable]
+    public async Task OnDragMove(int token, double byX, double byY)
+    {
+        if (DragFor(token)?.MoveTo(byX, byY) == true) await InvokeAsync(StateHasChanged);
+    }
+
+    /// <summary>Called from the drag script when the pointer is released, with the final movement.</summary>
+    [JSInvokable]
+    public async Task OnDragEnd(int token, double byX, double byY)
+    {
+        if (DragFor(token) is not { } drag) return;
+        drag.MoveTo(byX, byY);
+        if (drag.Minutes != 0) await OnShifted.InvokeAsync(new CallTimeShift(drag.Handle.Call, drag.Handle.Kind, drag.Minutes));
+        _drag = null;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    /// <summary>Called from the drag script when the browser takes the pointer away or the window loses focus.</summary>
+    [JSInvokable]
+    public async Task OnDragCancel(int token)
+    {
+        if (DragFor(token) is null) return;
+        _drag = null;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    /// <summary>Called from the drag script with each plain key pressed while dragging: Esc cancels the drag.</summary>
+    [JSInvokable]
+    public async Task OnDragKey(int token, string key)
+    {
+        if (key != EscapeKey || DragFor(token) is null) return;
+        _drag = null;
+        if (_interop is not null) await _interop.StopDragAsync();
+        await InvokeAsync(StateHasChanged);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_interop is not null) await _interop.DisposeAsync();
+        _self?.Dispose();
+    }
+}

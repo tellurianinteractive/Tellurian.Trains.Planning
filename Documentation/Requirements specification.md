@@ -504,8 +504,9 @@ A new timetable is seeded with two standard categories, named in the layout's de
 > **Status:** 🟡 Partial (Graphical Timetable tab). SVG rendering, both orientations
 > (FR-3.7.1), visual styling (FR-3.7.2), all display settings (FR-3.7.3) and the
 > stretch/time-window selection (FR-3.7.5) are built, as are the loco driver demand
-> bars (FR-3.7.6), and trains with scheduling conflicts are highlighted (§3.11). Interaction (FR-3.7.4: drag times, context menu)
-> is **not** built yet — no train selection, time dragging or context menu.
+> bars (FR-3.7.6), and trains with scheduling conflicts are highlighted (§3.11). Interaction (FR-3.7.4) is
+> partly built: a train can be selected and opened in the Trains tab, its times can be dragged, and graph edits
+> can be undone; moving a whole train by its line and the context menu are not built yet.
 
 The system shall display a graphical timetable for each timetable stretch:
 
@@ -557,14 +558,44 @@ settings (see §3.2).
 
 #### FR-3.7.4 Interaction
 
-> **Status:** ❌ Missing. No train selection, time dragging, or context menu yet.
+> **Status:** 🟡 Partial. Clicking a train's line or label selects it: it is drawn wider and on top, the
+> other trains are toned down, and clicking an empty part of the graph or pressing Esc clears the selection.
+> The selection is shared with every graph shown and with the Trains tab, which opens the selected train and
+> scrolls it into view; choosing a train's conflict in the list of conflicts selects that train too.
+> Double-clicking a train opens it in the Trains tab, or shows it in a Trains tab open beside the graph in the
+> Workspace. The selected train's times can be dragged with handles as described below, with a preview while
+> dragging, Esc to cancel and one change on release, and the latest graph edits can be undone. Not built yet:
+> moving a whole train by its line, and the context menu. Printed graphs are not interactive.
 
 ##### Change timing of a train or part of train
-- Click to select a train: arrival and departure times become small draggable squares
-- When dragging a departure, the dragged time and all later times are affected; when dragging an
-  arrival, the dragged time and all earlier times (as in the Trains tab, see §3.10)
-- To move a whole train in time, drag the first arrival time
-- Click outside draggable squares to stop editing times
+- Click to select a train: each of its arrival and departure times shown in the graph gets a small
+  draggable square (a handle), including the first arrival (the start of the loco driver's duty) and the
+  last departure (the end of duty). An arrival handle sits just before its time and a departure handle just
+  after it, so a train passing a station without stopping has two handles side by side.
+- Handles are worked with a mouse or other pointer only; from the keyboard, times are edited in the Trains tab.
+- A handle is dragged along the time axis only, in whole minutes, less than twelve hours either way, and the
+  handle stays inside the visible part of the day. While dragging, the train as it would be
+  after the change is drawn over the graph and the new time is shown beside the handle; Esc cancels. The plan
+  is changed once, when the handle is released.
+- When dragging a departure, the dragged time and all later times are affected, the last departure
+  included; when dragging an arrival, the dragged time and all earlier times, the first arrival included
+  (as in the Trains tab, see §3.10). Dragging the first arrival changes only the start of duty, and
+  dragging the last departure only the end of duty.
+- A departure cannot be dragged to before the same call's arrival, nor an arrival to after its departure.
+- A change that would take the train outside the plan's start and end times is refused with a short
+  message, and the train stays as it was, unless the plan times are extended automatically (see §3.2).
+- To move a whole train in time, drag its line (not built yet).
+- Clicking an empty part of the graph, or pressing Esc, ends the selection and hides the handles.
+
+##### Undo
+The latest edits made in the graph (up to ten) can be undone, the latest first, with an **Undo** button in
+the toolbar or Ctrl+Z. The button is disabled when there is nothing to undo, and its tooltip names the edit it
+will undo, such as the train and station of a dragged departure. Ctrl+Z works while the graph has the focus.
+Only edits made in the graph are undone. An edit of a train that has been changed again since, in the Trains tab
+say, is dropped with a short message instead of being undone, so the later change is kept; a start or end time
+of the plan that was extended automatically is left as it is. The
+history is not saved: it is lost when the page is reloaded and cleared when another plan is opened, and an edit
+of a train that has since been removed is skipped.
 
 ##### Train context menu
 Right-click on a train to show a context menu: edit, duplicate, remove, select category.

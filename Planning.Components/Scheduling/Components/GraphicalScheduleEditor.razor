@@ -3,6 +3,7 @@
 @using Tellurian.Trains.Planning.Components.Scheduling
 @* Printed in a report's language when a report uses it; see ReportComponentBase. *@
 @inherits Tellurian.Trains.Planning.Components.Reporting.ReportComponentBase
+@implements IHandleEvent
 
 @{ UseReportCulture(); }
 
@@ -12,8 +13,8 @@
 }
 else
 {
-    <div class="graph-container @(IsPrinted ? "print" : null)">
-        <svg height="@HeightAttribute" width="@WidthAttribute" viewBox="@ViewBoxAttribute" @onclick="OnClick" @onmousedown="OnMouseDown">
+    <div class="graph-container @ContainerCss" tabindex="@(IsInteractive ? "0" : null)" @onkeydown="KeyDownHandler">
+        <svg class="@SvgCss" height="@HeightAttribute" width="@WidthAttribute" viewBox="@ViewBoxAttribute" @onclick="BackgroundClickHandler">
             <defs>
                 @* Semi-transparent white box behind a minute label: the train lines still show through, but the
                    digits stay readable where a label sits on a line. Region is padded slightly around the text. *@
@@ -64,23 +65,36 @@ else
                 }
             }
 
-            @* Draw trains at stations *@
-            @for (var s = 0; s < Current.Stations.Count; s++)
+            @* Every train is drawn as groups of its own, one per layer, each marked with the train's id: standing at
+               station tracks, running between stations, its minute labels and its identity labels. The layers keep the
+               order the graph has always had: vehicles left standing on a track above the trains standing there, and
+               all labels above all lines. Within a layer the selected train comes last, on top of the trains it crosses. *@
+            @{ var drawings = Current.TrainDrawings.InDrawingOrder(_selectedTrainIdInGraph).ToList(); }
+
+            @if (IsInteractive)
             {
-                var station = Current.Stations[s];
-                var stationTracks = Current.StationTracks[s];
-                @for (var t = 0; t < stationTracks.Length; t++)
-                {
-                    var track = stationTracks[t];
-                    @foreach (var stationCall in Current.Trains.SelectMany(tr => tr.Calls.Where(c => track.Equals(c.Track) && station.Equals(c.Track.Station))))
+                @* A wider, invisible stroke along each train's line, under every visible line, so a train can be
+                   clicked without hitting its thin line exactly. *@
+                <g class="hits">
+                    @foreach (var drawing in drawings)
                     {
-                        @foreach (var trackLine in Current.TrainAtStationLine(s, t, stationCall))
-                        {
-                            <line class="@ConflictCss(stationCall)" stroke="@TrainStroke(stationCall.Train)" stroke-width="@TrainStrokeWidth" x1="@trackLine.Start.X" y1="@trackLine.Start.Y" x2="@trackLine.End.X" y2="@trackLine.End.Y">@if (ConflictTitle(stationCall) is { } ct) { <title>@ct</title> }</line>
-                        }
+                        var train = drawing.Train;
+                        <path @key="train.Id" class="hit" data-train-id="@train.Id" d="@drawing.HitPath"
+                              @onclick="() => SelectAsync(train)" @onclick:stopPropagation="true" @ondblclick="() => OpenAsync(train)"></path>
                     }
-                }
+                </g>
             }
+
+            @* The trains standing at station tracks. *@
+            <g class="trains">
+                @foreach (var drawing in drawings)
+                {
+                    <g @key="drawing.Train.Id" class="@TrainCss(drawing.Train, "train-stops")" data-train-id="@drawing.Train.Id"
+                       @onclick="ClickHandler(drawing.Train)" @onclick:stopPropagation="IsInteractive" @ondblclick="DoubleClickHandler(drawing.Train)">
+                        @LegLines(drawing, atStation: true)
+                    </g>
+                }
+            </g>
 
             @* Draw vehicles left standing on a track between their trains as dashed lines, in the colour of
                the train that left them there. *@
@@ -92,92 +106,75 @@ else
                     var track = stationTracks[t];
                     @foreach (var hold in Current.TrackHolds.Where(h => track.Equals(h.Track)))
                     {
+                        var holdConflict = HoldConflictTitle(hold);
+                        var holdCss = $"track-hold{(holdConflict is null ? null : " conflict")}{(IsSelected(hold.Train) ? " selected" : null)}";
                         @foreach (var trackLine in Current.OnStationTrackLine(s, t, hold.From, hold.To))
                         {
-                            var holdConflict = HoldConflictTitle(hold);
-                            <line class="track-hold @(holdConflict is null ? null : "conflict")" stroke="@TrainStroke(hold.Train)" stroke-width="@TrainStrokeWidth" stroke-dasharray="@HoldDashArray" x1="@trackLine.Start.X" y1="@trackLine.Start.Y" x2="@trackLine.End.X" y2="@trackLine.End.Y"><title>@hold.Vehicles @hold.From.HHMM()–@hold.To.HHMM()@(holdConflict is null ? null : "\n" + holdConflict)</title></line>
+                            <line class="@holdCss" stroke="@TrainStroke(hold.Train)" stroke-width="@TrainStrokeWidth" stroke-dasharray="@HoldDashArray" x1="@trackLine.Start.X" y1="@trackLine.Start.Y" x2="@trackLine.End.X" y2="@trackLine.End.Y"><title>@hold.Vehicles @hold.From.HHMM()–@hold.To.HHMM()@(holdConflict is null ? null : "\n" + holdConflict)</title></line>
                         }
                     }
                 }
             }
 
-            @* Draw trains between stations (forward direction) *@
-            @for (var toStationIndex = 1; toStationIndex < Current.Stations.Count; toStationIndex++)
-            {
-                var fromStationIndex = toStationIndex - 1;
-                var fromStation = Current.Stations[fromStationIndex];
-                var toStation = Current.Stations[toStationIndex];
-                var fromTracks = Current.StationTracks[fromStationIndex];
-                var toTracks = Current.StationTracks[toStationIndex];
-
-                @for (var fromTrackIndex = 0; fromTrackIndex < fromTracks.Length; fromTrackIndex++)
+            @* The trains running between stations. *@
+            <g class="trains">
+                @foreach (var drawing in drawings)
                 {
-                    var fromTrack = fromTracks[fromTrackIndex];
-                    for (var toTrackIndex = 0; toTrackIndex < toTracks.Length; toTrackIndex++)
-                    {
-                        var toTrack = toTracks[toTrackIndex];
-
-                        @foreach (var stretch in Current.Trains.SelectMany(t => t.StretchUses().Where(c => fromStation.Equals(c.From.Track.Station) && c.From.Track.Equals(fromTrack) && toStation.Equals(c.To.Track.Station) && c.To.Track.Equals(toTrack))))
-                        {
-                            @foreach (var trackLine in Current.TrainBetweenStationsLine(fromStationIndex, fromTrackIndex, toStationIndex, toTrackIndex, stretch.From.Departure, stretch.To.Arrival))
-                            {
-                                <line class="@ConflictCss(stretch)" stroke="@TrainStroke(stretch.Train)" stroke-width="@TrainStrokeWidth" x1="@trackLine.Start.X" y1="@trackLine.Start.Y" x2="@trackLine.End.X" y2="@trackLine.End.Y">@if (ConflictTitle(stretch) is { } ct) { <title>@ct</title> }</line>
-                            }
-                        }
-                    }
+                    <g @key="drawing.Train.Id" class="@TrainCss(drawing.Train, "train-lines")" data-train-id="@drawing.Train.Id"
+                       @onclick="ClickHandler(drawing.Train)" @onclick:stopPropagation="IsInteractive" @ondblclick="DoubleClickHandler(drawing.Train)">
+                        @LegLines(drawing, atStation: false)
+                    </g>
                 }
-            }
-
-            @* Draw trains between stations (reverse direction) *@
-            @for (var fromStationIndex = Current.Stations.Count - 1; fromStationIndex > 0; fromStationIndex--)
-            {
-                var toStationIndex = fromStationIndex - 1;
-                var fromStation = Current.Stations[fromStationIndex];
-                var toStation = Current.Stations[toStationIndex];
-                var fromTracks = Current.StationTracks[fromStationIndex];
-                var toTracks = Current.StationTracks[toStationIndex];
-
-                @for (var fromTrackIndex = 0; fromTrackIndex < fromTracks.Length; fromTrackIndex++)
-                {
-                    var fromTrack = fromTracks[fromTrackIndex];
-                    for (var toTrackIndex = 0; toTrackIndex < toTracks.Length; toTrackIndex++)
-                    {
-                        var toTrack = toTracks[toTrackIndex];
-
-                        @foreach (var stretch in Current.Trains.SelectMany(t => t.StretchUses().Where(c => fromStation.Equals(c.From.Track.Station) && c.From.Track.Equals(fromTrack) && toStation.Equals(c.To.Track.Station) && c.To.Track.Equals(toTrack))))
-                        {
-                            @foreach (var trackLine in Current.TrainBetweenStationsLine(fromStationIndex, fromTrackIndex, toStationIndex, toTrackIndex, stretch.From.Departure, stretch.To.Arrival))
-                            {
-                                <line class="@ConflictCss(stretch)" stroke="@TrainStroke(stretch.Train)" stroke-width="@TrainStrokeWidth" x1="@trackLine.Start.X" y1="@trackLine.Start.Y" x2="@trackLine.End.X" y2="@trackLine.End.Y">@if (ConflictTitle(stretch) is { } ct) { <title>@ct</title> }</line>
-                            }
-                        }
-                    }
-                }
-            }
+            </g>
 
             @* Draw all arrival/departure minute labels above the graph lines. Each is anchored by a corner at
                its call point (chosen from the line's slope and whether it is an arrival or departure) and drawn
                semi-transparent so the train lines stay visible through it. *@
-            @foreach (var minute in Current.MinuteLabels())
-            {
-                <text>
-                    <text filter="url(#minutebackground)" class="@Current.AxisDirection.OrientationCss("minute")" x="@minute.Point.X" y="@minute.Point.Y" text-anchor="@minute.TextAnchor" dominant-baseline="@minute.DominantBaseline">@minute.Text</text>
-                </text>
-            }
+            <g class="minutes">
+                @foreach (var drawing in drawings)
+                {
+                    <g @key="drawing.Train.Id" class="@TrainCss(drawing.Train, "train-minutes")" data-train-id="@drawing.Train.Id">
+                        @* The selected train's handles cover its minute labels, and give the times themselves. *@
+                        @foreach (var minute in ShowsTimeHandles && IsSelected(drawing.Train) ? [] : drawing.MinuteLabels)
+                        {
+                            <text>
+                                <text filter="url(#minutebackground)" class="@Current.AxisDirection.OrientationCss("minute")" x="@minute.Point.X" y="@minute.Point.Y" text-anchor="@minute.TextAnchor" dominant-baseline="@minute.DominantBaseline">@minute.Text</text>
+                            </text>
+                        }
+                    </g>
+                }
+            </g>
 
             @* Draw all train identity labels last so they sit on top of every graph line. Each label runs
                along its own train-line segment via <textPath>, so it follows the line's real slope and sits
                cleanly beside it for both travel directions. The path is invisible (the line itself is drawn
                above); it exists only to lay out the text. *@
-            @{ var labelIndex = 0; }
-            @foreach (var label in Current.VisibleTrainLabels())
+            <g class="labels">
+                @foreach (var drawing in drawings)
+                {
+                    var train = drawing.Train;
+                    var labelText = train.GraphLabel(Current.GraphSettings);
+                    <g @key="train.Id" class="@TrainCss(train, "train-labels")" data-train-id="@train.Id"
+                       @onclick="ClickHandler(train)" @onclick:stopPropagation="IsInteractive" @ondblclick="DoubleClickHandler(train)">
+                        @for (var i = 0; i < drawing.Labels.Count; i++)
+                        {
+                            var label = drawing.Labels[i];
+                            var pathId = $"trainlabelpath-{InstanceId}-{train.Id}-{i}";
+                            var startOffset = (label.Offset * 100).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+                            <path id="@pathId" fill="none" stroke="none" d="M @label.Start.X,@label.Start.Y L @label.End.X,@label.End.Y"></path>
+                            <text>
+                                <text class="trainlabel" style="font-size:@TrainLabelFontSize" dy="@LabelOffsetDy"><textPath href="#@pathId" startOffset="@startOffset%">@labelText</textPath></text>
+                            </text>
+                        }
+                    </g>
+                }
+            </g>
+
+            @if (ShowsTimeHandles)
             {
-                var pathId = $"trainlabelpath-{InstanceId}-{labelIndex++}";
-                var startOffset = (label.Offset * 100).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
-                <path id="@pathId" fill="none" stroke="none" d="M @label.Start.X,@label.Start.Y L @label.End.X,@label.End.Y"></path>
-                <text>
-                    <text class="trainlabel" style="font-size:@TrainLabelFontSize" dy="@LabelOffsetDy"><textPath href="#@pathId" startOffset="@startOffset%">@label.Train.GraphLabel(Current.GraphSettings)</textPath></text>
-                </text>
+                var selected = _handles[0].Call.Train;
+                <TimeHandleLayer @key="selected.Id" Schedule="Current" Handles="_handles" TrainId="selected.Id"
+                                 Stroke="@TrainStroke(selected)" StrokeWidth="@SelectedTrainStrokeWidth" OnShifted="OnCallTimeShifted" />
             }
         </svg>
     </div>
@@ -203,12 +200,29 @@ else
     /// monochrome printer.</summary>
     [Parameter] public bool Monochrome { get; set; }
 
+    /// <summary>The id of the selected train, drawn on top and wider while the other trains are toned down.</summary>
+    [Parameter] public int? SelectedTrainId { get; set; }
+
+    /// <summary>A train was clicked (its id), or the empty graph was clicked or Esc pressed (null). Without a
+    /// listener the graph is not interactive.</summary>
+    [Parameter] public EventCallback<int?> OnTrainClicked { get; set; }
+
+    /// <summary>A train was double-clicked, to open it in the Trains tab.</summary>
+    [Parameter] public EventCallback<int> OnTrainDoubleClicked { get; set; }
+
+    /// <summary>A time handle of the selected train was dragged and released. Without a listener the selected
+    /// train has no handles.</summary>
+    [Parameter] public EventCallback<CallTimeShift> OnCallTimeShifted { get; set; }
+
+    const string EscapeKey = "Escape";
+
     GraphSchedule? Current;
 
     // Train-scope validation errors that touch a track shown in this graph. A line segment is highlighted
     // only if one of these lies on that segment (see ConflictMessages), so a train is marked where its
     // conflict is, not along its whole run. Rebuilt when parameters change.
     readonly List<ValidationError> _graphErrors = [];
+    IReadOnlyList<ValidationError>? _conflictsBuiltFrom;
 
     // Unique per component instance so the <textPath> path IDs don't collide when several
     // GraphicalScheduleEditor instances render into the same document. SVG resolves href="#id"
@@ -267,7 +281,13 @@ else
 
     protected override void OnParametersSet()
     {
+        _selectedTrainIdInGraph = IsInteractive && Schedule is not null && SelectedTrainId is { } id && Schedule.TrainDrawings.Any(d => d.Train.Id == id) ? id : null;
+        BuildTimeHandles();
+        // A selection re-renders the graph with the schedule and errors it already had; only a new schedule or
+        // a new set of errors changes which conflicts lie on this stretch.
+        if (ReferenceEquals(Current, Schedule) && ReferenceEquals(_conflictsBuiltFrom, Errors)) return;
         Current = Schedule;
+        _conflictsBuiltFrom = Errors;
         BuildConflicts();
     }
 
@@ -317,21 +337,86 @@ else
             ? e.Involves(fromTrack)
             : (fromTrack.Equals(e.FromTrack) && toTrack.Equals(e.ToTrack)) || (fromTrack.Equals(e.ToTrack) && toTrack.Equals(e.FromTrack));
 
-    private string? ConflictTitle(StationCall call) =>
-        ConflictMessages(call.Train!, call.Arrival, call.Departure, call.Track, call.Track);
+    private string? ConflictTitle(Train train, TrainLeg leg) =>
+        ConflictMessages(train, leg.From, leg.To, leg.FromTrack, leg.ToTrack);
 
-    private string? ConflictTitle(StretchUse stretch) =>
-        ConflictMessages(stretch.Train, stretch.From.Departure, stretch.To.Arrival, stretch.From.Track, stretch.To.Track);
+    // ---- Dragging the times of the selected train ----------------------------------------------------
 
-    private string? ConflictCss(StationCall call) => ConflictTitle(call) is null ? null : "conflict";
+    // The handles of the selected train, worked out again only when the graph or the selection changes, so a
+    // render for another reason keeps the same handles and a drag in progress keeps its handle.
+    IReadOnlyList<TimeHandle> _handles = [];
+    (GraphSchedule? Schedule, int? TrainId) _handlesBuiltFor;
 
-    private string? ConflictCss(StretchUse stretch) => ConflictTitle(stretch) is null ? null : "conflict";
+    bool ShowsTimeHandles => IsInteractive && OnCallTimeShifted.HasDelegate && _handles.Count > 0;
 
-    void OnClick(MouseEventArgs e)
+    private void BuildTimeHandles()
     {
+        if (_handlesBuiltFor == (Schedule, _selectedTrainIdInGraph)) return;
+        _handlesBuiltFor = (Schedule, _selectedTrainIdInGraph);
+        _handles = Schedule is not null && _selectedTrainIdInGraph is { } id && Schedule.TrainDrawings.FirstOrDefault(d => d.Train.Id == id) is { } drawing
+            ? Schedule.TimeHandles(drawing.Train)
+            : [];
     }
 
-    void OnMouseDown(MouseEventArgs e)
-    {
-    }
+    // ---- Selecting a train ------------------------------------------------------------------------
+
+    // Only a graph on screen is interactive: one drawn for paper, or without anyone listening, has no handlers
+    // and no selection classes.
+    bool IsInteractive => !IsPrinted && OnTrainClicked.HasDelegate;
+
+    // The selection, as far as this graph is concerned: a train selected on another stretch is not drawn here,
+    // so nothing here is toned down for it. Set with the parameters, since every train asks for it.
+    int? _selectedTrainIdInGraph;
+
+    bool IsSelected(Train train) => _selectedTrainIdInGraph == train.Id;
+
+    string? ContainerCss => IsPrinted ? "print" : IsInteractive ? "interactive" : null;
+
+    string? SvgCss => _selectedTrainIdInGraph is null ? null : "has-selection";
+
+    string TrainCss(Train train, string layer) =>
+        !IsInteractive ? layer : IsSelected(train) ? $"{layer} train selected" : $"{layer} train";
+
+    // The selected train's line is drawn twice as wide, so it stands out from the trains it crosses.
+    string SelectedTrainStrokeWidth =>
+        (Current!.GraphSettings.TrainStrokeWidth * 2).ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+    // A handler without a delegate when the graph is not interactive, and Blazor then renders no handler at all.
+    EventCallback<MouseEventArgs> ClickHandler(Train train) =>
+        IsInteractive ? EventCallback.Factory.Create<MouseEventArgs>(this, () => SelectAsync(train)) : default;
+
+    EventCallback<MouseEventArgs> DoubleClickHandler(Train train) =>
+        IsInteractive ? EventCallback.Factory.Create<MouseEventArgs>(this, () => OpenAsync(train)) : default;
+
+    EventCallback<MouseEventArgs> BackgroundClickHandler =>
+        IsInteractive ? EventCallback.Factory.Create<MouseEventArgs>(this, () => OnTrainClicked.InvokeAsync(null)) : default;
+
+    EventCallback<KeyboardEventArgs> KeyDownHandler =>
+        IsInteractive ? EventCallback.Factory.Create<KeyboardEventArgs>(this, OnKeyDownAsync) : default;
+
+    // The lines of the train's legs at stations, or between them, each marked where a conflict lies on it.
+    RenderFragment LegLines(TrainDrawing drawing, bool atStation) =>
+        @<text>
+            @foreach (var leg in drawing.Legs.Where(l => l.IsAtStation == atStation))
+            {
+                var conflict = ConflictTitle(drawing.Train, leg);
+                var stroke = TrainStroke(drawing.Train);
+                var strokeWidth = IsSelected(drawing.Train) ? SelectedTrainStrokeWidth : TrainStrokeWidth;
+                @foreach (var piece in leg.Pieces)
+                {
+                    <line class="@(conflict is null ? null : "conflict")" stroke="@stroke" stroke-width="@strokeWidth" x1="@piece.Start.X" y1="@piece.Start.Y" x2="@piece.End.X" y2="@piece.End.Y">@if (conflict is not null) { <title>@conflict</title> }</line>
+                }
+            }
+        </text>;
+
+    Task SelectAsync(Train train) => OnTrainClicked.InvokeAsync(train.Id);
+
+    Task OpenAsync(Train train) => OnTrainDoubleClicked.InvokeAsync(train.Id);
+
+    Task OnKeyDownAsync(KeyboardEventArgs e) =>
+        e.Key == EscapeKey && SelectedTrainId is not null ? OnTrainClicked.InvokeAsync(null) : Task.CompletedTask;
+
+    // The graph renders when its parent passes new parameters, which a selection does through the tab; it does
+    // not render again after its own events as well.
+    Task IHandleEvent.HandleEventAsync(EventCallbackWorkItem callback, object? arg) => callback.InvokeAsync(arg);
 }

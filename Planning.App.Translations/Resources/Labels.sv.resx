@@ -3398,4 +3398,22 @@
   <data name="DispatchListLayoutHelp" xml:space="preserve">
     <value>Hur tågklareringslistorna för stationer och fjärrtågklarerare visar ett tåg som ankommer och avgår. Två rader: en rad för ankomsten vid ankomsttiden och en för avgången vid avgångstiden, oavsett om tåget stannar eller inte. Kompakt: en rad vid avgångstiden, utan ankomsttid. Ett tåg som börjar eller slutar sin färd på platsen har en rad i båda fallen.</value>
   </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Ångra</value>
+  </data>
+  <data name="UndoNothing" xml:space="preserve">
+    <value>Inget att ångra</value>
+  </data>
+  <data name="UndoDeparture" xml:space="preserve">
+    <value>Ångra: {0} avgång {1}</value>
+  </data>
+  <data name="UndoArrival" xml:space="preserve">
+    <value>Ångra: {0} ankomst {1}</value>
+  </data>
+  <data name="GraphTimeShiftRefused" xml:space="preserve">
+    <value>De nya tiderna skulle hamna utanför planens start- eller sluttid, så inget ändrades.</value>
+  </data>
+  <data name="UndoSkippedChanged" xml:space="preserve">
+    <value>Ändringen ångrades inte, eftersom tåget har ändrats igen sedan dess.</value>
+  </data>
 </root>

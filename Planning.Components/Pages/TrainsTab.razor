@@ -2,6 +2,7 @@
 @inject ScheduleStateService ScheduleState
 @inject Translator Translator
 @inject UiPreferenceService UiPrefs
+@inject ITrainSelectionService Selection
 @implements IDisposable
 
 @if (ScheduleState.Timetable is null || ScheduleState.Layout is null)
@@ -42,12 +43,27 @@ else
     private TrainsSection _section = TrainsSection.PerTrain;
     private static readonly TrainsSection[] Sections = Enum.GetValues<TrainsSection>();
 
-    protected override void OnInitialized() => ScheduleState.OnChanged += OnStateChanged;
+    // Opened to show a train, so the train list is shown whichever section was used last.
+    private bool _openedToShowTrain;
+
+    protected override void OnInitialized()
+    {
+        ScheduleState.OnChanged += OnStateChanged;
+        Selection.OnRevealRequested += OnRevealRequested;
+        _openedToShowTrain = Selection.TakePendingReveal();
+    }
 
     protected override async Task OnInitializedAsync()
     {
-        if (await UiPrefs.GetTrainsSectionAsync() is { } saved && Enum.TryParse<TrainsSection>(saved, out var section))
+        if (await UiPrefs.GetTrainsSectionAsync() is { } saved && Enum.TryParse<TrainsSection>(saved, out var section) && !_openedToShowTrain)
             _section = section;
+    }
+
+    // The train list shows the selected train (see TrainsEditor); this only makes sure the list is the section shown.
+    private void OnRevealRequested()
+    {
+        _section = TrainsSection.PerTrain;
+        InvokeAsync(StateHasChanged);
     }
 
     private void SelectSection(TrainsSection section)
@@ -68,6 +84,7 @@ else
     public void Dispose()
     {
         ScheduleState.OnChanged -= OnStateChanged;
+        Selection.OnRevealRequested -= OnRevealRequested;
         ScheduleState.FlushPendingSave();
     }
 }

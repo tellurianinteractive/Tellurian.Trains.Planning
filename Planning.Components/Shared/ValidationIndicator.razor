@@ -1,13 +1,15 @@
 @using Tellurian.Trains.Models.Timetables
 @inject ValidationStateService Validation
 @inject NavigationManager Nav
+@inject ITrainSelectionService Selection
 @inject Translator Translator
 @inject IJSRuntime JS
 @implements IAsyncDisposable
 
 <div class="validation-indicator @SeverityCss">
+    @* Named by aria-label too: otherwise the badge's count becomes the button's accessible name once there are conflicts. *@
     <button class="header-btn indicator-btn" @onclick="Toggle"
-            title="@(Validation.CouldNotCheck ? Translator("PlanNotChecked") : Translator("Conflicts"))">
+            title="@IndicatorLabel" aria-label="@IndicatorLabel">
         <i class="fa-solid @IconCss"></i>
         @if (Validation.HasErrors)
         {
@@ -60,6 +62,8 @@
 @code {
     private bool _open;
     private bool _copied;
+
+    private string IndicatorLabel => Validation.CouldNotCheck ? Translator("PlanNotChecked") : Translator("Conflicts");
     private IJSObjectReference? _clipboard;
 
     protected override void OnInitialized() => Validation.OnValidationChanged += OnChanged;
@@ -115,12 +119,27 @@
         _copied = false;
     }
 
-    // Jump to the tab where this kind of conflict is edited (and highlighted), then close the panel.
+    // Jump to the tab where this kind of conflict is edited (and highlighted), then close the panel. A conflict
+    // about a train selects the train, so the graph or the Trains tab shows it selected and scrolled into view.
+    // A Trains tab already open shows it where it is; otherwise the Trains tab opens on its list of trains.
     private void GoTo(ValidationError error)
     {
         _open = false;
-        Nav.NavigateTo(RouteFor(error));
+        var route = RouteFor(error);
+        if (error.Scope == ValidationScope.Train && error.Trains.Count > 0)
+        {
+            var trainId = error.Trains[0].Id;
+            if (route == TrainsRoute)
+            {
+                if (!Selection.Reveal(trainId)) Nav.NavigateTo(route);
+                return;
+            }
+            Selection.Locate(trainId);
+        }
+        Nav.NavigateTo(route);
     }
+
+    private const string TrainsRoute = "trains";
 
     // Schedule and vehicle conflicts are resolved on the Schedules tab; train conflicts on the graphical
     // timetable (spatial/timing conflicts) or the Trains tab (per-train edits).
@@ -144,7 +163,7 @@
             // MissingTrackReference, DuplicateTrainNumber, PassengerExchangeWithoutPlatform — the last
             // is answered on either tab (clear the call's Arr/Dep, or give the track a platform), and
             // the call the conflict names is on this one.
-            _ => "trains",
+            _ => TrainsRoute,
         },
     };
 

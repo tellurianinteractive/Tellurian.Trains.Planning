@@ -14,6 +14,8 @@ und so weiter).
 Der Reiter hat zwei Ansichten derselben Halte:
 
 - **Pro Zug** listet die Züge nach Kategorie auf. Öffnen Sie einen Zug, um seine Halte zu bearbeiten, jeweils einen Zug.
+  Ein Klick auf einen Zug wählt ihn auch im Bildfahrplan aus, und ein dort ausgewählter Zug wird hier
+  aufgeklappt und in den sichtbaren Bereich gerollt.
 - **Pro Betriebsstelle** listet jeden Zug auf, der an einer Stelle hält, in der Reihenfolge, in der sie
   dort eintreffen: ob er beginnt, endet, hält oder durchfährt, woher er kommt und wohin er weiterfährt, seine Zeiten und
   das Gleis, das er benutzt. Wählen Sie in der Liste ein anderes Gleis, um den Zug dorthin zu verlegen. Das ist die Ansicht, um

@@ -14,6 +14,8 @@ og så videre).
 Fanen har to visninger af de samme ophold:
 
 - **Pr. tog** viser togene efter kategori. Åbn et tog for at redigere dets ophold, ét tog ad gangen.
+  Klikker du på et tog, bliver det også valgt i den grafiske køreplan, og et tog, der vælges dér,
+  åbnes og rulles frem her.
 - **Pr. driftssted** viser hvert tog, der har ophold ved ét sted, i den rækkefølge, de kommer
   dertil: om det begynder, slutter, standser eller passerer, hvorfra det kommer og hvor det kører videre til, dets tider og
   det spor, det bruger. Vælg et andet spor på listen for at flytte toget dertil. Det er visningen til at

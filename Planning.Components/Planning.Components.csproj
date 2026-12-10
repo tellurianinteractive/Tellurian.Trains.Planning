@@ -12,6 +12,9 @@
     <PackageReference Include="Tellurian.Trains.Models.Timetables.Xpln" Version="$(ModelsVersion)" />
   </ItemGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Tellurian.Trains.Planning.Components.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\Planning\Planning.csproj" />
     <ProjectReference Include="..\Planning.App.Translations\Planning.App.Translations.csproj" />
   </ItemGroup>

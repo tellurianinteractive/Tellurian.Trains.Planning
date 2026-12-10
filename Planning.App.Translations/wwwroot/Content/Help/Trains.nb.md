@@ -14,6 +14,8 @@ og så videre).
 Fanen har to visninger av de samme oppholdene:
 
 - **Per tog** lister togene etter kategori. Åpne et tog for å redigere oppholdene, ett tog om gangen.
+  Klikker du på et tog, blir det valgt i den grafiske ruteplanen også, og et tog som velges der,
+  åpnes og rulles fram her.
 - **Per driftssted** lister hvert tog som har opphold ved ett sted, i den rekkefølgen de kommer
   dit: om det begynner, slutter, stopper eller passerer, hvor det kommer fra og hvor det går videre, tidene og
   sporet det bruker. Velg et annet spor i listen for å flytte toget dit. Det er visningen for å

@@ -3412,4 +3412,22 @@
   <data name="DispatchListLayoutHelp" xml:space="preserve">
     <value>How the dispatch lists of stations and train controllers set out a train that arrives and departs. Two rows: one row for the arrival, at the arrival time, and one for the departure, at the departure time, whether the train stops or not. Compact: one row at the departure time, with the arrival time left out. A train that starts or ends its run at the location has one row either way.</value>
   </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="UndoNothing" xml:space="preserve">
+    <value>Nothing to undo</value>
+  </data>
+  <data name="UndoDeparture" xml:space="preserve">
+    <value>Undo: {0} departure {1}</value>
+  </data>
+  <data name="UndoArrival" xml:space="preserve">
+    <value>Undo: {0} arrival {1}</value>
+  </data>
+  <data name="GraphTimeShiftRefused" xml:space="preserve">
+    <value>The new times would fall outside the plan's start or end time, so nothing was changed.</value>
+  </data>
+  <data name="UndoSkippedChanged" xml:space="preserve">
+    <value>That change was not undone, because the train has been changed again since.</value>
+  </data>
 </root>

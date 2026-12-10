@@ -133,3 +133,58 @@
 .conflict {
     filter: drop-shadow(0 0 2.5px #f5c518) drop-shadow(0 0 2.5px #f5c518);
 }
+
+/* A graph on screen is interactive: a train is selected by clicking its line or label. The selected train is
+   drawn on top and wider (set in the markup); the other trains are toned down, but a conflict on them stays
+   strong enough to be seen. Minute labels let clicks through to the lines below them. */
+.graph-container.interactive {
+    /* Focused by a click to take Esc; the outline shows only when reached from the keyboard. */
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #1a3a5c;
+        outline-offset: 2px;
+    }
+
+    & svg {
+        user-select: none;
+    }
+
+    & .train {
+        cursor: pointer;
+    }
+
+    & .hit {
+        fill: none;
+        stroke: transparent;
+        stroke-width: 9px;
+        pointer-events: stroke;
+        cursor: pointer;
+    }
+
+    & .minutes {
+        pointer-events: none;
+    }
+
+    & svg.has-selection {
+        & .train:not(.selected) line:not(.conflict),
+        & .track-hold:not(.selected):not(.conflict) {
+            opacity: 0.3;
+        }
+
+        & .train:not(.selected) text {
+            opacity: 0.45;
+        }
+
+        & .train:not(.selected) line.conflict,
+        & .track-hold.conflict:not(.selected) {
+            opacity: 0.7;
+        }
+
+        & .train.selected .trainlabel {
+            font-weight: 900;
+        }
+    }
+}

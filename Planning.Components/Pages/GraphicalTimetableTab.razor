@@ -4,7 +4,11 @@
 @inject ValidationStateService ValidationState
 @inject Translator Translator
 @inject UiPreferenceService UiPrefs
-@implements IDisposable
+@inject ITrainSelectionService Selection
+@inject IGraphUndoService GraphUndo
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+@implements IAsyncDisposable
 
 
 @if (!ScheduleState.HasSchedule)
@@ -26,64 +30,75 @@ else
                             Start="_driverWindow.Start" End="_driverWindow.End" />
     }
 
-    @* The train actions all operate on what the graphs show, so they appear only once a stretch is graphed. *@
-    @if (_graphSchedules.Count > 0)
-    {
-        <div class="graph-toolbar">
-            <button class="primary" @onclick="() => _showAdd = true">@Translator("AddTrain")</button>
-            <button @onclick="() => _showMove = true">@Translator("MoveTrains")</button>
-            <button @onclick="() => _showClone = true">@Translator("CloneTrains")</button>
-            <button @onclick="() => _showUpdateTimings = true">@Translator("UpdateTimings")</button>
-            <button @onclick="UpdateAllTimings">@Translator("UpdateAllTimings")</button>
-        </div>
-
-        @if (_updateAllTimingsError is not null)
+    @* Ctrl+Z undoes the latest edit made in a graph while the toolbar or a graph has the focus; the dialogs below
+       are outside, so it never reaches a field being typed in. *@
+    <div class="graph-area" @onkeydown="OnKeyDown">
+        @* The train actions all operate on what the graphs show, so they appear only once a stretch is graphed. *@
+        @if (_graphSchedules.Count > 0)
         {
-            <p class="error">@Translator(_updateAllTimingsError)</p>
-        }
-    }
+            <div class="graph-toolbar">
+                <button class="primary" @onclick="() => _showAdd = true">@Translator("AddTrain")</button>
+                <button @onclick="() => _showMove = true">@Translator("MoveTrains")</button>
+                <button @onclick="() => _showClone = true">@Translator("CloneTrains")</button>
+                <button @onclick="() => _showUpdateTimings = true">@Translator("UpdateTimings")</button>
+                <button @onclick="UpdateAllTimings">@Translator("UpdateAllTimings")</button>
+                <button class="undo" disabled="@(!GraphUndo.CanUndo)" title="@UndoTitle" @onclick="UndoGraphEdit">@Translator("Undo")</button>
+            </div>
 
-    <div class="selectors">
-        <div class="stretch-selector">
-            <span class="stretch-selector-label">@Translator("Stretches"):</span>
-            @foreach (var stretch in ScheduleState.TimetableStretches)
+            @if (_updateAllTimingsError is not null)
             {
-                <label class="stretch-option" title="@stretch.ForwardDescription">
-                    <input type="checkbox"
-                           checked="@ScheduleState.IsSelected(stretch)"
-                           @onchange="e => OnStretchToggled(stretch, e)" />
-                    <span>@stretch.ForwardDescription</span>
-                </label>
+                <p class="error">@Translator(_updateAllTimingsError)</p>
             }
-        </div>
+            @if (_graphEditError is not null)
+            {
+                <p class="error">@Translator(_graphEditError)</p>
+            }
+        }
 
-        @if (HasBreak)
-        {
-            <div class="half-selector">
-                <span class="half-selector-label">@Translator("GraphPart"):</span>
-                @foreach (var (half, key) in Halves)
+        <div class="selectors">
+            <div class="stretch-selector">
+                <span class="stretch-selector-label">@Translator("Stretches"):</span>
+                @foreach (var stretch in ScheduleState.TimetableStretches)
                 {
-                    <label class="half-option">
-                        <input type="radio" name="graph-half"
-                               checked="@(_half == half)"
-                               @onchange="() => OnHalfSelected(half)" />
-                        <span>@Translator(key)</span>
+                    <label class="stretch-option" title="@stretch.ForwardDescription">
+                        <input type="checkbox"
+                               checked="@ScheduleState.IsSelected(stretch)"
+                               @onchange="e => OnStretchToggled(stretch, e)" />
+                        <span>@stretch.ForwardDescription</span>
                     </label>
                 }
             </div>
-        }
-    </div>
 
-    <div class="graph-list @StackingCss">
-        @if (ShowLocoDriverDemand && IsVerticalAxis)
-        {
-            <LocoDriverDemandBar Timetable="ScheduleState.Timetable" Duties="ScheduleState.Schedule?.DriverDuties" Settings="_graphSettings"
-                                Start="_driverWindow.Start" End="_driverWindow.End" />
-        }
-        @foreach (var graphSchedule in _graphSchedules)
-        {
-            <GraphicalScheduleEditor Schedule="graphSchedule" Errors="ValidationState.Errors" />
-        }
+            @if (HasBreak)
+            {
+                <div class="half-selector">
+                    <span class="half-selector-label">@Translator("GraphPart"):</span>
+                    @foreach (var (half, key) in Halves)
+                    {
+                        <label class="half-option">
+                            <input type="radio" name="graph-half"
+                                   checked="@(_half == half)"
+                                   @onchange="() => OnHalfSelected(half)" />
+                            <span>@Translator(key)</span>
+                        </label>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="graph-list @StackingCss" @ref="_graphList">
+            @if (ShowLocoDriverDemand && IsVerticalAxis)
+            {
+                <LocoDriverDemandBar Timetable="ScheduleState.Timetable" Duties="ScheduleState.Schedule?.DriverDuties" Settings="_graphSettings"
+                                    Start="_driverWindow.Start" End="_driverWindow.End" />
+            }
+            @foreach (var graphSchedule in _graphSchedules)
+            {
+                <GraphicalScheduleEditor @key="graphSchedule.TimetableStretch.Id" Schedule="graphSchedule" Errors="ValidationState.Errors"
+                                         SelectedTrainId="Selection.SelectedTrainId" OnTrainClicked="SelectTrain" OnTrainDoubleClicked="OpenTrain"
+                                         OnCallTimeShifted="ShiftCallTime" />
+            }
+        </div>
     </div>
 
     @if (_graphSchedules.Count == 0)
@@ -122,6 +137,11 @@ else
     private bool _showClone;
     private bool _showUpdateTimings;
     private string? _updateAllTimingsError;
+    private string? _graphEditError;
+    private ElementReference _graphList;
+    private ScrollIntoViewInterop? _scroller;
+    private bool _selectingInGraph;
+    private bool _scrollToSelected;
 
     // The first/last-half selector is only meaningful when a break time is configured.
     private bool HasBreak => ScheduleState.Timetable?.Settings.General.BreakTime is not null;
@@ -147,7 +167,56 @@ else
     {
         ScheduleState.OnChanged += OnStateChanged;
         ValidationState.OnValidationChanged += OnValidationChanged;
+        Selection.OnSelectionChanged += OnSelectionChanged;
+        Selection.OnLocateRequested += OnLocateRequested;
+        GraphUndo.OnChanged += OnGraphUndoChanged;
+        // A train selected elsewhere, such as from the list of conflicts, is scrolled into view on arrival.
+        _scrollToSelected = Selection.SelectedTrainId is not null;
         BuildGraphSchedules();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_scrollToSelected || Selection.SelectedTrainId is not { } trainId || _graphSchedules.Count == 0) return;
+        _scrollToSelected = false;
+        _scroller ??= new ScrollIntoViewInterop(JS);
+        await _scroller.ScrollIntoViewAsync(_graphList, $"path.hit[data-train-id=\"{trainId}\"]", ScrollAlignment.Nearest);
+    }
+
+    // A click in a graph selects the train in every graph and in the Trains tab. It is already in view where it
+    // was clicked, so only a selection made elsewhere scrolls the graphs to it.
+    private void SelectTrain(int? trainId)
+    {
+        _selectingInGraph = true;
+        try
+        {
+            Selection.Select(trainId);
+        }
+        finally
+        {
+            _selectingInGraph = false;
+        }
+    }
+
+    // A Trains tab open beside the graph in the Workspace shows the train where it is; otherwise the Trains tab
+    // is opened, and shows it when it starts.
+    private void OpenTrain(int trainId)
+    {
+        SelectTrain(trainId);
+        if (!Selection.Reveal(trainId)) Nav.NavigateTo("trains");
+    }
+
+    // Asked to show the selected train, also when it was selected already.
+    private void OnLocateRequested()
+    {
+        _scrollToSelected = true;
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void OnSelectionChanged()
+    {
+        if (!_selectingInGraph) _scrollToSelected = true;
+        InvokeAsync(StateHasChanged);
     }
 
     protected override async Task OnInitializedAsync()
@@ -173,6 +242,60 @@ else
         ScheduleState.SaveAndNotify();
         if (anyFailed) _updateAllTimingsError = "UpdateAllTimingsFailed";
     }
+
+    // ---- Editing in the graph --------------------------------------------------------------------------
+
+    private const string UndoKey = "z";
+
+    // A dragged time is written to the plan in one change when the handle is released, and kept so it can be
+    // undone. A change that would take the train outside the plan's start or end time is refused: nothing is
+    // written, the line falls back to where it was, and a message says why. A drag of a train or call that left
+    // the plan while it was dragged (removed in another window, say) writes nothing.
+    private void ShiftCallTime(CallTimeShift shift)
+    {
+        _graphEditError = null;
+        if (ScheduleState.Schedule is not { } plan || shift.Call.Train is not { } train) return;
+        if (!plan.Timetable.Trains.Any(t => ReferenceEquals(t, train)) || !train.Calls.Any(c => ReferenceEquals(c, shift.Call))) return;
+        var before = train.CaptureTimes();
+        if (plan.ShiftCallTime(shift.Call, shift.Kind, shift.Minutes) is null)
+        {
+            _graphEditError = "GraphTimeShiftRefused";
+            return;
+        }
+        var descriptionKey = shift.Kind == CallTimeKind.Arrival ? "UndoArrival" : "UndoDeparture";
+        GraphUndo.Record(new GraphEdit(descriptionKey, [train.IdentityWithCompany, shift.Call.Track.Station.Name], [before], [train.CaptureTimes()]));
+        ScheduleState.SaveAndNotify();
+    }
+
+    // An edit whose train has been changed again since, in the Trains tab say, is dropped rather than undone, so
+    // the later change is not lost; a message says so.
+    private void UndoGraphEdit()
+    {
+        if (ScheduleState.Schedule is not { } plan) return;
+        switch (GraphUndo.Undo(plan))
+        {
+            case GraphUndoOutcome.Undone:
+                _graphEditError = null;
+                ScheduleState.SaveAndNotify();
+                break;
+            case GraphUndoOutcome.ChangedSince:
+                _graphEditError = "UndoSkippedChanged";
+                break;
+            case GraphUndoOutcome.NothingToUndo:
+                break;
+        }
+    }
+
+    private void OnKeyDown(KeyboardEventArgs e)
+    {
+        if ((e.CtrlKey || e.MetaKey) && !e.ShiftKey && !e.AltKey && string.Equals(e.Key, UndoKey, StringComparison.OrdinalIgnoreCase)) UndoGraphEdit();
+    }
+
+    private string UndoTitle => GraphUndo.Next is { } edit
+        ? string.Format(System.Globalization.CultureInfo.CurrentCulture, Translator(edit.DescriptionKey), [.. edit.Arguments])
+        : Translator("UndoNothing");
+
+    private void OnGraphUndoChanged() => InvokeAsync(StateHasChanged);
 
     private void OnStretchToggled(TimetableStretch stretch, ChangeEventArgs e)
     {
@@ -225,9 +348,13 @@ else
         }
     }
 
-    public void Dispose()
+    public async ValueTask DisposeAsync()
     {
         ScheduleState.OnChanged -= OnStateChanged;
         ValidationState.OnValidationChanged -= OnValidationChanged;
+        Selection.OnSelectionChanged -= OnSelectionChanged;
+        Selection.OnLocateRequested -= OnLocateRequested;
+        GraphUndo.OnChanged -= OnGraphUndoChanged;
+        if (_scroller is not null) await _scroller.DisposeAsync();
     }
 }

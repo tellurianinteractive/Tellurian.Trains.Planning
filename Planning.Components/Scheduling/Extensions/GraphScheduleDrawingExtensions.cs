@@ -159,7 +159,7 @@ public static class GraphScheduleDrawingExtensions
                 if (showDeparture && (use.From.IsDeparture || !use.From.IsStop) && me.IsTimeVisible(use.From.Departure.Value))
                 {
                     var point = me.MinuteAt(fromStationIndex, fromTrackIndex, use.From.Departure.Value);
-                    yield return me.MinuteLabelAt(point, use.From.Departure.MinutesText(), isDeparture: true, descending);
+                    yield return me.MinuteLabelAt(train, point, use.From.Departure.MinutesText(), isDeparture: true, descending);
                 }
 
                 if (me.GraphSettings.ShowArrivalMinutes && (use.To.IsArrival || !use.To.IsStop) && me.IsTimeVisible(use.To.Arrival.Value)
@@ -167,7 +167,7 @@ public static class GraphScheduleDrawingExtensions
                     && !IsMergedPass(use.To))
                 {
                     var point = me.MinuteAt(toStationIndex, toTrackIndex, use.To.Arrival.Value);
-                    yield return me.MinuteLabelAt(point, use.To.Arrival.MinutesText(), isDeparture: false, descending);
+                    yield return me.MinuteLabelAt(train, point, use.To.Arrival.MinutesText(), isDeparture: false, descending);
                 }
             }
         }
@@ -183,7 +183,7 @@ public static class GraphScheduleDrawingExtensions
     // the arrival its upper-right. The corner is expressed as the screen direction the text extends from the
     // point (right/left, down/up); for a vertical time axis the two axes are transposed. The label is drawn
     // semi-transparent in the final pass, so a corner sitting on a line stays readable without hiding it.
-    private static MinuteLabel MinuteLabelAt(this GraphSchedule me, Offset point, string text, bool isDeparture, bool descending)
+    private static MinuteLabel MinuteLabelAt(this GraphSchedule me, Train train, Offset point, string text, bool isDeparture, bool descending)
     {
         bool extendRight, extendDown;
         if (isDeparture)
@@ -203,7 +203,7 @@ public static class GraphScheduleDrawingExtensions
 
         var anchor = extendRight ? "start" : "end";
         var baseline = extendDown ? "text-before-edge" : "text-after-edge";
-        return new MinuteLabel(point, text, anchor, baseline);
+        return new MinuteLabel(train, point, text, anchor, baseline);
     }
 
     public static string MinutesText(this Time time) => time.Value.Minutes.ToString("D2", CultureInfo.CurrentCulture);
@@ -488,7 +488,7 @@ public static class GraphScheduleDrawingExtensions
     // The point on the train's own track line at the given time, so a minute label is placed beside the
     // line the train actually runs on rather than above or below the whole station band. After-midnight
     // times are wrapped into the current day to match how the line is positioned on the axis.
-    private static Offset MinuteAt(this GraphSchedule me, int stationIndex, int trackIndex, TimeSpan time)
+    internal static Offset MinuteAt(this GraphSchedule me, int stationIndex, int trackIndex, TimeSpan time)
     {
         time = WrapTime(time);
         if (me.AxisDirection == TimeAxisDirection.Horisontal)

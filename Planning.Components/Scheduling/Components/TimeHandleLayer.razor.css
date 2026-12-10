@@ -1,0 +1,32 @@
+/* The handles of the selected train: small white squares outlined in the train's colour, filled when grabbed.
+   While dragging, the changed line is drawn dashed and the new time is written beside the handle. */
+.time-handles {
+    .handle {
+        fill: white;
+        stroke-width: 1.5px;
+        cursor: ew-resize;
+        touch-action: none;
+    }
+
+    &.vertical .handle {
+        cursor: ns-resize;
+    }
+
+    .handle:hover,
+    .handle.dragging {
+        fill: #1a3a5c;
+    }
+
+    .ghost line {
+        stroke-dasharray: 4 3;
+        opacity: 0.8;
+        pointer-events: none;
+    }
+
+    .drag-time {
+        font-size: 9pt;
+        font-weight: bold;
+        fill: #1a3a5c;
+        pointer-events: none;
+    }
+}

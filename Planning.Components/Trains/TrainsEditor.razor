@@ -4,7 +4,9 @@
 @inject ScheduleStateService ScheduleState
 @inject ValidationStateService ValidationState
 @inject Translator Translator
-@implements IDisposable
+@inject ITrainSelectionService Selection
+@inject IJSRuntime JS
+@implements IAsyncDisposable
 
 @if (Timetable is null || Layout is null)
 {
@@ -13,7 +15,7 @@
 else
 {
     @* The widest external id sets the width of that column, so imported ids are not clipped. *@
-    <div class="trains-editor" style="--ext-width:@ExternalIdWidth">
+    <div class="trains-editor" style="--ext-width:@ExternalIdWidth" @ref="_root">
         <p class="hint">@Translator("TrainsDescription")</p>
 
         @{ var groups = TrainGroups; }
@@ -107,7 +109,8 @@ else
                             foreach (var train in group.Trains)
                             {
                                 var conflicts = ConflictsOf(train);
-                                <tr class="train @(IsExpanded(train) ? "expanded" : "") @(conflicts.Count > 0 ? "has-conflict" : "")" @key="RowKey(train)">
+                                <tr class="train @(IsExpanded(train) ? "expanded" : "") @(conflicts.Count > 0 ? "has-conflict" : "") @(IsSelected(train) ? "selected" : "")" @key="RowKey(train)"
+                                    data-train-id="@train.Id" @onclick="() => SelectTrain(train)">
                                     @if (showConflicts)
                                     {
                                         <td class="conflict">
@@ -333,6 +336,11 @@ else
     {
         ScheduleState.OnChanged += OnStateChanged;
         ValidationState.OnValidationChanged += OnStateChanged;
+        Selection.OnSelectionChanged += OnSelectionChanged;
+        Selection.OnRevealRequested += OnShowRequested;
+        Selection.OnLocateRequested += OnShowRequested;
+        // A train selected before the tab opened, in the graph or from the list of conflicts, is shown at once.
+        ShowSelectedTrain();
         // Older/imported timetables have no session catalogue yet; seed the standard patterns so the
         // Sessions drop-down is usable. Only persists when something was actually added.
         if (Timetable is { } timetable && timetable.EnsureSessions()) ScheduleState.SaveAndNotify();
@@ -350,11 +358,90 @@ else
         [.. ValidationState.Errors
             .Where(e => e.IsShownOnTrains && group.Trains.Any(t => e.Involves(t)))];
 
-    public void Dispose()
+    public async ValueTask DisposeAsync()
     {
         ScheduleState.OnChanged -= OnStateChanged;
         ValidationState.OnValidationChanged -= OnStateChanged;
+        Selection.OnSelectionChanged -= OnSelectionChanged;
+        Selection.OnRevealRequested -= OnShowRequested;
+        Selection.OnLocateRequested -= OnShowRequested;
         ScheduleState.FlushPendingSave();
+        if (_scroller is not null) await _scroller.DisposeAsync();
+    }
+
+    // ---- Selected train -------------------------------------------------------------------------
+
+    private ElementReference _root;
+    private ScrollIntoViewInterop? _scroller;
+    private bool _selectingHere;
+    private bool _scrollToSelected;
+
+    // The train expanded only because it was selected elsewhere; it is collapsed again when another train is,
+    // unless the user has since expanded or collapsed it here.
+    private int? _autoExpandedTrainId;
+    private bool _skipNextRender;
+
+    private bool IsSelected(Train train) => Selection.SelectedTrainId == train.Id;
+
+    // A click anywhere in a row lands here, into its fields too; a click on the train already selected changes
+    // nothing, so it does not render the whole table again.
+    protected override bool ShouldRender()
+    {
+        var render = !_skipNextRender;
+        _skipNextRender = false;
+        return render;
+    }
+
+    // Selecting a train here selects it in the graph too. It is already in view where it was clicked, so
+    // the list does not scroll to it.
+    private void SelectTrain(Train train)
+    {
+        if (IsSelected(train))
+        {
+            _skipNextRender = true;
+            return;
+        }
+        _selectingHere = true;
+        try
+        {
+            Selection.Select(train.Id);
+        }
+        finally
+        {
+            _selectingHere = false;
+        }
+    }
+
+    private void OnSelectionChanged()
+    {
+        if (_selectingHere) return;
+        OnShowRequested();
+    }
+
+    private void OnShowRequested()
+    {
+        ShowSelectedTrain();
+        InvokeAsync(StateHasChanged);
+    }
+
+    // A train selected elsewhere is shown here: its category and the train itself are expanded, and the row is
+    // scrolled into view after the next render.
+    private void ShowSelectedTrain()
+    {
+        if (Selection.SelectedTrainId is not { } id || Timetable?.Trains.FirstOrDefault(t => t.Id == id) is not { } train) return;
+        if (_autoExpandedTrainId is { } previous && previous != train.Id) _expanded.Remove(previous);
+        _autoExpandedTrainId = null;
+        _expandedCategories.Add(train.Category?.Id ?? 0);
+        if (_expanded.Add(train.Id)) _autoExpandedTrainId = train.Id;
+        _scrollToSelected = true;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_scrollToSelected || Selection.SelectedTrainId is not { } id || Timetable is null) return;
+        _scrollToSelected = false;
+        _scroller ??= new ScrollIntoViewInterop(JS);
+        await _scroller.ScrollIntoViewAsync(_root, $"tr.train[data-train-id=\"{id}\"]", ScrollAlignment.Center);
     }
 
     // ---- Expansion state ------------------------------------------------------------------------
@@ -364,6 +451,7 @@ else
     private void ToggleExpanded(Train train)
     {
         if (!_expanded.Remove(train.Id)) _expanded.Add(train.Id);
+        if (_autoExpandedTrainId == train.Id) _autoExpandedTrainId = null;
     }
 
     // Categories start out collapsed, so the tab opens on the list of categories rather than on every train.

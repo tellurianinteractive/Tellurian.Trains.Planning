@@ -111,6 +111,13 @@ public class GraphSchedule
     /// <summary>The whole time window this stretch would be drawn over without page slicing: the operating
     /// window, widened to the full day when a train runs past midnight. The paginator slices this into pages.</summary>
     public (TimeSpan Start, TimeSpan End) FullTimeWindow => TimeWindow(GraphSettings, _crossesMidnight, Half);
+
+    /// <summary>
+    /// Everything drawn for each train, one entry per train in <see cref="Trains"/> order. Computed on first
+    /// read and kept: a schedule is built anew whenever the plan or its settings change, so a render that only
+    /// changes which train is selected reuses the lines and the thinned labels instead of working them out again.
+    /// </summary>
+    public IReadOnlyList<TrainDrawing> TrainDrawings => field ??= this.DrawTrains();
 }
 
 /// <summary>
@@ -120,8 +127,8 @@ public class GraphSchedule
 public record StretchUse(Train Train, StationCall From, StationCall To);
 
 /// <summary>
-/// A single arrival or departure minute label ready to render: the call point it anchors to, the two-digit
+/// A single arrival or departure minute label ready to render: the train it belongs to, the call point it anchors to, the two-digit
 /// minute text, and the SVG <c>text-anchor</c>/<c>dominant-baseline</c> that place the chosen text corner at
 /// that point. See <c>GraphScheduleDrawingExtensions.MinuteLabels</c>.
 /// </summary>
-public record MinuteLabel(Offset Point, string Text, string TextAnchor, string DominantBaseline);
+public record MinuteLabel(Train Train, Offset Point, string Text, string TextAnchor, string DominantBaseline);

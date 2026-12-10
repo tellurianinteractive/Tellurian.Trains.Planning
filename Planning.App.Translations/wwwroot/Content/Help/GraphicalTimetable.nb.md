@@ -38,6 +38,42 @@ Stasjonene fordeles langs den ene aksen og tiden langs den andre; hvert tog er e
 etter kategorien sin. Orientering, avstand og etiketter styres fra
 **Innstillinger › Grafisk ruteplan**.
 
+### Velge et tog
+
+Klikk på et togs linje eller etikett for å velge det. Det valgte toget tegnes bredere og over de andre
+togene, som tones ned. Det blir valgt i alle grafer som vises, og i fanen **Tog** også. Klikk på en tom
+del av grafen, eller trykk **Esc**, for å fjerne valget.
+
+Dobbeltklikk på et tog for å åpne det i fanen **Tog**, med toget utvidet og rullet fram. Når fanen
+**Tog** er åpen ved siden av grafen i **Arbeidsområde**, vises toget der i stedet, og grafen blir
+stående.
+
+Velger du en konflikt om et tog i listen **Konflikter**, blir det toget også valgt.
+
+### Endre tider i grafen
+
+Det valgte toget har en liten firkant, et **håndtak**, ved hver av ankomst- og avgangstidene sine i
+grafen, også ved første ankomst (når lokføreren begynner tjenesten) og siste avgang (når tjenesten
+slutter). Et ankomsthåndtak sitter like før tiden sin og et avgangshåndtak like etter, så et tog som
+passerer en stasjon, har to håndtak side om side. Dra et håndtak langs tidsaksen for å endre den tiden i
+hele minutter. Mens du drar, tegnes det endrede toget stiplet, og den nye tiden vises ved siden av
+håndtaket; ingenting endres før du slipper. Trykk **Esc** mens du drar for å avbryte.
+
+- Dra en **avgang**, så flyttes den avgangen og alle senere tider for toget like mye, også siste avgang.
+- Dra en **ankomst**, så flyttes den ankomsten og alle tidligere tider like mye, også første ankomst.
+- Dra **første ankomst**, så endres bare når tjenesten begynner.
+- Dra **siste avgang**, så endres bare når tjenesten slutter.
+
+En avgang kan ikke dras til før togets ankomst til samme stasjon, og en ankomst ikke til etter avgangen.
+En endring som ville ført toget utenfor planens start- og sluttid, blir ikke gjort, med mindre **Utvid
+plantider automatisk?** er krysset av under **Innstillinger › Generelt**.
+
+**Angre** i verktøylinjen, eller **Ctrl+Z** mens grafen har fokus (klikk i den først), angrer den siste
+endringen som er gjort i grafen; pek på knappen for å se hva den angrer. De ti siste endringene kan
+angres, til siden lastes inn på nytt eller en annen plan åpnes. En endring av et tog som har blitt endret
+igjen siden, for eksempel i fanen **Tog**, blir ikke angret, slik at den senere endringen beholdes. En
+start- eller sluttid som ble utvidet automatisk, blir stående som den er.
+
 ### Nødvendige lokførere
 
 Når **Forventet antall lokførere** er angitt under **Innstillinger › Generelt**, følger en stripe med søyler

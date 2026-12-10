@@ -38,6 +38,44 @@ Stations are spaced along one axis and time along the other; each train is a slo
 by its category. The orientation, spacing and labels are controlled from
 **Settings › Graphical timetable**.
 
+### Selecting a train
+
+Click a train's line or label to select it. The selected train is drawn wider and on top of the other
+trains, which are toned down. It is selected in every graph shown, and in the **Trains** tab too. Click
+an empty part of the graph, or press **Esc**, to clear the selection.
+
+Double-click a train to open it in the **Trains** tab, with the train expanded and scrolled into view.
+When a **Trains** tab is open beside the graph in the **Workspace**, the train is shown there instead,
+and the graph stays where it is.
+
+Choosing a conflict about a train in the list of **Conflicts** selects that train as well.
+
+### Changing times in the graph
+
+The selected train has a small square, a **handle**, at each of its arrival and departure times in the
+graph, including its first arrival (when the loco driver starts duty) and its last departure (when duty
+ends). An arrival handle sits just before its time and a departure handle just after it, so a train
+passing a station has two handles side by side. Drag a handle along the time axis to change that time
+in whole minutes. While you drag, the changed train is drawn dashed and the new time is shown beside the
+handle; nothing is changed until you let go. Press **Esc** while dragging to cancel.
+
+- Drag a **departure**, and that departure and every later time of the train move by the same amount,
+  the last departure included.
+- Drag an **arrival**, and that arrival and every earlier time move by the same amount, the first
+  arrival included.
+- Drag the **first arrival**, and only the start of duty changes.
+- Drag the **last departure**, and only the end of duty changes.
+
+A departure cannot be dragged to before the train's arrival at the same station, nor an arrival to after
+its departure. A change that would take the train outside the plan's start and end times is not made,
+unless **Extend plan times automatically?** is ticked under **Settings › General**.
+
+**Undo** in the toolbar, or **Ctrl+Z** while the graph has the focus (click in it first), undoes the
+latest change made in the graph; point at the button to see what it will undo. The latest ten changes can
+be undone, until the page is reloaded or another plan is opened. A change to a train that has been changed
+again since, in the **Trains** tab say, is not undone, so the later change is kept. A start or end time
+that was extended automatically stays as it is.
+
 ### Loco drivers required
 
 When **Expected loco drivers** is set under **Settings › General**, a strip of bars follows the

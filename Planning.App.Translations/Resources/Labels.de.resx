@@ -3398,4 +3398,22 @@
   <data name="DispatchListLayoutHelp" xml:space="preserve">
     <value>Wie die Zugmeldelisten der Bahnhöfe und Zugleiter einen Zug zeigen, der ankommt und abfährt. Zwei Zeilen: eine Zeile für die Ankunft zur Ankunftszeit und eine für die Abfahrt zur Abfahrtszeit, ob der Zug hält oder nicht. Kompakt: eine Zeile zur Abfahrtszeit, ohne Ankunftszeit. Ein Zug, der an diesem Ort beginnt oder endet, hat in beiden Fällen eine Zeile.</value>
   </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Rückgängig</value>
+  </data>
+  <data name="UndoNothing" xml:space="preserve">
+    <value>Nichts rückgängig zu machen</value>
+  </data>
+  <data name="UndoDeparture" xml:space="preserve">
+    <value>Rückgängig: {0} Abfahrt {1}</value>
+  </data>
+  <data name="UndoArrival" xml:space="preserve">
+    <value>Rückgängig: {0} Ankunft {1}</value>
+  </data>
+  <data name="GraphTimeShiftRefused" xml:space="preserve">
+    <value>Die neuen Zeiten lägen außerhalb der Start- oder Endzeit des Plans, deshalb wurde nichts geändert.</value>
+  </data>
+  <data name="UndoSkippedChanged" xml:space="preserve">
+    <value>Die Änderung wurde nicht rückgängig gemacht, weil der Zug seither erneut geändert wurde.</value>
+  </data>
 </root>

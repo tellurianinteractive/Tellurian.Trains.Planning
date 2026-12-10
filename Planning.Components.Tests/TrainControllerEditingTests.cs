@@ -150,6 +150,8 @@ public sealed class TrainControllerEditingTests
         context.Services.AddSingleton<Translator>(key => key ?? string.Empty);
         context.Services.AddSingleton<BrowserStorageService>();
         context.Services.AddSingleton<CrossWindowSyncService>();
+        // A clock that stands still, so no debounced save or validation runs behind the test's back.
+        context.Services.AddSingleton<TimeProvider>(new TestTimeProvider());
         context.Services.AddSingleton<ScheduleStateService>();
         context.Services.GetRequiredService<ScheduleStateService>().Schedule = plan;
         return context;

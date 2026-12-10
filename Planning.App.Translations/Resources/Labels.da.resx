@@ -3398,4 +3398,22 @@
   <data name="DispatchListLayoutHelp" xml:space="preserve">
     <value>Hvordan togekspeditionslisterne for stationer og togledere viser et tog, der ankommer og afgår. To rækker: én række for ankomsten ved ankomsttiden og én for afgangen ved afgangstiden, uanset om toget standser eller ej. Kompakt: én række ved afgangstiden, uden ankomsttid. Et tog, der begynder eller slutter sit løb på stedet, har én række i begge tilfælde.</value>
   </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Fortryd</value>
+  </data>
+  <data name="UndoNothing" xml:space="preserve">
+    <value>Intet at fortryde</value>
+  </data>
+  <data name="UndoDeparture" xml:space="preserve">
+    <value>Fortryd: {0} afgang {1}</value>
+  </data>
+  <data name="UndoArrival" xml:space="preserve">
+    <value>Fortryd: {0} ankomst {1}</value>
+  </data>
+  <data name="GraphTimeShiftRefused" xml:space="preserve">
+    <value>De nye tider ville falde uden for planens start- eller sluttid, så intet blev ændret.</value>
+  </data>
+  <data name="UndoSkippedChanged" xml:space="preserve">
+    <value>Ændringen blev ikke fortrudt, fordi toget er blevet ændret igen siden.</value>
+  </data>
 </root>

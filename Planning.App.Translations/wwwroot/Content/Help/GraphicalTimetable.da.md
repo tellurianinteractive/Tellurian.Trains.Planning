@@ -38,6 +38,44 @@ Stationerne fordeles langs den ene akse og tiden langs den anden; hvert tog er e
 efter sin kategori. Orientering, afstand og etiketter styres fra
 **Indstillinger › Grafisk køreplan**.
 
+### Valg af et tog
+
+Klik på et togs linje eller etiket for at vælge det. Det valgte tog tegnes bredere og oven på de andre
+tog, som tones ned. Det bliver valgt i alle viste grafer, og også på fanen **Tog**. Klik på en tom del af
+grafen, eller tryk på **Esc**, for at fjerne valget.
+
+Dobbeltklik på et tog for at åbne det på fanen **Tog**, med toget foldet ud og rullet frem. Når fanen
+**Tog** er åben ved siden af grafen i **Arbejdsområde**, vises toget der i stedet, og grafen bliver
+stående.
+
+Vælger du en konflikt om et tog på listen **Konflikter**, bliver det tog også valgt.
+
+### Ændring af tider i grafen
+
+Det valgte tog har en lille firkant, et **håndtag**, ved hver af sine ankomst- og afgangstider i grafen,
+også ved den første ankomst (når lokoføreren møder ind) og den sidste afgang (når tjenesten slutter). Et
+ankomsthåndtag sidder lige før sin tid og et afgangshåndtag lige efter, så et tog, der passerer en
+station, har to håndtag side om side. Træk et håndtag langs tidsaksen for at ændre den tid i hele
+minutter. Mens du trækker, tegnes det ændrede tog stiplet, og den nye tid vises ved siden af håndtaget;
+intet ændres, før du slipper. Tryk **Esc**, mens du trækker, for at annullere.
+
+- Træk en **afgang**, og den afgang og alle senere tider for toget flyttes lige meget, også den sidste
+  afgang.
+- Træk en **ankomst**, og den ankomst og alle tidligere tider flyttes lige meget, også den første
+  ankomst.
+- Træk den **første ankomst**, og kun tjenestens start ændres.
+- Træk den **sidste afgang**, og kun tjenestens slut ændres.
+
+En afgang kan ikke trækkes til før togets ankomst til samme station, og en ankomst ikke til efter
+afgangen. En ændring, der ville føre toget uden for planens start- og sluttid, foretages ikke, medmindre
+**Udvid plantider automatisk?** er markeret under **Indstillinger › Generelt**.
+
+**Fortryd** i værktøjslinjen, eller **Ctrl+Z**, mens grafen har fokus (klik i den først), fortryder den
+seneste ændring foretaget i grafen; peg på knappen for at se, hvad den fortryder. De ti seneste ændringer
+kan fortrydes, indtil siden genindlæses eller en anden plan åbnes. En ændring af et tog, der er blevet
+ændret igen siden, for eksempel på fanen **Tog**, fortrydes ikke, så den senere ændring bevares. En start-
+eller sluttid, der blev udvidet automatisk, forbliver, som den er.
+
 ### Krævede lokoførere
 
 Når **Forventet antal lokoførere** er angivet under **Indstillinger › Generelt**, følger en række søjler
