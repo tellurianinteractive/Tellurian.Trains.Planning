@@ -1,7 +1,7 @@
-Im Reiter **Umläufe** machen Sie aus einem Fahrplan die Fahrzeug- und Personalpläne, die nötig sind, um die
+Im Reiter **Umläufe** machst du aus einem Fahrplan die Fahrzeug- und Personalpläne, die nötig sind, um die
 Fahrrunde zu fahren.
 
-Hier erstellen Sie **Fahrzeugumläufe** und weisen sie Lokomotiven, Wagengruppen und Wagenströmen zu,
+Hier erstellst du **Fahrzeugumläufe** und weist sie Lokomotiven, Wagengruppen und Wagenströmen zu,
 sodass jeder Zug die Ausrüstung erhält, die er braucht, und jedes Fahrzeug im Laufe des Tages einen durchgehenden, sinnvollen
 Einsatz hat. Lokführerdienste fügen dies zu Arbeit zusammen, die eine Person leisten kann.
 
@@ -11,11 +11,11 @@ Jeder Umlauf ist eine Zeile: Die erste Spalte listet das **Fahrzeug / die Fahrze
 **Zugabschnitten** in Arbeitsreihenfolge. Eine Wagengruppe, die ihre Wagen auflistet, zeigt, wie viele es sind, und jede
 Wagenklasse einmal nach ihrer Nummer, wie in *SJ 05 5 x A/B/Fv*.
 
-Mit **Automatisch erstellen** verketten Sie Züge derselben Kategorie,
-die dort fortsetzen, wo der vorige angekommen ist (markieren Sie eine Kategorie im Reiter **Zugkategorien** mit *Von automatischer Umlaufbildung ausschließen*,
-um sie davon auszunehmen), oder mit **Neuer Umlauf** bauen Sie
+Mit **Automatisch erstellen** verkettest du Züge derselben Kategorie,
+die dort fortsetzen, wo der vorige angekommen ist (markiere eine Kategorie im Reiter **Zugkategorien** mit *Von automatischer Umlaufbildung ausschließen*,
+um sie davon auszunehmen), oder mit **Neuer Umlauf** baust du
 einen von Hand auf. Das automatische Erstellen bietet die noch nicht eingeplanten Züge zuerst den bereits vorhandenen Umläufen an: Ein Umlauf
-wird mit dem fortgesetzt, was ihn in derselben Kategorie fortsetzt, und ein von Ihnen angelegter leerer Umlauf
+wird mit dem fortgesetzt, was ihn in derselben Kategorie fortsetzt, und ein von dir angelegter leerer Umlauf
 wird gefüllt, bevor ein neuer entsteht, sodass ein Fahrzeug, das bereits wendet, mehr Arbeit übernimmt,
 bevor ein anderes in Dienst gestellt wird. Nur die Züge, die in keinen vorhandenen Umlauf passen, beginnen neue,
 und Wagenströme bleiben, wie sie sind.
@@ -27,24 +27,24 @@ hinzugefügt werden. Ein Umlauf mit einer gewöhnlichen Lokomotive oder noch ohn
 kann gut andere Wagen verwenden, was oft erst später in der Planung entschieden wird.
 
 Die Schaltfläche **Ankunftsgleise** in einer Zeile verlegt die Ankünfte dieses Umlaufs jederzeit, gleichgültig welches
-Fahrzeug ihn fährt, zum Beispiel sobald Sie wissen, dass eine Lokomotive ihre Wagen behält.
+Fahrzeug ihn fährt, zum Beispiel sobald du weißt, dass eine Lokomotive ihre Wagen behält.
 
 In einer Zeile:
-- **+ Zug** hängt den nächsten Zug an – wählen Sie nur einen Teil davon (einen Von-/Bis-Halt),
+- **+ Zug** hängt den nächsten Zug an – wähle nur einen Teil davon (einen Von-/Bis-Halt),
   wenn ein Zug auf Fahrzeuge aufgeteilt werden muss, zum Beispiel bei einem Wechsel von elektrischer auf Dieseltraktion.
 - Die kleinen **Gelenke** zwischen den Zugabschnitten sagen, wo das Fahrzeug steht und wie lange, und vor dem ersten Abschnitt, woher es
-  geholt werden muss. Klicken Sie auf eines, um einen Zug in die Lücke einzuarbeiten: Angeboten werden nur
+  geholt werden muss. Klicke auf eines, um einen Zug in die Lücke einzuarbeiten: Angeboten werden nur
   die Züge, die das Fahrzeug in der verfügbaren Zeit tatsächlich schaffen könnte. Eine Teilleistung, die das Fahrzeug nicht
   dorthin zurückbringt, wo der Umlauf weitergeht, wird dennoch hinzugefügt und als Konflikt gemeldet,
-  bis Sie die Rückleistung hinzufügen – so wird eine Hin-und-zurück-Fahrt in einen Aufenthalt eingearbeitet, eine Teilleistung
+  bis du die Rückleistung hinzufügst – so wird eine Hin-und-zurück-Fahrt in einen Aufenthalt eingearbeitet, eine Teilleistung
   nach der anderen. Ein Gelenk, an dem der Umlauf unterbrochen ist, ist bernsteinfarben markiert, und ein Klick darauf bietet die Züge an,
   die es überbrücken.
-- Der **Stift** an einem Zugabschnitt ändert, wie viel von seinem Zug der Umlauf fährt: Wählen Sie einen neuen Von- oder
-  Bis-Halt. Der Zug selbst bleibt; um einen anderen Zug zu fahren, entfernen Sie den Abschnitt und fügen den anderen hinzu.
+- Der **Stift** an einem Zugabschnitt ändert, wie viel von seinem Zug der Umlauf fährt: Wähle einen neuen Von- oder
+  Bis-Halt. Der Zug selbst bleibt; um einen anderen Zug zu fahren, entferne den Abschnitt und füge den anderen hinzu.
   Der benachbarte Abschnitt, der an den geänderten anschließt, folgt mit, sodass der Umlauf ganz bleibt –
-  kürzen Sie einen Abschnitt von A–C auf A–B, wird die Rückfahrt von selbst zu B–A. Hält der eigene Zug des Nachbarn
+  kürzt du einen Abschnitt von A–C auf A–B, wird die Rückfahrt von selbst zu B–A. Hält der eigene Zug des Nachbarn
   nicht am neuen Halt, bleibt er, wie er ist, und die Lücke wird als Konflikt gemeldet,
-  den Sie auflösen müssen.
+  den du auflösen musst.
   Derselbe Dialog sagt, wo die Fahrzeuge stehen, wenn das nicht das Gleis ist, das der Zug benutzt: **Holen von**
   nennt das Gleis, von dem sie vor der Abfahrt des Zuges geholt werden, und **Abstellen auf** das Gleis, auf das sie
   nach der Ankunft gestellt werden. Beides wird als Hinweis für den Triebfahrzeugführer und den Fahrdienstleiter gedruckt, anstelle des
@@ -57,10 +57,10 @@ In einer Zeile:
   mehrere Fahrzeuge tragen (etwa eine Lokomotive und ihre Wagengruppe). Wagenströme werden in den Berichten als Umlaufkarten
   gezeigt, nicht hier. Ein Umlauf, der nichts als **Rangieraufgaben** enthält, braucht gar kein Fahrzeug:
   Eine solche Aufgabe wird von dem erledigt, was am Bahnhof steht, sodass es vollständig statt
-  unfertig ist, sie ohne Fahrzeug zu lassen, und sie wird nicht als Umlauf ohne Fahrzeug gemeldet. Fügen Sie demselben Umlauf einen fahrenden
+  unfertig ist, sie ohne Fahrzeug zu lassen, und sie wird nicht als Umlauf ohne Fahrzeug gemeldet. Fügst du demselben Umlauf einen fahrenden
   Zug hinzu, wird wieder ein Fahrzeug verlangt.
 
-Beim Bearbeiten einer Lokomotive wird **Wendezug?** angeboten. Haken Sie es an, wenn die Lokomotive einen Zug fährt, der von
+Beim Bearbeiten einer Lokomotive wird **Wendezug?** angeboten. Hake es an, wenn die Lokomotive einen Zug fährt, der von
 beiden Enden gefahren werden kann – einen mit Steuerwagen am anderen Ende oder mit einer zweiten Lokomotive
 dort. Wendet die Strecke eines solchen Zuges, wechselt er die Richtung durch Führerstandswechsel, sodass **Zeiten aktualisieren**
 ihm nicht mehr die Zeit für das Umsetzen der Lokomotive gibt und der Halt auf den Mindesthalt schrumpft.

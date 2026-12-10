@@ -1,0 +1,100 @@
+@namespace Tellurian.Trains.Planning.Components.Scheduling
+@using System.Globalization
+@inject IJSRuntime JS
+@inject Translator Translator
+@implements IAsyncDisposable
+
+@* The menu of a train in the graphical timetable, shown over the page at the pointer, or at the train's line when asked
+   for from the keyboard. A click outside it, Esc or Tab closes it; the arrow keys move between its items. *@
+<div class="train-menu-backdrop" @onclick="Close" @oncontextmenu="Close" @oncontextmenu:preventDefault="true"></div>
+<div class="train-menu" role="menu" aria-label="@MenuLabel" @ref="_menu" @onkeydown="OnKeyDown" @oncontextmenu:preventDefault="true">
+    <div class="train-menu-title" role="presentation">@Train.IdentityWithCompany</div>
+    <button type="button" role="menuitem" class="edit" @onclick="OnEdit">@Translator("Edit")</button>
+    <button type="button" role="menuitem" class="duplicate" @onclick="OnDuplicate">@Translator("Duplicate")</button>
+    @* A disabled button shows no tooltip of its own, so the reason sits on its wrapper. *@
+    <span class="item-wrap" role="none" title="@RemoveBlockedReason">
+        <button type="button" role="menuitem" class="delete" disabled="@(RemoveBlockedReason is not null)" @onclick="OnRemove">@Translator("Delete")</button>
+    </span>
+    @if (Categories.Count > 0)
+    {
+        <div class="separator" role="separator"></div>
+        <div class="train-menu-heading" role="presentation">@Translator("Category")</div>
+        @foreach (var category in Categories)
+        {
+            var current = category.Id == Train.Category?.Id;
+            <button type="button" role="menuitemradio" class="category @(current ? "current" : null)" aria-checked="@(current ? "true" : "false")"
+                    data-category-id="@category.Id" @onclick="() => OnCategory.InvokeAsync(category)">
+                <span class="swatch" style="background-color:@category.Color"></span>@category.Name
+            </button>
+        }
+    }
+</div>
+
+@code {
+    /// <summary>The train the menu is for.</summary>
+    [Parameter, EditorRequired] public Train Train { get; set; } = default!;
+
+    /// <summary>The categories the train can be given.</summary>
+    [Parameter] public IReadOnlyList<TrainCategory> Categories { get; set; } = [];
+
+    /// <summary>Why the train cannot be deleted, or null when it can.</summary>
+    [Parameter] public string? RemoveBlockedReason { get; set; }
+
+    /// <summary>Where the menu was asked for.</summary>
+    [Parameter, EditorRequired] public TrainMenuRequest Request { get; set; } = default!;
+
+    /// <summary>The element holding the graphs, where the train's line is looked for when the menu was asked for
+    /// from the keyboard.</summary>
+    [Parameter] public ElementReference? Graphs { get; set; }
+
+    /// <summary>Edit was chosen: open the train in the Trains tab.</summary>
+    [Parameter] public EventCallback OnEdit { get; set; }
+
+    /// <summary>Duplicate was chosen: clone the train.</summary>
+    [Parameter] public EventCallback OnDuplicate { get; set; }
+
+    /// <summary>Delete was chosen.</summary>
+    [Parameter] public EventCallback OnRemove { get; set; }
+
+    /// <summary>A category was chosen.</summary>
+    [Parameter] public EventCallback<TrainCategory> OnCategory { get; set; }
+
+    /// <summary>The menu was closed without choosing anything.</summary>
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private const string EscapeKey = "Escape";
+    private const string TabKey = "Tab";
+
+    private ElementReference _menu;
+    private TrainMenuInterop? _interop;
+
+    private string MenuLabel => string.Format(CultureInfo.CurrentCulture, Translator("TrainMenu"), Train.IdentityWithCompany);
+
+    // Placed once: a new request for a menu makes a new menu (the tab keys it by its request), and while it is open
+    // its backdrop takes every click and right-click outside it.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        _interop = new TrainMenuInterop(JS);
+        await _interop.ShowAsync(_menu, Request.ClientX, Request.ClientY, Graphs, $"path.hit[data-train-id=\"{Request.TrainId}\"]");
+    }
+
+    private Task Close() => OnClose.InvokeAsync();
+
+    private Task OnKeyDown(KeyboardEventArgs e) => e.Key is EscapeKey or TabKey ? OnClose.InvokeAsync() : Task.CompletedTask;
+
+    // However the menu closes, by Esc, Tab, a click outside or a chosen item, the focus goes back to the graph.
+    public async ValueTask DisposeAsync()
+    {
+        if (_interop is null) return;
+        try
+        {
+            await _interop.RestoreFocusAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+            // The browser has gone; there is no focus to give back.
+        }
+        await _interop.DisposeAsync();
+    }
+}

@@ -504,8 +504,7 @@ else
 
     private void SetCategory(Train train, int? id)
     {
-        train.Category = id is null ? null : Timetable!.TrainCategories.FirstOrDefault(c => c.Id == id);
-        train.CategoryId = train.Category?.Id;
+        train.SetCategory(id is null ? null : Timetable!.TrainCategories.FirstOrDefault(c => c.Id == id));
         // The train moves to the group of its new category; open that group so it does not vanish from view.
         _expandedCategories.Add(train.CategoryId ?? 0);
         Save();

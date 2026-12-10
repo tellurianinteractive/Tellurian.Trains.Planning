@@ -1,4 +1,3 @@
-using System.Globalization;
 using Tellurian.Trains.Models.Timetables;
 using Tellurian.Trains.Planning.Timetables;
 
@@ -44,15 +43,7 @@ public sealed class TimeHandleDrag(GraphSchedule schedule, TimeHandle handle)
     public Offset LabelPoint => Point + new Offset(GraphScheduleExtensionsForTimeHandles.HandleSize, -GraphScheduleExtensionsForTimeHandles.HandleSize);
 
     /// <summary>The moved time as a clock time, HH:MM, also when it moves past midnight either way.</summary>
-    public string TimeText
-    {
-        get
-        {
-            var value = Handle.Time.AddMinutes(Minutes).Value;
-            var clock = TimeSpan.FromTicks(((value.Ticks % OneDay.Ticks) + OneDay.Ticks) % OneDay.Ticks);
-            return clock.ToString(@"hh\:mm", CultureInfo.InvariantCulture);
-        }
-    }
+    public string TimeText => Handle.Time.AddMinutes(Minutes).ClockText;
 
     /// <summary>
     /// Follows the pointer, moved by (<paramref name="dx"/>, <paramref name="dy"/>) drawing units since the drag

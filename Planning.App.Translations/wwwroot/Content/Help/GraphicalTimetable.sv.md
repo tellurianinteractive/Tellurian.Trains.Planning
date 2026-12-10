@@ -69,11 +69,34 @@ En avgång kan inte dras till före tågets ankomst till samma station, och en a
 avgången. En ändring som skulle föra tåget utanför planens start- och sluttid görs inte, om inte
 **Utöka plantider automatiskt?** är ikryssad under **Inställningar › Allmänt**.
 
+Dra själva linjen för det valda tåget, bort från handtagen, för att flytta hela tåget. Alla tågets tider
+flyttas lika många minuter, även tjänstens början och slut. Medan du drar ritas det flyttade tåget
+streckat och dess nya första avgång visas vid pekaren; inget ändras förrän du släpper, och **Esc**
+avbryter. Ett vanligt klick på linjen väljer fortfarande tåget, och ett dubbelklick öppnar det
+fortfarande. En flyttning som skulle föra tåget utanför planens start- och sluttid görs inte, på samma
+villkor som en ändrad tid.
+
 **Ångra** i verktygsraden, eller **Ctrl+Z** medan grafen har fokus (klicka i den först), ångrar den
-senaste ändringen som gjorts i grafen; peka på knappen för att se vad den ångrar. De tio senaste
+senaste ändringen av tider som gjorts i grafen, en dragen tid eller ett flyttat tåg; peka på knappen för att se vad den ångrar. De tio senaste
 ändringarna kan ångras, tills sidan laddas om eller en annan plan öppnas. En ändring av ett tåg som har
 ändrats igen sedan dess, till exempel i fliken **Tåg**, ångras inte, så att den senare ändringen behålls.
 En start- eller sluttid som utökades automatiskt förblir som den är.
+
+### Tågets meny
+
+Högerklicka på ett tåg för att öppna dess meny; tåget blir också valt. När ett tåg är valt öppnar även ett
+högerklick på en tom del av grafen dess meny, och det gör även **Shift+F10** och menytangenten när grafen har
+fokus. Piltangenterna flyttar mellan punkterna, och **Esc**, **Tab** eller ett klick utanför menyn stänger
+den. Grafen har sedan fokus igen, så att dess tangenter fungerar direkt.
+
+- **Redigera** öppnar tåget i fliken **Tåg**, som ett dubbelklick.
+- **Duplicera…** öppnar **Kopiera tåg** med tåget redan valt, så att du bara anger förskjutningen,
+  riktningen och eventuella upprepningar.
+- **Ta bort** tar bort tåget när du har bekräftat det. Punkten kan inte väljas medan tåget används av en
+  fordonstur eller en förartjänst; peka på den för att se varför.
+- Under **Kategori** väljer du tågets kategori; den nuvarande kategorin visas i fetstil.
+
+Duplicering, borttagning och ändrad kategori ångras inte med **Ångra**.
 
 ### Lokförare som behövs
 

@@ -8,23 +8,23 @@ Der Reiter **Import** lädt einen Plan oder einen Teil eines Plans in die Anwend
   geschrieben hat. Daraus wird ein neuer Plan mit den Betriebsstellen, Gleisen und Strecken der Anlagenzeichnung; jeder
   Streckenabschnitt erhält eine Fahrzeit aus seiner Länge.
 
-Wählen Sie eine Datei mit **Fahrplan öffnen**. Große Dateien (bis 50 MB) werden unterstützt.
+Wähle eine Datei mit **Fahrplan öffnen**. Große Dateien (bis 50 MB) werden unterstützt.
 
 ### Eine neuere Revision der Anlagenzeichnung
 
-Wurde der geöffnete Plan aus einer Anlagenzeichnung erstellt und öffnen Sie eine andere Revision derselben Anlagenzeichnung,
-wählen Sie: den geöffneten Plan damit aktualisieren oder daraus einen neuen Plan erstellen. Beim Aktualisieren werden
-neue Längen sofort übernommen, ebenso Fahrzeiten, sofern Sie keine eigenen eingegeben haben.
+Wurde der geöffnete Plan aus einer Anlagenzeichnung erstellt und öffnest du eine andere Revision derselben Anlagenzeichnung,
+wählst du: den geöffneten Plan damit aktualisieren oder daraus einen neuen Plan erstellen. Beim Aktualisieren werden
+neue Längen sofort übernommen, ebenso Fahrzeiten, sofern du keine eigenen eingegeben hast.
 
 Änderungen, die Halte verschieben oder hinzufügen, stehen unter **Zu bestätigen**: ein Gleis, das entfällt, eine
 Betriebsstelle anderer Art, eine, die entfällt oder zwischen zwei anderen eingefügt wird. **Prüfen** zeigt, was die
 Änderung mit den Zügen macht; **Übernehmen** führt sie aus. Änderungen, die die Reihenfolge der Betriebsstellen ändern,
-sind nicht übernehmbar, weil die Züge ihnen nicht folgen können; nehmen Sie sie von Hand vor. Öffnen Sie dieselbe Datei
+sind nicht übernehmbar, weil die Züge ihnen nicht folgen können; nimm sie von Hand vor. Öffnest du dieselbe Datei
 erneut, wird angezeigt, was noch offen ist.
 
 ### Teilimport
 
-*Kommt*: Mit dem Teilimport können Sie auswählen, welche Teile eines Plans importiert werden.
+*Kommt*: Mit dem Teilimport kannst du auswählen, welche Teile eines Plans importiert werden.
 
 ### Importmeldungen
 

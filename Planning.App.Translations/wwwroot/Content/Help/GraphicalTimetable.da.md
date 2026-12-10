@@ -70,11 +70,33 @@ En afgang kan ikke trækkes til før togets ankomst til samme station, og en ank
 afgangen. En ændring, der ville føre toget uden for planens start- og sluttid, foretages ikke, medmindre
 **Udvid plantider automatisk?** er markeret under **Indstillinger › Generelt**.
 
+Træk det valgte togs linje, væk fra håndtagene, for at flytte hele toget. Alle togets tider flyttes det
+samme antal minutter, også tjenestens start og slut. Mens du trækker, tegnes det flyttede tog stiplet, og
+dets nye første afgang vises ved markøren; intet ændres, før du slipper, og **Esc** annullerer. Et
+almindeligt klik på linjen vælger stadig toget, og et dobbeltklik åbner det stadig. En flytning, der ville
+føre toget uden for planens start- og sluttid, foretages ikke, på samme vilkår som en ændret tid.
+
 **Fortryd** i værktøjslinjen, eller **Ctrl+Z**, mens grafen har fokus (klik i den først), fortryder den
-seneste ændring foretaget i grafen; peg på knappen for at se, hvad den fortryder. De ti seneste ændringer
+seneste ændring af tider foretaget i grafen, en trukket tid eller et flyttet tog; peg på knappen for at se, hvad den fortryder. De ti seneste ændringer
 kan fortrydes, indtil siden genindlæses eller en anden plan åbnes. En ændring af et tog, der er blevet
 ændret igen siden, for eksempel på fanen **Tog**, fortrydes ikke, så den senere ændring bevares. En start-
 eller sluttid, der blev udvidet automatisk, forbliver, som den er.
+
+### Togets menu
+
+Højreklik på et tog for at åbne dets menu; toget bliver også valgt. Når et tog er valgt, åbner et
+højreklik på en tom del af grafen også dets menu, og det gør **Shift+F10** og menutasten også, når grafen har
+fokus. Piletasterne flytter mellem punkterne, og **Esc**, **Tab** eller et klik uden for menuen lukker den.
+Grafen har derefter fokus igen, så dens taster virker med det samme.
+
+- **Rediger** åbner toget på fanen **Tog**, ligesom et dobbeltklik.
+- **Dupliker…** åbner **Kopiér tog** med toget allerede valgt, så du kun skal angive forskydningen,
+  retningen og eventuelle gentagelser.
+- **Slet** sletter toget, når du har bekræftet det. Punktet kan ikke vælges, mens toget bruges af et
+  materielomløb eller en førertjeneste; peg på det for at se hvorfor.
+- Under **Kategori** vælger du togets kategori; den nuværende kategori vises med fed skrift.
+
+Duplikering, sletning og ændring af kategori fortrydes ikke med **Fortryd**.
 
 ### Krævede lokoførere
 

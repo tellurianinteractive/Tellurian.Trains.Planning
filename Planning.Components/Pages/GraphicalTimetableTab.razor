@@ -96,7 +96,7 @@ else
             {
                 <GraphicalScheduleEditor @key="graphSchedule.TimetableStretch.Id" Schedule="graphSchedule" Errors="ValidationState.Errors"
                                          SelectedTrainId="Selection.SelectedTrainId" OnTrainClicked="SelectTrain" OnTrainDoubleClicked="OpenTrain"
-                                         OnCallTimeShifted="ShiftCallTime" />
+                                         OnCallTimeShifted="ShiftCallTime" OnTrainMoved="MoveTrain" OnTrainMenuRequested="ShowTrainMenu" />
             }
         </div>
     </div>
@@ -118,7 +118,25 @@ else
 
     @if (_showClone)
     {
-        <ShiftTrainsDialog IsClone="true" OnApplied="() => _showClone = false" OnClosed="() => _showClone = false" />
+        <ShiftTrainsDialog IsClone="true" InitialTrainIds="_cloneTrainIds" OnApplied="CloseClone" OnClosed="CloseClone" />
+    }
+
+    @if (_menu is { } menu && MenuTrain is { } menuTrain)
+    {
+        <TrainContextMenu @key="menu" Train="menuTrain" Request="menu" Graphs="_graphList" Categories="TrainCategories"
+                          RemoveBlockedReason="@DeletionPresentation.BlockedReason(ScheduleState.Schedule?.MayDelete(menuTrain), "TrainReferenced", Translator)"
+                          OnEdit="() => EditFromMenu(menuTrain)" OnDuplicate="() => DuplicateFromMenu(menuTrain)"
+                          OnRemove="() => RemoveFromMenu(menuTrain)" OnCategory="category => SetCategoryFromMenu(menuTrain, category)"
+                          OnClose="CloseMenu" />
+    }
+
+    @if (_deleteTarget is { } deleteTarget)
+    {
+        <ConfirmDialog OnCancel="() => _deleteTarget = null" DismissOnBackdrop="true">
+            <span>@string.Format(System.Globalization.CultureInfo.CurrentCulture, Translator("DeleteTrainConfirm"), deleteTarget.IdentityWithCompany)</span>
+            <button class="danger" @onclick="DeleteConfirmed"><i class="fa-solid fa-trash"></i> @Translator("Delete")</button>
+            <button @onclick="() => _deleteTarget = null">@Translator("Cancel")</button>
+        </ConfirmDialog>
     }
 
     @if (_showUpdateTimings)
@@ -135,6 +153,9 @@ else
     private bool _showAdd;
     private bool _showMove;
     private bool _showClone;
+    private IReadOnlyCollection<int> _cloneTrainIds = [];
+    private TrainMenuRequest? _menu;
+    private Train? _deleteTarget;
     private bool _showUpdateTimings;
     private string? _updateAllTimingsError;
     private string? _graphEditError;
@@ -264,6 +285,88 @@ else
         }
         var descriptionKey = shift.Kind == CallTimeKind.Arrival ? "UndoArrival" : "UndoDeparture";
         GraphUndo.Record(new GraphEdit(descriptionKey, [train.IdentityWithCompany, shift.Call.Track.Station.Name], [before], [train.CaptureTimes()]));
+        ScheduleState.SaveAndNotify();
+    }
+
+    // The whole train moved by dragging its line, written to the plan in one change on release and kept so it can be
+    // undone; refused like a dragged time when it would take the train outside the plan's start or end time.
+    private void MoveTrain(TrainMove move)
+    {
+        _graphEditError = null;
+        if (ScheduleState.Schedule is not { } plan || !plan.Timetable.Trains.Any(t => ReferenceEquals(t, move.Train))) return;
+        var train = move.Train;
+        var before = train.CaptureTimes();
+        if (plan.Move(train, TrainExtensionsForMove.ClampMove(move.Minutes)) is null)
+        {
+            _graphEditError = "GraphTimeShiftRefused";
+            return;
+        }
+        GraphUndo.Record(new GraphEdit("UndoMove", [train.IdentityWithCompany], [before], [train.CaptureTimes()]));
+        ScheduleState.SaveAndNotify();
+    }
+
+    // ---- The menu of a train ----------------------------------------------------------------------------
+
+    // A right-click selects the train as well, so the graph shows which train the menu is for.
+    private void ShowTrainMenu(TrainMenuRequest request)
+    {
+        if (Selection.SelectedTrainId != request.TrainId) SelectTrain(request.TrainId);
+        _menu = request;
+    }
+
+    private Train? MenuTrain => _menu is { } menu ? ScheduleState.Timetable?.Trains.FirstOrDefault(t => t.Id == menu.TrainId) : null;
+
+    private IReadOnlyList<TrainCategory> TrainCategories =>
+        [.. (ScheduleState.Timetable?.TrainCategories ?? []).OrderBy(c => c.Name, StringComparer.CurrentCulture)];
+
+    private void CloseMenu() => _menu = null;
+
+    private void EditFromMenu(Train train)
+    {
+        _menu = null;
+        OpenTrain(train.Id);
+    }
+
+    // Duplicating opens the clone dialog with the train chosen, where the offset, the direction and any repeats are set.
+    private void DuplicateFromMenu(Train train)
+    {
+        _menu = null;
+        _cloneTrainIds = [train.Id];
+        _showClone = true;
+    }
+
+    private void CloseClone()
+    {
+        _showClone = false;
+        _cloneTrainIds = [];
+    }
+
+    private void RemoveFromMenu(Train train)
+    {
+        _menu = null;
+        _deleteTarget = train;
+    }
+
+    // Deleting follows the same rules as in the Trains tab: a train used by a vehicle schedule or a duty is kept. A
+    // deleted train is no longer selected (ScheduleStateService.NotifyChanged clears a selection of a missing train).
+    private void DeleteConfirmed()
+    {
+        if (_deleteTarget is { } train && ScheduleState.Schedule is { } plan && plan.TryDelete(train).IsSuccess) Save(plan);
+        _deleteTarget = null;
+    }
+
+    private void SetCategoryFromMenu(Train train, TrainCategory category)
+    {
+        _menu = null;
+        train.SetCategory(category);
+        if (ScheduleState.Schedule is { } plan) Save(plan);
+    }
+
+    // As in the Trains tab, the stop rules are applied again before saving: a category carries a stop pattern, so the
+    // calls that are stops may change with it.
+    private void Save(Plan plan)
+    {
+        plan.ApplyStopRules();
         ScheduleState.SaveAndNotify();
     }
 

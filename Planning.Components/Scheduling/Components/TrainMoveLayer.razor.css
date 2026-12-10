@@ -1,0 +1,29 @@
+/* The selected train's line as a handle: an invisible wide stroke along it to grab. While dragging, the moved line is
+   drawn dashed and the new start time is written beside the pointer. */
+.train-move {
+    .move-hit {
+        fill: none;
+        stroke: transparent;
+        stroke-width: 9px;
+        pointer-events: stroke;
+        cursor: ew-resize;
+        touch-action: none;
+    }
+
+    &.vertical .move-hit {
+        cursor: ns-resize;
+    }
+
+    .ghost line {
+        stroke-dasharray: 4 3;
+        opacity: 0.8;
+        pointer-events: none;
+    }
+
+    .drag-time {
+        font-size: 9pt;
+        font-weight: bold;
+        fill: #1a3a5c;
+        pointer-events: none;
+    }
+}

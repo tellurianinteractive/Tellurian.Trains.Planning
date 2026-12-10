@@ -1,4 +1,4 @@
-Im Reiter **Dienste** planen Sie **Lokführerdienste** – die Arbeit, die ein Triebfahrzeugführer während einer
+Im Reiter **Dienste** planst du **Lokführerdienste** – die Arbeit, die ein Triebfahrzeugführer während einer
 Fahrrunde verrichtet, als Folge der Zugabschnitte, die er fährt.
 
 Ein Dienst wird aus den **Zugabschnitten aufgebaut, die in den Fahrzeugumläufen bereits definiert sind**: den Traktionsabschnitten, die eine Lokomotive oder ein Triebzug fährt, und den **Rangieraufgaben**, die einen Führer brauchen, gleichgültig, ob
@@ -14,8 +14,8 @@ verkehrt; die zweite Spalte listet die **Zugabschnitte** in der Reihenfolge auf,
 - **Neuer Dienst** fügt einen leeren Dienst hinzu.
 - **+ Zugabschnitt** hängt den nächsten Abschnitt an. Die Auswahl bietet die Abschnitte an, die ein Führer als Nächstes übernehmen könnte:
   die, die zeitlich nicht mit den bereits im Dienst enthaltenen Abschnitten kollidieren und – sobald der Dienst
-  einen Abschnitt hat – die, die zum Ende dieses Abschnitts oder danach beginnen. Fügen Sie Abschnitte in Fahrtreihenfolge hinzu, bleibt diese Liste bei
-  den natürlichen Fortsetzungen, aber die Reihenfolge, in der Sie sie hinzufügen, spielt keine Rolle. Eine Rangieraufgabe
+  einen Abschnitt hat – die, die zum Ende dieses Abschnitts oder danach beginnen. Fügst du Abschnitte in Fahrtreihenfolge hinzu, bleibt diese Liste bei
+  den natürlichen Fortsetzungen, aber die Reihenfolge, in der du sie hinzufügst, spielt keine Rolle. Eine Rangieraufgabe
   wird mit dem Bahnhof einmal und den Zeiten erfasst, zwischen denen die Arbeit läuft, da sie nirgendwohin fährt.
 - Abschnitte müssen **nicht** am selben Bahnhof zusammentreffen: Zwischen zwei Abschnitten geht der Führer dorthin, wo der nächste
   Abschnitt beginnt.
@@ -25,14 +25,14 @@ Dienst die ungeraden und ein anderer die geraden Fahrrunden desselben Abschnitts
 
 ### Fahrrunden, Gesellschaft und Anmerkungen
 
-Mit dem **Bearbeiten**-Symbol (Bleistift) legen Sie die Kennung des Dienstes, die betreibende Gesellschaft und die Fahrrunden fest,
-an denen er verkehrt, und fügen freie **Dienstanmerkungen** hinzu, die für den ganzen Dienst gelten (getrennt von den
+Mit dem **Bearbeiten**-Symbol (Bleistift) legst du die Kennung des Dienstes, die betreibende Gesellschaft und die Fahrrunden fest,
+an denen er verkehrt, und fügst freie **Dienstanmerkungen** hinzu, die für den ganzen Dienst gelten (getrennt von den
 Anmerkungen je Halt, die an anderer Stelle angezeigt werden).
 
 ### Wechsel der Traktionseinheit
 
 Werden zwei aufeinanderfolgende Abschnitte **desselben Zuges** in einem Dienst von **verschiedenen Traktionseinheiten** gefahren, bleibt der Führer beim Zug, während die Lokomotive gewechselt wird. Der Reiter zeigt einen abgeleiteten
-Hinweis an dem Bahnhof, an dem dies geschieht – Sie geben ihn nicht von Hand ein.
+Hinweis an dem Bahnhof, an dem dies geschieht – du gibst ihn nicht von Hand ein.
 
 ### Validierung
 

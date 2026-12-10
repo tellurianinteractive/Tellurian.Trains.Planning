@@ -1,4 +1,4 @@
-Der Reiter **Länder** verwaltet die Länder, die auf Ihrer Anlage vorkommen – die Quelle der Länderauswahl,
+Der Reiter **Länder** verwaltet die Länder, die auf deiner Anlage vorkommen – die Quelle der Länderauswahl,
 die überall angezeigt wird, wo ein Land gewählt wird, etwa in den Reitern **Gesellschaften** und **Regionen**.
 
 ### Was ein Land ist
@@ -18,14 +18,14 @@ Länder werden auf der gesamten Anlage verwendet:
 
 - **Gesellschaften** gehören zu einem Land und werden nach den Ländern in diesem Katalog gefiltert.
 - **Regionen** gehören zu einem Land und stehen für Ziele außerhalb der Anlage.
-- Das Standardland bestimmt, welche Katalogeinträge vorgeschlagen werden, wenn Sie eine neue Anlage beginnen.
+- Das Standardland bestimmt, welche Katalogeinträge vorgeschlagen werden, wenn du eine neue Anlage beginnst.
 
 ### Länder verwalten
 
 Die Liste zeigt jedes Land mit Code und Sprachen. Die Länder stammen aus einem eingebauten
-Katalog – Sie wählen, welche für Ihre Anlage gelten.
+Katalog – du wählst, welche für deine Anlage gelten.
 
-- **Land hinzufügen** lässt Sie ein Land aus dem Katalog wählen, das noch nicht in Ihrer Anlage ist, und
+- **Land hinzufügen** lässt dich ein Land aus dem Katalog wählen, das noch nicht in deiner Anlage ist, und
   es hinzufügen. Ausländische Länder können für die Güterleitung und internationale Züge hinzugefügt werden.
-- **Löschen** entfernt ein Land aus Ihrer Anlage. Das wird blockiert, solange noch eine Gesellschaft oder Region
-  darauf verweist – weisen Sie diese zuerst neu zu oder entfernen Sie sie. Das Standardland kann nicht gelöscht werden.
+- **Löschen** entfernt ein Land aus deiner Anlage. Das wird blockiert, solange noch eine Gesellschaft oder Region
+  darauf verweist – weise diese zuerst neu zu oder entferne sie. Das Standardland kann nicht gelöscht werden.

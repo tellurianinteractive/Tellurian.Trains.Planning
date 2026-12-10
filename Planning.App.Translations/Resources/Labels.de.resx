@@ -322,7 +322,7 @@
     <value>Sonntag</value>
   </data>
   <data name="SettingsNoSchedule" xml:space="preserve">
-    <value>Kein Fahrplan geladen. Importieren Sie eine Datei auf der Registerkarte „Import“, um die Einstellungen zu bearbeiten.</value>
+    <value>Kein Fahrplan geladen. Importiere eine Datei auf der Registerkarte „Import“, um die Einstellungen zu bearbeiten.</value>
   </data>
   <data name="General" xml:space="preserve">
     <value>Allgemein</value>
@@ -406,7 +406,7 @@
     <value>Distanzmaßstab (px/km)</value>
   </data>
   <data name="RestoringWork" xml:space="preserve">
-    <value>Ihre Arbeit wird wiederhergestellt. Bitte warten…</value>
+    <value>Deine Arbeit wird wiederhergestellt. Bitte warten…</value>
   </data>
   <data name="StationSpacing" xml:space="preserve">
     <value>Stationsabstand (px)</value>
@@ -592,7 +592,7 @@
     <value>Umlauf</value>
   </data>
   <data name="SchedulesNoSchedule" xml:space="preserve">
-    <value>Kein Plan geladen. Erstellen oder öffnen Sie zuerst einen Plan.</value>
+    <value>Kein Plan geladen. Erstelle oder öffne zuerst einen Plan.</value>
   </data>
   <data name="SchedulesEmpty" xml:space="preserve">
     <value>Noch keine Fahrzeugumläufe.</value>
@@ -610,13 +610,13 @@
     <value>Der gesuchte Inhalt existiert leider nicht.</value>
   </data>
   <data name="GraphNoSchedule" xml:space="preserve">
-    <value>Kein Fahrplan geladen. Importieren Sie eine Datei auf der Registerkarte „Import“.</value>
+    <value>Kein Fahrplan geladen. Importiere eine Datei auf der Registerkarte „Import“.</value>
   </data>
   <data name="NoTimetableStretches" xml:space="preserve">
     <value>Der geladene Fahrplan enthält keine Fahrplanstrecken.</value>
   </data>
   <data name="SelectStretches" xml:space="preserve">
-    <value>Wählen Sie eine oder mehrere Strecken zur Anzeige.</value>
+    <value>Wähle eine oder mehrere Strecken zur Anzeige.</value>
   </data>
   <data name="GraphPart" xml:space="preserve">
     <value>Anzeigen</value>
@@ -631,7 +631,7 @@
     <value>Letzte Hälfte</value>
   </data>
   <data name="DragViewHere" xml:space="preserve">
-    <value>Ziehen Sie eine Ansicht hierher, um zu beginnen.</value>
+    <value>Ziehe eine Ansicht hierher, um zu beginnen.</value>
   </data>
   <data name="Theme" xml:space="preserve">
     <value>Thema</value>
@@ -742,25 +742,25 @@
     <value>Topologie</value>
   </data>
   <data name="TopologyHint" xml:space="preserve">
-    <value>Eine schematische Übersicht der Gleise der Anlage, in der jede Betriebsstelle einmal erscheint. Ziehen Sie eine Betriebsstelle dorthin, wo sie hingehört, dann folgen die Gleise.</value>
+    <value>Eine schematische Übersicht der Gleise der Anlage, in der jede Betriebsstelle einmal erscheint. Ziehe eine Betriebsstelle dorthin, wo sie hingehört, dann folgen die Gleise.</value>
   </data>
   <data name="TopologyArrangeAutomatically" xml:space="preserve">
     <value>Automatisch anordnen</value>
   </data>
   <data name="TopologyArrangeAutomaticallyHint" xml:space="preserve">
-    <value>Alle von Ihnen verschobenen Betriebsstellen vergessen und die ganze Skizze wieder automatisch zeichnen.</value>
+    <value>Alle von dir verschobenen Betriebsstellen vergessen und die ganze Skizze wieder automatisch zeichnen.</value>
   </data>
   <data name="TopologyNoStretches" xml:space="preserve">
-    <value>Definieren Sie Fahrplanabschnitte, um die Topologie zu sehen.</value>
+    <value>Definiere Fahrplanabschnitte, um die Topologie zu sehen.</value>
   </data>
   <data name="StretchesNoSchedule" xml:space="preserve">
-    <value>Öffnen oder importieren Sie einen Plan, um dessen Abschnitte zu bearbeiten.</value>
+    <value>Öffne oder importiere einen Plan, um dessen Abschnitte zu bearbeiten.</value>
   </data>
   <data name="SelectTrackStretch" xml:space="preserve">
     <value>Streckenabschnitt auswählen…</value>
   </data>
   <data name="TrackStretchNeedsLocations" xml:space="preserve">
-    <value>Fügen Sie mindestens zwei Betriebsstellen hinzu, bevor Sie Streckenabschnitte definieren.</value>
+    <value>Füge mindestens zwei Betriebsstellen hinzu, bevor du Streckenabschnitte definierst.</value>
   </data>
   <data name="NoTrackStretches" xml:space="preserve">
     <value>Noch keine Streckenabschnitte definiert.</value>
@@ -793,7 +793,7 @@
     <value>Noch keine Fahrdienstabschnitte. Verwende „Neu erzeugen“, um sie aus den Streckenabschnitten zu erstellen.</value>
   </data>
   <data name="TimetableStretchNeedsTrackStretches" xml:space="preserve">
-    <value>Fügen Sie Streckenabschnitte hinzu, bevor Sie Fahrplanabschnitte definieren.</value>
+    <value>Füge Streckenabschnitte hinzu, bevor du Fahrplanabschnitte definierst.</value>
   </data>
   <data name="DeleteTimetableStretchConfirm" xml:space="preserve">
     <value>Fahrplanabschnitt {0} löschen?</value>
@@ -802,7 +802,7 @@
     <value>Fahrplanabschnitt hinzufügen</value>
   </data>
   <data name="TimetableStretchEmptyRoute" xml:space="preserve">
-    <value>Noch keine Streckenabschnitte im Laufweg. Fügen Sie unten einen hinzu.</value>
+    <value>Noch keine Streckenabschnitte im Laufweg. Füge unten einen hinzu.</value>
   </data>
   <data name="AddToRoute" xml:space="preserve">
     <value>Zum Laufweg hinzufügen</value>
@@ -829,13 +829,13 @@
     <value>Ein Fahrplanabschnitt mit dieser Nummer existiert bereits.</value>
   </data>
   <data name="TimetableStretchRouteRequired" xml:space="preserve">
-    <value>Fügen Sie dem Laufweg mindestens einen Streckenabschnitt hinzu.</value>
+    <value>Füge dem Laufweg mindestens einen Streckenabschnitt hinzu.</value>
   </data>
   <data name="RegionNameRequired" xml:space="preserve">
     <value>Der Name ist erforderlich.</value>
   </data>
   <data name="CompaniesNoSchedule" xml:space="preserve">
-    <value>Keine Anlage geladen. Importieren oder erstellen Sie zuerst einen Fahrplan.</value>
+    <value>Keine Anlage geladen. Importiere oder erstelle zuerst einen Fahrplan.</value>
   </data>
   <data name="NoCompanies" xml:space="preserve">
     <value>Es wurden noch keine Unternehmen hinzugefügt.</value>
@@ -880,7 +880,7 @@
     <value>Dies ersetzt die aktuell geladene Anlage. Fortfahren?</value>
   </data>
   <data name="CountriesNoSchedule" xml:space="preserve">
-    <value>Keine Anlage geladen. Importieren oder erstellen Sie zuerst einen Fahrplan.</value>
+    <value>Keine Anlage geladen. Importiere oder erstelle zuerst einen Fahrplan.</value>
   </data>
   <data name="CountriesDescription" xml:space="preserve">
     <value>Die von der Anlage verwendeten Länder, für Unternehmen und Regionen.</value>
@@ -907,7 +907,7 @@
     <value>Land '{0}' aus der Anlage entfernen?</value>
   </data>
   <data name="TrainCategoriesNoSchedule" xml:space="preserve">
-    <value>Keine Anlage geladen. Importieren oder erstellen Sie zuerst einen Fahrplan.</value>
+    <value>Keine Anlage geladen. Importiere oder erstelle zuerst einen Fahrplan.</value>
   </data>
   <data name="NoTrainCategories" xml:space="preserve">
     <value>Es wurden noch keine Zugkategorien definiert.</value>
@@ -946,7 +946,7 @@
     <value>Aus Katalog hinzufügen</value>
   </data>
   <data name="AddFromCatalogueHint" xml:space="preserve">
-    <value>In den Ländern der Anlage registrierte Unternehmen. Wählen Sie die hinzuzufügenden aus.</value>
+    <value>In den Ländern der Anlage registrierte Unternehmen. Wähle die hinzuzufügenden aus.</value>
   </data>
   <data name="Loading" xml:space="preserve">
     <value>Wird geladen…</value>
@@ -985,7 +985,7 @@
     <value>Hochladen fehlgeschlagen: {0}</value>
   </data>
   <data name="ModuleRegistryUrlMissing" xml:space="preserve">
-    <value>Legen Sie zuerst die Module-Registry-API-URL unter Einstellungen → Import &amp; Export fest.</value>
+    <value>Lege zuerst die Module-Registry-API-URL unter Einstellungen → Import &amp; Export fest.</value>
   </data>
   <data name="ExportFailed" xml:space="preserve">
     <value>Export fehlgeschlagen: {0}</value>
@@ -1018,7 +1018,7 @@
     <value>Fahrweg</value>
   </data>
   <data name="TrackRouteHint" xml:space="preserve">
-    <value>Geben Sie die Betriebsstelle an, von der ein Zug kommt, die, zu der er weiterfährt, oder beide, dann wird ein neuer Zug auf diesem Laufweg auf dieses Gleis gelegt — auch in der Gegenrichtung, wenn beide Richtungen angekreuzt ist. Ein neuer Zug, für den kein Gleis vorgesehen ist, kommt auf ein Gleis mit Bahnsteig, wo er zum Reisendenwechsel hält, und sonst auf das Hauptgleis.</value>
+    <value>Gib die Betriebsstelle an, von der ein Zug kommt, die, zu der er weiterfährt, oder beide, dann wird ein neuer Zug auf diesem Laufweg auf dieses Gleis gelegt — auch in der Gegenrichtung, wenn beide Richtungen angekreuzt ist. Ein neuer Zug, für den kein Gleis vorgesehen ist, kommt auf ein Gleis mit Bahnsteig, wo er zum Reisendenwechsel hält, und sonst auf das Hauptgleis.</value>
   </data>
   <data name="BackgroundColor" xml:space="preserve">
     <value>Farbe</value>
@@ -1210,7 +1210,7 @@
     <value>Norwegisch</value>
   </data>
   <data name="OperationLocationsNoSchedule" xml:space="preserve">
-    <value>Es ist keine Anlage geladen. Importieren oder erstellen Sie zuerst einen Fahrplan.</value>
+    <value>Es ist keine Anlage geladen. Importiere oder erstelle zuerst einen Fahrplan.</value>
   </data>
   <data name="OperationalTimes" xml:space="preserve">
     <value>Überschreibungen der Betriebszeiten</value>
@@ -1237,13 +1237,13 @@
     <value>Kann nicht gelöscht werden: Diese Region ist einer oder mehreren Stationen zugewiesen.</value>
   </data>
   <data name="RegionsNoSchedule" xml:space="preserve">
-    <value>Es ist keine Anlage geladen. Importieren oder erstellen Sie zuerst einen Fahrplan.</value>
+    <value>Es ist keine Anlage geladen. Importiere oder erstelle zuerst einen Fahrplan.</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Speichern</value>
   </data>
   <data name="SelectLocationType" xml:space="preserve">
-    <value>Wählen Sie den Typ der hinzuzufügenden Betriebsstelle:</value>
+    <value>Wähle den Typ der hinzuzufügenden Betriebsstelle:</value>
   </data>
   <data name="Shadow" xml:space="preserve">
     <value>Schatten?</value>
@@ -1315,7 +1315,7 @@
     <value>Schriftart für Berichte</value>
   </data>
   <data name="ReportFontFamilyHelp" xml:space="preserve">
-    <value>Die Schriftart, in der gedruckte Berichte gesetzt werden. Die übrige Oberfläche behält ihre eigene Schriftart. Angeboten werden nur Schriftarten, die auf diesem Gerät installiert sind – installieren Sie eine Eisenbahnschrift wie Bahnschrift, Farringdon, Railway oder DIN 1451, und sie erscheint hier unter Eisenbahn und Verkehr. Der Name wird mit dem Plan gespeichert: auf einem anderen Rechner gedruckt, verwendet der Bericht diese Schriftart, wenn sie dort installiert ist, sonst eine ähnliche.</value>
+    <value>Die Schriftart, in der gedruckte Berichte gesetzt werden. Die übrige Oberfläche behält ihre eigene Schriftart. Angeboten werden nur Schriftarten, die auf diesem Gerät installiert sind – installiere eine Eisenbahnschrift wie Bahnschrift, Farringdon, Railway oder DIN 1451, und sie erscheint hier unter Eisenbahn und Verkehr. Der Name wird mit dem Plan gespeichert: auf einem anderen Rechner gedruckt, verwendet der Bericht diese Schriftart, wenn sie dort installiert ist, sonst eine ähnliche.</value>
   </data>
   <data name="Railway" xml:space="preserve">
     <value>Eisenbahn und Verkehr</value>
@@ -1345,7 +1345,7 @@
     <value>(und {0} weitere)</value>
   </data>
   <data name="TrainsNoSchedule" xml:space="preserve">
-    <value>Keine Anlage geladen. Erstellen oder öffnen Sie zuerst einen Plan.</value>
+    <value>Keine Anlage geladen. Erstelle oder öffne zuerst einen Plan.</value>
   </data>
   <data name="NoTrains" xml:space="preserve">
     <value>Noch keine Züge.</value>
@@ -1378,7 +1378,7 @@
     <value>Abfahrtszeit</value>
   </data>
   <data name="CouldNotCreateTrainPair" xml:space="preserve">
-    <value>Der Zug und sein Gegenzug konnten nicht erstellt werden. Prüfen Sie, ob es einen Weg zwischen den Orten gibt und ob die Abfahrtszeit des Gegenzugs innerhalb der Start- und Endzeit des Plans liegt.</value>
+    <value>Der Zug und sein Gegenzug konnten nicht erstellt werden. Prüfe, ob es einen Weg zwischen den Orten gibt und ob die Abfahrtszeit des Gegenzugs innerhalb der Start- und Endzeit des Plans liegt.</value>
   </data>
   <data name="Create" xml:space="preserve">
     <value>Erstellen</value>
@@ -1396,7 +1396,7 @@
     <value>Es gibt keine Strecke zwischen den gewählten Orten.</value>
   </data>
   <data name="InvalidTime" xml:space="preserve">
-    <value>Geben Sie eine gültige Zeit ein (HH:MM).</value>
+    <value>Gib eine gültige Zeit ein (HH:MM).</value>
   </data>
   <data name="MoveTrains" xml:space="preserve">
     <value>Züge verschieben</value>
@@ -1447,7 +1447,7 @@
     <value>Minuten</value>
   </data>
   <data name="InvalidMinutes" xml:space="preserve">
-    <value>Geben Sie eine ganze Zahl von Minuten ein, z. B. 5, +5 oder -5.</value>
+    <value>Gib eine ganze Zahl von Minuten ein, z. B. 5, +5 oder -5.</value>
   </data>
   <data name="MinutesOrStartTime" xml:space="preserve">
     <value>Minuten oder neue Startzeit (hh:mm)</value>
@@ -1456,7 +1456,7 @@
     <value>Minuten oder neue Startzeit des ersten Zuges (hh:mm)</value>
   </data>
   <data name="InvalidMinutesOrTime" xml:space="preserve">
-    <value>Geben Sie ganze Minuten (z. B. 5, +5 oder -5) oder eine Startzeit (z. B. 08:30) ein.</value>
+    <value>Gib ganze Minuten (z. B. 5, +5 oder -5) oder eine Startzeit (z. B. 08:30) ein.</value>
   </data>
   <data name="ShiftPreview" xml:space="preserve">
     <value>{0} Min. · erster Zug {1} → {2}</value>
@@ -1562,7 +1562,7 @@
     <value>Dieser Halt kann nicht entfernt werden: Der Zuglauf oder ein darüber geplanter Zugabschnitt beginnt oder endet hier.</value>
   </data>
   <data name="CallStopRequiredButImpossible" xml:space="preserve">
-    <value>Ein Zugabschnitt beginnt oder endet hier, aber der Zug kann an dieser Betriebsstelle nicht halten. Verschieben Sie den Halt oder den Zugabschnitt.</value>
+    <value>Ein Zugabschnitt beginnt oder endet hier, aber der Zug kann an dieser Betriebsstelle nicht halten. Verschiebe den Halt oder den Zugabschnitt.</value>
   </data>
   <data name="CallReferenced" xml:space="preserve">
     <value>Löschen nicht möglich: Dieser Halt wird von Fahrzeugumläufen oder Diensten verwendet.</value>
@@ -1598,10 +1598,10 @@
     <value>Fahrrunden-Muster</value>
   </data>
   <data name="SessionPatternHint" xml:space="preserve">
-    <value>Legen Sie die Fahrrunden-Kombinationen fest, die Züge nutzen können, z. B. 1-3 oder 4 7.</value>
+    <value>Lege die Fahrrunden-Kombinationen fest, die Züge nutzen können, z. B. 1-3 oder 4 7.</value>
   </data>
   <data name="DayPatternHint" xml:space="preserve">
-    <value>Legen Sie die Tageskombinationen fest, die Züge nutzen können.</value>
+    <value>Lege die Tageskombinationen fest, die Züge nutzen können.</value>
   </data>
   <data name="AddSessionPattern" xml:space="preserve">
     <value>Hinzufügen</value>
@@ -1619,10 +1619,10 @@
     <value>Bei Ankunft einen Hinweis anzeigen, als welcher Zug dieser laut Fahrplan weiterfährt.</value>
   </data>
   <data name="CargoFlowNoSchedule" xml:space="preserve">
-    <value>Erstellen oder importieren Sie eine Anlage, um Wagenströme zu planen.</value>
+    <value>Erstelle oder importiere eine Anlage, um Wagenströme zu planen.</value>
   </data>
   <data name="CargoFlowDescription" xml:space="preserve">
-    <value>Planen Sie Wagenströme in zwei Schritten: Definieren Sie wiederverwendbare Güterziele und fügen Sie dann Wagenströme zu Zügen hinzu.</value>
+    <value>Plane Wagenströme in zwei Schritten: Definiere wiederverwendbare Güterziele und füge dann Wagenströme zu Zügen hinzu.</value>
   </data>
   <data name="CargoDestinations" xml:space="preserve">
     <value>Güterziele</value>
@@ -1766,10 +1766,10 @@
     <value>Herkunftsbetriebsstelle hinzufügen</value>
   </data>
   <data name="CargoTrainsDescription" xml:space="preserve">
-    <value>Wagenströme zu Zügen hinzufügen: Wählen Sie einen Zug und legen Sie dann fest, wo Wagen an- und abgekuppelt werden und welche Güterziele gelten.</value>
+    <value>Wagenströme zu Zügen hinzufügen: Wähle einen Zug und lege dann fest, wo Wagen an- und abgekuppelt werden und welche Güterziele gelten.</value>
   </data>
   <data name="CargoTrainsNeedDestinations" xml:space="preserve">
-    <value>Fügen Sie zuerst mindestens ein Güterziel auf der Registerkarte Güterziele hinzu.</value>
+    <value>Füge zuerst mindestens ein Güterziel auf der Registerkarte Güterziele hinzu.</value>
   </data>
   <data name="SelectTrain" xml:space="preserve">
     <value>Zug auswählen…</value>
@@ -1877,7 +1877,7 @@
     <value>Neues Fahrzeug anlegen</value>
   </data>
   <data name="VehicleIdentityAlreadyUsed" xml:space="preserve">
-    <value>Betreiber und Nummer {0} werden bereits von {1} verwendet. Wählen Sie eine andere Nummer oder einen anderen Betreiber.</value>
+    <value>Betreiber und Nummer {0} werden bereits von {1} verwendet. Wähle eine andere Nummer oder einen anderen Betreiber.</value>
   </data>
   <data name="VehicleType" xml:space="preserve">
     <value>Fahrzeugtyp</value>
@@ -1970,7 +1970,7 @@
     <value>Der Plan konnte nicht gespeichert werden</value>
   </data>
   <data name="SaveFailedHint" xml:space="preserve">
-    <value>Ihre letzten Änderungen werden nicht gesichert. Machen Sie die letzte Änderung rückgängig — meist ein Zug mit weniger als zwei Halten oder ein Laufweg ohne Streckenabschnitte — und prüfen Sie, ob diese Warnung verschwindet. Bis dahin geht alles verloren, was Sie tun, sobald die Seite neu geladen wird.</value>
+    <value>Deine letzten Änderungen werden nicht gesichert. Mache die letzte Änderung rückgängig — meist ein Zug mit weniger als zwei Halten oder ein Laufweg ohne Streckenabschnitte — und prüfe, ob diese Warnung verschwindet. Bis dahin geht alles verloren, was du tust, sobald die Seite neu geladen wird.</value>
   </data>
   <data name="NoConflicts" xml:space="preserve">
     <value>Keine Konflikte</value>
@@ -1979,13 +1979,13 @@
     <value>Der Plan konnte nicht geprüft werden</value>
   </data>
   <data name="PlanNotCheckedExplanation" xml:space="preserve">
-    <value>Eine Prüfung ist fehlgeschlagen, daher sind die Konflikte unbekannt, nicht abwesend. Kopieren Sie die Details und melden Sie sie zusammen mit der Plandatei.</value>
+    <value>Eine Prüfung ist fehlgeschlagen, daher sind die Konflikte unbekannt, nicht abwesend. Kopiere die Details und melde sie zusammen mit der Plandatei.</value>
   </data>
   <data name="ErrorReports" xml:space="preserve">
     <value>Zu meldende Fehler</value>
   </data>
   <data name="ErrorReportExplanation" xml:space="preserve">
-    <value>In der App ist ein Fehler aufgetreten. Bitte melden Sie ihn: E-Mail erstellen öffnet eine neue Nachricht in Ihrem E-Mail-Programm, in der Sie den Empfänger selbst wählen. Bei Webmail verwenden Sie Kopieren und fügen den Bericht in eine neue Nachricht ein.</value>
+    <value>In der App ist ein Fehler aufgetreten. Bitte melde ihn: E-Mail erstellen öffnet eine neue Nachricht in deinem E-Mail-Programm, in der du den Empfänger selbst wählst. Bei Webmail verwendest du Kopieren und fügst den Bericht in eine neue Nachricht ein.</value>
   </data>
   <data name="CreateMail" xml:space="preserve">
     <value>E-Mail erstellen</value>
@@ -1997,7 +1997,7 @@
     <value>Leeren</value>
   </data>
   <data name="ErrorReportShortened" xml:space="preserve">
-    <value>Der Bericht ist zu lang für die E-Mail, die nur seinen Anfang erhält. Verwenden Sie stattdessen Kopieren und fügen Sie den ganzen Bericht in die E-Mail ein.</value>
+    <value>Der Bericht ist zu lang für die E-Mail, die nur seinen Anfang erhält. Verwende stattdessen Kopieren und füge den ganzen Bericht in die E-Mail ein.</value>
   </data>
   <data name="ShowConflicts" xml:space="preserve">
     <value>Konflikte anzeigen</value>
@@ -2181,10 +2181,10 @@
     <value>Dienste</value>
   </data>
   <data name="DutiesDescription" xml:space="preserve">
-    <value>Fahrerdienste planen – die Folge von Zugabschnitten, die ein Fahrer fährt. Fügen Sie die Zugabschnitte nacheinander hinzu; der Fahrer geht zwischen den Zugabschnitten zu Fuß, sie müssen also nicht an derselben Station beginnen. Die Zugabschnitte sind die bereits in den Fahrzeugumläufen definierten Triebfahrzeugabschnitte.</value>
+    <value>Fahrerdienste planen – die Folge von Zugabschnitten, die ein Fahrer fährt. Füge die Zugabschnitte nacheinander hinzu; der Fahrer geht zwischen den Zugabschnitten zu Fuß, sie müssen also nicht an derselben Station beginnen. Die Zugabschnitte sind die bereits in den Fahrzeugumläufen definierten Triebfahrzeugabschnitte.</value>
   </data>
   <data name="DutiesNoSchedule" xml:space="preserve">
-    <value>Öffnen oder importieren Sie einen Plan, um Fahrerdienste zu bearbeiten.</value>
+    <value>Öffne oder importiere einen Plan, um Fahrerdienste zu bearbeiten.</value>
   </data>
   <data name="DutiesEmpty" xml:space="preserve">
     <value>Noch keine Fahrerdienste. Mit ‚Neuer Dienst‘ einen hinzufügen.</value>
@@ -2508,7 +2508,7 @@
     <value>Wie der Schlüssel heißt, damit der Lokführer den richtigen verlangen kann, wo ein Bahnhof mehrere verwahrt. Optional.</value>
   </data>
   <data name="NoMannedStationsForLockKey" xml:space="preserve">
-    <value>Noch kann kein besetzter Bahnhof einen Schlüssel verwahren. Markieren Sie zuerst den verwahrenden Bahnhof als besetzt.</value>
+    <value>Noch kann kein besetzter Bahnhof einen Schlüssel verwahren. Markiere zuerst den verwahrenden Bahnhof als besetzt.</value>
   </data>
   <data name="LockKeyIgnoredHint" xml:space="preserve">
     <value>Dieser Schlüssel wird derzeit nicht beachtet: warum, steht unter Konflikte. Er bleibt erhalten und gilt wieder, sobald das behoben ist.</value>
@@ -2544,7 +2544,7 @@
     <value>Züge einer Rangierkategorie werden an einem Bahnhof über eine bestimmte Zeitspanne ausgeführt. Ein solcher Zug hat nur einen Halt: die Ankunftszeit ist der Beginn der Arbeit, die Abfahrtszeit ihr Ende.</value>
   </data>
   <data name="ServiceCategoryHint" xml:space="preserve">
-    <value>Züge einer Dienstkategorie geben an ihren Halten nichts ab und nehmen nichts auf: ein Bauzug, oder eine Lokomotive oder ein Triebzug, die aus dem Betrieb gefahren werden. Benennen Sie die Kategorie danach, was ihre Züge tun. Ein Zug, der Materialwagen zurücklässt, tauscht Güter aus und gehört in eine Güterkategorie.</value>
+    <value>Züge einer Dienstkategorie geben an ihren Halten nichts ab und nehmen nichts auf: ein Bauzug, oder eine Lokomotive oder ein Triebzug, die aus dem Betrieb gefahren werden. Benenne die Kategorie danach, was ihre Züge tun. Ein Zug, der Materialwagen zurücklässt, tauscht Güter aus und gehört in eine Güterkategorie.</value>
   </data>
   <data name="TrainCategoryTypeHint" xml:space="preserve">
     <value>Der Typ gibt an, was Züge dieser Kategorie an ihren Halten abgeben und aufnehmen; das entscheidet, wo sie überhaupt halten können.</value>
@@ -2559,7 +2559,7 @@
     <value>Dauer (Minuten)</value>
   </data>
   <data name="CouldNotCreateShuntingTask" xml:space="preserve">
-    <value>Die Rangieraufgabe konnte nicht erstellt werden. Prüfen Sie, ob der Bahnhof ein Gleis hat und die Zeiten in der Betriebszeit liegen.</value>
+    <value>Die Rangieraufgabe konnte nicht erstellt werden. Prüfe, ob der Bahnhof ein Gleis hat und die Zeiten in der Betriebszeit liegen.</value>
   </data>
   <data name="MaximumExplanation" xml:space="preserve">
     <value>Eine Lastgrenze wird als Zahl mit einem Zeichen gedruckt, das angibt, was gezählt wird. Jede Zahl ist ein Höchstwert.</value>
@@ -2601,13 +2601,13 @@
     <value>DCC-Adresse</value>
   </data>
   <data name="DccAddressHelp" xml:space="preserve">
-    <value>Jedes mitgebrachte Triebfahrzeug braucht eine eigene DCC-Adresse, auch die Reservefahrzeuge. Geben Sie 0 ein, wenn der Eigentümer sie noch nennen muss.</value>
+    <value>Jedes mitgebrachte Triebfahrzeug braucht eine eigene DCC-Adresse, auch die Reservefahrzeuge. Gib 0 ein, wenn der Eigentümer sie noch nennen muss.</value>
   </data>
   <data name="DccAddressToBeProvided" xml:space="preserve">
     <value>Folgt vom Eigentümer</value>
   </data>
   <data name="DccAddressMissing" xml:space="preserve">
-    <value>DCC-Adresse fehlt. Jedes Triebfahrzeug braucht eine; geben Sie 0 ein, wenn der Eigentümer sie nennen soll.</value>
+    <value>DCC-Adresse fehlt. Jedes Triebfahrzeug braucht eine; gib 0 ein, wenn der Eigentümer sie nennen soll.</value>
   </data>
   <data name="VehicleNumber" xml:space="preserve">
     <value>Fahrzeugnummer</value>
@@ -2616,7 +2616,7 @@
     <value>Die Nummer des Fahrzeugs, das dieser Eigentümer mitbringt, z. B. 1328. Jedes Fahrzeug kann seine eigene Nummer tragen, auch die Reservefahrzeuge.</value>
   </data>
   <data name="DccAddressInvalid" xml:space="preserve">
-    <value>Geben Sie eine DCC-Adresse von 0 bis 9999 ein; 0 bedeutet, dass der Eigentümer sie nennen soll.</value>
+    <value>Gib eine DCC-Adresse von 0 bis 9999 ein; 0 bedeutet, dass der Eigentümer sie nennen soll.</value>
   </data>
   <data name="PrimaryContributor" xml:space="preserve">
     <value>Primär</value>
@@ -2655,7 +2655,7 @@
     <value>Nur die ohne Eigentümer?</value>
   </data>
   <data name="ParticipantNameRequired" xml:space="preserve">
-    <value>Geben Sie den Namen des Teilnehmers ein.</value>
+    <value>Gib den Namen des Teilnehmers ein.</value>
   </data>
   <data name="ParticipantNameInUse" xml:space="preserve">
     <value>Es gibt bereits einen Teilnehmer mit diesem Namen.</value>
@@ -2673,7 +2673,7 @@
     <value>Noch keine Teilnehmer. Ein als Eigentümer eingegebener Name wird hier hinzugefügt.</value>
   </data>
   <data name="ParticipantsDescription" xml:space="preserve">
-    <value>Alle, die als Eigentümer eingetragen sind. Korrigieren Sie hier einen falsch geschriebenen Namen, dann ist er überall korrigiert.</value>
+    <value>Alle, die als Eigentümer eingetragen sind. Korrigiere hier einen falsch geschriebenen Namen, dann ist er überall korrigiert.</value>
   </data>
   <data name="TypeParticipantName" xml:space="preserve">
     <value>Namen eingeben…</value>
@@ -2724,7 +2724,7 @@
     <value>Fahrkarten verwenden?</value>
   </data>
   <data name="UsePassengerTicketsHelp" xml:space="preserve">
-    <value>Ob das Treffen mit Fahrkarten betrieben wird: Ein Reisender kauft eine Fahrkarte dort, wo die Reise beginnt, und fährt damit. Ist dies gesetzt, können Sie die Bahnhöfe markieren, an denen Reisende umsteigen, und diese Umsteigebahnhöfe erscheinen dann in den Lokführerdiensten und in den allgemeinen Anweisungen.</value>
+    <value>Ob das Treffen mit Fahrkarten betrieben wird: Ein Reisender kauft eine Fahrkarte dort, wo die Reise beginnt, und fährt damit. Ist dies gesetzt, kannst du die Bahnhöfe markieren, an denen Reisende umsteigen, und diese Umsteigebahnhöfe erscheinen dann in den Lokführerdiensten und in den allgemeinen Anweisungen.</value>
   </data>
   <data name="TrainsPerTicket" xml:space="preserve">
     <value>Züge je Fahrkarte</value>
@@ -2736,7 +2736,7 @@
     <value>Umsteigebahnhof?</value>
   </data>
   <data name="IsPassengerInterchangeHelp" xml:space="preserve">
-    <value>Ob Reisende hier umsteigen. Ein Personenzug, der an einem Umsteigebahnhof hält, wird bei der Ankunft angewiesen, die Reisenden zu übergeben, die mit einem anderen Zug weiterfahren. Wird nur angeboten, solange das Treffen mit Fahrkarten betrieben wird; die Markierung bleibt erhalten, wenn Sie diese wieder ausschalten.</value>
+    <value>Ob Reisende hier umsteigen. Ein Personenzug, der an einem Umsteigebahnhof hält, wird bei der Ankunft angewiesen, die Reisenden zu übergeben, die mit einem anderen Zug weiterfahren. Wird nur angeboten, solange das Treffen mit Fahrkarten betrieben wird; die Markierung bleibt erhalten, wenn du diese wieder ausschaltest.</value>
   </data>
   <data name="Interchanges" xml:space="preserve">
     <value>Umsteigebahnhöfe</value>
@@ -2754,7 +2754,7 @@
     <value>An einer angekreuzten Betriebsstelle hält der Zug, die übrigen durchfährt er. Wo ein Zug beginnt und wo er endet, ist immer ein Halt, ganz gleich, was hier angekreuzt ist.</value>
   </data>
   <data name="NoStopPatternHint" xml:space="preserve">
-    <value>Kein Haltemuster: ein neuer Zug dieser Kategorie hält überall dort, wo er abgeben kann, was er befördert, und kein Halt wird gemeldet. Kreuzen Sie die Betriebsstellen an, an denen die Züge halten, um der Kategorie eines zu geben.</value>
+    <value>Kein Haltemuster: ein neuer Zug dieser Kategorie hält überall dort, wo er abgeben kann, was er befördert, und kein Halt wird gemeldet. Kreuze die Betriebsstellen an, an denen die Züge halten, um der Kategorie eines zu geben.</value>
   </data>
   <data name="StopPatternHasNoLocations" xml:space="preserve">
     <value>Keine Betriebsstelle der Anlage nimmt auf, was diese Kategorie befördert, ihre Züge haben also nirgends einen Halt.</value>
@@ -2811,7 +2811,7 @@
     <value>Pro Betriebsstelle</value>
   </data>
   <data name="LocationCallsDescription" xml:space="preserve">
-    <value>Alle Züge, die eine Betriebsstelle berühren, in der Reihenfolge ihres Eintreffens. Wählen Sie das Gleis, das jeder Zug benutzt.</value>
+    <value>Alle Züge, die eine Betriebsstelle berühren, in der Reihenfolge ihres Eintreffens. Wähle das Gleis, das jeder Zug benutzt.</value>
   </data>
   <data name="NoCallsAtLocation" xml:space="preserve">
     <value>Keine Züge berühren diese Betriebsstelle.</value>
@@ -2940,7 +2940,7 @@
     <value>Es gibt keine Bahnhöfe mit Gleisen zum Anzeigen.</value>
   </data>
   <data name="TrackOccupancyDragHint" xml:space="preserve">
-    <value>Ziehen Sie einen Zug auf ein anderes Gleis desselben Bahnhofs, um ihn zu verschieben.</value>
+    <value>Ziehe einen Zug auf ein anderes Gleis desselben Bahnhofs, um ihn zu verschieben.</value>
   </data>
   <data name="TrackOccupancyHeld" xml:space="preserve">
     <value>Abgestellte Fahrzeuge</value>
@@ -2961,10 +2961,10 @@
     <value>Startzettel</value>
   </data>
   <data name="StartLabelsHelp" xml:space="preserve">
-    <value>Welche Züge einen Startzettel bekommen: eine gefaltete Karte, die auf das Startgleis gestellt wird. Keine: kein Zettel. Erste: nur der Zug, der den Tag für eine Lok oder einen Triebzug beginnt. Alle: jeder Zug, der hier startet. Ein Zug bekommt nur dann einen Zettel, wenn sowohl seine Zuggattung als auch sein Bahnhof es erlauben; die engere Wahl gilt.</value>
+    <value>Welche Züge einen Startzettel bekommen: eine gefaltete Karte, die auf das Startgleis gestellt wird. Keine: kein Zettel. Erste: nur der Zug, der den Tag für eine Lok oder einen Triebzug beginnt. Alle: jeder Zug, der hier startet. Ein Zug bekommt nur dann einen Zettel, wenn sowohl seine Zugkategorie als auch sein Bahnhof es erlauben; die engere Wahl gilt.</value>
   </data>
   <data name="NoStartLabels" xml:space="preserve">
-    <value>Keine Startzettel zu drucken: Wählen Sie Erste oder Alle sowohl für eine Zuggattung als auch für den Bahnhof, an dem ihre Züge starten.</value>
+    <value>Keine Startzettel zu drucken: Wähle Erste oder Alle sowohl für eine Zugkategorie als auch für den Bahnhof, an dem ihre Züge starten.</value>
   </data>
   <data name="ArrivedAs" xml:space="preserve">
     <value>Angekommen als Zug</value>
@@ -3027,7 +3027,7 @@
     <value>Kennung des Fahrzeugs eingeben</value>
   </data>
   <data name="VehicleIdentityRequired" xml:space="preserve">
-    <value>Geben Sie die Kennung des Fahrzeugs ein.</value>
+    <value>Gib die Kennung des Fahrzeugs ein.</value>
   </data>
   <data name="AddOtherVehicle" xml:space="preserve">
     <value>Fahrzeug hinzufügen</value>
@@ -3072,16 +3072,16 @@
     <value>Erforderliche Haltezeiten prüfen?</value>
   </data>
   <data name="ValidateRequiredStopTimesHelp" xml:space="preserve">
-    <value>Meldet einen Zug, der kürzer an einem Halt steht, als die Zugfreigabe oder, wo die Lok umgesetzt wird, das Umsetzen der Lok erfordert. Beheben Sie es, indem Sie den Halt verlängern oder die erforderliche Zeit in den Einstellungen senken.</value>
+    <value>Meldet einen Zug, der kürzer an einem Halt steht, als die Zugfreigabe oder, wo die Lok umgesetzt wird, das Umsetzen der Lok erfordert. Behebe es, indem du den Halt verlängerst oder die erforderliche Zeit in den Einstellungen senkst.</value>
   </data>
   <data name="Summary" xml:space="preserve">
     <value>Zusammenfassung</value>
   </data>
   <data name="SummaryOwnerHint" xml:space="preserve">
-    <value>Details siehe Seite mit Ihrem Namen.</value>
+    <value>Details siehe Seite mit deinem Namen.</value>
   </data>
   <data name="SummaryLocationHint" xml:space="preserve">
-    <value>Details siehe Seite Ihres Bahnhofs dazu, wie die Fahrzeuge anfangs aufzustellen sind.</value>
+    <value>Details siehe Seite deines Bahnhofs dazu, wie die Fahrzeuge anfangs aufzustellen sind.</value>
   </data>
   <data name="SummaryItems" xml:space="preserve">
     <value>Anzahl</value>
@@ -3171,7 +3171,7 @@
     <value>Schicht</value>
   </data>
   <data name="DriverDutiesSelectionIntro" xml:space="preserve">
-    <value>Wählen Sie, welche Lokführerdienste gedruckt werden. Unabhängig von der Auswahl werden die Dienste in der Reihenfolge der Dienstnummern gedruckt.</value>
+    <value>Wähle, welche Lokführerdienste gedruckt werden. Unabhängig von der Auswahl werden die Dienste in der Reihenfolge der Dienstnummern gedruckt.</value>
   </data>
   <data name="PrintAllDuties" xml:space="preserve">
     <value>Alle Dienste</value>
@@ -3216,13 +3216,13 @@
     <value>Zu bestätigen</value>
   </data>
   <data name="LayoutChangesToConfirmHint" xml:space="preserve">
-    <value>Diese Änderungen verschieben oder entfernen Halte. Prüfen Sie jede, bevor sie übernommen wird.</value>
+    <value>Diese Änderungen verschieben oder entfernen Halte. Prüfe jede, bevor sie übernommen wird.</value>
   </data>
   <data name="LayoutChangesManual" xml:space="preserve">
     <value>Nicht übernehmbar</value>
   </data>
   <data name="LayoutChangesManualHint" xml:space="preserve">
-    <value>Diese Änderungen ändern die Reihenfolge der Betriebsstellen, der die Züge nicht folgen können. Nehmen Sie sie im Plan von Hand vor.</value>
+    <value>Diese Änderungen ändern die Reihenfolge der Betriebsstellen, der die Züge nicht folgen können. Nimm sie im Plan von Hand vor.</value>
   </data>
   <data name="LayoutChangeReview" xml:space="preserve">
     <value>Prüfen</value>
@@ -3415,5 +3415,14 @@
   </data>
   <data name="UndoSkippedChanged" xml:space="preserve">
     <value>Die Änderung wurde nicht rückgängig gemacht, weil der Zug seither erneut geändert wurde.</value>
+  </data>
+  <data name="UndoMove" xml:space="preserve">
+    <value>Rückgängig: {0} verschieben</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>Duplizieren…</value>
+  </data>
+  <data name="TrainMenu" xml:space="preserve">
+    <value>Menü für Zug {0}</value>
   </data>
 </root>

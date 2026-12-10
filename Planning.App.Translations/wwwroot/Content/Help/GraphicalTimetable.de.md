@@ -1,31 +1,31 @@
 Der Reiter **Bildfahrplan** zeichnet einen Bildfahrplan (Weg-Zeit-Diagramm) für die
-Fahrplanabschnitte, die Sie auswählen.
+Fahrplanabschnitte, die du auswählst.
 
 ### Auswählen, was angezeigt wird
 
-Haken Sie einen oder mehrere **Fahrplanabschnitte** zum Zeichnen an. Jeder gewählte Abschnitt wird als eigene
+Hake einen oder mehrere **Fahrplanabschnitte** zum Zeichnen an. Jeder gewählte Abschnitt wird als eigene
 Grafik gezeichnet. Die Abschnitte stammen aus dem Reiter **Strecken**; sind keine definiert, gibt es nichts zu zeichnen.
 
 #### Eine Hälfte anzeigen
 
 Ist unter **Einstellungen › Allgemein** eine **Umbruchzeit** festgelegt, erscheint eine Auswahl **Anzeigen** mit
 **Ganzer Bildfahrplan**, **Erste Hälfte** und **Letzte Hälfte**. Die erste Hälfte reicht vom Betriebsbeginn
-bis zum Umbruch; die letzte Hälfte vom Umbruch bis zum Betriebsende. Wählen Sie eine Hälfte, wird nur dieser Teil des
+bis zum Umbruch; die letzte Hälfte vom Umbruch bis zum Betriebsende. Wählst du eine Hälfte, wird nur dieser Teil des
 Tages gezeichnet, was die Grafik auf kleineren Bildschirmen lesbar hält – besonders bei senkrechter Zeitachse.
 Die Auswahl ist ausgeblendet, wenn keine Umbruchzeit festgelegt ist.
 
 ### Züge kopieren
 
-**Züge kopieren** kopiert die Züge, die Sie auswählen. Geben Sie die Minuten an, um die die Kopie versetzt wird –
+**Züge kopieren** kopiert die Züge, die du auswählst. Gib die Minuten an, um die die Kopie versetzt wird –
 positiv ist später, negativ früher –, und jeder gewählte Zug wird einmal kopiert.
 
-Haken Sie **Gegenrichtung?** an, fährt die Kopie stattdessen dieselbe Strecke rückwärts, von dort, wo der Zug
+Hakst du **Gegenrichtung?** an, fährt die Kopie stattdessen dieselbe Strecke rückwärts, von dort, wo der Zug
 endete, dorthin, wo er begann. Alle Fahrzeiten und alle Halte bleiben erhalten, die Vorbereitungs- und Abschlusszeiten
 folgen der Kopie an ihre eigenen Enden, und sie erhält eine Nummer aus der Nummernreihe der Gegenrichtung. Die Minuten
 werden dann ab der letzten Abfahrt des kopierten Zuges gezählt, geben also an, wie lange nach dem Abstellen dieses Zuges
 die Rückleistung abfährt.
 
-Haken Sie unter **Züge wiederholen** **Wiederholen?** an, um statt einer einzelnen Kopie eine Serie zu erzeugen: Die erste Kopie
+Hake unter **Züge wiederholen** **Wiederholen?** an, um statt einer einzelnen Kopie eine Serie zu erzeugen: Die erste Kopie
 entsteht mit der angegebenen Versetzung, und alle weiteren je Intervall, bis eine Kopie nach der Endzeit abfahren würde.
 Das ist dieselbe Wiederholung wie beim Hinzufügen eines Zuges, aber für einen bereits vorhandenen Zug – so kann
 der erste Zug angepasst werden, bis er richtig fährt, bevor der Rest von ihm kopiert wird.
@@ -73,12 +73,37 @@ hinter dessen Abfahrt. Eine Änderung, die den Zug aus der Start- und Endzeit de
 wird nicht vorgenommen, es sei denn, unter **Einstellungen › Allgemein** ist **Planzeiten automatisch
 erweitern?** angekreuzt.
 
+Um den ganzen Zug zu verschieben, ziehe die Linie des ausgewählten Zuges selbst, abseits der Griffe.
+Alle Zeiten des Zuges verschieben sich um dieselbe Anzahl Minuten, auch Dienstbeginn und Dienstende.
+Während du ziehst, wird der verschobene Zug gestrichelt gezeichnet und seine neue erste Abfahrt neben
+dem Zeiger angezeigt; geändert wird erst, wenn du loslässt, und **Esc** bricht ab. Ein einfacher Klick
+auf die Linie wählt den Zug weiterhin aus, und ein Doppelklick öffnet ihn weiterhin. Eine Verschiebung,
+die den Zug aus der Start- und Endzeit des Plans hinausführen würde, wird nicht vorgenommen, zu denselben
+Bedingungen wie eine geänderte Zeit.
+
 **Rückgängig** in der Werkzeugleiste oder **Strg+Z**, während der Bildfahrplan den Fokus hat (zuerst
-hineinklicken), macht die letzte im Bildfahrplan vorgenommene Änderung rückgängig; zeige auf die
+hineinklicken), macht die letzte im Bildfahrplan vorgenommene Änderung von Zeiten rückgängig, eine gezogene Zeit oder einen verschobenen Zug; zeige auf die
 Schaltfläche, um zu sehen, was rückgängig gemacht wird. Die letzten zehn Änderungen lassen sich rückgängig
 machen, bis die Seite neu geladen oder ein anderer Plan geöffnet wird. Eine Änderung an einem Zug, der
 seither erneut geändert wurde, etwa im Reiter **Züge**, wird nicht rückgängig gemacht, damit die spätere
 Änderung erhalten bleibt. Eine automatisch erweiterte Start- oder Endzeit bleibt, wie sie ist.
+
+### Das Menü eines Zuges
+
+Klicke mit der rechten Maustaste auf einen Zug, um sein Menü zu öffnen; der Zug wird dabei auch
+ausgewählt. Ist ein Zug ausgewählt, öffnet auch ein Rechtsklick auf eine leere Stelle des Bildfahrplans
+sein Menü, ebenso **Umschalt+F10** und die Menütaste, wenn der Bildfahrplan den Fokus hat. Mit den
+Pfeiltasten wechselst du zwischen den Einträgen; **Esc**, **Tab** oder ein Klick außerhalb des Menüs schließt
+es. Danach hat der Bildfahrplan wieder den Fokus, sodass seine Tasten sofort wirken.
+
+- **Bearbeiten** öffnet den Zug im Reiter **Züge**, wie ein Doppelklick.
+- **Duplizieren…** öffnet **Züge kopieren** mit dem bereits gewählten Zug, sodass du nur noch den
+  Versatz, die Richtung und etwaige Wiederholungen angibst.
+- **Löschen** löscht den Zug, nachdem du es bestätigt hast. Der Eintrag ist nicht wählbar, solange der
+  Zug von einem Fahrzeugumlauf oder einem Dienst verwendet wird; zeige darauf, um den Grund zu sehen.
+- Unter **Kategorie** wählst du die Kategorie des Zuges; seine aktuelle Kategorie ist fett dargestellt.
+
+Duplizieren, Löschen und das Ändern der Kategorie werden mit **Rückgängig** nicht rückgängig gemacht.
 
 ### Benötigte Triebfahrzeugführer
 
@@ -94,7 +119,7 @@ Balken zeigt, wie viele Triebfahrzeugführer zu dieser Zeit benötigt werden, an
 
 Die Balken werden nach der erwarteten Zahl eingefärbt: rot, wenn mehr Führer benötigt werden als
 erwartet, grün bei genau dieser Zahl, gelb, wenn ein oder zwei übrig sind, und grau, wenn drei oder mehr
-übrig sind. Eine Linie markiert die erwartete Zahl. Zeigen Sie auf einen Balken, um seine Zeiten und die Anzahl zu sehen.
+übrig sind. Eine Linie markiert die erwartete Zahl. Zeige auf einen Balken, um seine Zeiten und die Anzahl zu sehen.
 
 ### Start- und Endzeit
 

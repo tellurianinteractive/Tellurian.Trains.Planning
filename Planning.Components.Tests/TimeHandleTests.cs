@@ -17,15 +17,15 @@ namespace Tellurian.Trains.Planning.Components.Tests;
 [TestClass]
 public sealed class TimeHandleTests
 {
-    private const int FirstTrainId = 1;
-    private const int SecondTrainId = 2;
+    private const int FirstTrainId = GraphInteractionFixture.FirstTrainId;
+    private const int SecondTrainId = GraphInteractionFixture.SecondTrainId;
 
     [TestMethod]
     public async Task OnlyTheSelectedTrainHasHandlesOneAtEachArrivalAndDeparture()
     {
-        await using var context = NewContext(CreatePlan());
+        await using var context = GraphInteractionFixture.NewContext(GraphInteractionFixture.CreatePlan());
 
-        var graph = RenderGraph(context, CreateGraph(context), FirstTrainId);
+        var graph = RenderGraph(context, GraphInteractionFixture.CreateGraph(context), FirstTrainId);
 
         var handles = graph.FindAll("g.time-handles rect.handle");
         Assert.HasCount(4, handles, "Two calls, an arrival and a departure each, including the start and end of duty.");
@@ -37,15 +37,15 @@ public sealed class TimeHandleTests
     [TestMethod]
     public async Task NoHandlesWithoutASelectionWithoutAListenerOrOnPaper()
     {
-        await using var context = NewContext(CreatePlan());
+        await using var context = GraphInteractionFixture.NewContext(GraphInteractionFixture.CreatePlan());
 
-        var unselected = RenderGraph(context, CreateGraph(context), null);
+        var unselected = RenderGraph(context, GraphInteractionFixture.CreateGraph(context), null);
         var withoutListener = context.Render<GraphicalScheduleEditor>(parameters => parameters
-            .Add(p => p.Schedule, CreateGraph(context))
+            .Add(p => p.Schedule, GraphInteractionFixture.CreateGraph(context))
             .Add(p => p.SelectedTrainId, FirstTrainId)
             .Add(p => p.OnTrainClicked, (int? _) => { }));
         var printed = context.Render<GraphicalScheduleEditor>(parameters => parameters
-            .Add(p => p.Schedule, CreateGraph(context))
+            .Add(p => p.Schedule, GraphInteractionFixture.CreateGraph(context))
             .Add(p => p.UnitsPerMillimetre, 100)
             .Add(p => p.SelectedTrainId, FirstTrainId)
             .Add(p => p.OnTrainClicked, (int? _) => { })
@@ -59,7 +59,7 @@ public sealed class TimeHandleTests
     [TestMethod]
     public async Task OnlyTimesInsideTheVisibleWindowHaveHandles()
     {
-        await using var context = NewContext(CreatePlan());
+        await using var context = GraphInteractionFixture.NewContext(GraphInteractionFixture.CreatePlan());
         var timetable = context.Services.GetRequiredService<ScheduleStateService>().Timetable!;
         var graph = new GraphSchedule(timetable.TimetableStretches.Single(), timetable, window: (TimeSpan.FromHours(7), TimeSpan.FromMinutes(8 * 60 + 15)));
 
@@ -71,7 +71,7 @@ public sealed class TimeHandleTests
     [TestMethod]
     public void AnArrivalHandleEndsAtItsTimeAndADepartureHandleStartsAtIt()
     {
-        var graph = new GraphSchedule(CreatePlan().Timetable.TimetableStretches.Single(), CreatePlan().Timetable);
+        var graph = new GraphSchedule(GraphInteractionFixture.CreatePlan().Timetable.TimetableStretches.Single(), GraphInteractionFixture.CreatePlan().Timetable);
         var point = new Offset(200, 100);
         var size = GraphScheduleExtensionsForTimeHandles.HandleSize;
 
@@ -82,7 +82,7 @@ public sealed class TimeHandleTests
     [TestMethod]
     public void ADragCountsWholeMinutesAlongTheTimeAxisOnly()
     {
-        var timetable = CreatePlan().Timetable;
+        var timetable = GraphInteractionFixture.CreatePlan().Timetable;
         var graph = new GraphSchedule(timetable.TimetableStretches.Single(), timetable);
         var departure = graph.TimeHandles(timetable.Trains.Single(t => t.Id == FirstTrainId)).First(h => h.Kind == CallTimeKind.Departure);
         var drag = new TimeHandleDrag(graph, departure);
@@ -100,7 +100,7 @@ public sealed class TimeHandleTests
     [TestMethod]
     public void InAVerticalGraphTheTimeAxisRunsDownwards()
     {
-        var timetable = CreatePlan().Timetable;
+        var timetable = GraphInteractionFixture.CreatePlan().Timetable;
         var settings = GraphSettings.Default with { AxisDirection = TimeAxisDirection.Vertical };
         var graph = new GraphSchedule(timetable.TimetableStretches.Single(), timetable, settings);
         var arrival = graph.TimeHandles(timetable.Trains.Single(t => t.Id == FirstTrainId)).Last(h => h.Kind == CallTimeKind.Arrival);
@@ -115,7 +115,7 @@ public sealed class TimeHandleTests
     [TestMethod]
     public void TheTimeShownWhileDraggingPastMidnightIsAClockTime()
     {
-        var timetable = CreatePlan(firstDeparture: Time.FromHourAndMinute(23, 50)).Timetable;
+        var timetable = GraphInteractionFixture.CreatePlan(firstDeparture: Time.FromHourAndMinute(23, 50)).Timetable;
         var graph = new GraphSchedule(timetable.TimetableStretches.Single(), timetable);
         var departure = graph.TimeHandles(timetable.Trains.Single(t => t.Id == FirstTrainId)).Last(h => h.Kind == CallTimeKind.Departure);
         var drag = new TimeHandleDrag(graph, departure);
@@ -128,10 +128,10 @@ public sealed class TimeHandleTests
     [TestMethod]
     public async Task ReleasingAHandleReportsTheShiftAndEscCancelsIt()
     {
-        await using var context = NewContext(CreatePlan());
+        await using var context = GraphInteractionFixture.NewContext(GraphInteractionFixture.CreatePlan());
         List<CallTimeShift> shifts = [];
         var graph = context.Render<GraphicalScheduleEditor>(parameters => parameters
-            .Add(p => p.Schedule, CreateGraph(context))
+            .Add(p => p.Schedule, GraphInteractionFixture.CreateGraph(context))
             .Add(p => p.SelectedTrainId, FirstTrainId)
             .Add(p => p.OnTrainClicked, (int? _) => { })
             .Add(p => p.OnCallTimeShifted, (CallTimeShift shift) => shifts.Add(shift)));
@@ -139,17 +139,19 @@ public sealed class TimeHandleTests
         var minute = layer.Instance.Schedule.GraphSettings.MinuteSpacing;
 
         await graph.Find("rect.handle.departure").PointerDownAsync(new PointerEventArgs { Button = 0 });
-        await layer.InvokeAsync(() => layer.Instance.OnDragMove(1, 4 * minute, 0));
+        var first = layer.Instance.DragToken;
+        await layer.InvokeAsync(() => layer.Instance.OnDragMove(first, 4 * minute, 0));
         Assert.HasCount(1, graph.FindAll("g.ghost"), "The changed line is drawn while dragging.");
         Assert.AreEqual("08:04", graph.Find("text.drag-time").TextContent);
-        await layer.InvokeAsync(() => layer.Instance.OnDragEnd(1, 4 * minute, 0));
+        await layer.InvokeAsync(() => layer.Instance.OnDragEnd(first, 4 * minute, 0));
 
         await graph.Find("rect.handle.departure").PointerDownAsync(new PointerEventArgs { Button = 0 });
-        await layer.InvokeAsync(() => layer.Instance.OnDragMove(2, 9 * minute, 0));
-        await layer.InvokeAsync(() => layer.Instance.OnDragCancel(1));
+        var second = layer.Instance.DragToken;
+        await layer.InvokeAsync(() => layer.Instance.OnDragMove(second, 9 * minute, 0));
+        await layer.InvokeAsync(() => layer.Instance.OnDragCancel(first));
         Assert.HasCount(1, graph.FindAll("g.ghost"), "A report about the drag before is ignored.");
-        await layer.InvokeAsync(() => layer.Instance.OnDragKey(2, "Escape"));
-        await layer.InvokeAsync(() => layer.Instance.OnDragEnd(2, 9 * minute, 0));
+        await layer.InvokeAsync(() => layer.Instance.OnDragKey(second, "Escape"));
+        await layer.InvokeAsync(() => layer.Instance.OnDragEnd(second, 9 * minute, 0));
 
         var shift = shifts.Single();
         Assert.AreEqual(CallTimeKind.Departure, shift.Kind);
@@ -160,7 +162,7 @@ public sealed class TimeHandleTests
     [TestMethod]
     public void TheHistoryKeepsTheLatestTenEdits()
     {
-        var plan = CreatePlan();
+        var plan = GraphInteractionFixture.CreatePlan();
         var undo = new GraphUndoService();
         var train = plan.Timetable.Trains.First();
 
@@ -174,7 +176,7 @@ public sealed class TimeHandleTests
     [TestMethod]
     public void UndoWritesBackTheTimesAndSkipsEditsOfTrainsThatAreGone()
     {
-        var plan = CreatePlan();
+        var plan = GraphInteractionFixture.CreatePlan();
         var undo = new GraphUndoService();
         var first = plan.Timetable.Trains.Single(t => t.Id == FirstTrainId);
         var second = plan.Timetable.Trains.Single(t => t.Id == SecondTrainId);
@@ -195,7 +197,7 @@ public sealed class TimeHandleTests
     [TestMethod]
     public void AnEditOfATrainChangedAgainSinceIsDroppedInsteadOfUndone()
     {
-        var plan = CreatePlan();
+        var plan = GraphInteractionFixture.CreatePlan();
         plan.Timetable.Settings.General.AllowPlanTimeExtend = true;
         var undo = new GraphUndoService();
         var train = plan.Timetable.Trains.Single(t => t.Id == FirstTrainId);
@@ -215,7 +217,7 @@ public sealed class TimeHandleTests
     [TestMethod]
     public void AnEditOfATrainMovedSinceIsDroppedInsteadOfUndone()
     {
-        var plan = CreatePlan();
+        var plan = GraphInteractionFixture.CreatePlan();
         var undo = new GraphUndoService();
         var train = plan.Timetable.Trains.Single(t => t.Id == FirstTrainId);
         var before = train.CaptureTimes();
@@ -232,8 +234,8 @@ public sealed class TimeHandleTests
     [TestMethod]
     public async Task TheHistoryIsClearedWhenThePlanIsReplacedAndForgetsTrainsThatAreGone()
     {
-        var plan = CreatePlan();
-        await using var context = NewContext(plan);
+        var plan = GraphInteractionFixture.CreatePlan();
+        await using var context = GraphInteractionFixture.NewContext(plan);
         var state = context.Services.GetRequiredService<ScheduleStateService>();
         var undo = context.Services.GetRequiredService<IGraphUndoService>();
 
@@ -246,15 +248,15 @@ public sealed class TimeHandleTests
         Assert.IsNotNull(undo.Next);
         Assert.AreEqual("first", undo.Next.Arguments[0], "The edit of the train that is gone is forgotten.");
 
-        state.Schedule = CreatePlan();
+        state.Schedule = GraphInteractionFixture.CreatePlan();
         Assert.IsFalse(undo.CanUndo);
     }
 
     [TestMethod]
     public async Task TheUndoButtonIsDisabledUntilThereIsAnEditAndNamesIt()
     {
-        var plan = CreatePlan();
-        await using var context = NewContext(plan);
+        var plan = GraphInteractionFixture.CreatePlan();
+        await using var context = GraphInteractionFixture.NewContext(plan);
         var tab = context.Render<GraphicalTimetableTab>();
         var button = () => tab.Find(".graph-toolbar button.undo");
         Assert.IsTrue(button().HasAttribute("disabled"));
@@ -274,8 +276,8 @@ public sealed class TimeHandleTests
     [TestMethod]
     public async Task CtrlZUndoesTheLatestGraphEdit()
     {
-        var plan = CreatePlan();
-        await using var context = NewContext(plan);
+        var plan = GraphInteractionFixture.CreatePlan();
+        await using var context = GraphInteractionFixture.NewContext(plan);
         var tab = context.Render<GraphicalTimetableTab>();
         var origin = plan.Timetable.Trains.Single(t => t.Id == FirstTrainId).CallsInRunOrder[0];
         var graph = tab.FindComponent<TimeHandleLayer>();
@@ -296,66 +298,4 @@ public sealed class TimeHandleTests
             .Add(p => p.SelectedTrainId, selectedTrainId)
             .Add(p => p.OnTrainClicked, (int? _) => { })
             .Add(p => p.OnCallTimeShifted, (CallTimeShift _) => { }));
-
-    private static GraphSchedule CreateGraph(BunitContext context)
-    {
-        var timetable = context.Services.GetRequiredService<ScheduleStateService>().Timetable!;
-        return new GraphSchedule(timetable.TimetableStretches.Single(), timetable);
-    }
-
-    private static Plan CreatePlan(Time? firstDeparture = null)
-    {
-        var layout = new Layout { Name = "Test" };
-        var alpha = new Station(1, "Alpha", "A");
-        alpha.Add(new StationTrack(11, "1") { DisplayOrder = 1 });
-        var beta = new Station(2, "Beta", "B");
-        beta.Add(new StationTrack(21, "1") { DisplayOrder = 1 });
-        layout.Add(alpha);
-        layout.Add(beta);
-        var stretch = new TrackStretch(1, alpha, beta, 10, 1);
-        layout.Add(stretch);
-        var line = new TimetableStretch(1, "1");
-        line.AddLast(stretch);
-
-        var timetable = new Timetable("Test", layout);
-        timetable.Add(line);
-        timetable.Settings.General.StartTime = TimeSpan.FromHours(6);
-        timetable.Settings.General.EndTime = TimeSpan.FromHours(20);
-        var category = new TrainCategory { Id = 1, Prefix = "G", Name = "G" };
-        timetable.TrainCategories.Add(category);
-        AddTrain(timetable, category, FirstTrainId, 101, alpha, beta, firstDeparture ?? Time.FromHourAndMinute(8, 0));
-        AddTrain(timetable, category, SecondTrainId, 102, alpha, beta, Time.FromHourAndMinute(9, 0));
-        if (firstDeparture is not null) timetable.Settings.General.RunsOverMidnight = true;
-        return Plan.Create("Test", timetable);
-    }
-
-    // The train stands a minute at both ends: the start of duty a minute before it leaves, the end a minute after it arrives.
-    private static void AddTrain(Timetable timetable, TrainCategory category, int id, int number, Station from, Station to, Time departure)
-    {
-        var train = new Train(id, category, number) { Category = category };
-        _ = train.Add(new StationCall(id * 10 + 1, from["1"], departure.AddMinutes(-1), departure));
-        _ = train.Add(new StationCall(id * 10 + 2, to["1"], departure.AddMinutes(30), departure.AddMinutes(31)));
-        timetable.Add(train);
-    }
-
-    // The services the graph tab and the graph inject, with a translator that answers with the resource key.
-    private static BunitContext NewContext(Plan plan)
-    {
-        var context = new BunitContext();
-        context.JSInterop.Mode = JSRuntimeMode.Loose;
-        context.Services.AddLogging();
-        context.Services.AddSingleton<Translator>(key => key ?? string.Empty);
-        context.Services.AddSingleton<BrowserStorageService>();
-        context.Services.AddSingleton<CrossWindowSyncService>();
-        context.Services.AddSingleton<UiPreferenceService>();
-        context.Services.AddSingleton<ITrainSelectionService, TrainSelectionService>();
-        context.Services.AddSingleton<IGraphUndoService, GraphUndoService>();
-        // A clock that stands still, so no debounced save or validation runs behind the test's back.
-        context.Services.AddSingleton<TimeProvider>(new TestTimeProvider());
-        context.Services.AddSingleton<ScheduleStateService>();
-        context.Services.AddSingleton<ValidationStateService>();
-        context.Services.GetRequiredService<ScheduleStateService>().Schedule = plan;
-        context.Services.GetRequiredService<ITrainSelectionService>().Select(FirstTrainId);
-        return context;
-    }
 }

@@ -1,4 +1,4 @@
-Der Reiter **Regionen** definiert die Ziele *außerhalb* Ihrer Anlage – die inländischen Regionen und
+Der Reiter **Regionen** definiert die Ziele *außerhalb* deiner Anlage – die inländischen Regionen und
 fremden Länder, in die Wagen geleitet werden können. Regionen dienen der Leitung von Wagenströmen: Sie erlauben es dem
 Zielhinweis eines Zuges anzugeben, wohin seine Wagen jenseits der modellierten Bahn unterwegs sind.
 
@@ -23,17 +23,17 @@ Ist ein Güterziel auf *Regionen einschließen* gesetzt, listet der Zielhinweis 
 dessen Regionen als farbige Felder auf – und sagt dem Bediener, dass dorthin gebrachte Wagen in diese
 Regionen oder Länder weiterlaufen.
 
-Definieren Sie die benötigten Regionen hier und ordnen Sie sie dann im Reiter
-**Betriebsstellen** Ihren Schattenbahnhöfen zu.
+Definiere die benötigten Regionen hier und ordne sie dann im Reiter
+**Betriebsstellen** deinen Schattenbahnhöfen zu.
 
 ### Regionen verwalten
 
 Die Liste zeigt jede Region als farbiges Feld neben ihrem Namen und Land.
 
-- **Neu hinzufügen** legt eine Region an. Geben Sie einen Namen an, wählen Sie das Land und eine Farbe aus der
+- **Neu hinzufügen** legt eine Region an. Gib einen Namen an, wähle das Land und eine Farbe aus der
   Palette.
 - **Bearbeiten** ändert Name, Land oder Farbe einer Region.
-- **Löschen** entfernt eine Region. Das wird blockiert, solange einem Bahnhof die Region zugewiesen ist – entfernen Sie
+- **Löschen** entfernt eine Region. Das wird blockiert, solange einem Bahnhof die Region zugewiesen ist – entferne
   die Zuordnung zuerst im Reiter **Betriebsstellen**.
 - **Standardregionen** fügt die Standardmenge von Regionen hinzu, benannt in der Standardsprache der Anlage und
   praktisch beim Beginn einer neuen Anlage.

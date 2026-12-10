@@ -3416,4 +3416,13 @@
   <data name="UndoSkippedChanged" xml:space="preserve">
     <value>Ändringen ångrades inte, eftersom tåget har ändrats igen sedan dess.</value>
   </data>
+  <data name="UndoMove" xml:space="preserve">
+    <value>Ångra: flytta {0}</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>Duplicera…</value>
+  </data>
+  <data name="TrainMenu" xml:space="preserve">
+    <value>Meny för tåg {0}</value>
+  </data>
 </root>

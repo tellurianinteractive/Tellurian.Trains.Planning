@@ -16,9 +16,9 @@ konzipiert, eignet sich aber auch für feste Vereinsanlagen und Heimanlagen.
 
 ## Erste Schritte
 
-Verwenden Sie die Registerkarte **Einstellungen**, um den Anlagennamen,
-Zeitparameter und Standardwerte zu konfigurieren. Definieren Sie dann Ihre
-Anlage unter **Gleisplan** und beginnen Sie, Züge unter **Züge** hinzuzufügen.
+Verwende die Registerkarte **Einstellungen**, um den Anlagennamen,
+Zeitparameter und Standardwerte zu konfigurieren. Definiere dann deine
+Anlage unter **Gleisplan** und beginne, Züge unter **Züge** hinzuzufügen.
 
 ## Über dieses Projekt
 

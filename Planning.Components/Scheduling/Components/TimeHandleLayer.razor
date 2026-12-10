@@ -25,7 +25,9 @@
         <rect class="@css" data-call-id="@handle.Call.Id" data-kind="@KindCss(handle.Kind)"
               x="@box.X" y="@box.Y" width="@box.Size" height="@box.Size" stroke="@Stroke"
               @onpointerdown="e => StartDragAsync(e, handle)" @onpointerdown:preventDefault="true" @onpointerdown:stopPropagation="true"
-              @onclick:stopPropagation="true" @ondblclick:stopPropagation="true"><title>@HandleTitle(handle)</title></rect>
+              @onclick:stopPropagation="true" @ondblclick:stopPropagation="true"
+              @oncontextmenu="e => OnMenu.InvokeAsync(new TrainMenuRequest(TrainId, e.ClientX, e.ClientY))"
+              @oncontextmenu:preventDefault="true" @oncontextmenu:stopPropagation="true"><title>@HandleTitle(handle)</title></rect>
     }
     @if (_drag is { } drag)
     {
@@ -54,13 +56,19 @@
     /// <summary>A handle was dragged to another minute and released.</summary>
     [Parameter] public EventCallback<CallTimeShift> OnShifted { get; set; }
 
+    /// <summary>A handle was right-clicked, to show the train's menu.</summary>
+    [Parameter] public EventCallback<TrainMenuRequest> OnMenu { get; set; }
+
     private const string EscapeKey = "Escape";
 
     private ElementReference _layer;
-    private TimeHandleDragInterop? _interop;
+    private GraphDragInterop? _interop;
     private DotNetObjectReference<TimeHandleLayer>? _self;
     private TimeHandleDrag? _drag;
     private int _dragToken;
+
+    // The token of the latest drag, for tests that play the drag script's part.
+    internal int DragToken => _dragToken;
 
     // The handles are made anew whenever the plan changes, so the dragged one is recognised by what it stands for.
     private static bool IsHandleOf(TimeHandleDrag drag, TimeHandle handle) =>
@@ -75,9 +83,9 @@
     {
         if (e.Button != 0) return;
         _drag = new TimeHandleDrag(Schedule, handle);
-        _interop ??= new TimeHandleDragInterop(JS);
+        _interop ??= new GraphDragInterop(JS);
         _self ??= DotNetObjectReference.Create(this);
-        await _interop.StartDragAsync(_layer, _self, ++_dragToken, e.PointerId, e.ClientX, e.ClientY);
+        await _interop.StartDragAsync(_layer, _self, _dragToken = GraphDragInterop.NextToken(), e.PointerId, e.ClientX, e.ClientY);
     }
 
     // A report about a drag that has since been replaced by another is ignored.
@@ -116,7 +124,7 @@
     {
         if (key != EscapeKey || DragFor(token) is null) return;
         _drag = null;
-        if (_interop is not null) await _interop.StopDragAsync();
+        if (_interop is not null) await _interop.StopDragAsync(token);
         await InvokeAsync(StateHasChanged);
     }
 

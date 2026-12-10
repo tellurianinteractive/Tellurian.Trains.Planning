@@ -1,4 +1,4 @@
-Der Reiter **Gesellschaften** listet die Eisenbahngesellschaften auf, die auf Ihrer Anlage verkehren – die Betreiber, denen
+Der Reiter **Gesellschaften** listet die Eisenbahngesellschaften auf, die auf deiner Anlage verkehren – die Betreiber, denen
 Züge, Zugkategorien, Lokführerdienste und Fahrzeuge angehören können. Er ist die Quelle der Gesellschaftsauswahl,
 die überall angezeigt wird, wo ein Betreiber gewählt wird.
 
@@ -23,14 +23,14 @@ und Land der Gesellschaft erscheinen dann überall, wo das Objekt angezeigt wird
 
 Die Liste zeigt Name, Signatur und Land jeder Gesellschaft.
 
-- **Neu hinzufügen** legt eine Gesellschaft an. Geben Sie einen Namen und eine eindeutige Signatur an und wählen Sie ihr Land.
+- **Neu hinzufügen** legt eine Gesellschaft an. Gib einen Namen und eine eindeutige Signatur an und wähle ihr Land.
 - **Aus Katalog hinzufügen** bietet Verkehrsunternehmen aus dem eingebauten Katalog an, deren Land in
-  Ihrer Anlage vorkommt, ausgenommen die bereits hinzugefügten. Haken Sie die gewünschten an und fügen Sie sie in einem Schritt hinzu. Nachdem Sie
-  im Reiter **Länder** ein Land hinzugefügt haben, öffnen Sie dies erneut, um die Gesellschaften dieses Landes zu wählen.
+  deiner Anlage vorkommt, ausgenommen die bereits hinzugefügten. Hake die gewünschten an und füge sie in einem Schritt hinzu. Nachdem du
+  im Reiter **Länder** ein Land hinzugefügt hast, öffne dies erneut, um die Gesellschaften dieses Landes zu wählen.
 - **Bearbeiten** ändert Name, Signatur oder Land einer Gesellschaft.
 - **Löschen** entfernt eine Gesellschaft. Das wird blockiert, solange die Gesellschaft noch von einem Zug,
-  einer Zugkategorie, einem Lokführerdienst oder einem Fahrzeug verwendet wird – fahren Sie mit der Maus über die deaktivierte Schaltfläche **Löschen**, um zu sehen, was
-  darauf verweist, und weisen Sie es zuerst neu zu oder entfernen Sie es.
+  einer Zugkategorie, einem Lokführerdienst oder einem Fahrzeug verwendet wird – fahre mit der Maus über die deaktivierte Schaltfläche **Löschen**, um zu sehen, was
+  darauf verweist, und weise es zuerst neu zu oder entferne es.
 
 Gesellschaften werden mit der Anlage gespeichert. Das Land jeder Gesellschaft muss im Länderkatalog der Anlage vorhanden sein
 (Reiter **Länder**); die Länder, auf die eine Gesellschaft verweist, werden dort automatisch ergänzt.

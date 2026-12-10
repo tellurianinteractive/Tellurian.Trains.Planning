@@ -9,7 +9,7 @@ namespace Tellurian.Trains.Planning.App.Tests;
 /// End-to-end cover for selecting a train in the graphical timetable: click to select, Esc to clear, double-click to
 /// open it in the Trains tab (or in a Trains pane beside the graph in the Workspace), and the list of conflicts
 /// selecting the train a conflict is about; dragging a time handle of the selected train, Esc to cancel the drag and
-/// Ctrl+Z to undo it. Train 101 runs Alpha → Beta while 102 runs Beta → Alpha on the same single
+/// Ctrl+Z to undo it; dragging the selected train's line to move the whole train; and the menu of a train. Train 101 runs Alpha → Beta while 102 runs Beta → Alpha on the same single
 /// track, so the two meet on the line and the plan has a conflict about them.
 /// </summary>
 [TestClass]
@@ -138,6 +138,109 @@ public sealed class GraphicalTimetableInteractionTests : PlaywrightTestBase
         await Expect(UndoButton).ToBeDisabledAsync();
     }
 
+    [TestMethod]
+    public async Task Dragging_the_selected_trains_line_moves_the_whole_train_and_Ctrl_Z_undoes_it()
+    {
+        await OpenTheGraphAsync();
+        await TrainLabel(FirstTrainId).ClickAsync();
+        var (x, y) = await MiddleOfTheRunAsync();
+
+        // A plain click on the line keeps the train selected and moves nothing.
+        await Page.Mouse.ClickAsync(x, y);
+        await Expect(Page.Locator($"g.train-lines.selected[data-train-id='{FirstTrainId}']")).ToHaveCountAsync(1);
+        await Expect(UndoButton).ToBeDisabledAsync();
+
+        await DragAtAsync(x, y, minutes: 7, release: false);
+        await Expect(Page.Locator("g.train-move g.ghost")).ToHaveCountAsync(1);
+        await Expect(Page.Locator("g.train-move text.drag-time")).ToHaveTextAsync("08:07");
+        await Page.Mouse.UpAsync();
+
+        await Expect(HandleTitle(DepartureFromAlpha)).ToHaveTextAsync(EndsWith("08:07"));
+        await Expect(HandleTitle(ArrivalAtBeta)).ToHaveTextAsync(EndsWith("08:37"));
+        await Expect(Page.Locator($"g.train-lines.selected[data-train-id='{FirstTrainId}']")).ToHaveCountAsync(1);
+        await WaitForStoredTextAsync("08:37");
+
+        await Page.Keyboard.PressAsync("Control+z");
+
+        await Expect(HandleTitle(DepartureFromAlpha)).ToHaveTextAsync(EndsWith("08:00"));
+        await Expect(HandleTitle(ArrivalAtBeta)).ToHaveTextAsync(EndsWith("08:30"));
+    }
+
+    [TestMethod]
+    public async Task Right_clicking_a_train_opens_its_menu_where_a_category_can_be_chosen()
+    {
+        await OpenTheGraphAsync();
+
+        await TrainLabel(SecondTrainId).ClickAsync(new LocatorClickOptions { Button = MouseButton.Right });
+
+        await Expect(Page.Locator($"g.train-lines.selected[data-train-id='{SecondTrainId}']")).ToHaveCountAsync(1);
+        await Expect(Menu).ToBeVisibleAsync();
+        await Expect(Menu.Locator("button.edit")).ToBeFocusedAsync();
+        await Page.Keyboard.PressAsync("ArrowDown");
+        await Expect(Menu.Locator("button.duplicate")).ToBeFocusedAsync();
+        await Page.ScreenshotAsync(new PageScreenshotOptions { Path = ScreenshotPath("graph-train-menu.png") });
+
+        var other = Menu.Locator("button.category:not(.current)").First;
+        var categoryId = await other.GetAttributeAsync("data-category-id");
+        await other.ClickAsync();
+        await Expect(Menu).ToHaveCountAsync(0);
+
+        await TrainLabel(SecondTrainId).ClickAsync(new LocatorClickOptions { Button = MouseButton.Right });
+        await Expect(Menu.Locator($"button.category[data-category-id='{categoryId}']")).ToHaveAttributeAsync("aria-checked", "true");
+        await Page.Keyboard.PressAsync("Escape");
+        await Expect(Menu).ToHaveCountAsync(0);
+    }
+
+    [TestMethod]
+    public async Task Deleting_a_train_from_its_menu_removes_it_once_confirmed()
+    {
+        await OpenTheGraphAsync();
+
+        await TrainLabel(SecondTrainId).ClickAsync(new LocatorClickOptions { Button = MouseButton.Right });
+        await Menu.Locator("button.delete").ClickAsync();
+        await Expect(Page.Locator("g.train-lines")).ToHaveCountAsync(2);
+        await Page.Locator(".confirm-dialog button.danger").ClickAsync();
+
+        await Expect(Page.Locator("g.train-lines")).ToHaveCountAsync(1);
+        await Expect(Page.Locator($"g.train-lines[data-train-id='{SecondTrainId}']")).ToHaveCountAsync(0);
+    }
+
+    [TestMethod]
+    public async Task The_menu_opens_from_the_keyboard_and_gives_the_focus_back_to_the_graph_when_it_closes()
+    {
+        await OpenTheGraphAsync();
+        await TrainLabel(FirstTrainId).ClickAsync();
+
+        await Page.Keyboard.PressAsync("Shift+F10");
+        await Expect(Menu).ToBeVisibleAsync();
+        await Expect(Menu.Locator("button.edit")).ToBeFocusedAsync();
+
+        await Page.Keyboard.PressAsync("Escape");
+        await Expect(Menu).ToHaveCountAsync(0);
+        await Expect(Page.Locator(".graph-container")).ToBeFocusedAsync();
+
+        // The graph's own keys work at once: Esc now clears the selection.
+        await Page.Keyboard.PressAsync("Escape");
+        await Expect(Page.Locator("g.train-lines.selected")).ToHaveCountAsync(0);
+
+        // A chosen item gives the focus back too.
+        await TrainLabel(SecondTrainId).ClickAsync(new LocatorClickOptions { Button = MouseButton.Right });
+        await Menu.Locator("button.category:not(.current)").First.ClickAsync();
+        await Expect(Page.Locator(".graph-container")).ToBeFocusedAsync();
+    }
+
+    private ILocator Menu => Page.Locator(".train-menu[role='menu']");
+
+    // A point on train 101's line halfway between its departure from Alpha and its arrival at Beta, clear of its
+    // handles and of train 102, which it meets two thirds of the way.
+    private async Task<(float X, float Y)> MiddleOfTheRunAsync()
+    {
+        var from = await Handle(DepartureFromAlpha).BoundingBoxAsync() ?? throw new InvalidOperationException("The departure handle is not drawn.");
+        var to = await Handle(ArrivalAtBeta).BoundingBoxAsync() ?? throw new InvalidOperationException("The arrival handle is not drawn.");
+        // The departure handle starts at its time and the arrival handle ends at its time.
+        return ((from.X + to.X + to.Width) / 2, (from.Y + to.Y + to.Height) / 2);
+    }
+
     // The handles of train 101: its departure from Alpha and its arrival at Beta.
     private static readonly (int CallId, string Kind) DepartureFromAlpha = ((FirstTrainId * 10) + 1, "departure");
     private static readonly (int CallId, string Kind) ArrivalAtBeta = ((FirstTrainId * 10) + 2, "arrival");
@@ -155,10 +258,14 @@ public sealed class GraphicalTimetableInteractionTests : PlaywrightTestBase
     // would, a little off the line too, which does not count.
     private async Task DragAsync(ILocator handle, int minutes, bool release)
     {
+        var box = await handle.BoundingBoxAsync() ?? throw new InvalidOperationException("The handle is not drawn.");
+        await DragAtAsync(box.X + (box.Width / 2), box.Y + (box.Height / 2), minutes, release);
+    }
+
+    private async Task DragAtAsync(float x, float y, int minutes, bool release)
+    {
         var pixelsPerMinute = await Page.EvaluateAsync<double>(
             "() => { const l = document.querySelectorAll('.graph-container line.timeline'); return (l[1].x1.baseVal.value - l[0].x1.baseVal.value) / 60; }");
-        var box = await handle.BoundingBoxAsync() ?? throw new InvalidOperationException("The handle is not drawn.");
-        var (x, y) = (box.X + (box.Width / 2), box.Y + (box.Height / 2));
         await Page.Mouse.MoveAsync(x, y);
         await Page.Mouse.DownAsync();
         await Page.Mouse.MoveAsync((float)(x + (minutes * pixelsPerMinute)), y + 3, new MouseMoveOptions { Steps = 5 });

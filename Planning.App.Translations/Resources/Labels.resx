@@ -3430,4 +3430,13 @@
   <data name="UndoSkippedChanged" xml:space="preserve">
     <value>That change was not undone, because the train has been changed again since.</value>
   </data>
+  <data name="UndoMove" xml:space="preserve">
+    <value>Undo: move {0}</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>Duplicate…</value>
+  </data>
+  <data name="TrainMenu" xml:space="preserve">
+    <value>Menu of train {0}</value>
+  </data>
 </root>

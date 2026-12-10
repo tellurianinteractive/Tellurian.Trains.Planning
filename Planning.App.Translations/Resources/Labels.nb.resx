@@ -3416,4 +3416,13 @@
   <data name="UndoSkippedChanged" xml:space="preserve">
     <value>Endringen ble ikke angret, fordi toget har blitt endret igjen siden.</value>
   </data>
+  <data name="UndoMove" xml:space="preserve">
+    <value>Angre: flytt {0}</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>Dupliser…</value>
+  </data>
+  <data name="TrainMenu" xml:space="preserve">
+    <value>Meny for tog {0}</value>
+  </data>
 </root>

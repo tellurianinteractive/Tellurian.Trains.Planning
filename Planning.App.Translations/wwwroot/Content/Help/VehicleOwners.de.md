@@ -17,7 +17,7 @@ Jede Lokomotive, jeder Triebzug, jede Wagengruppe und jede Rangierlok im Plan is
   eine Rangierlok zeigt nur die Stelle, an der sie stationiert ist,
 - ihrem **Besitzer**, der **DCC-Adresse** des Besitzers, den Besitzern, die **Reserven** mitbringen, und einer **Bemerkung** zum Stück.
 
-Haken Sie **Nur die ohne Eigentümer?** an, um zu sehen, was noch niemand mitzubringen angeboten hat.
+Hake **Nur die ohne Eigentümer?** an, um zu sehen, was noch niemand mitzubringen angeboten hat.
 
 Ein Fahrzeug, das **Nicht im Einsatz** ist, kann mit seiner Schaltfläche **Löschen** aus dem Plan entfernt werden, und
 **Nicht eingesetzte löschen** entfernt alle aufgeführten – nur die, die bei angehaktem Filter
@@ -26,18 +26,18 @@ aus seinen Umläufen genommen werden. Eine Rangierlok wird im Reiter **Betriebss
 
 ### Besitzer eines Stücks
 
-Öffnen Sie eine Zeile, um ihre Besitzer zu sehen und zu bearbeiten. Der erste Besitzer ist der **primäre**, der die Einheit mitbringt und
+Öffne eine Zeile, um ihre Besitzer zu sehen und zu bearbeiten. Der erste Besitzer ist der **primäre**, der die Einheit mitbringt und
 auf der Anlage aufstellt. Jeder weitere Besitzer bringt eine **Reserve** mit. **Als primär festlegen** verschiebt einen Reservebesitzer
 an die Spitze; wird der primäre Besitzer gelöscht, wird der erste Reservebesitzer primär.
 
-Tippen Sie die ersten Buchstaben eines Namens und wählen Sie den Teilnehmer aus der Liste, oder drücken Sie die **Eingabetaste**, um den
+Tippe die ersten Buchstaben eines Namens und wähle den Teilnehmer aus der Liste, oder drücke die **Eingabetaste**, um den
 markierten zu übernehmen. Der Anfang jedes Wortes im Namen passt, sodass auch ein Nachname funktioniert. Ein Name, der auf
-niemanden passt, wird als **Neuer Teilnehmer** angeboten – prüfen Sie die Schreibweise, bevor Sie ihn hinzufügen.
+niemanden passt, wird als **Neuer Teilnehmer** angeboten – prüfe die Schreibweise, bevor du ihn hinzufügst.
 
 ### DCC-Adressen
 
 Eine Lokomotive, ein Triebzug oder eine Rangierlok braucht für jeden Besitzer eine **DCC-Adresse**, Reserven eingeschlossen, weil jede davon
-auf der Anlage gefahren wird. Geben Sie **0** ein, wenn der Besitzer die Adresse noch nicht genannt hat; sie wird als
+auf der Anlage gefahren wird. Gib **0** ein, wenn der Besitzer die Adresse noch nicht genannt hat; sie wird als
 **Folgt vom Eigentümer** angezeigt. Ein Besitzer kann einer Traktionseinheit nicht ohne Adresse hinzugefügt werden, und eine Adresse kann
 geändert, aber nicht gelöscht werden. Ein Warnzeichen markiert eine Traktionseinheit, bei der einem Besitzer noch eine fehlt – was
 vorkommt, wenn eine Wagengruppe in eine Lokomotive geändert wird, nachdem ihre Besitzer erfasst wurden.

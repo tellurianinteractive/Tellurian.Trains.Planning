@@ -4,6 +4,7 @@
 @* Printed in a report's language when a report uses it; see ReportComponentBase. *@
 @inherits Tellurian.Trains.Planning.Components.Reporting.ReportComponentBase
 @implements IHandleEvent
+@inject IServiceProvider Services
 
 @{ UseReportCulture(); }
 
@@ -13,7 +14,10 @@
 }
 else
 {
-    <div class="graph-container @ContainerCss" tabindex="@(IsInteractive ? "0" : null)" @onkeydown="KeyDownHandler">
+    @* With a train selected, a right-click on an empty part of the graph, Shift+F10 and the menu key show its menu
+       instead of the browser's (see ContainerMenuHandler and OnKeyDownAsync). *@
+    <div class="graph-container @ContainerCss" tabindex="@(IsInteractive ? "0" : null)" @onkeydown="KeyDownHandler"
+         @oncontextmenu="ContainerMenuHandler" @oncontextmenu:preventDefault="@(ShowsMenu && _selectedTrainIdInGraph is not null)">
         <svg class="@SvgCss" height="@HeightAttribute" width="@WidthAttribute" viewBox="@ViewBoxAttribute" @onclick="BackgroundClickHandler">
             <defs>
                 @* Semi-transparent white box behind a minute label: the train lines still show through, but the
@@ -80,7 +84,8 @@ else
                     {
                         var train = drawing.Train;
                         <path @key="train.Id" class="hit" data-train-id="@train.Id" d="@drawing.HitPath"
-                              @onclick="() => SelectAsync(train)" @onclick:stopPropagation="true" @ondblclick="() => OpenAsync(train)"></path>
+                              @onclick="() => SelectAsync(train)" @onclick:stopPropagation="true" @ondblclick="() => OpenAsync(train)"
+                              @oncontextmenu="MenuHandler(train)" @oncontextmenu:preventDefault="ShowsMenu" @oncontextmenu:stopPropagation="ShowsMenu"></path>
                     }
                 </g>
             }
@@ -90,7 +95,8 @@ else
                 @foreach (var drawing in drawings)
                 {
                     <g @key="drawing.Train.Id" class="@TrainCss(drawing.Train, "train-stops")" data-train-id="@drawing.Train.Id"
-                       @onclick="ClickHandler(drawing.Train)" @onclick:stopPropagation="IsInteractive" @ondblclick="DoubleClickHandler(drawing.Train)">
+                       @onclick="ClickHandler(drawing.Train)" @onclick:stopPropagation="IsInteractive" @ondblclick="DoubleClickHandler(drawing.Train)"
+                       @oncontextmenu="MenuHandler(drawing.Train)" @oncontextmenu:preventDefault="ShowsMenu" @oncontextmenu:stopPropagation="ShowsMenu">
                         @LegLines(drawing, atStation: true)
                     </g>
                 }
@@ -121,7 +127,8 @@ else
                 @foreach (var drawing in drawings)
                 {
                     <g @key="drawing.Train.Id" class="@TrainCss(drawing.Train, "train-lines")" data-train-id="@drawing.Train.Id"
-                       @onclick="ClickHandler(drawing.Train)" @onclick:stopPropagation="IsInteractive" @ondblclick="DoubleClickHandler(drawing.Train)">
+                       @onclick="ClickHandler(drawing.Train)" @onclick:stopPropagation="IsInteractive" @ondblclick="DoubleClickHandler(drawing.Train)"
+                       @oncontextmenu="MenuHandler(drawing.Train)" @oncontextmenu:preventDefault="ShowsMenu" @oncontextmenu:stopPropagation="ShowsMenu">
                         @LegLines(drawing, atStation: false)
                     </g>
                 }
@@ -155,7 +162,8 @@ else
                     var train = drawing.Train;
                     var labelText = train.GraphLabel(Current.GraphSettings);
                     <g @key="train.Id" class="@TrainCss(train, "train-labels")" data-train-id="@train.Id"
-                       @onclick="ClickHandler(train)" @onclick:stopPropagation="IsInteractive" @ondblclick="DoubleClickHandler(train)">
+                       @onclick="ClickHandler(train)" @onclick:stopPropagation="IsInteractive" @ondblclick="DoubleClickHandler(train)"
+                       @oncontextmenu="MenuHandler(train)" @oncontextmenu:preventDefault="ShowsMenu" @oncontextmenu:stopPropagation="ShowsMenu">
                         @for (var i = 0; i < drawing.Labels.Count; i++)
                         {
                             var label = drawing.Labels[i];
@@ -170,11 +178,19 @@ else
                 }
             </g>
 
+            @if (MovableDrawing is { } movable)
+            {
+                <TrainMoveLayer @key="@($"move-{movable.Train.Id}")" Schedule="Current" Train="movable.Train" HitPath="@movable.HitPath"
+                                Stroke="@TrainStroke(movable.Train)" StrokeWidth="@SelectedTrainStrokeWidth"
+                                OnMoved="OnTrainMoved" OnOpen="OnTrainDoubleClicked" OnMenu="OnTrainMenuRequested" />
+            }
+
             @if (ShowsTimeHandles)
             {
                 var selected = _handles[0].Call.Train;
                 <TimeHandleLayer @key="selected.Id" Schedule="Current" Handles="_handles" TrainId="selected.Id"
-                                 Stroke="@TrainStroke(selected)" StrokeWidth="@SelectedTrainStrokeWidth" OnShifted="OnCallTimeShifted" />
+                                 Stroke="@TrainStroke(selected)" StrokeWidth="@SelectedTrainStrokeWidth" OnShifted="OnCallTimeShifted"
+                                 OnMenu="OnTrainMenuRequested" />
             }
         </svg>
     </div>
@@ -214,7 +230,17 @@ else
     /// train has no handles.</summary>
     [Parameter] public EventCallback<CallTimeShift> OnCallTimeShifted { get; set; }
 
+    /// <summary>The selected train's line was dragged and released, to move the whole train. Without a listener the
+    /// line cannot be dragged.</summary>
+    [Parameter] public EventCallback<TrainMove> OnTrainMoved { get; set; }
+
+    /// <summary>A train was right-clicked, or Shift+F10 or the menu key pressed with a train selected, to show the
+    /// train's menu. Without a listener the browser's own menu is shown.</summary>
+    [Parameter] public EventCallback<TrainMenuRequest> OnTrainMenuRequested { get; set; }
+
     const string EscapeKey = "Escape";
+    const string MenuKey = "ContextMenu";
+    const string F10Key = "F10";
 
     GraphSchedule? Current;
 
@@ -345,6 +371,7 @@ else
     // The handles of the selected train, worked out again only when the graph or the selection changes, so a
     // render for another reason keeps the same handles and a drag in progress keeps its handle.
     IReadOnlyList<TimeHandle> _handles = [];
+    TrainDrawing? _selectedDrawing;
     (GraphSchedule? Schedule, int? TrainId) _handlesBuiltFor;
 
     bool ShowsTimeHandles => IsInteractive && OnCallTimeShifted.HasDelegate && _handles.Count > 0;
@@ -353,9 +380,54 @@ else
     {
         if (_handlesBuiltFor == (Schedule, _selectedTrainIdInGraph)) return;
         _handlesBuiltFor = (Schedule, _selectedTrainIdInGraph);
-        _handles = Schedule is not null && _selectedTrainIdInGraph is { } id && Schedule.TrainDrawings.FirstOrDefault(d => d.Train.Id == id) is { } drawing
-            ? Schedule.TimeHandles(drawing.Train)
-            : [];
+        _selectedDrawing = Schedule is not null && _selectedTrainIdInGraph is { } id ? Schedule.TrainDrawings.FirstOrDefault(d => d.Train.Id == id) : null;
+        _handles = Schedule is not null && _selectedDrawing is { } drawing ? Schedule.TimeHandles(drawing.Train) : [];
+    }
+
+    // ---- Moving the selected train by its line -------------------------------------------------------
+
+    // The selected train's drawing, when its line can be dragged to move the train.
+    TrainDrawing? MovableDrawing => IsInteractive && OnTrainMoved.HasDelegate && _selectedDrawing is { HitPath.Length: > 0 } drawing ? drawing : null;
+
+    // ---- The menu of a train ----------------------------------------------------------------------
+
+    bool ShowsMenu => IsInteractive && OnTrainMenuRequested.HasDelegate;
+
+    // A right-click shows the train's menu where the pointer is.
+    EventCallback<MouseEventArgs> MenuHandler(Train train) =>
+        ShowsMenu ? EventCallback.Factory.Create<MouseEventArgs>(this, e => OnTrainMenuRequested.InvokeAsync(new TrainMenuRequest(train.Id, e.ClientX, e.ClientY))) : default;
+
+    // Shift+F10 and the menu key show the selected train's menu, as they show a context menu anywhere else.
+    static bool IsMenuKey(KeyboardEventArgs e) => e.Key == MenuKey || (e.Key == F10Key && e.ShiftKey && !e.CtrlKey && !e.AltKey && !e.MetaKey);
+
+    // The browser follows Shift+F10 and the menu key with a contextmenu event of its own on the focused graph. The key
+    // has already shown the menu at the train's line, so that event is let go once it comes soon after the key.
+    static readonly TimeSpan MenuKeyEcho = TimeSpan.FromMilliseconds(500);
+    long? _menuKeyAt;
+
+    // The clock is optional, like the plan state's: the app uses the system clock, and a test gives one it moves itself.
+    TimeProvider Clock => Services.GetService<TimeProvider>() ?? TimeProvider.System;
+
+    // With a train selected, a right-click on an empty part of the graph shows that train's menu where the pointer is.
+    // A right-click on a train is handled by the train itself and does not reach here.
+    EventCallback<MouseEventArgs> ContainerMenuHandler =>
+        ShowsMenu ? EventCallback.Factory.Create<MouseEventArgs>(this, OnContainerMenuAsync) : default;
+
+    Task OnContainerMenuAsync(MouseEventArgs e)
+    {
+        if (_menuKeyAt is { } at && Clock.GetElapsedTime(at) < MenuKeyEcho)
+        {
+            _menuKeyAt = null;
+            return Task.CompletedTask;
+        }
+        _menuKeyAt = null;
+        return _selectedTrainIdInGraph is { } id ? OnTrainMenuRequested.InvokeAsync(new TrainMenuRequest(id, e.ClientX, e.ClientY)) : Task.CompletedTask;
+    }
+
+    Task ShowMenuFromKeyAsync(int trainId)
+    {
+        _menuKeyAt = Clock.GetTimestamp();
+        return OnTrainMenuRequested.InvokeAsync(new TrainMenuRequest(trainId));
     }
 
     // ---- Selecting a train ------------------------------------------------------------------------
@@ -414,7 +486,9 @@ else
     Task OpenAsync(Train train) => OnTrainDoubleClicked.InvokeAsync(train.Id);
 
     Task OnKeyDownAsync(KeyboardEventArgs e) =>
-        e.Key == EscapeKey && SelectedTrainId is not null ? OnTrainClicked.InvokeAsync(null) : Task.CompletedTask;
+        e.Key == EscapeKey && SelectedTrainId is not null ? OnTrainClicked.InvokeAsync(null) :
+        IsMenuKey(e) && ShowsMenu && _selectedTrainIdInGraph is { } id ? ShowMenuFromKeyAsync(id) :
+        Task.CompletedTask;
 
     // The graph renders when its parent passes new parameters, which a selection does through the tab; it does
     // not render again after its own events as well.

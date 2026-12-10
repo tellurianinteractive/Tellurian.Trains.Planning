@@ -1,5 +1,5 @@
 Der Reiter **Strecken** definiert, wie Betriebsstellen verbunden sind und welche Verbindungen jeden
-Fahrplan bilden. Er hat drei Unterbereiche, die Sie der Reihe nach bearbeiten.
+Fahrplan bilden. Er hat drei Unterbereiche, die du der Reihe nach bearbeitest.
 
 ### Streckenabschnitte
 
@@ -10,9 +10,9 @@ Entfernungen, mit denen Zuggeschwindigkeiten geprüft und der Bildfahrplan gezei
 Ein Streckenabschnitt hat eine **Richtung** (von einer Stelle zur nächsten). Alle Streckenabschnitte müssen
 in derselben Richtung definiert sein, damit ein Zug sie ohne unbeabsichtigte Richtungswechsel befahren kann. Mit zum Beispiel
 `A→B B→C D→C C→E E→F E→G` kann ein Zug `A→G`, `D→G`, `A→F` und `D→F` fahren, ohne die
-Richtung zu wechseln; `A→D` oder `F→G` erfordert einen Richtungswechsel dort, wo die Linien aufeinandertreffen. Definieren Sie einen
+Richtung zu wechseln; `A→D` oder `F→G` erfordert einen Richtungswechsel dort, wo die Linien aufeinandertreffen. Definierst du einen
 Abschnitt falsch herum (sodass zwei Abschnitte aufeinander zeigen oder eine Schleife bilden), listet eine Warnung
-die Abschnitte auf, die nicht übereinstimmen – beheben Sie das, indem Sie einen davon bearbeiten, sodass alle in dieselbe Richtung verlaufen.
+die Abschnitte auf, die nicht übereinstimmen – behebe das, indem du einen davon bearbeitest, sodass alle in dieselbe Richtung verlaufen.
 
 Ein Streckenabschnitt, der Teil eines Fahrplanabschnitts ist, kann erst gelöscht werden, wenn er aus diesem
 Fahrplanabschnitt entfernt wurde.
@@ -21,7 +21,7 @@ In einem Plan aus einer Anlagenzeichnung, deren Module in Linien verbunden sind,
 Streckenabschnitte aus den Linien gebildet: die Länge ist die der Module von der Mitte einer
 Betriebsstelle bis zur nächsten, und die Geschwindigkeit sind die Geschwindigkeitsbegrenzungen der
 Module, jede nach der Länge ihres Moduls gewichtet. Die Spalte **Gemessen (m)** zeigt die in der
-Anlagenzeichnung gemessene Länge. Eine Länge, Geschwindigkeit oder Zeit, die Sie ändern, gehört Ihnen und
+Anlagenzeichnung gemessene Länge. Eine Länge, Geschwindigkeit oder Zeit, die du änderst, gehört dir und
 bleibt erhalten, wenn eine neuere Revision der Anlagenzeichnung geladen wird; **Gemessenen Wert verwenden**
 und **Geschwindigkeit der Module verwenden** lassen den Abschnitt wieder der Anlagenzeichnung folgen. Ein
 Streckenabschnitt ohne Geschwindigkeit ergibt eine Warnung; Züge fahren dort mit ihrer eigenen
@@ -66,20 +66,20 @@ Streckenabschnitte, die zu keinem Fahrdienstabschnitt gehören, werden stattdess
 
 ### Fahrplanabschnitte
 
-Ein **Fahrplanabschnitt** ist eine geordnete Folge zusammenhängender Streckenabschnitte, die Sie gemeinsam planen und
-zeichnen wollen – typischerweise eine Linie von einem Endbahnhof zu einem anderen. Fahrplanabschnitte sind das, woraus Sie
-im Reiter **Bildfahrplan** auswählen, und jeder wird zu einer Grafik.
+Ein **Fahrplanabschnitt** ist eine geordnete Folge zusammenhängender Streckenabschnitte, die du gemeinsam planen und
+zeichnen willst – typischerweise eine Linie von einem Endbahnhof zu einem anderen. Fahrplanabschnitte sind das, woraus du
+im Reiter **Bildfahrplan** auswählst, und jeder wird zu einer Grafik.
 
-Zum Aufbau geben Sie ihm eine Nummer (und eine optionale Beschreibung) und fügen dann seinem Laufweg Streckenabschnitte
+Zum Aufbau gibst du ihm eine Nummer (und eine optionale Beschreibung) und fügst dann seinem Laufweg Streckenabschnitte
 einzeln hinzu. Angeboten werden nur Streckenabschnitte, die dort fortsetzen, wo der Laufweg gerade endet, sodass
 der Laufweg stets zusammenhängend bleibt. Der Editor zeigt die entstehenden Bahnhöfe und die Gesamtentfernung.
 
 In einem Plan aus einer Anlagenzeichnung schlägt **Aus den Linien vorschlagen** für jede Linie der
 Anlagenzeichnung einen Fahrplanabschnitt vor, wobei eine Zweiglinie an der Betriebsstelle beginnt, von der
-sie abzweigt. Nichts wird hinzugefügt, bevor Sie **Hinzufügen** wählen: Fahrplanabschnitte können sich
-überschneiden, und eine lange Linie wird oft in kürzere geteilt, deshalb können Sie sie auch selbst
+sie abzweigt. Nichts wird hinzugefügt, bevor du **Hinzufügen** wählst: Fahrplanabschnitte können sich
+überschneiden, und eine lange Linie wird oft in kürzere geteilt, deshalb kannst du sie auch selbst
 anlegen.
 
 ### Empfohlene Arbeitsreihenfolge
 
-Definieren Sie zuerst die Streckenabschnitte und fassen Sie sie dann zu den Fahrplanabschnitten zusammen, mit denen Sie arbeiten wollen.
+Definiere zuerst die Streckenabschnitte und fasse sie dann zu den Fahrplanabschnitten zusammen, mit denen du arbeiten willst.

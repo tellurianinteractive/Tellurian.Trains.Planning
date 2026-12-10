@@ -68,11 +68,34 @@ En avgang kan ikke dras til før togets ankomst til samme stasjon, og en ankomst
 En endring som ville ført toget utenfor planens start- og sluttid, blir ikke gjort, med mindre **Utvid
 plantider automatisk?** er krysset av under **Innstillinger › Generelt**.
 
+Dra selve linjen til det valgte toget, bort fra håndtakene, for å flytte hele toget. Alle togets tider
+flyttes like mange minutter, også tjenestens start og slutt. Mens du drar, tegnes det flyttede toget
+stiplet, og den nye første avgangen vises ved pekeren; ingenting endres før du slipper, og **Esc**
+avbryter. Et vanlig klikk på linjen velger fortsatt toget, og et dobbeltklikk åpner det fortsatt. En
+flytting som ville ført toget utenfor planens start- og sluttid, blir ikke gjort, på samme vilkår som en
+endret tid.
+
 **Angre** i verktøylinjen, eller **Ctrl+Z** mens grafen har fokus (klikk i den først), angrer den siste
-endringen som er gjort i grafen; pek på knappen for å se hva den angrer. De ti siste endringene kan
+endringen av tider som er gjort i grafen, en flyttet tid eller et flyttet tog; pek på knappen for å se hva den angrer. De ti siste endringene kan
 angres, til siden lastes inn på nytt eller en annen plan åpnes. En endring av et tog som har blitt endret
 igjen siden, for eksempel i fanen **Tog**, blir ikke angret, slik at den senere endringen beholdes. En
 start- eller sluttid som ble utvidet automatisk, blir stående som den er.
+
+### Togets meny
+
+Høyreklikk på et tog for å åpne menyen til toget; toget blir også valgt. Når et tog er valgt, åpner også
+et høyreklikk på en tom del av grafen menyen til toget, og det gjør **Shift+F10** og menytasten også når
+grafen har fokus. Piltastene flytter mellom punktene, og **Esc**, **Tab** eller et klikk utenfor menyen
+lukker den. Grafen har da fokus igjen, så tastene virker med en gang.
+
+- **Rediger** åpner toget i fanen **Tog**, som et dobbeltklikk.
+- **Dupliser…** åpner **Kopier tog** med toget allerede valgt, så du bare angir forskyvningen, retningen
+  og eventuelle gjentakelser.
+- **Slett** sletter toget når du har bekreftet det. Punktet kan ikke velges mens toget brukes av et
+  materiellomløp eller en førertjeneste; pek på det for å se hvorfor.
+- Under **Kategori** velger du togets kategori; den nåværende kategorien vises i fet skrift.
+
+Duplisering, sletting og endring av kategori angres ikke med **Angre**.
 
 ### Nødvendige lokførere
 

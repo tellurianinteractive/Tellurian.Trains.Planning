@@ -39,7 +39,7 @@ Veröffentlicht am 2026-11-30
 
 - **Hallenpläne heißen jetzt Anlagenzeichnungen.** Was der Modulzeichner für ein Treffen erstellt, heißt im ganzen Planer Anlagenzeichnung. Der Reiter Import öffnet Dateien mit Anlagenzeichnungen (`.layoutdrawing.json`) und auch früher gespeicherte Hallenpläne (`.hallplan.json`).
 - **Exportierte Dokumente nennen den Planer.** Im OpenDocument-Format (`.odt`) exportierte Dokumente nennen Tellurian Trains Planning als das Programm, das sie erstellt hat.
-- **XPLN-Importe raten keine Gesellschaften mehr.** Eine XPLN-Datei hat keine Gesellschaften, daher beginnt ein aus XPLN importierter Plan ohne. Fügen Sie sie im Reiter **Gesellschaften** hinzu, wenn die Anlage mehr als eine hat.
+- **XPLN-Importe raten keine Gesellschaften mehr.** Eine XPLN-Datei hat keine Gesellschaften, daher beginnt ein aus XPLN importierter Plan ohne. Füge sie im Reiter **Gesellschaften** hinzu, wenn die Anlage mehr als eine hat.
 - **Unterwegs beigestellte und abgesetzte Wagengruppen werden mit Nummer und Klasse genannt.** Wo eine Wagengruppe unterwegs von einem Zug abgesetzt wird, steht bei der Ankunft *Wagengruppe 05 Gbs absetzen.*, und wo eine beigestellt wird, steht bei der Abfahrt *Vor Abfahrt Wagengruppe 05 Gbs beistellen.*, ohne die Wagen und die Bemerkung der Wagengruppe zu wiederholen. Die Zugmeldeliste des Bahnhofs zeigt diese Hinweise immer; ob der Fahrplan des Lokführers sie zeigt, bestimmt die neue Einstellung **Beistellen und Absetzen von Wagengruppen für Lokführer anzeigen?** unter **Lokführer**, standardmäßig eingeschaltet. Wo der Zug seine Fahrt beginnt oder beendet, wird kein Beistellen oder Absetzen genannt, da der Zug dort gebildet oder aufgelöst wird.
 
 ## Version 1.8.0
@@ -89,7 +89,7 @@ Veröffentlicht am 2026-11-26
 
 ### Neue Funktionen
 
-- **Fehlerberichte.** Wenn in der App ein Fehler auftritt, erscheint ein rotes (!) in der oberen Leiste. Es öffnet den Fehlerbericht mit den technischen Details: **E-Mail erstellen** öffnet eine neue Nachricht in Ihrem E-Mail-Programm, in der Sie den Empfänger selbst wählen, und **Kopieren** kopiert den Bericht für Webmail. Der Bericht bleibt erhalten, auch nachdem die App neu geladen wurde, bis Sie ihn **leeren**.
+- **Fehlerberichte.** Wenn in der App ein Fehler auftritt, erscheint ein rotes (!) in der oberen Leiste. Es öffnet den Fehlerbericht mit den technischen Details: **E-Mail erstellen** öffnet eine neue Nachricht in deinem E-Mail-Programm, in der du den Empfänger selbst wählst, und **Kopieren** kopiert den Bericht für Webmail. Der Bericht bleibt erhalten, auch nachdem die App neu geladen wurde, bis du ihn **leerst**.
 
 ### Änderungen
 
@@ -121,9 +121,9 @@ Veröffentlicht am 2026-11-25
 
 ### Neue Funktionen
 
-- **Ein Plan aus einem Hallenplan.** Im Reiter **Import** wird ein Hallenplan aus dem Modulzeichner, oder eine Anlage, die ein anderes Programm in derselben Form geschrieben hat, zu einem neuen Plan mit den Betriebsstellen, Gleisen und Strecken des Hallenplans. Jede Strecke erhält eine Fahrzeit aus ihrer Länge und Geschwindigkeit. Sind die Module des Hallenplans in Linien verbunden, werden die Streckenabschnitte daraus ermittelt: welche Module, die Zahl der Gleise, die Länge von der Mitte einer Betriebsstelle zur nächsten nach den Längen der Module, und die Geschwindigkeit nach den Geschwindigkeitsbegrenzungen der Module, jede nach der Länge ihres Moduls gewichtet. Die Fahrplanabschnitte legen Sie selbst an, oder **Aus den Linien vorschlagen** im Reiter **Fahrplanabschnitte** schlägt für jede Linie einen vor, den Sie hinzufügen können oder nicht.
-- **Eine neuere Revision des Hallenplans.** Wurde der geöffnete Plan aus einem Hallenplan erstellt und öffnen Sie eine andere Revision davon, wählen Sie, ob der geöffnete Plan aktualisiert oder ein neuer Plan erstellt wird, mit einer Warnung, wenn die Datei die ältere Revision ist. Beim Aktualisieren werden neue Längen und Fahrzeiten sofort übernommen, außer wo Sie eigene eingegeben haben. Änderungen, die Halte von Zügen verschieben oder hinzufügen (ein entferntes Gleis, eine Betriebsstelle anderer Art, eine zwischen zwei anderen entfernte oder eingefügte), stehen unter **Zu bestätigen**: **Prüfen** zeigt, was die Änderung mit den Zügen macht, und **Übernehmen** führt sie aus. Änderungen, die die Reihenfolge der Betriebsstellen ändern, werden aufgeführt, um sie von Hand vorzunehmen.
-- **Gemessene Länge und Geschwindigkeit der Module.** Bei einem Plan aus einem Hallenplan zeigt der Reiter **Streckenabschnitte** neben der eigenen Länge jedes Abschnitts die im Hallenplan gemessene. Beim Bearbeiten eines Abschnitts lassen **Gemessenen Wert verwenden** und **Geschwindigkeit der Module verwenden** ihn wieder dem Hallenplan folgen. Eine Länge, Geschwindigkeit oder Zeit, die Sie selbst eingeben, bleibt erhalten, wenn eine neuere Revision geladen wird. Ein solcher Abschnitt kann umgedreht werden, indem seine Betriebsstellen vertauscht werden, aber nicht auf andere verlegt: die Reihenfolge der Module wird im Hallenplan geändert, im Modulzeichner.
+- **Ein Plan aus einem Hallenplan.** Im Reiter **Import** wird ein Hallenplan aus dem Modulzeichner, oder eine Anlage, die ein anderes Programm in derselben Form geschrieben hat, zu einem neuen Plan mit den Betriebsstellen, Gleisen und Strecken des Hallenplans. Jede Strecke erhält eine Fahrzeit aus ihrer Länge und Geschwindigkeit. Sind die Module des Hallenplans in Linien verbunden, werden die Streckenabschnitte daraus ermittelt: welche Module, die Zahl der Gleise, die Länge von der Mitte einer Betriebsstelle zur nächsten nach den Längen der Module, und die Geschwindigkeit nach den Geschwindigkeitsbegrenzungen der Module, jede nach der Länge ihres Moduls gewichtet. Die Fahrplanabschnitte legst du selbst an, oder **Aus den Linien vorschlagen** im Reiter **Fahrplanabschnitte** schlägt für jede Linie einen vor, den du hinzufügen kannst oder nicht.
+- **Eine neuere Revision des Hallenplans.** Wurde der geöffnete Plan aus einem Hallenplan erstellt und öffnest du eine andere Revision davon, wählst du, ob der geöffnete Plan aktualisiert oder ein neuer Plan erstellt wird, mit einer Warnung, wenn die Datei die ältere Revision ist. Beim Aktualisieren werden neue Längen und Fahrzeiten sofort übernommen, außer wo du eigene eingegeben hast. Änderungen, die Halte von Zügen verschieben oder hinzufügen (ein entferntes Gleis, eine Betriebsstelle anderer Art, eine zwischen zwei anderen entfernte oder eingefügte), stehen unter **Zu bestätigen**: **Prüfen** zeigt, was die Änderung mit den Zügen macht, und **Übernehmen** führt sie aus. Änderungen, die die Reihenfolge der Betriebsstellen ändern, werden aufgeführt, um sie von Hand vorzunehmen.
+- **Gemessene Länge und Geschwindigkeit der Module.** Bei einem Plan aus einem Hallenplan zeigt der Reiter **Streckenabschnitte** neben der eigenen Länge jedes Abschnitts die im Hallenplan gemessene. Beim Bearbeiten eines Abschnitts lassen **Gemessenen Wert verwenden** und **Geschwindigkeit der Module verwenden** ihn wieder dem Hallenplan folgen. Eine Länge, Geschwindigkeit oder Zeit, die du selbst eingibst, bleibt erhalten, wenn eine neuere Revision geladen wird. Ein solcher Abschnitt kann umgedreht werden, indem seine Betriebsstellen vertauscht werden, aber nicht auf andere verlegt: die Reihenfolge der Module wird im Hallenplan geändert, im Modulzeichner.
 
 ### Änderungen
 
@@ -143,7 +143,7 @@ Veröffentlicht am 2026-10-28
 
 ### Änderungen
 
-- **Lokführerdienste: Auswahl der zu druckenden Dienste.** Der Menüpunkt Lokführerdienste unter Berichte öffnet jetzt eine Seite, auf der Sie wählen, welche Dienste gedruckt werden: alle (Voreinstellung) oder eine Auswahl nach Dienstnummer, nach Zug (Gesellschaft und Nummer) oder beides. Die Dienste werden weiterhin in der Reihenfolge der Dienstnummern gedruckt.
+- **Lokführerdienste: Auswahl der zu druckenden Dienste.** Der Menüpunkt Lokführerdienste unter Berichte öffnet jetzt eine Seite, auf der du wählst, welche Dienste gedruckt werden: alle (Voreinstellung) oder eine Auswahl nach Dienstnummer, nach Zug (Gesellschaft und Nummer) oder beides. Die Dienste werden weiterhin in der Reihenfolge der Dienstnummern gedruckt.
 
 ### Korrekturen
 
@@ -185,7 +185,7 @@ Veröffentlicht am 2026-10-26
 ### Korrekturen
 
 - **Bericht Lokführerdienste: Züge mit falsch geordneten Halten.** Ein nach hinten verlängerter Zug, dessen erste Halte zuletzt hinzugefügt wurden, wurde so gedruckt, als führe der Lokführer ihn nicht: Alle Zeilen waren durchgestrichen, und seine Bemerkungen fehlten. Der Fahrplan folgt jetzt der Reihenfolge, in der der Zug fährt.
-- **Bericht Lokführerdienste: Züge mit gleicher Nummer in verschiedenen Unternehmen.** Die Triebfahrzeuge aller Züge mit derselben Nummer wurden bei allen aufgeführt. Ein Zug wird jetzt an seinem Unternehmen erkannt, das von der Zuggattung übernommen wird, wenn er kein eigenes hat.
+- **Bericht Lokführerdienste: Züge mit gleicher Nummer in verschiedenen Unternehmen.** Die Triebfahrzeuge aller Züge mit derselben Nummer wurden bei allen aufgeführt. Ein Zug wird jetzt an seinem Unternehmen erkannt, das von der Zugkategorie übernommen wird, wenn er kein eigenes hat.
 
 ## Version 1.4.1
 Veröffentlicht am 2026-10-26
@@ -289,18 +289,18 @@ Veröffentlicht am 2026-10-23
 
 ### Änderungen
 
-- **Zugfreigabe und Lokumlauf bestimmen den kürzesten Halt.** Die Zeiten **Zugfreigabe** und **Lok umsetzen** sind echte Zeit und werden jetzt als eine Zahl eingegeben: unter 10 sind es Minuten, ab 10 Sekunden, und die Einheit steht hinter dem Feld. 1 ist eine Minute und 90 sind neunzig Sekunden. Die Zeit wird mit der Geschwindigkeit der Schnelluhr in Schnelluhrzeit umgerechnet. Sie ist der kürzeste Halt, den ein Zug haben darf, um an einer besetzten Station freigegeben zu werden oder um die Lok umzusetzen, und wird nicht zum Mindesthalt addiert: es gilt die längste. Eine neue Einstellung, **Erforderliche Haltezeiten prüfen?**, meldet einen Zug mit kürzerem Halt. Verlängern Sie den Halt oder senken Sie die erforderliche Zeit, um die Warnung zu beheben.
+- **Zugfreigabe und Lokumlauf bestimmen den kürzesten Halt.** Die Zeiten **Zugfreigabe** und **Lok umsetzen** sind echte Zeit und werden jetzt als eine Zahl eingegeben: unter 10 sind es Minuten, ab 10 Sekunden, und die Einheit steht hinter dem Feld. 1 ist eine Minute und 90 sind neunzig Sekunden. Die Zeit wird mit der Geschwindigkeit der Schnelluhr in Schnelluhrzeit umgerechnet. Sie ist der kürzeste Halt, den ein Zug haben darf, um an einer besetzten Station freigegeben zu werden oder um die Lok umzusetzen, und wird nicht zum Mindesthalt addiert: es gilt die längste. Eine neue Einstellung, **Erforderliche Haltezeiten prüfen?**, meldet einen Zug mit kürzerem Halt. Verlängere den Halt oder senke die erforderliche Zeit, um die Warnung zu beheben.
 
 ## Version 1.3.0
 Veröffentlicht am 2026-10-23
 
 ### Änderungen
 
-- **Das Umsetzen ergibt sich aus dem Streckenverlauf.** Die Einstellung **Lok umsetzen** bei einem Zugabschnitt und bei einem Halt lautet nun **Nach Streckenverlauf**, **Nie** oder **Immer**. Standardmäßig erhält der Lokführer den Vermerk, die Lok umzusetzen, wo der Zug in die Gegenrichtung der Ankunft abfährt — innerhalb eines Zuges oder in den nächsten Zug, den dieselbe Lok fährt —, es sei denn, das Triebfahrzeug kann wenden, wie es steht (ein Triebzug oder ein Wendezug). Wählen Sie **Nie**, wo kein Umsetzen nötig ist, oder **Immer**, um ein Umsetzen zu verlangen, das der Streckenverlauf nicht erfordert. Ein früher angehaktes Umsetzen bleibt als **Immer** erhalten. **Zeiten aktualisieren** folgt derselben Wahl, wenn es Zeit für das Umsetzen einplant.
+- **Das Umsetzen ergibt sich aus dem Streckenverlauf.** Die Einstellung **Lok umsetzen** bei einem Zugabschnitt und bei einem Halt lautet nun **Nach Streckenverlauf**, **Nie** oder **Immer**. Standardmäßig erhält der Lokführer den Vermerk, die Lok umzusetzen, wo der Zug in die Gegenrichtung der Ankunft abfährt — innerhalb eines Zuges oder in den nächsten Zug, den dieselbe Lok fährt —, es sei denn, das Triebfahrzeug kann wenden, wie es steht (ein Triebzug oder ein Wendezug). Wähle **Nie**, wo kein Umsetzen nötig ist, oder **Immer**, um ein Umsetzen zu verlangen, das der Streckenverlauf nicht erfordert. Ein früher angehaktes Umsetzen bleibt als **Immer** erhalten. **Zeiten aktualisieren** folgt derselben Wahl, wenn es Zeit für das Umsetzen einplant.
 
 - **Beim Anlegen angeben, dass ein Zug ein Wendezug ist.** Eine neue Einstellung **Wendezug?** im Dialog „Zug hinzufügen“ und im Reiter „Züge“ besagt, dass der Zug von beiden Enden gefahren werden kann (ein Triebzug oder ein Wendezug). Ein solcher Zug erhält beim Fahrtrichtungswechsel keine Zeit für das Umsetzen der Lok und keinen Umsetzvermerk, auch bevor ihm ein Fahrzeug zugewiesen ist. Sobald ein Fahrzeug den Zug fährt, entscheidet das Fahrzeug. Rückzüge und Kopien übernehmen die Einstellung. Ein als Wendezug angegebener Zug, den ein Fahrzeug fährt, das umgesetzt werden muss, erhält eine Warnung.
 
-- **Gleise und Fahrzeuge haben Längen.** Geben Sie einem Fahrzeug im Fahrzeugdialog eine **Länge** (bei einer Wagengruppe die ganze Gruppe) und einem Gleis im Reiter Betriebsstellen eine **Länge** an. Züge auf einem Gleis mit Länge werden dann nach ihren Längen geprüft, statt als Doppelbelegung zu gelten: Was zusammen Platz hat, darf das Gleis teilen, und eine Warnung erscheint, wenn es zusammen zu lang ist. Eine zweite Warnung erscheint, wenn ein Zug oder eine Wagengruppe nicht ausfahren kann, weil ein anderer im Weg steht — was an einem Ende zuletzt eingefahren ist, muss zuerst hinaus, ob Zug oder auf ein Stumpfgleis gestellte Wagengruppe. Die neue Einstellung **Nur von einem Ende befahrbar?** an einem Gleis ist für Stumpfgleise. Ein Zug ohne Fahrzeuge bekannter Länge zählt mit seiner größten Länge in Metern, falls angegeben; alles ohne Länge wird wie bisher geprüft.
+- **Gleise und Fahrzeuge haben Längen.** Gib einem Fahrzeug im Fahrzeugdialog eine **Länge** (bei einer Wagengruppe die ganze Gruppe) und einem Gleis im Reiter Betriebsstellen eine **Länge** an. Züge auf einem Gleis mit Länge werden dann nach ihren Längen geprüft, statt als Doppelbelegung zu gelten: Was zusammen Platz hat, darf das Gleis teilen, und eine Warnung erscheint, wenn es zusammen zu lang ist. Eine zweite Warnung erscheint, wenn ein Zug oder eine Wagengruppe nicht ausfahren kann, weil ein anderer im Weg steht — was an einem Ende zuletzt eingefahren ist, muss zuerst hinaus, ob Zug oder auf ein Stumpfgleis gestellte Wagengruppe. Die neue Einstellung **Nur von einem Ende befahrbar?** an einem Gleis ist für Stumpfgleise. Ein Zug ohne Fahrzeuge bekannter Länge zählt mit seiner größten Länge in Metern, falls angegeben; alles ohne Länge wird wie bisher geprüft.
 
 - **Ein von einem anderen Gleis geholtes Fahrzeug startet dort.** Im Bericht Mitgebrachte Fahrzeuge und im Reiter Fahrzeugbesitzer wird eine Lok, ein Triebzug oder eine Wagengruppe, deren erster Zugabschnitt sie von einem anderen Gleis holt, jetzt auf diesem Gleis geführt, wo sie vor dem Start aufzustellen ist, statt auf dem Abfahrtsgleis.
 
@@ -360,7 +360,7 @@ Veröffentlicht am 2026-10-21
 
 ### Änderungen
 
-- **Fahrzeuge, die zu anderen Zeiten fahren.** Eine Lokomotive oder Wagengruppe, die bereits in jeder Fahrrunde etwas fährt, wird jetzt angeboten, wenn Sie ein Fahrzeug einem Umlauf zuweisen, der zu anderen Zeiten fährt. Früher war sie ausgeblendet, sodass eine Lokomotive nicht als vordere Lokomotive eines Wendezugs hinzugefügt werden konnte, solange sie auch einen eigenen Nachtzug fuhr. Ein Fahrzeug wird nur ausgeblendet, wenn alles, was es bereits fährt, den Umlauf zeitlich überschneidet, und es übernimmt nur die Fahrrunden, in denen es frei ist.
+- **Fahrzeuge, die zu anderen Zeiten fahren.** Eine Lokomotive oder Wagengruppe, die bereits in jeder Fahrrunde etwas fährt, wird jetzt angeboten, wenn du ein Fahrzeug einem Umlauf zuweist, der zu anderen Zeiten fährt. Früher war sie ausgeblendet, sodass eine Lokomotive nicht als vordere Lokomotive eines Wendezugs hinzugefügt werden konnte, solange sie auch einen eigenen Nachtzug fuhr. Ein Fahrzeug wird nur ausgeblendet, wenn alles, was es bereits fährt, den Umlauf zeitlich überschneidet, und es übernimmt nur die Fahrrunden, in denen es frei ist.
 
 - **Triebfahrzeuge in den Halten des Zuges.** Die Halte eines Zuges zeigen die Lokomotiven und Triebzüge, die ihn fahren, mit den Fahrrunden, in denen sie ihn fahren, wenn das nicht alle des Zuges sind.
 
@@ -369,7 +369,7 @@ Veröffentlicht am 2026-10-19
 
 ### Änderungen
 
-- **Eine zweite Lokomotive im Zug.** Eine Lokomotive kann jetzt dem Umlauf der Lokomotive hinzugefügt werden, mit der sie fährt, statt einen eigenen Umlauf zu bekommen, der dieselben Züge wiederholt. Geben Sie beim Hinzufügen oder beim Bearbeiten im Reiter Umläufe eine **Position im Zug** an: **Vorn** führt den Zug, **Hinten** steht am anderen Ende, sodass der Zug an jedem Ende eine Lokomotive hat, und **Verstärkung** wird an die führende Lokomotive gekuppelt. Eine Lokomotive hinten bedeutet, dass der Zug nicht umsetzt, und die Abfahrt erhält einen Hinweis, dass an jedem Ende eine Lokomotive steht. Der Bericht Zugbildungen zeichnet am fernen Ende des Zuges ein zweites Lokomotivkästchen, und eine Warnung erscheint, wenn eine Lokomotive hinten in einigen Fahrrunden keine führende Lokomotive hat.
+- **Eine zweite Lokomotive im Zug.** Eine Lokomotive kann jetzt dem Umlauf der Lokomotive hinzugefügt werden, mit der sie fährt, statt einen eigenen Umlauf zu bekommen, der dieselben Züge wiederholt. Gib beim Hinzufügen oder beim Bearbeiten im Reiter Umläufe eine **Position im Zug** an: **Vorn** führt den Zug, **Hinten** steht am anderen Ende, sodass der Zug an jedem Ende eine Lokomotive hat, und **Verstärkung** wird an die führende Lokomotive gekuppelt. Eine Lokomotive hinten bedeutet, dass der Zug nicht umsetzt, und die Abfahrt erhält einen Hinweis, dass an jedem Ende eine Lokomotive steht. Der Bericht Zugbildungen zeichnet am fernen Ende des Zuges ein zweites Lokomotivkästchen, und eine Warnung erscheint, wenn eine Lokomotive hinten in einigen Fahrrunden keine führende Lokomotive hat.
 
 - **Kürzere Hinweise für mehrere Lokomotiven oder Wagengruppen.** Lokomotiven oder Wagengruppen mit derselben Anweisung in denselben Fahrrunden werden in einem Hinweis genannt („SJ 04 Rc6 und SJ 05 Rc6 zum Abstellen fahren“), und die Hinweise zum Fahren ins Abstellen wiederholen das Ankunftsgleis nicht mehr.
 
@@ -378,9 +378,9 @@ Veröffentlicht am 2026-10-18
 
 ### Änderungen
 
-- **Weitere Fahrzeuge.** Der Reiter Fahrzeugbesitzer hat einen neuen Unterreiter, **Weitere Fahrzeuge**, für Fahrzeuge, die registriert werden müssen, aber nicht am Betrieb teilnehmen: weder im Fahrplan noch Rangierlokomotiven. Geben Sie Typ (Lokomotive, Triebzug, Wagengruppe oder Sonstiges), eine Kennung in eigenen Worten, Eigentümer, Nummer und DCC-Adresse an. Sie werden für ihren Eigentümer im Bericht Mitgebrachte Fahrzeuge gedruckt, ohne Tag, Bahnhof oder Uhrzeit.
+- **Weitere Fahrzeuge.** Der Reiter Fahrzeugbesitzer hat einen neuen Unterreiter, **Weitere Fahrzeuge**, für Fahrzeuge, die registriert werden müssen, aber nicht am Betrieb teilnehmen: weder im Fahrplan noch Rangierlokomotiven. Gib Typ (Lokomotive, Triebzug, Wagengruppe oder Sonstiges), eine Kennung in eigenen Worten, Eigentümer, Nummer und DCC-Adresse an. Sie werden für ihren Eigentümer im Bericht Mitgebrachte Fahrzeuge gedruckt, ohne Tag, Bahnhof oder Uhrzeit.
 
-- **Betreiber einer Rangierlok.** Der Wechsel des Betreibers einer Rangierlok bricht nicht mehr ab, wenn die Nummer bereits von einem anderen Fahrzeug des Betreibers belegt ist. Der Betreiber wird gewechselt, der Konflikt gemeldet, und Sie können die Nummer auf eine freie weiterstellen.
+- **Betreiber einer Rangierlok.** Der Wechsel des Betreibers einer Rangierlok bricht nicht mehr ab, wenn die Nummer bereits von einem anderen Fahrzeug des Betreibers belegt ist. Der Betreiber wird gewechselt, der Konflikt gemeldet, und du kannst die Nummer auf eine freie weiterstellen.
 
 ## Version 1.0.7
 Veröffentlicht am 2026-10-15
@@ -412,7 +412,7 @@ Veröffentlicht am 2026-10-15
 
 - **Ziehen eines Zuges auf der Registerkarte Gleisbelegung.** Beim Ziehen eines Zuges auf ein anderes Gleis tritt nicht mehr der Fehler „More than one sibling … has the same key value“ auf, wenn ein Bahnhof zwei Gleise mit derselben Nummer hat.
 
-- **Die Offline-Unterstützung ließ sich unter Umständen nicht installieren.** Der Service Worker der App versuchte, eine Konfigurationsdatei zwischenzuspeichern, die der Webhost nicht ausliefert, wodurch die gesamte Installation abbrach. Die Datei wird jetzt ausgelassen. Wenn Sie die App bereits früher installiert haben, empfehlen wir, sie zu **deinstallieren und erneut zu installieren**, damit die neue Version übernimmt und die Offline-Unterstützung funktioniert.
+- **Die Offline-Unterstützung ließ sich unter Umständen nicht installieren.** Der Service Worker der App versuchte, eine Konfigurationsdatei zwischenzuspeichern, die der Webhost nicht ausliefert, wodurch die gesamte Installation abbrach. Die Datei wird jetzt ausgelassen. Wenn du die App bereits früher installiert hast, empfehlen wir, sie zu **deinstallieren und erneut zu installieren**, damit die neue Version übernimmt und die Offline-Unterstützung funktioniert.
 
 ## Version 1.0.2
 Veröffentlicht am 2026-10-15
@@ -450,7 +450,7 @@ Veröffentlicht am 2026-10-14
 
 ### Neue Funktionen
 
-- **Startzettel.** Der neue Bericht **Startzettel** druckt für die erste Abfahrt eines Zuges eine in der Mitte gefaltete Karte, die auf das Startgleis gestellt wird und von beiden Seiten lesbar ist. Sie nennt Bahnhof, Gleis, Zugnummer, Abfahrtszeit, Dienst und, wenn die Lok oder der Triebzug als anderer Zug angekommen ist, welcher Zug das war. Welche Züge einen bekommen – **Keine**, **Erste** oder **Alle** – wählen Sie bei der Zuggattung und bei jedem besetzten Bahnhof. *Erste* ist der Zug, der den Tag für eine Lok oder einen Triebzug beginnt, und ein Zug bekommt nur dann einen Zettel, wenn sowohl seine Zuggattung als auch sein Bahnhof es erlauben; die engere Wahl gilt.
+- **Startzettel.** Der neue Bericht **Startzettel** druckt für die erste Abfahrt eines Zuges eine in der Mitte gefaltete Karte, die auf das Startgleis gestellt wird und von beiden Seiten lesbar ist. Sie nennt Bahnhof, Gleis, Zugnummer, Abfahrtszeit, Dienst und, wenn die Lok oder der Triebzug als anderer Zug angekommen ist, welcher Zug das war. Welche Züge einen bekommen – **Keine**, **Erste** oder **Alle** – wählst du bei der Zugkategorie und bei jedem besetzten Bahnhof. *Erste* ist der Zug, der den Tag für eine Lok oder einen Triebzug beginnt, und ein Zug bekommt nur dann einen Zettel, wenn sowohl seine Zugkategorie als auch sein Bahnhof es erlauben; die engere Wahl gilt.
 
 - **Wagen ab einem Halt schieben.** Auf der Registerkarte Züge gibt die neue Spalte **Schieben** an, dass die Wagen ab diesem Halt geschoben werden, oft statt die Lok umzusetzen. Das ergibt einen Vermerk bei der Abfahrt, für den Lokführer und in der Fahrdienstleiterliste: *Wagen nach* … *schieben*, mit dem Ziel der Wagen — den weiteren Zielen der Güterströme, sonst dem Ende des Zugabschnitts der Wagengruppe — oder nur *Wagen schieben.*, wenn beides nichts hergibt. Ab dem letzten Halt eines Zuges wird nicht geschoben.
 
@@ -504,21 +504,21 @@ Veröffentlicht am 2026-10-12
 
 ### Änderungen
 
-- **Neuer Reiter „Gleisbelegung“.** Zeigt über den Tag jedes Gleis jedes Bahnhofs, mit der Zeit entlang der Achse. Züge sind farbige Blöcke von der Ankunft bis zur Abfahrt, und Fahrzeuge, die zwischen ihren Zügen stehen bleiben, sind gestrichelte, schraffierte Blöcke (wenn *Fahrzeuge belegen das Gleis, solange sie stehen?* aktiviert ist). Blöcke, die gleichzeitig auf demselben Gleis liegen, werden in eigenen Zeilen übereinander gestapelt, damit man sie unterscheiden kann, und Blöcke, die an einem Gleiskonflikt beteiligt sind, haben einen roten Rand; fahren Sie mit der Maus über einen Block, um die Einzelheiten zu sehen. Ziehen Sie einen Zug auf ein anderes Gleis desselben Bahnhofs, um ihn zu verschieben. Sie können wählen, welche Bahnhöfe angezeigt werden, und die Zeitachse zoomen.
+- **Neuer Reiter „Gleisbelegung“.** Zeigt über den Tag jedes Gleis jedes Bahnhofs, mit der Zeit entlang der Achse. Züge sind farbige Blöcke von der Ankunft bis zur Abfahrt, und Fahrzeuge, die zwischen ihren Zügen stehen bleiben, sind gestrichelte, schraffierte Blöcke (wenn *Fahrzeuge belegen das Gleis, solange sie stehen?* aktiviert ist). Blöcke, die gleichzeitig auf demselben Gleis liegen, werden in eigenen Zeilen übereinander gestapelt, damit man sie unterscheiden kann, und Blöcke, die an einem Gleiskonflikt beteiligt sind, haben einen roten Rand; fahre mit der Maus über einen Block, um die Einzelheiten zu sehen. Ziehe einen Zug auf ein anderes Gleis desselben Bahnhofs, um ihn zu verschieben. Du kannst wählen, welche Bahnhöfe angezeigt werden, und die Zeitachse zoomen.
 
 ## Version 0.9.11
 Veröffentlicht am 2026-10-12
 
 ### Änderungen
 
-- **Gleiskonflikte mit stehenden Fahrzeugen werden wieder an den Gleisen markiert.** Ist *Fahrzeuge belegen das Gleis, solange sie stehen?* aktiviert, wird ein Konflikt zwischen einem Zug und Fahrzeugen, die auf dem Gleis stehen, jetzt auch an den beteiligten Zügen markiert, im Reiter „Züge“ und im Bildfahrplan. Der Halt des wartenden Zuges auf dem Gleis wird hervorgehoben, ebenso die gestrichelte Linie der im Weg stehenden Fahrzeuge; fahren Sie mit der Maus über eines von beiden, um die Meldung zu sehen. Markiert wird nur der Halt, der tatsächlich kollidiert: Züge und Fahrzeuge, die nie in derselben Fahrrunde verkehren, werden nicht gemeldet. Der Konflikt wird weiterhin auch im Umlauf der Fahrzeuge im Reiter „Umläufe“ angezeigt.
+- **Gleiskonflikte mit stehenden Fahrzeugen werden wieder an den Gleisen markiert.** Ist *Fahrzeuge belegen das Gleis, solange sie stehen?* aktiviert, wird ein Konflikt zwischen einem Zug und Fahrzeugen, die auf dem Gleis stehen, jetzt auch an den beteiligten Zügen markiert, im Reiter „Züge“ und im Bildfahrplan. Der Halt des wartenden Zuges auf dem Gleis wird hervorgehoben, ebenso die gestrichelte Linie der im Weg stehenden Fahrzeuge; fahre mit der Maus über eines von beiden, um die Meldung zu sehen. Markiert wird nur der Halt, der tatsächlich kollidiert: Züge und Fahrzeuge, die nie in derselben Fahrrunde verkehren, werden nicht gemeldet. Der Konflikt wird weiterhin auch im Umlauf der Fahrzeuge im Reiter „Umläufe“ angezeigt.
 
 ## Version 0.9.10
 Veröffentlicht am 2026-10-12
 
 ### Änderungen
 
-- **Im Bildfahrplan wird nur der kollidierende Teil eines Zuges hervorgehoben.** Ein Konflikt, etwa ein überbuchtes Gleis, markiert jetzt nur den Halt auf diesem Gleis oder die Strecke zwischen den Gleisen, an der er auftritt, statt der ganzen Linie des Zuges. Fahren Sie mit der Maus über den hervorgehobenen Teil, um die Meldung zu sehen.
+- **Im Bildfahrplan wird nur der kollidierende Teil eines Zuges hervorgehoben.** Ein Konflikt, etwa ein überbuchtes Gleis, markiert jetzt nur den Halt auf diesem Gleis oder die Strecke zwischen den Gleisen, an der er auftritt, statt der ganzen Linie des Zuges. Fahre mit der Maus über den hervorgehobenen Teil, um die Meldung zu sehen.
 
 ## Version 0.9.9
 Veröffentlicht am 2026-10-12
@@ -618,7 +618,7 @@ Veröffentlicht am 2026-10-10
 
 ### Änderungen
 
-- **Ein Zug kann auf einem Gleis eingeschlossen werden, damit andere Züge vorbeifahren können.** Setzen Sie bei
+- **Ein Zug kann auf einem Gleis eingeschlossen werden, damit andere Züge vorbeifahren können.** Setze bei
   einem Gleis an einem Ort mit Güterumschlag, etwa einem Industriegebiet, das Häkchen bei **Abschliessbar?**.
   Ein Zug, der dort steht, gilt dann als eingeschlossen und blockiert die Strecke nicht mehr, wenn der Ort
   von einem besetzten Bahnhof ferngesteuert wird (eingeschlossen ab Ankunft) oder wenn der Ort einen
@@ -693,8 +693,8 @@ Veröffentlicht am 2026-10-08
 
 ### Änderungen
 
-- **Die Züge einer Kategorie können neu nummeriert werden.** Ändern Sie auf dem Reiter
-  **Zugkategorien** die **Startnummer** und klicken Sie daneben auf **Neu nummerieren**. Alle Züge der
+- **Die Züge einer Kategorie können neu nummeriert werden.** Ändere auf dem Reiter
+  **Zugkategorien** die **Startnummer** und klicke daneben auf **Neu nummerieren**. Alle Züge der
   Kategorie werden um denselben Betrag verschoben, sodass der Zug mit der niedrigsten Nummer die erste
   Nummer ab der Startnummer erhält. Kein Zug wechselt zwischen ungerade und gerade, und Lücken und
   Nummernpaare bleiben erhalten: Mit der Startnummer 100 werden die Züge 1, 2 und 3 zu 101, 102 und 103.
@@ -718,7 +718,7 @@ Veröffentlicht am 2026-10-08
   Fahrdienstleiter erhalten einen Vermerk, es zum oder vom Abstellgleis zu fahren, abzuheben oder
   aufzugleisen. Die Wahl gilt auch für den Zugteil davor oder danach, sodass ein abgehobenes Fahrzeug vor
   dem nächsten Zug wieder aufgegleist wird. Stimmen beide nicht überein, zeigt die Prüfung eine Warnung.
-- **Holen von und Abstellen auf bleiben mit dem Zugteil davor oder danach im Einklang.** Wählen Sie das
+- **Holen von und Abstellen auf bleiben mit dem Zugteil davor oder danach im Einklang.** Wählst du das
   Gleis, auf das die Fahrzeuge nach der Ankunft gestellt werden, holt der nächste Zugteil sie von diesem
   Gleis, und umgekehrt. Ist ein Gleis an einem Ende angegeben, am anderen aber nicht getroffen, zeigt die
   Prüfung eine Warnung.
@@ -734,14 +734,14 @@ Veröffentlicht am 2026-10-08
 - **Der Reiter Züge kann die Halte an einer Betriebsstelle zeigen.** Auf dem Reiter **Züge** kann jetzt
   zwischen **Pro Zug** und **Pro Betriebsstelle** gewählt werden. Pro Betriebsstelle listet jeden Zug, der
   die gewählte Betriebsstelle berührt, in der Reihenfolge, in der er dort ankommt: ob er beginnt, endet,
-  hält oder durchfährt, woher er kommt und wohin er weiterfährt, seine Zeiten und sein Gleis. Wählen Sie in
+  hält oder durchfährt, woher er kommt und wohin er weiterfährt, seine Zeiten und sein Gleis. Wähle in
   der Liste ein anderes Gleis, um den Zug dorthin zu verlegen, ohne jeden Zug einzeln zu öffnen. Ein
   Konflikt an der Betriebsstelle, etwa zwei Züge gleichzeitig auf einem Gleis, wird in der Zeile markiert.
   Der Reiter merkt sich die gewählte Ansicht und Betriebsstelle.
 - **Eine Betriebsstelle, die von Zügen berührt wird, lässt sich löschen.** Auf dem Reiter
   **Betriebsstellen** ist **Löschen** nicht mehr gesperrt, solange Züge dort halten oder durchfahren.
-  Stattdessen wird Ihnen zuerst alles gezeigt, was das Löschen ändern würde, und Sie bestätigen oder
-  brechen ab. Die Züge verlieren ihre Halte dort: ein durchfahrender Zug fährt jetzt einfach vorbei, und
+  Stattdessen wird dir zuerst alles gezeigt, was das Löschen ändern würde, und du bestätigst oder
+  brichst ab. Die Züge verlieren ihre Halte dort: ein durchfahrender Zug fährt jetzt einfach vorbei, und
   einer, der dort beginnt oder endet, beginnt oder endet jetzt an seinem nächsten oder vorigen Halt. Liegt
   die Betriebsstelle zwischen genau zwei Nachbarn, werden ihre beiden Streckenabschnitte durch einen
   ersetzt, der die Nachbarn verbindet, so lang und mit derselben Fahrzeit wie die beiden zusammen, und die
@@ -775,8 +775,8 @@ Veröffentlicht am 2026-10-08
   Ankunft oder Abfahrt an einem Gleis, dessen Kästchen **Geplant?** auf dem Reiter **Betriebsstellen**
   nicht angekreuzt ist, erscheint jetzt unter **Konflikte**, mit Zug, Betriebsstelle, Zeit und Gleis. Ein
   Zug, der an einem solchen Gleis nur wartet, etwa auf eine Kreuzung, erscheint nicht, ebenso wenig eine
-  Rangieraufgabe. Nichts wird für Sie geändert: verlegen Sie entweder den Halt auf dem Reiter **Züge** an
-  ein geplantes Gleis, oder kreuzen Sie das Kästchen **Geplant?** des Gleises an. Die Prüfung lässt sich
+  Rangieraufgabe. Nichts wird für dich geändert: verlege entweder den Halt auf dem Reiter **Züge** an
+  ein geplantes Gleis, oder kreuze das Kästchen **Geplant?** des Gleises an. Die Prüfung lässt sich
   unter **Einstellungen › Validierung** abschalten.
 
 ## Version 0.7.7
@@ -909,8 +909,8 @@ Veröffentlicht am 2026-10-05
   Fahrrunden, den Zug und seine Zeiten am Bahnhof (**06:00-06:45**) und zuletzt die Höchstlast des Zuges
   und ersetzt fünf Spalten. Ein Zug, der in der festgelegten Richtung seines Streckenabschnitts fährt,
   zeigt nach rechts; einer, der ihr entgegen fährt, nach links. Auf jede Seite folgt ihr Spiegelbild für
-  die andere Seite der Gleise: Drucken Sie doppelseitig und drehen Sie das Blatt auf die Seite, die zu dem
-  passt, was Sie sehen. Die benachbarten Betriebsstellen stehen an beiden Enden der Überschrift der
+  die andere Seite der Gleise: Drucke doppelseitig und drehe das Blatt auf die Seite, die zu dem
+  passt, was du siehst. Die benachbarten Betriebsstellen stehen an beiden Enden der Überschrift der
   Zugbildung.
 - **Regionen zuletzt in Zugbildungen.** Wo mehrere Ziele eine Position im Zug teilen, werden erst alle
   Orte aufgeführt und danach ihre Regionen, jede Region einmal.
@@ -944,7 +944,7 @@ Veröffentlicht am 2026-10-05
 
 - **Berichte werden in der Sprache der Anlage gedruckt.** Alle Berichte werden jetzt in der
   Standardsprache der Anlage gedruckt, der ersten Sprache ihres Standardlandes, gleich in welcher
-  Sprache Sie selbst arbeiten. Die gedruckten Blätter lesen die Teilnehmer am Treffen, nicht Sie.
+  Sprache du selbst arbeitest. Die gedruckten Blätter lesen die Teilnehmer am Treffen, nicht du.
   Datum und Zahlen richten sich ebenfalls nach dem Land.
 
   Mit **Berichte in Landessprachen drucken** unter **Einstellungen › Allgemein** wird jeder
@@ -962,22 +962,22 @@ Veröffentlicht am 2026-10-05
   Betriebsstellen, an denen die Kategorie überhaupt halten kann.
 
   Ein Zug, der anderswo hält, erscheint unter **Konflikte**, mit Zug, Betriebsstelle und Zeit. Nichts wird
-  für Sie berichtigt: nur Sie können entscheiden, ob der Zug hält, wo er durchfahren sollte, oder ob dem
+  für dich berichtigt: nur du kannst entscheiden, ob der Zug hält, wo er durchfahren sollte, oder ob dem
   Muster eine Betriebsstelle fehlt, an der die Züge der Kategorie halten. Die Prüfung lässt sich unter
   **Einstellungen › Validierung** abschalten.
 
   **Aus den Zügen übernehmen** kreuzt die Betriebsstellen an, an denen die vorhandenen Züge der Kategorie
-  halten, und das geschieht für Sie, sobald ein Plan aus einer früheren Version zum ersten Mal geöffnet
+  halten, und das geschieht für dich, sobald ein Plan aus einer früheren Version zum ersten Mal geöffnet
   wird — jede Kategorie erhält das Muster, das ihre Züge die ganze Zeit gefahren sind, sodass nichts
-  gemeldet wird, was vorher kein Fehler war. Kreuzen Sie nichts an, bleibt die Kategorie ungebunden: ihre
+  gemeldet wird, was vorher kein Fehler war. Kreuzt du nichts an, bleibt die Kategorie ungebunden: ihre
   Züge halten dann überall dort, wo sie abgeben können, was sie befördern, wie bisher. Eine
   Rangierkategorie hat kein Haltemuster, da ihre Aufgaben nirgendwohin fahren.
 
 - **Eine Rangieraufgabe braucht keine eigene Lok, aber sie braucht einen Lokführer.** Eine Aufgabe wird
-  ebenso oft von der Zuglok erledigt, die ohnehin im Bahnhof steht, oder von einer Rangierlok, die Sie
-  nicht als Fahrzeug angelegt haben, wie von einer eigens dafür eingeteilten. Ein **Umlauf**, der nichts
+  ebenso oft von der Zuglok erledigt, die ohnehin im Bahnhof steht, oder von einer Rangierlok, die du
+  nicht als Fahrzeug angelegt hast, wie von einer eigens dafür eingeteilten. Ein **Umlauf**, der nichts
   als Rangieraufgaben enthält, ist deshalb ohne zugewiesenes Fahrzeug vollständig und erscheint nicht
-  mehr unter **Konflikte** als Umlauf ohne Fahrzeug. Nehmen Sie einen fahrenden Zug in denselben Umlauf
+  mehr unter **Konflikte** als Umlauf ohne Fahrzeug. Nimmst du einen fahrenden Zug in denselben Umlauf
   auf, wird wieder ein Fahrzeug verlangt.
 
   Was eine Aufgabe sehr wohl braucht, ist jemanden, der sie ausführt, und so wird sie nun im Reiter
@@ -1017,16 +1017,16 @@ Veröffentlicht am 2026-10-05
   zeitlicher Reihenfolge zwischen denen des Bahnhofs, mit seiner Signatur vor dem Gleis, und die
   Überschrift nennt ihn. Die Bahnhöfe dahinter gehören zu denen, die der steuernde Bahnhof anruft, und
   sie rufen den steuernden Bahnhof an. Eine Blockstelle, eine signalgesteuerte Stelle, die weder
-  Abzweigstelle noch Kreuzungsstelle ist, bleibt Teil der Strecke. Klicken Sie auf **Aus
-  Streckenabschnitten neu erzeugen** auf dem Reiter **Strecken**, nachdem Sie einen steuernden Bahnhof
-  festgelegt haben.
+  Abzweigstelle noch Kreuzungsstelle ist, bleibt Teil der Strecke. Klicke auf **Aus
+  Streckenabschnitten neu erzeugen** auf dem Reiter **Strecken**, nachdem du einen steuernden Bahnhof
+  festgelegt hast.
 
 - **Angeben, wo Züge kreuzen können.** Eine signalgesteuerte Stelle hat auf dem Reiter
-  **Betriebsstellen** ein neues Kontrollkästchen **Züge können kreuzen?**. Kreuzen Sie es dort an, wo ein
+  **Betriebsstellen** ein neues Kontrollkästchen **Züge können kreuzen?**. Kreuze es dort an, wo ein
   Zug warten kann, während ein anderer vorbeifährt. Die Zahl der Gleise verrät das nicht, denn eine
   Abzweigstelle hat zwei Gleise, damit klar ist, wohin ein Zug fährt, ob dort Züge kreuzen können oder
   nicht. Eine signalgesteuerte Stelle, die weder Abzweigstelle noch angekreuzt ist, ist eine Blockstelle.
-  Importierte Stellen beginnen ohne Kreuz, kreuzen Sie also nach dem Import die Kreuzungsstellen an.
+  Importierte Stellen beginnen ohne Kreuz, kreuze also nach dem Import die Kreuzungsstellen an.
 
 ### Änderungen
 
@@ -1059,12 +1059,12 @@ Veröffentlicht am 2026-09-24
   Reiter **Fahrzeugbesitzer** führt jede Lokomotive, jeden Triebzug und jede Wagengruppe auf — mit der
   Anzahl der Einheiten, wo es mehr als eine sind, und bei einer Wagengruppe, die ihre Wagen aufführt, mit
   jeder Wagenklasse einmal — sowie mit der ersten Fahrrunde (oder dem ersten Tag), in
-  der sie im Einsatz ist, und mit dem Bahnhof, dem Gleis und der Abfahrt, wo sie davor stehen soll. Öffnen
-  Sie eine Zeile, um Eigentümer hinzuzufügen: Der erste bringt das Fahrzeug mit und stellt es auf der Anlage
-  auf, weitere Eigentümer bringen Reservefahrzeuge mit. Wählen Sie einen Eigentümer, indem Sie die ersten
-  Buchstaben des Namens — oder des Nachnamens — eingeben, damit ein Name überall gleich geschrieben wird;
+  der sie im Einsatz ist, und mit dem Bahnhof, dem Gleis und der Abfahrt, wo sie davor stehen soll. Öffne
+  eine Zeile, um Eigentümer hinzuzufügen: Der erste bringt das Fahrzeug mit und stellt es auf der Anlage
+  auf, weitere Eigentümer bringen Reservefahrzeuge mit. Wähle einen Eigentümer, indem du die ersten
+  Buchstaben des Namens — oder des Nachnamens — eingibst, damit ein Name überall gleich geschrieben wird;
   ein Name, der zu niemandem passt, wird als neuer Teilnehmer angeboten. Jeder Eigentümer einer Lokomotive
-  oder eines Triebzugs, auch eines Reservefahrzeugs, muss eine DCC-Adresse angeben; geben Sie **0** ein,
+  oder eines Triebzugs, auch eines Reservefahrzeugs, muss eine DCC-Adresse angeben; gib **0** ein,
   wenn der Eigentümer sie noch nennen muss. Jedes Fahrzeug und jeder Eigentümer hat eine Bemerkung, und die
   Ansicht **Teilnehmer** zeigt alle mit dem, was sie mitbringen; dort wird ein falsch geschriebener Name ein
   für alle Mal korrigiert.
@@ -1110,14 +1110,14 @@ Veröffentlicht am 2026-09-24
   gelegt, von dem sein nächster Zug abfährt, und — endet der Umlauf dort, wo er begonnen hat — das
   Ankunftsgleis des letzten Zuges auf das Abfahrtsgleis des ersten, sodass das Fahrzeug dort bereitsteht,
   wo die nächste Fahrrunde es abholt. Nur Ankunftsgleise werden verlegt; das Gleis, von dem ein Zug
-  abfährt, bleibt so, wie Sie es festgelegt haben. Ein Umlauf mit gewöhnlicher Lok bleibt unberührt, denn
+  abfährt, bleibt so, wie du es festgelegt hast. Ein Umlauf mit gewöhnlicher Lok bleibt unberührt, denn
   die Lok fährt allein über den Bahnhof zu dem Gleis, auf dem ihr nächster Zug steht. Die Gleise werden
   jedes Mal richtiggestellt, wenn ein Zug zu einem Umlauf hinzukommt — durch **Automatisch erstellen** oder
-  durch Sie, am Ende des Umlaufs oder dort, wo das Fahrzeug steht — und jedes Mal, wenn Sie einem Umlauf ein
-  Fahrzeug zuweisen, sodass ein vor der Zuweisung erstellter Umlauf berichtigt wird, sobald der Triebzug
+  durch dich, am Ende des Umlaufs oder dort, wo das Fahrzeug steht — und jedes Mal, wenn du einem Umlauf ein
+  Fahrzeug zuweist, sodass ein vor der Zuweisung erstellter Umlauf berichtigt wird, sobald der Triebzug
   darauf gesetzt wird. Ein importierter Umlauf behält die Gleise, mit denen er eingelesen wurde. Stünden
   durch die Verlegung zwei Züge gleichzeitig auf demselben Gleis, wird das unter den Konflikten aufgeführt,
-  damit Sie es lösen können.
+  damit du es lösen kannst.
 
 ### Änderungen
 
@@ -1135,7 +1135,7 @@ Veröffentlicht am 2026-09-24
   **Züge** das Feld neben jeder **Bemerkung**, für welche der beiden sie gilt: **An** für etwas, das bei der
   Einfahrt anzutreffen oder zu tun ist, **Ab** für etwas, das vor oder bei der Abfahrt zu tun ist. Wo der Zug
   nur ankommt oder nur abfährt, steht nur diese Hälfte zur Wahl. Wo er durchfährt, lässt sich keine
-  Bemerkung schreiben — kreuzen Sie zuerst **An** oder **Ab** an —, eine bereits vorhandene lässt sich aber
+  Bemerkung schreiben — kreuze zuerst **An** oder **Ab** an —, eine bereits vorhandene lässt sich aber
   weiterhin löschen.
 
   Eine Bemerkung, die mit einer früheren Version geschrieben oder durch einen XPLN-Import übernommen wurde,
@@ -1170,10 +1170,10 @@ Veröffentlicht am 2026-09-24
   lang für die Seite ist, verliert seine letzten Einträge, und die sind das Ende des Treffens, also genau das,
   was man nachschlägt.
 
-- **Automatisch erstellen ergänzt jetzt Ihre vorhandenen Umläufe, bevor es neue anlegt.** Die Züge, die
+- **Automatisch erstellen ergänzt jetzt deine vorhandenen Umläufe, bevor es neue anlegt.** Die Züge, die
   noch in keinem Umlauf sind, werden zuerst den vorhandenen Umläufen angeboten: Ein Umlauf fährt mit dem
   weiter, was ihn dort fortsetzt, wo er ankommt, in der Kategorie, in der er bereits fährt, und ein
-  leerer Umlauf, den Sie selbst angelegt haben, wird gefüllt, bevor ein neuer entsteht. Nur die Züge, die
+  leerer Umlauf, den du selbst angelegt hast, wird gefüllt, bevor ein neuer entsteht. Nur die Züge, die
   in keinen vorhandenen Umlauf passen, beginnen neue Umläufe, sodass ein erneutes Erstellen nach dem
   Hinzufügen einiger Züge die bereits umlaufenden Fahrzeuge verlängert, statt neue in Dienst zu stellen.
   Wagenströme bleiben, wie sie sind. Das Ergebnis neben der Schaltfläche nennt jetzt, wie viele
@@ -1201,11 +1201,11 @@ Veröffentlicht am 2026-09-24
 - **Dialoge übernehmen eine Zahl jetzt schon während der Eingabe.** Die **Dauer (Minuten)** einer neuen
   Rangieraufgabe, die **Minuten**, um die Züge verschoben oder kopiert werden, und die **Nummer** eines
   Fahrzeugs unter **Umläufe** wurden erst beim Verlassen des Feldes gelesen, sodass die Schaltfläche, die den
-  Dialog bestätigt — und die Warnung, dass eine Fahrzeugnummer schon vergeben ist —, hinterherhinkte, bis Sie
-  woanders hinklickten.
+  Dialog bestätigt — und die Warnung, dass eine Fahrzeugnummer schon vergeben ist —, hinterherhinkte, bis du
+  woanders hinklicktest.
 
-- **Der Bildfahrplan zeichnet die Gleise einer Betriebsstelle jetzt in der Reihenfolge, die Sie ihnen gegeben
-  haben.** Er übersah die **Reihenfolge** der Gleise unter **Betriebsstellen** und konnte sie daher anders
+- **Der Bildfahrplan zeichnet die Gleise einer Betriebsstelle jetzt in der Reihenfolge, die du ihnen gegeben
+  hast.** Er übersah die **Reihenfolge** der Gleise unter **Betriebsstellen** und konnte sie daher anders
   anordnen als jede andere Gleisliste der App.
 
 - **Eine Umlaufkarte für ein Fahrzeug, das an nicht aufeinanderfolgenden Tagen fährt, nennt diese Tage
@@ -1217,23 +1217,23 @@ Veröffentlicht am 2026-08-28
 
 ### Änderungen
 
-- **Dienstzüge sind eine neue Art von Zugkategorie.** Geben Sie einer Zugkategorie unter
+- **Dienstzüge sind eine neue Art von Zugkategorie.** Gib einer Zugkategorie unter
   **Zugkategorien** den Typ **Dienstzug** für Züge, die an ihren Halten nichts abgeben und nichts
   aufnehmen: ein Bauzug, oder eine Lokomotive oder ein Triebzug, die aus dem Betrieb gefahren werden. Ein
   solcher Zug darf dort halten, wo eine Betriebsstelle weder Reisende noch Güter austauscht — etwa an
   einer Baustelle — und beim Erstellen seines Laufwegs erhält er zwischen seinen Endpunkten keine Halte,
-  sodass Sie den entscheidenden Halt selbst setzen. Benennen Sie die Kategorie danach, was ihre Züge tun:
+  sodass du den entscheidenden Halt selbst setzt. Benenne die Kategorie danach, was ihre Züge tun:
   ein Zug, der Materialwagen zurücklässt, tauscht Güter aus und gehört in eine Güterkategorie.
 
   Eine Kategorie in einem Plan einer früheren Version, die weder Reise- noch Güterkategorie war — was ein
   XPLN-Import hinterlassen kann — wird jetzt als Dienstzug angezeigt, wo sie zuvor als Reisezug erschien.
 
-- **Rangieraufgaben sind eine neue Art von Zug.** Geben Sie einer Zugkategorie unter **Zugkategorien**
+- **Rangieraufgaben sind eine neue Art von Zug.** Gib einer Zugkategorie unter **Zugkategorien**
   den Typ **Rangieraufgabe**, dann werden die Züge dieser Kategorie an einem Bahnhof über eine bestimmte
   Zeitspanne ausgeführt, statt zu fahren: jeder hat nur einen Halt, dessen Ankunftszeit der Beginn der
   Arbeit und dessen Abfahrtszeit ihr Ende ist.
 
-- **Die Wagenströme einer Rangieraufgabe legen fest, welche Wagen zu rangieren sind.** Fügen Sie der
+- **Die Wagenströme einer Rangieraufgabe legen fest, welche Wagen zu rangieren sind.** Füge der
   Aufgabe unter **Wagenstrom** Wagenströme hinzu wie jedem anderen Güterzug. Ein Strom mit dem eigenen
   Bahnhof der Aufgabe als Ziel enthält angekommene Wagen, und der Lokführer wird angewiesen, sie zu den
   Güterkunden zu rangieren, mit Angabe ihrer Herkunft. Ein Strom mit einem anderen Ziel wird stattdessen
@@ -1255,7 +1255,7 @@ Veröffentlicht am 2026-08-28
   Bildfahrplan zeigt, steht zuoberst, darunter die Abstände am Bildschirm, in Bildpunkten, neben denen auf
   dem Papier, in Millimetern.
 
-- **Sie können jetzt angeben, was mit der Lok geschehen soll, wo ein Zugabschnitt endet.** Beim Bearbeiten
+- **Du kannst jetzt angeben, was mit der Lok geschehen soll, wo ein Zugabschnitt endet.** Beim Bearbeiten
   eines Zugabschnitts unter **Umläufe** wird gefragt, ob die Lok gedreht und ob sie ans andere Zugende
   umgesetzt werden soll, und beides wird als Ankunftsvermerk für Lokführer und Fahrdienstleiter gedruckt.
 
@@ -1263,8 +1263,8 @@ Veröffentlicht am 2026-08-28
   einziges Mal erscheint.** Die Gleise sind ein- oder zweigleisig, wie der Abschnitt wirklich ist, und in
   den Farben der Fahrplanabschnitte, die darüber verkehren — grau, wo kein Abschnitt sie abdeckt.
 
-- **Sie können das Topologie-Diagramm jetzt selbst anordnen.** Ziehen Sie eine Betriebsstelle dorthin, wo
-  sie hingehört, dann folgen die Gleise; Ihre Anordnung wird mit dem Plan gespeichert und in den
+- **Du kannst das Topologie-Diagramm jetzt selbst anordnen.** Ziehe eine Betriebsstelle dorthin, wo
+  sie hingehört, dann folgen die Gleise; deine Anordnung wird mit dem Plan gespeichert und in den
   Dienstheften gedruckt.
 
 - **Ein Güterziel mit einer Grenze für Wagen und für Achsen zeigt jetzt beide.** Die Wagenzahl
@@ -1306,7 +1306,7 @@ Veröffentlicht am 2026-08-10
   der Lokführer als auch der Fahrdienstleiter sieht sie. Neu darunter ist der Hinweis für eine Lok, die
   ans andere Ende des Zuges umgesetzt oder gedreht werden muss, bevor der Zug zurückfährt.
 
-- **Das Heft mit den allgemeinen Anweisungen druckt jetzt Ihren ganzen Text, auf lesbaren Seiten.** Eine
+- **Das Heft mit den allgemeinen Anweisungen druckt jetzt deinen ganzen Text, auf lesbaren Seiten.** Eine
   Seite wurde großzügiger gerechnet, als sie wirklich ist, sodass alles über den Seitenfuß hinaus
   stillschweigend entfiel; der Text läuft jetzt auf der nächsten Seite weiter, und eine Seite endet nie
   mit einer Überschrift allein. **Topologie** und **Rangierbahnhöfe** stehen jetzt wie in den
@@ -1318,21 +1318,21 @@ Veröffentlicht am 2026-08-09
 
 ### Änderungen
 
-- **Ein Wendezug wartet nicht mehr auf das Umsetzen der Lok.** Setzen Sie das neue Häkchen **Wendezug?**
+- **Ein Wendezug wartet nicht mehr auf das Umsetzen der Lok.** Setze das neue Häkchen **Wendezug?**
   bei einer Lok unter **Umläufe**, wo sie einen Zug befördert, der von beiden Enden gefahren werden kann —
   einen Zug mit Steuerwagen oder einer zweiten Lok am anderen Ende —, dann rechnet **Zeiten
   aktualisieren** das Umsetzen heraus und lässt den Zug stattdessen nur den Mindestaufenthalt halten,
   wodurch alle folgenden Halte früher liegen. Ein Triebzug wird ebenso behandelt, ohne dass etwas
-  anzuhaken wäre, und ein Aufenthalt, den Sie bewusst länger gemacht haben, bleibt so, wie Sie ihn gesetzt
-  haben.
+  anzuhaken wäre, und ein Aufenthalt, den du bewusst länger gemacht hast, bleibt so, wie du ihn gesetzt
+  hast.
 
 - **Ein Gleis kann jetzt angeben, für welchen Fahrweg durch die Betriebsstelle es vorgesehen ist.** Jedes
   Gleis kann die **vorherige** Betriebsstelle nennen, von der ein Zug kommt, die **nächste**, zu der er
   weiterfährt, oder beide — dazu das Kästchen **beide Richtungen** —, und ein neuer Zug kommt auf das
-  Gleis, das zu seinem Laufweg am besten passt. Genau das braucht eine **zweigleisige Strecke**: geben Sie
+  Gleis, das zu seinem Laufweg am besten passt. Genau das braucht eine **zweigleisige Strecke**: gib
   den beiden Gleisen dasselbe Paar Betriebsstellen umgekehrt, dann bleibt jede Richtung auf ihrem Gleis.
   Passen zwei Gleise gleich gut, nimmt ein Reisezug, der hält, ein Gleis mit Bahnsteig, und ein Zug, der
-  durchfährt, das Hauptgleis; lassen Sie die Spalten leer, ändert sich nichts gegenüber vorher.
+  durchfährt, das Hauptgleis; lässt du die Spalten leer, ändert sich nichts gegenüber vorher.
 
 - **Ein Zug lässt sich jetzt in der Gegenrichtung kopieren und mehrfach wiederholen.** Mit
   **Gegenrichtung?** befährt die Kopie den Laufweg rückwärts, wobei alle Fahrzeiten und Halte erhalten
@@ -1345,10 +1345,10 @@ Veröffentlicht am 2026-08-09
   Reisende austauscht, hat eine **Bahnsteiglänge** in Metern — über null bedeutet, dass Reisende dort ein-
   und aussteigen können —, und ein neuer Reisezug kommt dort, wo die Betriebsstelle einen Bahnsteig hat,
   auf ein Gleis mit Bahnsteig. Wird **Reisende?** gesetzt, erhält jedes Gleis einen Bahnsteig von einem
-  Meter, den Sie anpassen; ein davor angelegter Plan wird beim ersten Öffnen genauso behandelt und
-  arbeitet unverändert weiter, bis Sie die Gleise kürzen oder leeren, die in Wahrheit keinen Bahnsteig
+  Meter, den du anpasst; ein davor angelegter Plan wird beim ersten Öffnen genauso behandelt und
+  arbeitet unverändert weiter, bis du die Gleise kürzt oder leerst, die in Wahrheit keinen Bahnsteig
   haben. Ein Reisezug, der zum Reisendenwechsel an einem Gleis ohne Bahnsteig hält, steht jetzt unter
-  **Konflikte**: geben Sie entweder dem Gleis eine Bahnsteiglänge oder wählen Sie beim Halt **An** und
+  **Konflikte**: gib entweder dem Gleis eine Bahnsteiglänge oder wähle beim Halt **An** und
   **Ab** ab, womit der Zug dort nichts austauscht. Die Prüfung lässt sich unter **Einstellungen ›
   Validierung** abschalten.
 
@@ -1462,7 +1462,7 @@ Veröffentlicht am 2026-08-05
   früher eine aus Klasse und Nummer erfundene gegeben wurde.
 
 - **Die kleinste Zeit zwischen zwei Nutzungen desselben Gleises wird jetzt geprüft.** Die Einstellung gab
-  es, aber nichts wertete sie aus: bei 0, wo sie beginnt, ändert sich an der Prüfung nichts. Setzen Sie
+  es, aber nichts wertete sie aus: bei 0, wo sie beginnt, ändert sich an der Prüfung nichts. Setzt du
   sie auf 5, muss das Gleis zwischen zwei Zügen außerdem fünf Minuten frei sein — genau fünf genügen, vier
   nicht —, und der Konflikt nennt, wie kurz der Abstand tatsächlich ist und wie lang er sein müsste.
 
@@ -1473,15 +1473,15 @@ Veröffentlicht am 2026-08-05
   bei einer Station oder einem Industriegebiet angeboten und in der Info-Ansicht der Betriebsstelle
   gezeigt; angeboten wird es nicht, wo es nichts anzuweisen gibt.
 
-- **Eine Stelle, an der ohne Personal Güter bedient werden, kann jetzt einen Schlüssel verlangen.** Wählen
-  Sie unter **Schlüssel hinterlegt in** den besetzten Bahnhof, der den Schlüssel verwahrt, und geben Sie
+- **Eine Stelle, an der ohne Personal Güter bedient werden, kann jetzt einen Schlüssel verlangen.** Wähle
+  unter **Schlüssel hinterlegt in** den besetzten Bahnhof, der den Schlüssel verwahrt, und gib
   ihm eine Bezeichnung, wenn der Bahnhof mehrere verwahrt — einem Güterzug, der an beiden Stellen hält,
   wird bei der Abfahrt gesagt *Schlüssel A1 zum Aufschließen von Bruket abholen* und beim nächsten Halt
   dort *Schlüssel A1 von Bruket abgeben*. Der Schlüssel wird beim letzten Halt vor der Arbeit geholt und
-  beim ersten danach abgegeben; ein Zug, der nur vorbeifährt, bekommt keinen Hinweis. Markieren Sie die
-  Stelle als besetzt oder nehmen Sie die Besetzung vom verwahrenden Bahnhof, dann gilt der Schlüssel nicht
+  beim ersten danach abgegeben; ein Zug, der nur vorbeifährt, bekommt keinen Hinweis. Markiere die
+  Stelle als besetzt oder nimm die Besetzung vom verwahrenden Bahnhof, dann gilt der Schlüssel nicht
   mehr — unter **Konflikte** steht, welche Änderung es war, und der Schlüssel bleibt erhalten, sodass er
-  sofort wieder gilt, wenn Sie die Änderung rückgängig machen.
+  sofort wieder gilt, wenn du die Änderung rückgängig machst.
 
 ### Fehlerbehebungen
 
@@ -1507,7 +1507,7 @@ Veröffentlicht am 2026-08-01
 
 - **Ein gespeicherter Fahrplan ließ sich unter Umständen nicht öffnen.** Das Öffnen eines gerade
   gespeicherten Fahrplans brach mit einem Fehler zu einem Land ab, und es wurde nichts geladen. Ein
-  bereits gespeicherter Fahrplan öffnet sich, wie er ist; Sie müssen nichts weiter tun.
+  bereits gespeicherter Fahrplan öffnet sich, wie er ist; du musst nichts weiter tun.
 
 - **Eine gespeicherte Fahrplandatei ist etwa siebenmal kleiner.** Das Speichern schrieb den Fahrplan in
   einer anderen Form, als er im Browser gehalten wird, sodass jeder Halt doppelt geschrieben wurde und
@@ -1523,18 +1523,18 @@ Veröffentlicht am 2026-08-01
 - **Die Felder Ank und Abf eines Halts richten sich jetzt danach, wo der Zug tatsächlich halten kann.**
   Ein Reisezug braucht eine Betriebsstelle, die Reisende annimmt, ein Güterzug eine, die Fracht annimmt,
   und beides gibt es an einer signalgesteuerten Betriebsstelle nicht; wo der Zug nicht halten kann, werden
-  beide Felder leer und gesperrt gezeigt, und der Halt ist eine Durchfahrt. Nichts von dem, was Sie
-  geplant haben, geht verloren — schalten Sie den Austausch wieder ein, und die Halte sind wieder da —,
+  beide Felder leer und gesperrt gezeigt, und der Halt ist eine Durchfahrt. Nichts von dem, was du
+  geplant hast, geht verloren — schalte den Austausch wieder ein, und die Halte sind wieder da —,
   und ein Schattenbahnhof hat immer beides, da er für alles außerhalb der Anlage steht.
 
 - **Ein Halt, an dem etwas hängt, lässt sich nicht mehr entfernen.** Der erste und der letzte Halt des
   Zuges selbst sowie die Enden jedes Zugabschnitts, über den ein Fahrzeugumlauf, ein Dienst oder ein
   Frachtfluss geplant ist, behalten ihr Feld gesetzt und gesperrt; der Mauszeiger darauf sagt, was es
-  hält. Wo ein Zugabschnitt dort endet, wo sein Zug nicht halten kann, wird das offen gesagt, damit Sie
-  den Halt oder den Zugabschnitt verschieben können.
+  hält. Wo ein Zugabschnitt dort endet, wo sein Zug nicht halten kann, wird das offen gesagt, damit du
+  den Halt oder den Zugabschnitt verschieben kannst.
 
 - **Eine Zugkategorie trägt jetzt die Vorbereitungs- und Abschlusszeiten, mit denen ihre Züge geplant
-  werden,** sodass Sie dieselben zwei Zahlen nicht mehr für jeden Zug eingeben müssen. Neben jedem Feld
+  werden,** sodass du dieselben zwei Zahlen nicht mehr für jeden Zug eingeben musst. Neben jedem Feld
   steht eine Schaltfläche *Erneut anwenden*, die diese eine Zeit allen Zügen der Kategorie gibt und
   meldet, wie viele geändert wurden; beides sind getrennte Aktionen, und das erneute Anwenden verschiebt
   nur die Minuten ganz an den Enden eines Zuges.
@@ -1598,16 +1598,16 @@ Veröffentlicht am 2026-07-31
   nur in einem Kurzinfofenster, das erschien, während der Zeiger auf der Zeile ruhte.
 - **Eine Zugkategorie zeigt die Konflikte der Züge in ihr**, sodass sie beim Zuklappen der Kategorie nicht
   mehr verschwinden.
-- **Der Reiter Züge öffnet jetzt mit der Liste der Zugkategorien**; die Züge bleiben verborgen, bis Sie
-  eine Kategorie aufklappen. *Alle aufklappen* öffnet alle auf einmal, und eine Kategorie klappt von
-  selbst auf, wenn Sie ihr einen Zug hinzufügen oder einen in sie verschieben.
+- **Der Reiter Züge öffnet jetzt mit der Liste der Zugkategorien**; die Züge bleiben verborgen, bis du
+  eine Kategorie aufklappst. *Alle aufklappen* öffnet alle auf einmal, und eine Kategorie klappt von
+  selbst auf, wenn du ihr einen Zug hinzufügst oder einen in sie verschiebst.
 - **Beim Bearbeiten eines Zugabschnitts in einem Umlauf steht jetzt, für welche Fahrzeugarten der Umlauf
-  gilt** — Lokomotive, Triebzug oder Wagengruppe. Jede Art wird einmal genannt; zeigen Sie darauf, werden
+  gilt** — Lokomotive, Triebzug oder Wagengruppe. Jede Art wird einmal genannt; zeigst du darauf, werden
   die Fahrzeuge selbst genannt.
 
 ### Fehlerbehebungen
 
-- **Die App konnte aufhören, Ihre Arbeit zu speichern, ohne es zu sagen.** Konnte die App einen Plan nicht
+- **Die App konnte aufhören, deine Arbeit zu speichern, ohne es zu sagen.** Konnte die App einen Plan nicht
   schreiben — ein Zug mit weniger als zwei Halten oder ein Fahrplanabschnitt, aus dem alle
   Streckenabschnitte entfernt wurden —, schlug dieses Speichern stillschweigend fehl, und alles danach
   blieb am Bildschirm stehen, wurde aber nie gesichert. Beide Pläne lassen sich jetzt speichern, und
@@ -1644,9 +1644,9 @@ Veröffentlicht am 2026-07-31
   Zugabschnitt, der an den geänderten anschließt, passt sich mit an; ein Nachbarabschnitt, dessen eigener
   Zug am neuen Halt nicht hält, bleibt unverändert, und die entstandene Lücke wird als Konflikt gemeldet.
 - **Zug hinzufügen** kann jetzt den **Gegenzug** gleich mit anlegen. Mit *Gegenzug?* entsteht neben dem
-  ersten Zug auch der Zug zurück: dieselbe Strecke in Gegenrichtung, dieselbe Zuggattung und
+  ersten Zug auch der Zug zurück: dieselbe Strecke in Gegenrichtung, dieselbe Zugkategorie und
   Geschwindigkeit und die nächste Nummer der Gegenrichtung; seine Abfahrt ist entweder *so früh wie
-  möglich* oder eine Zeit, die Sie eingeben. Zusammen mit *Wiederholen?* werden beide Richtungen
+  möglich* oder eine Zeit, die du eingibst. Zusammen mit *Wiederholen?* werden beide Richtungen
   wiederholt.
 
 ### Fehlerbehebungen
@@ -1754,7 +1754,7 @@ Veröffentlicht am 2026-07-24
   Triebfahrzeugführer während einer Fahrrunde verrichtet, als Folge der Zugabschnitte, die er fährt. Jeder
   Dienst ist eine Zeile: links Bezeichnung, Unternehmen und Fahrrunden, rechts die Zugabschnitte in
   Fahrreihenfolge.
-- Fügen Sie die Zugabschnitte mit **Zugabschnitt hinzufügen** hinzu. Die Auswahl zeigt die
+- Füge die Zugabschnitte mit **Zugabschnitt hinzufügen** hinzu. Die Auswahl zeigt die
   Triebfahrzeugabschnitte, die ein Fahrer als Nächstes übernehmen könnte — solche, die zeitlich nicht mit
   dem Dienst kollidieren, und, sobald er einen Zugabschnitt hat, solche, die bei oder nach seiner Ankunft
   abfahren. Zugabschnitte müssen nicht an derselben Station beginnen: der Fahrer geht einfach dorthin, wo
@@ -1762,8 +1762,8 @@ Veröffentlicht am 2026-07-24
 - Derselbe Zugabschnitt kann von mehreren Diensten gefahren werden, solange sie an verschiedenen Fahrrunden
   laufen, sodass ein Dienst die ungeraden und ein anderer die geraden Fahrrunden abdecken kann.
 - Wo zwei Zugabschnitte desselben Zuges in einem Dienst von verschiedenen Triebfahrzeugen gefahren werden,
-  zeigt die Registerkarte einen Hinweis an der Station, an der das Triebfahrzeug gewechselt wird — Sie
-  geben ihn nicht von Hand ein.
+  zeigt die Registerkarte einen Hinweis an der Station, an der das Triebfahrzeug gewechselt wird — du
+  gibst ihn nicht von Hand ein.
 - Aus XPLN importierte Dienste teilen sich nun die in den Fahrzeugumläufen definierten Zugabschnitte,
   sodass jeder Zugabschnitt das Triebfahrzeug zeigt, das ihn fährt.
 - Der Plan wird geprüft, damit kein Zugabschnitt von zwei Diensten in derselben Fahrrunde gefahren wird und
@@ -1787,7 +1787,7 @@ Veröffentlicht am 2026-07-23
 
 ### Änderungen
 
-- Konfliktwarnungen werden jetzt dort angezeigt, wo Sie sie beheben können: Zugkonflikte im Bildfahrplan
+- Konfliktwarnungen werden jetzt dort angezeigt, wo du sie beheben kannst: Zugkonflikte im Bildfahrplan
   und auf der Registerkarte **Züge**, Fahrzeug- und Umlaufkonflikte auf der Registerkarte **Umläufe**.
 - Auf der Registerkarte **Umläufe** hebt ein Fahrzeugkonflikt jetzt nur das betroffene Fahrzeug hervor und
   ein Umlaufkonflikt nur den betreffenden Umlauf.
@@ -1799,7 +1799,7 @@ Veröffentlicht am 2026-07-23
 
 ### Änderungen
 
-- Der Name des Plans, an dem Sie gerade arbeiten, wird jetzt in der oberen Leiste angezeigt.
+- Der Name des Plans, an dem du gerade arbeitest, wird jetzt in der oberen Leiste angezeigt.
 - Der grafische Fahrplan zeigt jetzt Balken für den Lokführerbedarf, sodass sich leichter erkennen lässt,
   wie viele Lokführer während der Fahrrunde benötigt werden.
 - Eine neue Ansicht **Topologie** (unter der Registerkarte **Strecken**) zeigt ein schematisches Diagramm
@@ -1807,15 +1807,15 @@ Veröffentlicht am 2026-07-23
 
 ### Fehlerbehebungen
 
-- Strecken behalten jetzt standardmäßig die Reihenfolge, in der Sie sie eingegeben haben. Sie können
+- Strecken behalten jetzt standardmäßig die Reihenfolge, in der du sie eingegeben hast. Du kannst
   weiterhin nach jeder Spalte sortieren.
-- Konflikte verweisen nicht mehr auf Züge, die Sie nicht finden können: Wird ein Zug gelöscht, werden
+- Konflikte verweisen nicht mehr auf Züge, die du nicht finden kannst: Wird ein Zug gelöscht, werden
   seine Halte mit entfernt, sodass keine verwaisten Halte oder falschen Konflikte zurückbleiben.
 
 ## Version 0.1.0
 Veröffentlicht am 2026-07-23
 
-Erste Vorschau des Fahrplaners. Sie können:
+Erste Vorschau des Fahrplaners. Du kannst:
 
 - Gleispläne mit Bahnhöfen, Gleisen und Strecken definieren.
 - Zugfahrpläne mit automatischer Zeitberechnung erstellen und bearbeiten.

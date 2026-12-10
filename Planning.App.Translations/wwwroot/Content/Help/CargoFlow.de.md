@@ -22,7 +22,7 @@ angegeben werden, wenn Wagenklassen festgelegt sind, da sie diese weiter eingren
 
 #### Herkunftsbetriebsstellen
 
-Herkunftsbetriebsstellen sind die Ausnahme, nicht die Regel: Lassen Sie sie leer, es sei denn, der Zug soll
+Herkunftsbetriebsstellen sind die Ausnahme, nicht die Regel: Lass sie leer, es sei denn, der Zug soll
 Wagen übernehmen, die von einer Stelle kommen, die der Zug nicht selbst bedient. Der typische Fall sind Wagen,
 die von einer Nebenbahn zugeführt werden und mit diesem Zug weiterfahren sollen – die Herkunftsbetriebsstelle sagt dem
 Triebfahrzeugführer und dem Rangierer, welche ankommenden Wagen zu diesem Zug gehören.
@@ -32,7 +32,7 @@ Ankuppelhalt des Wagenstroms im Reiter Güterzüge.
 
 ### Reiter Güterzüge
 
-In **Güterzüge** ordnen Sie Wagenströme Zügen zu. Wählen Sie einen Zug und legen Sie dann für jeden Wagenstrom fest,
+In **Güterzüge** ordnest du Wagenströme Zügen zu. Wähle einen Zug und lege dann für jeden Wagenstrom fest,
 wo Wagen **angekuppelt** werden (der Von-Halt, eine Abfahrt, bei der der Zug hält) und
 **abgekuppelt** werden (der Bis-Halt, eine spätere Ankunft), ihre Position im Zug und welche Güterziele
 gelten. Ein Wagenstrom erscheint als Hinweis „bringt Wagen nach …“ an seinem Von-Halt.

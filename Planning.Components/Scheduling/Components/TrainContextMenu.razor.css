@@ -1,0 +1,81 @@
+/* The menu of a train: a small panel over the page, placed by script, hidden until it has been placed. The backdrop
+   only catches a click outside the menu. */
+.train-menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+}
+
+.train-menu {
+    position: fixed;
+    left: 0;
+    top: 0;
+    visibility: hidden;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    min-width: 11rem;
+    padding: 0.25rem 0;
+    background: white;
+    border: 1px solid #b0b8c4;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+    font-size: 0.9rem;
+
+    .train-menu-title {
+        padding: 0.25rem 0.75rem;
+        font-weight: bold;
+        color: #1a3a5c;
+    }
+
+    .train-menu-heading {
+        padding: 0.25rem 0.75rem 0.1rem;
+        font-size: 0.8rem;
+        color: #555;
+    }
+
+    .separator {
+        margin: 0.25rem 0;
+        border-top: 1px solid #dde2e8;
+    }
+
+    .item-wrap {
+        display: flex;
+    }
+
+    button {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.3rem 0.75rem;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        text-align: left;
+        cursor: pointer;
+
+        &:hover:not(:disabled),
+        &:focus-visible {
+            background: #e8eef5;
+            outline: none;
+        }
+
+        &:disabled {
+            color: #999;
+            cursor: default;
+        }
+
+        &.current {
+            font-weight: bold;
+        }
+    }
+
+    .swatch {
+        display: inline-block;
+        width: 0.8rem;
+        height: 0.8rem;
+        border: 1px solid #888;
+        border-radius: 2px;
+    }
+}

@@ -80,6 +80,9 @@
     /// <summary>When <c>true</c> the dialog clones the selected trains; otherwise it moves them in place.</summary>
     [Parameter] public bool IsClone { get; set; }
 
+    /// <summary>The trains selected when the dialog opens, such as the train whose Duplicate was chosen in the graph.</summary>
+    [Parameter] public IReadOnlyCollection<int> InitialTrainIds { get; set; } = [];
+
     /// <summary>Raised after the selected trains have been moved or cloned and the change has been saved.</summary>
     [Parameter] public EventCallback OnApplied { get; set; }
 
@@ -141,8 +144,11 @@
         }
     }
 
-    protected override void OnInitialized() =>
+    protected override void OnInitialized()
+    {
         _endTime = (Timetable?.Settings.General.EndTime ?? TimeSpan.FromHours(22)).ToString(@"hh\:mm", Culture);
+        _selectedIds.UnionWith(InitialTrainIds);
+    }
 
     private void SetOpposite(ChangeEventArgs e)
     {

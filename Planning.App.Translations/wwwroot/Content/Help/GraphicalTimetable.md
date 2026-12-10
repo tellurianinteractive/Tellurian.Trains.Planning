@@ -70,11 +70,34 @@ A departure cannot be dragged to before the train's arrival at the same station,
 its departure. A change that would take the train outside the plan's start and end times is not made,
 unless **Extend plan times automatically?** is ticked under **Settings › General**.
 
+To move the whole train, drag the selected train's line itself, away from its handles. Every time of the
+train moves by the same number of minutes, the start and end of duty included. While you drag, the moved
+train is drawn dashed and its new first departure is shown beside the pointer; nothing is changed until
+you let go, and **Esc** cancels. A plain click on the line still selects the train, and a double-click
+still opens it. A move that would take the train outside the plan's start and end times is not made, on
+the same terms as a changed time.
+
 **Undo** in the toolbar, or **Ctrl+Z** while the graph has the focus (click in it first), undoes the
-latest change made in the graph; point at the button to see what it will undo. The latest ten changes can
+latest change of times made in the graph, a dragged time or a moved train; point at the button to see what it will undo. The latest ten changes can
 be undone, until the page is reloaded or another plan is opened. A change to a train that has been changed
 again since, in the **Trains** tab say, is not undone, so the later change is kept. A start or end time
 that was extended automatically stays as it is.
+
+### The train's menu
+
+Right-click a train to open its menu; the train is selected as well. With a train selected, a right-click
+on an empty part of the graph opens its menu too, and so do **Shift+F10** and the menu key when the graph is
+focused. The arrow keys move between the items, and **Esc**, **Tab** or a click outside the menu closes it.
+The graph then has the focus again, so its keys work straight away.
+
+- **Edit** opens the train in the **Trains** tab, as a double-click does.
+- **Duplicate…** opens **Clone trains** with the train already chosen, so you only give the offset, the
+  direction and any repeats.
+- **Delete** deletes the train once you have confirmed it. It cannot be chosen while the train is used by
+  a vehicle schedule or a driver duty; point at it to see why.
+- Under **Category**, choose the train's category; its current category is shown in bold.
+
+Duplicating, deleting and changing the category are not undone by **Undo**.
 
 ### Loco drivers required
 

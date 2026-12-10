@@ -1,0 +1,127 @@
+@namespace Tellurian.Trains.Planning.Components.Scheduling
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+@* The selected train's line as a handle of its own: dragged along the time axis it moves the whole train. It lies
+   above the train lines and below the time handles. A click is left to the graph, so it does not clear the selection,
+   and a double-click and a right-click still open the train and its menu. While dragging, the train as it would be
+   after the move is drawn dashed over the graph, with its new start time beside the pointer; only this layer is
+   drawn again as the pointer moves. *@
+<g class="@Schedule.AxisDirection.OrientationCss("train-move")" data-train-id="@Train.Id" @ref="_layer">
+    <path class="move-hit" d="@HitPath"
+          @onpointerdown="StartDragAsync" @onclick:stopPropagation="true"
+          @ondblclick="() => OnOpen.InvokeAsync(Train.Id)" @ondblclick:stopPropagation="true"
+          @oncontextmenu="e => OnMenu.InvokeAsync(new TrainMenuRequest(Train.Id, e.ClientX, e.ClientY))"
+          @oncontextmenu:preventDefault="true" @oncontextmenu:stopPropagation="true"></path>
+    @if (_drag is { Minutes: not 0 } drag)
+    {
+        <g class="ghost">
+            @foreach (var (start, end) in drag.Lines)
+            {
+                <line stroke="@Stroke" stroke-width="@StrokeWidth" x1="@start.X" y1="@start.Y" x2="@end.X" y2="@end.Y"></line>
+            }
+        </g>
+        <g class="drag-label">
+            <text class="drag-time" filter="url(#minutebackground)" x="@drag.LabelPoint.X" y="@drag.LabelPoint.Y">@drag.TimeText</text>
+        </g>
+    }
+</g>
+
+@code {
+    /// <summary>The graph the train is drawn in.</summary>
+    [Parameter, EditorRequired] public GraphSchedule Schedule { get; set; } = default!;
+
+    /// <summary>The selected train.</summary>
+    [Parameter, EditorRequired] public Train Train { get; set; } = default!;
+
+    /// <summary>An SVG path through every piece of the train's line, the area to grab.</summary>
+    [Parameter, EditorRequired] public string HitPath { get; set; } = string.Empty;
+
+    /// <summary>The colour of the train's line, for the line drawn while dragging.</summary>
+    [Parameter] public string Stroke { get; set; } = "#000000";
+
+    /// <summary>The width of the train's line.</summary>
+    [Parameter] public string StrokeWidth { get; set; } = "1";
+
+    /// <summary>The line was dragged to another minute and released.</summary>
+    [Parameter] public EventCallback<TrainMove> OnMoved { get; set; }
+
+    /// <summary>The line was double-clicked, to open the train (its id).</summary>
+    [Parameter] public EventCallback<int> OnOpen { get; set; }
+
+    /// <summary>The line was right-clicked, to show the train's menu.</summary>
+    [Parameter] public EventCallback<TrainMenuRequest> OnMenu { get; set; }
+
+    private const string EscapeKey = "Escape";
+
+    private ElementReference _layer;
+    private GraphDragInterop? _interop;
+    private DotNetObjectReference<TrainMoveLayer>? _self;
+    private TrainMoveDrag? _drag;
+    private int _dragToken;
+
+    // The token of the latest drag, for tests that play the drag script's part.
+    internal int DragToken => _dragToken;
+
+    // Nothing is drawn until the pointer has moved half a minute along the time axis: before that, the press may
+    // still turn out to be a click.
+    private async Task StartDragAsync(PointerEventArgs e)
+    {
+        if (e.Button != 0) return;
+        _drag = null;
+        _interop ??= new GraphDragInterop(JS);
+        _self ??= DotNetObjectReference.Create(this);
+        var token = _dragToken = GraphDragInterop.NextToken();
+        var origin = await _interop.StartDragAsync(_layer, _self, token, e.PointerId, e.ClientX, e.ClientY, TrainMoveDrag.Threshold(Schedule), Schedule.AxisDirection);
+        if (token == _dragToken) _drag = new TrainMoveDrag(Schedule, Train, origin);
+    }
+
+    // A report about a drag that has since been replaced by another is ignored.
+    private TrainMoveDrag? DragFor(int token) => token == _dragToken ? _drag : null;
+
+    /// <summary>Called from the drag script as the pointer moves, with how far it has moved in drawing units.</summary>
+    [JSInvokable]
+    public async Task OnDragMove(int token, double byX, double byY)
+    {
+        if (DragFor(token)?.MoveTo(byX, byY) == true) await InvokeAsync(StateHasChanged);
+    }
+
+    /// <summary>Called from the drag script when the pointer is released, with the final movement.</summary>
+    [JSInvokable]
+    public async Task OnDragEnd(int token, double byX, double byY)
+    {
+        if (DragFor(token) is not { } drag) return;
+        drag.MoveTo(byX, byY);
+        _drag = null;
+        if (drag.Minutes != 0) await OnMoved.InvokeAsync(new TrainMove(drag.Train, drag.Minutes));
+        await InvokeAsync(StateHasChanged);
+    }
+
+    /// <summary>
+    /// Called from the drag script when the pointer is released before it moved far enough to drag, or when the
+    /// browser takes the pointer away or the window loses focus.
+    /// </summary>
+    [JSInvokable]
+    public async Task OnDragCancel(int token)
+    {
+        if (DragFor(token) is null) return;
+        _drag = null;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    /// <summary>Called from the drag script with each plain key pressed while dragging: Esc cancels the drag.</summary>
+    [JSInvokable]
+    public async Task OnDragKey(int token, string key)
+    {
+        if (key != EscapeKey || DragFor(token) is null) return;
+        _drag = null;
+        if (_interop is not null) await _interop.StopDragAsync(token);
+        await InvokeAsync(StateHasChanged);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_interop is not null) await _interop.DisposeAsync();
+        _self?.Dispose();
+    }
+}
