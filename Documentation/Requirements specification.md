@@ -134,7 +134,8 @@ module meetings, but also for fixed club layouts and home layouts.
 | Station Track              | Gleis               | A track within a station where trains stop or pass                                                               |
 | Track Stretch              | Strecke             | A section of track connecting two operation locations                                                            |
 | Timetable Stretch          | Buchfahrplanstrecke | A named sequence of track stretches forming a logical line (used for graphical timetable display)                |
-| Dispatch Stretch           | Zugleitstrecke      | A stretch between two dispatched stations                                                                        |
+| Dispatch Stretch           | Fahrdienstabschnitt | A stretch between two dispatched stations                                                                        |
+| Train Controller           | Zugleiter           | A person working the trains on a line of unmanned locations by telephone, at a manned station or a desk of their own |
 | Timetable                  | Fahrplan            | A collection of trains operating on a specific layout                                                            |
 | Train                      | Zug                 | A scheduled service with an ordered sequence of station calls                                                    |
 | Train Category             | Zuggattung          | Classification of a train (passenger, freight, etc.) with display properties                                     |
@@ -261,6 +262,7 @@ are organised into groups by purpose, surfaced as sub-sections of the
 | End time   | Fast-time end hour of operation                                   | 18:00        |
 | Break time | Optional fast-time hour that splits the graphical timetable into two halves (start–break and break–end), for printing across pages and for the on-screen first/last-half view (see §3.7.5) | None |
 | Expected loco drivers | The number of loco drivers expected to be available; the loco driver demand bars on the graphical timetable are coloured against it, and are hidden when it is 0 (see §3.7.6) | 0 |
+| Dispatch list rows | How the dispatch lists of stations and train controllers set out a train that arrives and departs: on two rows, one for the arrival and one for the departure, whether the train stops or not; or compact, on one row at the departure time with the arrival time left out. A train that starts or ends its run there has one row either way (see FR-3.12.1) | Two rows |
 
 Start, end, and break time define the operating time window used by the graphical
 timetable (see §3.7).
@@ -280,7 +282,7 @@ to different people:
 | ------ | --------- | ---------- |
 | Driver duties | A duty booklet | The language of the company working the duty; else the language of the operators of its trains, when they all share one; else the default language |
 | Turnus cards | A card | The language of the vehicle's company; else the language of the operators of the trains it works, when they all share one; else the default language |
-| Station dispatch lists | A station's sheets, and its exported document | The language of the country the station is in; else the default language |
+| Station dispatch lists | A station's or a train controller's sheets, and the exported document | The language of the country the station is in, for a train controller the country of the first location it works; else the default language |
 
 A company's or location's language is the first language of its country. A language the application
 cannot print in counts as no language, so the next rule applies. The other reports are always printed
@@ -369,6 +371,34 @@ their own: it is a dispatch endpoint, its trains are on that station's dispatch 
 signature, and the dispatchers beyond it are among those the station rings. A block post stays inside the
 dispatch stretch and divides it into sections that can each hold a train. Unmanned locations nobody
 controls are just part of the line.
+
+A line of unmanned locations, typically a branch line, may instead be worked by a **train controller**
+(German *Zugleiter*) for the meeting. The planner keeps a list of the meeting's train controllers, each with a
+name, an optional phone number and either the manned station they sit at or a desk of their own; one sitting
+at a station without a number of their own is rung on the station's number. Each unmanned station, industrial
+area, or signal-controlled junction or crossing place can be worked by one of them at the meeting, which
+takes the place of the station it is controlled from; a block post cannot. Such a location is a dispatch
+endpoint, so the dispatch stretches are generated again as soon as the choice is made. The loco driver phones
+the train controller at every location the controller works where the train stands, at a stop and also where
+it waits without stopping: to report arrival and to ask for permission to run on to the next location the
+controller works, or to the end of the line. Only a train running straight through, with no stop and the same
+arrival and departure time, reports passing and asks to run on in one call. A stop is the announced stop
+alone; waiting time is not a stop. The driver also
+phones the controller at the station where the line begins, before running onto it and on coming off it,
+unless the controller sits at that very station or at the station that works it from afar; halts and block
+posts in between get nothing. A shunting task at a location the controller works involves the controller in
+nothing: no instruction for the loco driver and no row on the controller's list. These
+instructions are printed in the driver duty booklets with the controller's number, and every call they are
+given at has its rows on the controller's list, two or one as the dispatch list rows setting says, as on the
+stations' lists. A train controller at a desk of their own gets a dispatch list of their
+own, headed by their name and number, the locations they work, and the stations at the ends of the line with
+their numbers; the station where such a line begins names the controller among its neighbours, with their
+number, on the side of the line where the list is divided by direction. The trains at the locations worked
+by a train controller sitting at a station are on that
+station's list, and its heading names the controller and those locations. A train controller can be removed
+only while working no location; a choice of them that does not apply, at a location they can no longer work,
+does not count, and is cleared when they are removed. A choice that does not apply, such as a seat at a
+station that is no longer manned, is kept but ignored, and reported as a warning.
 
 #### FR-3.4.3 Timetable stretches
 
@@ -764,6 +794,7 @@ operation location, or on the same track stretch, at overlapping times.
 | **L2** | **At most one train may occupy a station track** at any time; two trains meeting must therefore stand on different tracks. | ✅ | Overlapping calls on the same track by different trains are flagged. Exception: calls sharing the same vehicle (e.g. a loco change) are allowed. |
 | **L3** | What may be on the line at once is judged **per dispatch stretch**, as its two dispatchers agree it. The signal-controlled locations inside it divide it into sections, and a section may hold no more trains at once than it has **tracks**, counting **both directions together** — double track permits two concurrent trains. On **single track**, trains in opposite directions may not be on the line at once between two places where they can meet (the ends, or a signal-controlled location marked as a place where trains can cross); trains in the same direction may follow each other, one per section. A train passing a signal-controlled location without a time there holds every section it passes. Where the layout has no dispatch stretches, each track stretch is judged on its own. | ✅ | Each dispatch stretch is split into sections and single-track meet-free zones; section occupancy is compared against track count, and opposing trains in a meet-free zone are reported. Track stretches outside any dispatch stretch keep the per-stretch check. |
 | **L4** | A **lock key** is in force only where the location still needs one — it exchanges cargo and has nobody on duty — and the station holding it is still manned. A key either change has left meaningless is **kept but ignored**, and reported. | ✅ | Manning is edited on both sides long after a key is set. An ignored key produces no notes and is kept, so undoing the manning change brings it back; the conflict says which change did it. Always enforced. |
+| **L6** | A **train controller** is in force only where it can work the location — not at a block post — and sits only at a station that is still manned. A choice that no longer applies is **kept but ignored**, and reported as a warning: a controller at an unmanned station works from a desk of their own. | ✅ | Kept so that undoing the change brings it back. Always enforced. |
 
 > Layout **structural** validity — consistent track-stretch directions and contiguous
 > timetable-stretch routes — is validated on the Stretches tab (see §3.4), not here.
@@ -861,7 +892,7 @@ excluded from the printed output. Each report sets its own page size and orienta
 | Driver Duties Booklet  | Multi-page booklet with duty front pages, duty parts, and instructions                 | A4     |
 | Station Duties Booklet | All trains at each station with arrival/departure details and staff instructions       | A4     |
 | Station Instructions   | Station-specific operational and shunting instructions                                 | A5     |
-| Station Train Order    | Train order tables per station with times, tracks, destinations, and dispatch contacts; a station's table also covers the locations it controls from afar, in the same time order, and its contacts the dispatchers beyond them | A4L    |
+| Station Train Order    | Train order tables per station with times, tracks, destinations, and dispatch contacts; a station's table also covers the locations it controls from afar, in the same time order, and its contacts the dispatchers beyond them. A train controller at a desk of their own gets a table of their own for the locations they work (see FR-3.4.2). A train that arrives and departs takes an arrival row and a departure row, or one row at the departure time, as the dispatch list rows setting says (see §3.2) | A4L    |
 | Operation Locations    | One sheet per operation location with its properties, regions, instructions and tracks | A4     |
 
 > **Status:** 🟡 **Operation Locations** is built (A4 portrait). Every operation location of the
@@ -1091,6 +1122,7 @@ The system shall support defining operation locations with:
 | Shunters  | Locomotives stationed here for any shunting, working no schedule (see §3.3). Anywhere but a signal-controlled location | No       |
 | Lock key  | The manned station holding the key that unlocks the switches here, and optionally what the key is called. Available only where cargo is exchanged and nobody is on duty — an unmanned station or an industrial area. Drives the lock key notes (see DM-4.5.2). A key the manning on either side has left meaningless is kept but ignored, and reported as a conflict (see L4 in §3.11.1) | No       |
 | Controlled from | The manned station whose dispatcher works this location from afar. Available only at a signal-controlled location, an industrial area or an unmanned station. Makes the location a dispatch endpoint worked by that station, unless it is a block post (see FR-3.4.2 and L3 in §3.11.1) | No       |
+| Worked by train controller | The train controller working this location at the meeting. Available at an unmanned station, an industrial area and a signal-controlled junction or crossing place, but not at a block post. Takes the place of Controlled from for the meeting (see FR-3.4.2) | No       |
 | Trains can cross | Whether trains in opposite directions can cross here, one waiting while the other passes. Signal-controlled locations only, and stated by the planner rather than judged from the tracks. A signal-controlled location that is neither a junction nor a crossing place is a block post (see FR-3.4.2) | No       |
 | Timings   | Per-station operational time overrides; each value optional, inheriting the layout default when unset (see §4.3.3) | No       |
 

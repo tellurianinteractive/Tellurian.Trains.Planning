@@ -733,7 +733,7 @@
     <value>Banestrækninger</value>
   </data>
   <data name="DispatchStretches" xml:space="preserve">
-    <value>Togledelsesstrækninger</value>
+    <value>Ekspeditionsstrækninger</value>
   </data>
   <data name="TimetableStretches" xml:space="preserve">
     <value>Køreplansstrækninger</value>
@@ -784,13 +784,13 @@
     <value>En banestrækning med disse endepunkter findes allerede.</value>
   </data>
   <data name="DispatchStretchesHint" xml:space="preserve">
-    <value>Togledelsesstrækninger går mellem de steder, hvor tog klareres: bemandede stationer, skyggestationer og steder, der fjernstyres fra en bemandet station. De passerer ubemandede steder imellem og genereres ud fra banestrækningerne.</value>
+    <value>Ekspeditionsstrækninger går mellem de steder, hvor tog klareres: bemandede stationer, skyggestationer og steder, der fjernstyres fra en bemandet station. De passerer ubemandede steder imellem og genereres ud fra banestrækningerne.</value>
   </data>
   <data name="RegenerateDispatchStretches" xml:space="preserve">
     <value>Gendan ud fra banestrækninger</value>
   </data>
   <data name="NoDispatchStretches" xml:space="preserve">
-    <value>Ingen togledelsesstrækninger endnu. Brug Gendan for at oprette dem ud fra banestrækningerne.</value>
+    <value>Ingen ekspeditionsstrækninger endnu. Brug Gendan for at oprette dem ud fra banestrækningerne.</value>
   </data>
   <data name="TimetableStretchNeedsTrackStretches" xml:space="preserve">
     <value>Tilføj banestrækninger, før du definerer køreplansstrækninger.</value>
@@ -1039,7 +1039,7 @@
     <value>Styres fra</value>
   </data>
   <data name="ControlledByHelp" xml:space="preserve">
-    <value>Den bemandede station, hvis togleder fjernstyrer dette sted. Toglederen der klarerer også togene her, som på sin egen station, og de står på stationens togekspeditionsliste. Det gælder en ubemandet station, et industriområde og et signalstyret sporskifte eller krydsningssted; en blokpost, som er ingen af delene, deler kun strækningen i afsnit, der hver kan rumme et tog.</value>
+    <value>Den bemandede station, hvis togekspeditør fjernstyrer dette sted. Togekspeditøren der klarerer også togene her, som på sin egen station, og de står på stationens togekspeditionsliste. Det gælder en ubemandet station, et industriområde og et signalstyret sporskifte eller krydsningssted; en blokpost, som er ingen af delene, deler kun strækningen i afsnit, der hver kan rumme et tog.</value>
   </data>
   <data name="Danish" xml:space="preserve">
     <value>Dansk</value>
@@ -1157,6 +1157,12 @@
   </data>
   <data name="Length" xml:space="preserve">
     <value>Længde (meter)</value>
+  </data>
+  <data name="TrackLength" xml:space="preserve">
+    <value>Længde</value>
+  </data>
+  <data name="Platform" xml:space="preserve">
+    <value>Perron</value>
   </data>
   <data name="PlatformLength" xml:space="preserve">
     <value>Perronlængde (meter)</value>
@@ -2862,7 +2868,7 @@
     <value>Øvrige ændringer</value>
   </data>
   <data name="LocationDeletionDispatchRegenerated" xml:space="preserve">
-    <value>Togledelsesstrækningerne genereres igen</value>
+    <value>Ekspeditionsstrækningerne genereres igen</value>
   </data>
   <data name="LocationDeletionNoLongerControlled" xml:space="preserve">
     <value>Styres ikke længere fra noget sted: {0}</value>
@@ -3126,7 +3132,7 @@
     <value>Tilføj medarbejder</value>
   </data>
   <data name="StaffRoleDispatcher" xml:space="preserve">
-    <value>Togleder</value>
+    <value>Togekspeditør</value>
   </data>
   <data name="StaffRoleDispatcherHelp" xml:space="preserve">
     <value>Klarerer tog til og fra nabostationerne.</value>
@@ -3313,5 +3319,83 @@
   </data>
   <data name="IsParkingHelp" xml:space="preserve">
     <value>Vognsæt og togsæt henstilles her mellem togene. Rækkefølgen, de kommer og kører i, er ligegyldig: står et i vejen for et andet, rangeres det til side, så der advares ikke om det. Det, der står her, skal stadig kunne være på sporet.</value>
+  </data>
+  <data name="AllTrains" xml:space="preserve">
+    <value>Alle tog</value>
+  </data>
+  <data name="PassengerTrainsOnly" xml:space="preserve">
+    <value>Kun persontog</value>
+  </data>
+  <data name="TimetableNoTrains" xml:space="preserve">
+    <value>Der er ingen tog at vise.</value>
+  </data>
+  <data name="TrainControllers" xml:space="preserve">
+    <value>Togledere</value>
+  </data>
+  <data name="TrainController" xml:space="preserve">
+    <value>Togleder</value>
+  </data>
+  <data name="TrainControllersHint" xml:space="preserve">
+    <value>En togleder styrer togene på en strækning med ubemandede driftssteder, typisk en sidebane, pr. telefon: lokoføreren melder ankomst og beder om tilladelse til at køre videre. Vælg, hvilke driftssteder hver togleder betjener, i driftsstedets formular under Betjenes af togleder.</value>
+  </data>
+  <data name="AddTrainController" xml:space="preserve">
+    <value>Tilføj togleder</value>
+  </data>
+  <data name="TrainControllerName" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+  <data name="TrainControllerNameHelp" xml:space="preserve">
+    <value>Hvad toglederen kaldes. Navnet står øverst på toglederens togekspeditionsliste.</value>
+  </data>
+  <data name="TrainControllerPhoneNumber" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="TrainControllerPhoneNumberHelp" xml:space="preserve">
+    <value>Det nummer, lokoførerne ringer til toglederen på. Valgfrit: en togleder, der sidder på en station, nås ellers på stationens nummer.</value>
+  </data>
+  <data name="TrainControllerStation" xml:space="preserve">
+    <value>Sidder på</value>
+  </data>
+  <data name="TrainControllerStationHelp" xml:space="preserve">
+    <value>Den bemandede station, toglederen sidder på. Togene ved de driftssteder, toglederen betjener, står så på den stations togekspeditionsliste. Med en egen arbejdsplads får toglederen sin egen togekspeditionsliste.</value>
+  </data>
+  <data name="TrainControllerDesk" xml:space="preserve">
+    <value>Egen arbejdsplads</value>
+  </data>
+  <data name="TrainControllerLocations" xml:space="preserve">
+    <value>Betjener</value>
+  </data>
+  <data name="TrainControllerLocationsHelp" xml:space="preserve">
+    <value>De driftssteder, denne togleder betjener på træffet, valgt i hvert driftssteds formular.</value>
+  </data>
+  <data name="TrainControllerReferenced" xml:space="preserve">
+    <value>Kan ikke slette: toglederen betjener stadig</value>
+  </data>
+  <data name="WorkedByTrainController" xml:space="preserve">
+    <value>Betjenes af togleder</value>
+  </data>
+  <data name="WorkedByTrainControllerHelp" xml:space="preserve">
+    <value>Den togleder, der betjener dette driftssted på træffet. Lokoføreren melder ankomst til toglederen og beder om tilladelse til at køre videre, og ekspeditionsstrækningerne ender her. Erstatter Styres fra på træffet. Ikke ved en blokpost, som kun deler strækningen i afsnit.</value>
+  </data>
+  <data name="TrainControllerOverridesControlledBy" xml:space="preserve">
+    <value>Betjenes af en togleder på træffet, så Styres fra gælder ikke.</value>
+  </data>
+  <data name="TrainControllerNotPossibleHint" xml:space="preserve">
+    <value>En blokpost kan ikke betjenes af en togleder: den deler kun strækningen i afsnit.</value>
+  </data>
+  <data name="NoTrainControllersHint" xml:space="preserve">
+    <value>Der er endnu ingen togledere. Tilføj dem under Togledere, under listen over driftssteder.</value>
+  </data>
+  <data name="DispatchListLayout" xml:space="preserve">
+    <value>Rækker på togekspeditionslisten</value>
+  </data>
+  <data name="DispatchListLayoutTwoRows" xml:space="preserve">
+    <value>To rækker: ankomst og afgang</value>
+  </data>
+  <data name="DispatchListLayoutCompact" xml:space="preserve">
+    <value>Kompakt: én række, afgangstid</value>
+  </data>
+  <data name="DispatchListLayoutHelp" xml:space="preserve">
+    <value>Hvordan togekspeditionslisterne for stationer og togledere viser et tog, der ankommer og afgår. To rækker: én række for ankomsten ved ankomsttiden og én for afgangen ved afgangstiden, uanset om toget standser eller ej. Kompakt: én række ved afgangstiden, uden ankomsttid. Et tog, der begynder eller slutter sit løb på stedet, har én række i begge tilfælde.</value>
   </data>
 </root>

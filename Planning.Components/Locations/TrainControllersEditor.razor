@@ -1,0 +1,102 @@
+@namespace Tellurian.Trains.Planning.Components.Locations
+@using System.Globalization
+@using Tellurian.Trains.Models.Timetables
+@inject ScheduleStateService ScheduleState
+@inject Translator Translator
+
+@* The meeting's train controllers (Zugleiter), edited where they are listed, one row each. A train controller
+   works the trains on a line of unmanned locations by telephone, sitting either at a manned station or at a desk
+   of its own. Which locations it works is chosen on each location's form, so this table only shows them.
+
+   A controller still working a location cannot be deleted: which locations it works is the planner's decision to
+   undo, so the button is disabled and says where it is still chosen. *@
+<div class="train-controllers">
+    <p class="hint">@Translator("TrainControllersHint")</p>
+    @if (Controllers.Count > 0)
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th><HelpLabel For="TrainControllerName" /></th>
+                    <th><HelpLabel For="TrainControllerPhoneNumber" /></th>
+                    <th><HelpLabel For="TrainControllerStation" /></th>
+                    <th><HelpLabel For="TrainControllerLocations" /></th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var controller in Controllers)
+                {
+                    var deletion = Plan.MayDelete(controller);
+                    <tr @key="controller.Id">
+                        <td><input type="text" class="name" value="@controller.Name" @onchange="e => SetName(controller, e)" /></td>
+                        <td><input type="number" class="num" min="0" value="@controller.PhoneNumber" @onchange="e => SetPhoneNumber(controller, e)" /></td>
+                        <td>
+                            <ListBoxView Items="@(MannedStations.ToListItems())" Placeholder="@Translator("TrainControllerDesk")"
+                                         Value="@Timetable.StationOf(controller)?.Id" ValueChanged="id => SetStation(controller, id)" />
+                        </td>
+                        <td class="locations">@LocationsText(controller)</td>
+                        <td>
+                            <button class="danger" disabled="@deletion.IsDenied"
+                                    title="@DeletionPresentation.BlockedReason(deletion, "TrainControllerReferenced", Translator)"
+                                    @onclick="() => Delete(controller)">
+                                <i class="fa-solid fa-trash"></i> @Translator("Delete")
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    <button @onclick="Add"><i class="fa-solid fa-plus"></i> @Translator("AddTrainController")</button>
+</div>
+
+@code {
+    /// <summary>The plan whose timetable keeps the train controllers.</summary>
+    [Parameter, EditorRequired] public Plan Plan { get; set; } = default!;
+
+    private Timetable Timetable => Plan.Timetable;
+
+    private IReadOnlyList<TrainController> Controllers => [.. Timetable.TrainControllers.OrderBy(controller => controller.Id)];
+
+    // Only a manned station has somebody on duty for a train controller to sit with.
+    private IEnumerable<Station> MannedStations =>
+        Plan.Layout.OperationLocations.OfType<Station>().Where(station => station.IsManned);
+
+    private string LocationsText(TrainController controller) =>
+        Timetable.LocationsWorkedBy(controller) is { Count: > 0 } locations
+            ? string.Join(", ", locations.Select(location => location.Name))
+            : "—";
+
+    // A new controller is named after what it is, numbered past the ones there are, and then renamed by the planner.
+    private void Add()
+    {
+        Timetable.CreateTrainController(Timetable.NextTrainControllerName(Translator("TrainController")));
+        ScheduleState.SaveAndNotify();
+    }
+
+    private void SetName(TrainController controller, ChangeEventArgs e)
+    {
+        controller.Name = e.Value?.ToString()?.Trim() ?? string.Empty;
+        ScheduleState.SaveAndNotify();
+    }
+
+    private void SetPhoneNumber(TrainController controller, ChangeEventArgs e)
+    {
+        controller.PhoneNumber = int.TryParse(e.Value?.ToString(), NumberStyles.Integer, CultureInfo.CurrentCulture, out var number) && number >= 0
+            ? number
+            : null;
+        ScheduleState.SaveAndNotify();
+    }
+
+    private void SetStation(TrainController controller, int? stationId)
+    {
+        var station = MannedStations.FirstOrDefault(s => s.Id == stationId);
+        if (Timetable.SetStation(controller, station)) ScheduleState.SaveAndNotify();
+    }
+
+    private void Delete(TrainController controller)
+    {
+        if (Plan.TryDelete(controller).IsSuccess) ScheduleState.SaveAndNotify();
+    }
+}

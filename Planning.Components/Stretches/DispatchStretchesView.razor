@@ -51,7 +51,7 @@
     private void Regenerate()
     {
         if (Layout is null) return;
-        Timetable!.DispatchStretches = Layout.CreateDispatchStretches();
+        Timetable!.DispatchStretches = Timetable.CreateDispatchStretches();
         ScheduleState.SaveAndNotify();
     }
 

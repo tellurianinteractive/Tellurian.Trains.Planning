@@ -25,27 +25,31 @@ bevares, når en nyere version af anlægstegningen indlæses; **Brug målt** og 
 får strækningen til at følge anlægstegningen igen. En banestrækning uden hastighed giver en advarsel;
 togene kører der med deres egen hastighed, højst 200 km/t. En sådan strækning kan vendes ved at bytte dens driftssteder, men ikke flyttes til andre: modulernes rækkefølge ændres i anlægstegningen, i Modultegneren.
 
-### Togledelsesstrækninger
+### Ekspeditionsstrækninger
 
-En **togledelsesstrækning** løber mellem to steder, hvor tog gives fri – en **bemandet** station, en
+En **ekspeditionsstrækning** løber mellem to steder, hvor tog gives fri – en **bemandet** station, en
 **skyggestation** eller et sted, der **styres fra** en bemandet station – og går lige igennem alle
-ubemandede steder imellem. Så `A→B` og `B→C` med ubemandet `B` danner én togledelsesstrækning `A→C`.
+ubemandede steder imellem. Så `A→B` og `B→C` med ubemandet `B` danner én ekspeditionsstrækning `A→C`.
 
 En forgrening, et krydsningsspor, ubemandet station eller et industriområde, der **styres fra** en bemandet station,
-betjenes af den stations togleder, som var det dennes egen station. Den afslutter de togledelsesstrækninger,
+betjenes af den stations togekspeditør, som var det dennes egen station. Den afslutter de ekspeditionsstrækninger,
 der mødes dér, dens tog står på den styrende stations togekspeditionsliste, mærket med dens signatur, og
 stationerne hinsides den er blandt dem, den styrende station ringer til. En **blokpost** – et signalstyret
 sted, der hverken er en forgrening eller et sted, hvor tog kan krydse – forbliver en del af linjen.
 
-Togledelsesstrækninger oprettes automatisk ud fra banestrækningerne: tryk på **Gendan ud fra
+Et driftssted, der **betjenes af en togleder**, afslutter også ekspeditionsstrækningerne, så en sidebane,
+der betjenes af en sådan, deles ved hvert driftssted langs den. De oprettes igen, så snart du vælger en
+togleder for et driftssted på fanen **Driftssteder**.
+
+Ekspeditionsstrækninger oprettes automatisk ud fra banestrækningerne: tryk på **Gendan ud fra
 banestrækninger**, når du ændrer nettet eller ændrer, hvilke stationer der er bemandet. Markér en station
 som bemandet eller som skyggestation på fanen **Driftssteder**. Kolonnen *Via* viser de
-ubemandede steder, en togledelsesstrækning passerer.
+ubemandede steder, en ekspeditionsstrækning passerer.
 
-#### Hvilke tog der må være på en togledelsesstrækning samtidig
+#### Hvilke tog der må være på en ekspeditionsstrækning samtidig
 
-Toglederne i de to ender aftaler, hvilke tog der må være på togledelsesstrækningen imellem dem, så
-listen **Konflikter** bedømmer hver togledelsesstrækning som en helhed:
+Togekspeditørerne i de to ender aftaler, hvilke tog der må være på ekspeditionsstrækningen imellem dem, så
+listen **Konflikter** bedømmer hver ekspeditionsstrækning som en helhed:
 
 - Hvert **signalstyret sted** på den, for eksempel en blokpost, deler den i **strækningsafsnit**. Et
   afsnit rummer ét tog pr. spor ad gangen, uanset hvilken retning togene kører i. Ubemandede steder,
@@ -56,7 +60,7 @@ listen **Konflikter** bedømmer hver togledelsesstrækning som en helhed:
 - Et tog, der passerer et signalstyret sted uden tid dér, optager hvert afsnit, det passerer,
   indtil det ankommer, da intet siger, hvornår det passerede.
 
-Banestrækninger, der ikke indgår i nogen togledelsesstrækning, bedømmes i stedet én for én.
+Banestrækninger, der ikke indgår i nogen ekspeditionsstrækning, bedømmes i stedet én for én.
 
 ### Køreplansstrækninger
 

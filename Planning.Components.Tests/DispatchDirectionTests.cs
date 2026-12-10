@@ -98,6 +98,30 @@ public class DispatchDirectionTests
         Assert.IsFalse(departure.IsSoleRow);
     }
 
+    [TestMethod]
+    public void ASplitCompactRowsArrivalTakesItsPlaceInTimeOnItsList()
+    {
+        var (timetable, middle) = CreateTimetable(20, split: true);
+        timetable.Settings.General.DispatchListLayout = DispatchListLayout.Compact;
+        var west = timetable.Layout.OperationLocations.Single(location => location.Name == West);
+        var terminating = new Train(2, 2345);
+        var start = Time.FromHourAndMinute(12, 00);
+        terminating.Add(new StationCall(20, west["1"], start.AddMinutes(-10), start.AddMinutes(-5)));
+        terminating.Add(new StationCall(21, middle["1"], start.AddMinutes(20), start.AddMinutes(25))).IsArrival = true;
+        timetable.Add(terminating);
+
+        var lists = DispatchList.CreateAll(middle, timetable.Trains, Settings);
+        var pages = DispatchPaginator.BuildPages(lists, 14, new DispatchPageGeometry());
+
+        Assert.AreSequenceEqual(["12:10 1234 Arrival", "12:20 2345 Arrival"], RowsOf(lists[0]));
+        Assert.AreSequenceEqual(["12:30 1234 Departure"], RowsOf(lists[1]));
+        Assert.AreEqual(start.AddMinutes(10), pages[0].FirstTime);
+        Assert.AreEqual(start.AddMinutes(20), pages[0].LastTime);
+    }
+
+    private static string[] RowsOf(DispatchList list) =>
+        [.. list.Rows.Select(row => $"{row.Time.HHMM()} {row.Call.Train.Number} {row.Kind}")];
+
     // West -> Middle -> East, plus a spur Middle -> Siding that nobody dispatches.
     private static Station CreateStationWithSpur(bool leadsAway)
     {

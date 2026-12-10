@@ -1,4 +1,21 @@
-﻿# Release notes
+# Release notes
+
+## Release 1.11.0
+Released 2026-12-10
+
+### New features
+
+- **Timetable: passenger trains only.** The **Timetable** report has the choice **All trains** or **Passenger trains only** above the pages; the choice is not printed. With passenger trains only, the tables are made from the passenger trains alone: a station only freight trains stop at gets no row, and there are no connection rows to where only freight trains start or end.
+- **Set the switches back after a lockable siding.** Where a train stops on a lockable track at a location that is not a manned station and has a main track, the loco driver's duty reads *After arrival, set the switches back to the main track.* on arrival and *After departure, set the switches back to the main track.* on departure. A train that starts there gets no arrival note, and one that ends there no departure note. The notes are for the loco driver only.
+- **Signatures must be unique.** In the **Operation locations** form, a signature that another location already has is refused, and the field keeps the one stored. Two locations already sharing a signature, as in a plan saved earlier, are reported as an error, and the tab still lists them.
+- **The locomotive on the start label.** A label in **Start labels** names the locomotive or trainset that takes the train out, under the departure time and above the duty. Where several traction units work the train's first part, they are all named, front units first. A unit assigned only on sessions the train does not run is left out.
+- **Train controllers.** A branch line can be worked by a train controller, who sits at a manned station or at a desk of their own. Add train controllers with name, phone number and seat under **Train controllers** on the **Operation locations** tab, and choose **Worked by train controller** on each unmanned station, industrial area, junction or crossing place it works; for the meeting this takes the place of **Controlled from**. The loco driver's duty in **Driver duties** then reads, at each such location, *Report arrival to the train controller* and *Ask the train controller for permission to run to …*, with the controller's number. That is where the train stands, at a stop or waiting without one; a train running straight through reads *Report passing and ask the train controller for permission to run to …* instead. A train controller at a desk of their own gets a list of their own in **Station dispatch list** and in the exported station dispatch lists; one sitting at a station has the trains on that station's list, headed with the controller's name. The station where the line of a desk begins names the controller among its neighbours, with its number.
+- **Dispatch lists on two rows or one.** The new setting **Dispatch list rows** under **Reports** on the **Settings** tab decides how the station dispatch lists, and the train controllers' lists, set out a train that arrives and departs: **Two rows**, the default, gives it an arrival row and a departure row, whether it stops or not; **Compact** gives it one row at the departure time, without the arrival time. Until now a train with the same arrival and departure time had one row and others two.
+
+### Changes
+
+- **Timetable: a train shows a departure and an arrival.** A train gets a column in a timetable table only where it shows at least one departure and at least one arrival, counting the connection rows. A timetable stretch with no such train is not printed.
+- **Narrower track list on the location sheet.** The headings of the track list are tilted, so the table fits the sheet's margins. The parking column is shown only where a track is a parking track.
 
 ## Release 1.10.0
 Released 2026-12-04

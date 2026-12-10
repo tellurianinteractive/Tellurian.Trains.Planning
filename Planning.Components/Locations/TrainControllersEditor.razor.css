@@ -1,0 +1,34 @@
+.train-controllers {
+    table {
+        border-collapse: separate;
+        border-spacing: 2px 0;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    th,
+    td {
+        padding: 0.25rem 0.5rem;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    th {
+        font-weight: 600;
+    }
+
+    input.name {
+        width: 14rem;
+    }
+
+    input.num {
+        width: 5rem;
+    }
+
+    .hint {
+        color: #667;
+        font-style: italic;
+        max-width: 60rem;
+    }
+}

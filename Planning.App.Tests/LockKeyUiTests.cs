@@ -18,9 +18,9 @@ public sealed class LockKeyUiTests : PlaywrightTestBase
         var pageErrors = new List<string>();
         Page.PageError += (_, error) => pageErrors.Add(error);
 
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "New layout" }).ClickAsync();
-        await Page.GotoAsync("/operation-locations", Idle);
+        await Page.GotoAppAsync("/operation-locations", Idle);
 
         // A manned station to hold the key. A station added here is manned from the start.
         await AddLocation("Station", "Göteborg", "G");
@@ -53,9 +53,9 @@ public sealed class LockKeyUiTests : PlaywrightTestBase
     [TestMethod]
     public async Task Manning_the_location_leaves_the_key_ignored_but_editable()
     {
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "New layout" }).ClickAsync();
-        await Page.GotoAsync("/operation-locations", Idle);
+        await Page.GotoAppAsync("/operation-locations", Idle);
 
         await AddLocation("Station", "Göteborg", "G");
         await Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Save" }).ClickAsync();
@@ -85,9 +85,9 @@ public sealed class LockKeyUiTests : PlaywrightTestBase
     [TestMethod]
     public async Task A_manned_station_is_not_offered_a_lock_key()
     {
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "New layout" }).ClickAsync();
-        await Page.GotoAsync("/operation-locations", Idle);
+        await Page.GotoAppAsync("/operation-locations", Idle);
 
         await AddLocation("Station", "Göteborg", "G");
 

@@ -17,8 +17,15 @@ driver duties, and can be listed in the general instructions booklet.
 Reports are printed in the layout's **default language**: the first language of its default
 country, whatever language you work in yourself. **Print reports in local languages** instead
 prints each driver duty in the language of the company working it, each turnus card in the language
-of the vehicle's company, and each station's dispatch list in the language of the station's country.
+of the vehicle's company, each station's dispatch list in the language of the station's country, and a
+train controller's dispatch list in the language of the country of the first location it works.
 Anything without such a language keeps the default language.
+
+**Dispatch list rows** decides how the dispatch lists of stations and train controllers set out a train
+that arrives and departs. **Two rows**, the default, gives it a row for the arrival and a row for the
+departure, whether it stops or not, so the trains passing in between fall where they belong in time.
+**Compact** gives it one row at the departure time, with the arrival time left out. A train that starts
+or ends its run at the location has one row either way.
 
 ### Sessions & days
 

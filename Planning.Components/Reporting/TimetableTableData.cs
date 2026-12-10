@@ -86,6 +86,8 @@ public sealed class TimetableTable
 
     public static TimetableTable Create(TimetableStretch stretch, IEnumerable<Train> trains, TrainGraphDirection direction, bool useDays = false, int maxSessions = 14, DayOfWeek startDay = DayOfWeek.Monday)
     {
+        var stretchStations = stretch.Stations.ToHashSet();
+
         // SortedTrainSegments splits overtaken trains into multiple segments for the graph.
         // In the table each train occupies exactly one column, so deduplicate by train,
         // keeping the first occurrence to preserve column order.
@@ -93,13 +95,12 @@ public sealed class TimetableTable
         var tableTrains = stretch.SortedTrainSegments(trains, direction)
             .Select(s => s.Train)
             .Where(seenTrains.Add)
+            .Where(t => ShowsDepartureAndArrival(t, stretchStations))
             .ToList();
-
-        var stretchStations = stretch.Stations.ToHashSet();
 
         // Only the locations somebody stops at earn a row. Judged from every train running the stretch,
         // not just this direction's, so the stretch's up and down tables list the same locations.
-        var stoppingStations = StoppingStations(stretch, trains);
+        var stoppingStations = StoppingStations(stretch, trains, stretchStations);
         var stations = (direction == TrainGraphDirection.Upward ? stretch.Stations : stretch.Stations.Reverse())
             .Where(stoppingStations.Contains)
             .ToList();
@@ -236,11 +237,48 @@ public sealed class TimetableTable
     /// A signal controlled location is never a stop for any train, so it never appears. Both directions
     /// are judged together, which keeps the stretch's up and down tables listing the same locations.
     /// </remarks>
-    private static HashSet<OperationLocation> StoppingStations(TimetableStretch stretch, IEnumerable<Train> trains) =>
+    private static HashSet<OperationLocation> StoppingStations(TimetableStretch stretch, IEnumerable<Train> trains, HashSet<OperationLocation> stretchStations) =>
         [.. stretch.RunningTrains(trains)
+            .Where(t => ShowsDepartureAndArrival(t, stretchStations))
             .SelectMany(t => t.Calls)
             .Where(c => c.IsStop)
             .Select(c => c.OperationLocation)];
+
+    /// <summary>
+    /// Whether <paramref name="train"/> would show at least one departure and at least one arrival in the
+    /// stretch's table, its connection rows included. A train that shows only one of them — or only
+    /// pass-through marks — says nothing a reader can travel by, so it gets no column, and a stretch left
+    /// with no such train gets no table.
+    /// </summary>
+    /// <remarks>
+    /// Read from the train's own calls by the same rules <see cref="BuildCell"/> and the connection rows
+    /// follow, so it can be decided before any row is built: a stop on the stretch shows a departure unless
+    /// it ends the run and an arrival unless it starts it; a run starting off the stretch shows its departure
+    /// in an origin connection row, and one ending off it its arrival in a terminal connection row — in both
+    /// only where the train stops there.
+    /// </remarks>
+    private static bool ShowsDepartureAndArrival(Train train, HashSet<OperationLocation> stretchStations)
+    {
+        var calls = train.CallsInRunOrder;
+        var last = calls.Count - 1;
+        var firstOn = -1;
+        var lastOn = -1;
+        var departs = false;
+        var arrives = false;
+        for (var i = 0; i < calls.Count; i++)
+        {
+            if (!stretchStations.Contains(calls[i].OperationLocation)) continue;
+            if (firstOn < 0) firstOn = i;
+            lastOn = i;
+            if (!calls[i].IsStop) continue;
+            departs |= i < last;
+            arrives |= i > 0;
+        }
+        if (firstOn < 0) return false;
+        departs |= firstOn > 0 && calls[0].IsStop;
+        arrives |= lastOn < last && calls[last].IsStop;
+        return departs && arrives;
+    }
 
     private static void AddMinStep(Dictionary<OperationLocation, int> steps, OperationLocation station, int step)
     {

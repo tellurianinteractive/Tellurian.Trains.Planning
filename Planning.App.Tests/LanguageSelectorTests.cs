@@ -13,7 +13,7 @@ public sealed class LanguageSelectorTests : PlaywrightTestBase
     [TestMethod]
     public async Task Shows_five_language_flags()
     {
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Expect(Page.Locator(".language-selector img")).ToHaveCountAsync(5);
         await Page.ScreenshotAsync(new PageScreenshotOptions { Path = ScreenshotPath("language-selector.png") });
     }
@@ -21,7 +21,7 @@ public sealed class LanguageSelectorTests : PlaywrightTestBase
     [TestMethod]
     public async Task Selecting_a_language_persists_culture_and_reloads()
     {
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
 
         await Page.GetByAltText("Svenska").ClickAsync();
 
@@ -35,7 +35,7 @@ public sealed class LanguageSelectorTests : PlaywrightTestBase
     [TestMethod]
     public async Task About_button_text_is_localized()
     {
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Expect(Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "About", Exact = true })).ToBeVisibleAsync();
 
         await Page.GetByAltText("Svenska").ClickAsync();
@@ -48,7 +48,7 @@ public sealed class LanguageSelectorTests : PlaywrightTestBase
     [TestMethod]
     public async Task About_dialog_loads_markdown_from_content()
     {
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "About", Exact = true }).ClickAsync();
 
         // The dialog renders About.md fetched from the Translations RCL's _content path.

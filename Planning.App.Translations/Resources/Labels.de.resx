@@ -733,7 +733,7 @@
     <value>Streckenabschnitte</value>
   </data>
   <data name="DispatchStretches" xml:space="preserve">
-    <value>Zugleitabschnitte</value>
+    <value>Fahrdienstabschnitte</value>
   </data>
   <data name="TimetableStretches" xml:space="preserve">
     <value>Fahrplanabschnitte</value>
@@ -784,13 +784,13 @@
     <value>Ein Streckenabschnitt mit diesen Endpunkten existiert bereits.</value>
   </data>
   <data name="DispatchStretchesHint" xml:space="preserve">
-    <value>Zugleitabschnitte verlaufen zwischen den Stellen, an denen Züge zugelassen werden: besetzte Stationen, Schattenbahnhöfe und Stellen, die von einer besetzten Station ferngesteuert werden. Sie führen durch unbesetzte Stellen dazwischen und werden aus den Streckenabschnitten erzeugt.</value>
+    <value>Fahrdienstabschnitte verlaufen zwischen den Stellen, an denen Züge zugelassen werden: besetzte Stationen, Schattenbahnhöfe und Stellen, die von einer besetzten Station ferngesteuert werden. Sie führen durch unbesetzte Stellen dazwischen und werden aus den Streckenabschnitten erzeugt.</value>
   </data>
   <data name="RegenerateDispatchStretches" xml:space="preserve">
     <value>Aus Streckenabschnitten neu erzeugen</value>
   </data>
   <data name="NoDispatchStretches" xml:space="preserve">
-    <value>Noch keine Zugleitabschnitte. Verwenden Sie „Neu erzeugen“, um sie aus den Streckenabschnitten zu erstellen.</value>
+    <value>Noch keine Fahrdienstabschnitte. Verwende „Neu erzeugen“, um sie aus den Streckenabschnitten zu erstellen.</value>
   </data>
   <data name="TimetableStretchNeedsTrackStretches" xml:space="preserve">
     <value>Fügen Sie Streckenabschnitte hinzu, bevor Sie Fahrplanabschnitte definieren.</value>
@@ -1157,6 +1157,12 @@
   </data>
   <data name="Length" xml:space="preserve">
     <value>Länge (Meter)</value>
+  </data>
+  <data name="TrackLength" xml:space="preserve">
+    <value>Länge</value>
+  </data>
+  <data name="Platform" xml:space="preserve">
+    <value>Bahnsteig</value>
   </data>
   <data name="PlatformLength" xml:space="preserve">
     <value>Bahnsteiglänge (Meter)</value>
@@ -2862,7 +2868,7 @@
     <value>Weitere Änderungen</value>
   </data>
   <data name="LocationDeletionDispatchRegenerated" xml:space="preserve">
-    <value>Die Zugleitabschnitte werden neu erzeugt</value>
+    <value>Die Fahrdienstabschnitte werden neu erzeugt</value>
   </data>
   <data name="LocationDeletionNoLongerControlled" xml:space="preserve">
     <value>Wird von keiner Stelle mehr gesteuert: {0}</value>
@@ -3313,5 +3319,83 @@
   </data>
   <data name="IsParkingHelp" xml:space="preserve">
     <value>Hier werden Wagengruppen und Triebzüge zwischen den Zügen abgestellt. Die Reihenfolge, in der sie kommen und gehen, spielt keine Rolle: steht eine einer anderen im Weg, wird sie beiseite rangiert, daher wird davor nicht gewarnt. Was hier steht, muss trotzdem auf das Gleis passen.</value>
+  </data>
+  <data name="AllTrains" xml:space="preserve">
+    <value>Alle Züge</value>
+  </data>
+  <data name="PassengerTrainsOnly" xml:space="preserve">
+    <value>Nur Reisezüge</value>
+  </data>
+  <data name="TimetableNoTrains" xml:space="preserve">
+    <value>Es gibt keine Züge anzuzeigen.</value>
+  </data>
+  <data name="TrainControllers" xml:space="preserve">
+    <value>Zugleiter</value>
+  </data>
+  <data name="TrainController" xml:space="preserve">
+    <value>Zugleiter</value>
+  </data>
+  <data name="TrainControllersHint" xml:space="preserve">
+    <value>Ein Zugleiter regelt den Zugverkehr auf einer Strecke mit unbesetzten Betriebsstellen, meist einer Nebenbahn, per Telefon: Der Lokführer meldet die Ankunft und fragt um Erlaubnis, weiterzufahren. Welche Betriebsstellen ein Zugleiter bedient, wird im Formular der Betriebsstelle unter „Bedient von Zugleiter“ gewählt.</value>
+  </data>
+  <data name="AddTrainController" xml:space="preserve">
+    <value>Zugleiter hinzufügen</value>
+  </data>
+  <data name="TrainControllerName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="TrainControllerNameHelp" xml:space="preserve">
+    <value>Wie der Zugleiter heißt. Der Name steht über seiner Zugmeldeliste.</value>
+  </data>
+  <data name="TrainControllerPhoneNumber" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="TrainControllerPhoneNumberHelp" xml:space="preserve">
+    <value>Die Nummer, unter der die Lokführer den Zugleiter anrufen. Optional: Ein Zugleiter, der in einem Bahnhof sitzt, ist sonst unter dessen Nummer erreichbar.</value>
+  </data>
+  <data name="TrainControllerStation" xml:space="preserve">
+    <value>Sitzt in</value>
+  </data>
+  <data name="TrainControllerStationHelp" xml:space="preserve">
+    <value>Der besetzte Bahnhof, in dem der Zugleiter sitzt. Die Züge an den Betriebsstellen, die er bedient, stehen dann auf der Zugmeldeliste dieses Bahnhofs. Mit einem eigenen Arbeitsplatz erhält der Zugleiter eine eigene Zugmeldeliste.</value>
+  </data>
+  <data name="TrainControllerDesk" xml:space="preserve">
+    <value>Eigener Arbeitsplatz</value>
+  </data>
+  <data name="TrainControllerLocations" xml:space="preserve">
+    <value>Bedient</value>
+  </data>
+  <data name="TrainControllerLocationsHelp" xml:space="preserve">
+    <value>Die Betriebsstellen, die dieser Zugleiter beim Treffen bedient, gewählt im Formular jeder Betriebsstelle.</value>
+  </data>
+  <data name="TrainControllerReferenced" xml:space="preserve">
+    <value>Löschen nicht möglich: Der Zugleiter bedient noch</value>
+  </data>
+  <data name="WorkedByTrainController" xml:space="preserve">
+    <value>Bedient von Zugleiter</value>
+  </data>
+  <data name="WorkedByTrainControllerHelp" xml:space="preserve">
+    <value>Der Zugleiter, der diese Betriebsstelle beim Treffen bedient. Der Lokführer meldet ihm die Ankunft und fragt um Erlaubnis, weiterzufahren, und die Fahrdienstabschnitte enden hier. Ersetzt beim Treffen „Gesteuert von“. Nicht bei einer Blockstelle, die die Strecke nur in Abschnitte teilt.</value>
+  </data>
+  <data name="TrainControllerOverridesControlledBy" xml:space="preserve">
+    <value>Beim Treffen von einem Zugleiter bedient, daher gilt „Gesteuert von“ nicht.</value>
+  </data>
+  <data name="TrainControllerNotPossibleHint" xml:space="preserve">
+    <value>Eine Blockstelle kann nicht von einem Zugleiter bedient werden: Sie teilt die Strecke nur in Abschnitte.</value>
+  </data>
+  <data name="NoTrainControllersHint" xml:space="preserve">
+    <value>Es gibt noch keine Zugleiter. Sie werden unter „Zugleiter“ unterhalb der Liste der Betriebsstellen hinzugefügt.</value>
+  </data>
+  <data name="DispatchListLayout" xml:space="preserve">
+    <value>Zeilen der Zugmeldeliste</value>
+  </data>
+  <data name="DispatchListLayoutTwoRows" xml:space="preserve">
+    <value>Zwei Zeilen: Ankunft und Abfahrt</value>
+  </data>
+  <data name="DispatchListLayoutCompact" xml:space="preserve">
+    <value>Kompakt: eine Zeile, Abfahrtszeit</value>
+  </data>
+  <data name="DispatchListLayoutHelp" xml:space="preserve">
+    <value>Wie die Zugmeldelisten der Bahnhöfe und Zugleiter einen Zug zeigen, der ankommt und abfährt. Zwei Zeilen: eine Zeile für die Ankunft zur Ankunftszeit und eine für die Abfahrt zur Abfahrtszeit, ob der Zug hält oder nicht. Kompakt: eine Zeile zur Abfahrtszeit, ohne Ankunftszeit. Ein Zug, der an diesem Ort beginnt oder endet, hat in beiden Fällen eine Zeile.</value>
   </data>
 </root>

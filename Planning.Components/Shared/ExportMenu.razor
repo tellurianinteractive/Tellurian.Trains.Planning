@@ -55,7 +55,7 @@
             <h3>@Translator("DispatchLists")</h3>
             <p>@Translator("DispatchListsHint")</p>
 
-            @if (DispatchStationCount == 0)
+            @if (DispatchListCount == 0)
             {
                 <div class="export-row dim">
                     <span class="note">@Translator("NoDispatchStations")</span>
@@ -100,10 +100,14 @@
     private IReadOnlyList<Station> DispatchStations =>
         ScheduleState.Layout is { } layout ? [.. layout.Dispatchers] : [];
 
-    private int DispatchStationCount => DispatchStations.Count;
+    // Every train controller with a desk list of its own, which is a document of its own too.
+    private IReadOnlyList<TrainController> DispatchTrainControllers =>
+        ScheduleState.Timetable?.TrainControllersWithPrintedDispatchList ?? [];
 
-    // One document per station, or per direction at a station divided by direction.
-    private int DispatchFileCount => DispatchStations.Sum(station =>
+    private int DispatchListCount => DispatchStations.Count + DispatchTrainControllers.Count;
+
+    // One document per station, or per direction at a station divided by direction, and one per desk.
+    private int DispatchFileCount => DispatchTrainControllers.Count + DispatchStations.Sum(station =>
         station.Layout is { } layout && ScheduleState.Timetable?.PlanningOf(station).SplitDispatchByDirection == true
             ? Math.Max(1, layout.DispatchDirectionsAt(station).Count)
             : 1);
@@ -237,6 +241,14 @@
                     cultures[list] = culture;
                     lists.Add(list);
                 }
+            }
+            foreach (var controller in DispatchTrainControllers)
+            {
+                var culture = timetable.ReportCultureOf(controller, LanguageService.IsSupported);
+                using var scope = ReportCulture.Use(culture);
+                var list = DispatchList.CreateFor(controller, timetable, settings, ScheduleState.Schedule);
+                cultures[list] = culture;
+                lists.Add(list);
             }
 
             // Set in the layout's report font, like every other report — the recipient can still

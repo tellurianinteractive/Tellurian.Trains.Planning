@@ -17,8 +17,15 @@ Lokführerdiensten und können im Heft mit den allgemeinen Anweisungen aufgefüh
 Berichte werden in der **Standardsprache** der Anlage gedruckt: der ersten Sprache ihres Standardlandes,
 unabhängig davon, in welcher Sprache Sie selbst arbeiten. **Berichte in lokalen Sprachen drucken** druckt stattdessen jeden Lokführerdienst in der Sprache
 der Gesellschaft, die ihn fährt, jede Umlaufkarte in der Sprache der Gesellschaft des Fahrzeugs und die Zugmeldeliste
-jedes Bahnhofs in der Sprache des Landes des Bahnhofs.
+jedes Bahnhofs in der Sprache des Landes des Bahnhofs; die Zugmeldeliste eines Zugleiters erscheint in der
+Sprache des Landes der ersten Betriebsstelle, die er bedient.
 Alles ohne eine solche Sprache behält die Standardsprache.
+
+**Zeilen der Zugmeldeliste** legt fest, wie die Zugmeldelisten der Bahnhöfe und Zugleiter einen Zug
+zeigen, der ankommt und abfährt. **Zwei Zeilen**, die Voreinstellung, gibt ihm eine Zeile für die Ankunft
+und eine für die Abfahrt, ob er hält oder nicht, sodass die Züge dazwischen zeitlich an ihrem Platz
+stehen. **Kompakt** gibt ihm eine Zeile zur Abfahrtszeit, ohne Ankunftszeit. Ein Zug, der an diesem Ort
+beginnt oder endet, hat in beiden Fällen eine Zeile.
 
 ### Fahrrunden & Tage
 

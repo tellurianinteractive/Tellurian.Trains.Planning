@@ -22,11 +22,11 @@ public sealed class StretchesFromLinesUiTests : PlaywrightTestBase
     [TestMethod]
     public async Task Track_stretches_are_worked_out_from_the_lines_and_timetable_stretches_suggested()
     {
-        await Page.GotoAsync("/import", Idle);
+        await Page.GotoAppAsync("/import", Idle);
         await Page.SetInputFilesAsync("input[type=file]", new FilePayload { Name = "lined.layoutdrawing.json", MimeType = "application/json", Buffer = LayoutDrawingFileBytes(LinedLayoutDrawing()) });
         await Expect(Page.Locator(".import-messages")).ToContainTextAsync("new layout made with 3 operation locations and 2 track stretches.");
 
-        await Page.GotoAsync("/stretches", Idle);
+        await Page.GotoAppAsync("/stretches", Idle);
         var grid = Page.Locator(".stretch-editor table");
         await Expect(grid.Locator("th", new() { HasText = "Measured (m)" })).ToHaveCountAsync(1);
         var first = grid.Locator("tbody tr").Filter(new() { HasText = "Tellby" });

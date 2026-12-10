@@ -25,27 +25,31 @@ versjon av anleggstegningen leses inn; **Bruk målt** og **Bruk modulenes hastig
 følge anleggstegningen igjen. En banestrekning uten hastighet gir en advarsel; togene kjører der med sin
 egen hastighet, høyst 200 km/t. En slik strekning kan snus ved at driftsstedene bytter plass, men ikke flyttes til andre: modulenes rekkefølge endres i anleggstegningen, i Modultegneren.
 
-### Togledelsesstrekninger
+### Ekspedisjonsstrekninger
 
-En **togledelsesstrekning** går mellom to steder der tog klareres – en **bemannet** stasjon, en
+En **ekspedisjonsstrekning** går mellom to steder der tog klareres – en **bemannet** stasjon, en
 **skyggestasjon** eller et sted som **styres fra** en bemannet stasjon – og går rett gjennom alle
-ubemannede steder imellom. Så `A→B` og `B→C` med ubemannet `B` danner én togledelsesstrekning `A→C`.
+ubemannede steder imellom. Så `A→B` og `B→C` med ubemannet `B` danner én ekspedisjonsstrekning `A→C`.
 
 En sporforgrening, et kryssingsspor, en ubemannet stasjon eller et industriområde som **styres fra** en bemannet stasjon,
-betjenes av den stasjonens togekspeditør som om det var dens egen stasjon. Det avslutter togledelsesstrekningene som
+betjenes av den stasjonens togekspeditør som om det var dens egen stasjon. Det avslutter ekspedisjonsstrekningene som
 møtes der, togene står på den styrende stasjonens togekspederingsliste, merket med dens signatur, og
 stasjonene hinsides det er blant dem den styrende stasjonen ringer til. En **blokkpost** – et signalstyrt
 sted som verken er en forgrening eller et sted der tog kan krysse – er fortsatt en del av linjen.
 
-Togledelsesstrekninger genereres automatisk fra banestrekningene: trykk **Generer på nytt fra
+Et driftssted som **betjenes av en togleder**, avslutter også ekspedisjonsstrekningene, så en sidebane som
+betjenes av en slik, deles ved hvert driftssted langs den. De genereres på nytt så snart du velger en
+togleder for et driftssted på fanen **Driftssteder**.
+
+Ekspedisjonsstrekninger genereres automatisk fra banestrekningene: trykk **Generer på nytt fra
 banestrekninger** hver gang du endrer nettet eller endrer hvilke stasjoner som er bemannet. Merk en stasjon
 som bemannet eller som skyggestasjon på fanen **Driftssteder**. Kolonnen *Via* viser de
-ubemannede stedene en togledelsesstrekning går gjennom.
+ubemannede stedene en ekspedisjonsstrekning går gjennom.
 
-#### Hvilke tog som kan være på en togledelsesstrekning samtidig
+#### Hvilke tog som kan være på en ekspedisjonsstrekning samtidig
 
-Togekspeditørene i de to endene blir enige om hvilke tog som kan være på togledelsesstrekningen mellom dem, så
-listen **Konflikter** bedømmer hver togledelsesstrekning som en helhet:
+Togekspeditørene i de to endene blir enige om hvilke tog som kan være på ekspedisjonsstrekningen mellom dem, så
+listen **Konflikter** bedømmer hver ekspedisjonsstrekning som en helhet:
 
 - Hvert **signalstyrte sted** på den, for eksempel en blokkpost, deler den i **delstrekninger**. En
   delstrekning rommer ett tog per spor om gangen, uansett hvilken retning togene går i. Ubemannede steder
@@ -56,7 +60,7 @@ listen **Konflikter** bedømmer hver togledelsesstrekning som en helhet:
 - Et tog som passerer et signalstyrt sted uten tid der, opptar hver delstrekning det passerer
   helt til det ankommer, siden ingenting sier når det passerte.
 
-Banestrekninger som ikke inngår i noen togledelsesstrekning, bedømmes i stedet én for én.
+Banestrekninger som ikke inngår i noen ekspedisjonsstrekning, bedømmes i stedet én for én.
 
 ### Ruteplanstrekninger
 

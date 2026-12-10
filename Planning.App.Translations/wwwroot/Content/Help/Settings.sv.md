@@ -17,8 +17,15 @@ förartjänsterna och kan listas i häftet med allmänna instruktioner.
 Rapporter skrivs ut på banans **standardspråk**: det första språket i dess standardland,
 oavsett vilket språk du själv arbetar på. **Skriv ut rapporter på lokala språk** skriver i stället ut varje förartjänst på språket
 hos det företag som kör den, varje omloppskort på språket hos fordonets företag och varje stations
-tågklareringslista på språket i stationens land.
+tågklareringslista på språket i stationens land, och en fjärrtågklarerares tågklareringslista på språket i
+landet där den första driftplatsen den sköter ligger.
 Allt som saknar ett sådant språk behåller standardspråket.
+
+**Rader på tågklareringslistan** avgör hur tågklareringslistorna för stationer och fjärrtågklarerare
+visar ett tåg som ankommer och avgår. **Två rader**, standardvalet, ger det en rad för ankomsten och en
+för avgången, oavsett om det stannar eller inte, så att tågen som går däremellan hamnar där de hör hemma
+i tid. **Kompakt** ger det en rad vid avgångstiden, utan ankomsttid. Ett tåg som börjar eller slutar sin
+färd på platsen har en rad i båda fallen.
 
 ### Köromgångar & dagar
 

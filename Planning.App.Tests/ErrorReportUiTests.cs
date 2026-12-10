@@ -19,7 +19,7 @@ public sealed class ErrorReportUiTests : PlaywrightTestBase
     [TestMethod]
     public async Task No_indicator_without_errors()
     {
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Expect(Page.Locator(".top-bar-actions")).ToBeVisibleAsync();
         await Expect(Page.Locator(".error-report")).ToHaveCountAsync(0);
     }
@@ -27,9 +27,9 @@ public sealed class ErrorReportUiTests : PlaywrightTestBase
     [TestMethod]
     public async Task A_kept_error_can_be_mailed_copied_and_cleared()
     {
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Page.EvaluateAsync("r => localStorage.setItem('tellurian.planner.errorReports', r)", StoredReport);
-        await Page.ReloadAsync(new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.ReloadAppAsync(new() { WaitUntil = WaitUntilState.NetworkIdle });
 
         var button = Page.Locator(".error-report .indicator-btn");
         await Expect(button).ToBeVisibleAsync();

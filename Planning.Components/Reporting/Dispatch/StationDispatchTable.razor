@@ -13,8 +13,9 @@
    The reader is the person on duty at the station, working down the page in time order while trains are
    moving. Every row is one clearance they give, and the two things they must never confuse — a train
    pulling in and a train being sent onward — are separated by colour as well as by column: arrivals on
-   white, departures on light yellow. A train standing at the station therefore appears twice, and the
-   trains that pass in between appear where they fall in time rather than beside the train they belong to.
+   white, departures on light yellow. A train that arrives and departs therefore appears twice, and the
+   trains that pass in between appear where they fall in time rather than beside the train they belong to;
+   the plan's compact layout gives it one row at the departure time instead, on the departure tint.
 
    The heading repeats on every page and is the page's only identification — there is no footer — because
    these sheets are torn apart and handed out: a page has to say which station it is, which part of the
@@ -24,6 +25,19 @@
     <header class="heading">
         <h2>
             <span class="name">@Page.List.Title</span>
+            @* A train controller's desk: its own number, which the loco drivers ring too. *@
+            @if (Page.List.PhoneNumber is { } phoneNumber)
+            {
+                <span class="phone"><i class="fa-solid fa-phone" aria-hidden="true"></i>@phoneNumber.ToString(Culture)</span>
+            }
+            @* The locations a train controller works, set small so the heading usually stays on one line (where
+               it wraps, the pagination charges the further line: DispatchPaginator.HeadingHeightMmOf): on its own
+               desk list the locations, on the list of the station it sits at the controller and its locations,
+               so the rows prefixed with their signatures read as the controller's. *@
+            @if (Page.List.TrainControllerLocations is { Length: > 0 } worked)
+            {
+                <span class="worked">@worked</span>
+            }
             @if (Page.List.Direction is { Length: > 0 } direction)
             {
                 <span class="direction">→ @direction</span>
@@ -133,7 +147,7 @@
         Page.FirstTime is { } first && Page.LastTime is { } last ? $"{first.HHMM()}-{last.HHMM()}" : null;
 
     // The tint says which clearance the row is: white for a train being cleared in, yellow for one being
-    // cleared onward. A pass-through takes the departure tint, being a single onward clearance.
+    // cleared onward. A compact row takes the departure tint, being worked at the departure time.
     //
     // "sole" is added where the row is the train's only one here, which makes both pairs bold: there is
     // no second row for the reader's eye to go to, so everything on it is what they act on.
@@ -143,8 +157,7 @@
         {
             // A shunting task takes the arrival tint: its row is the time the work starts.
             DispatchRowKind.Arrival or DispatchRowKind.ShuntingTask => "arrival",
-            DispatchRowKind.Departure => "departure",
-            _ => "departure passing",
+            _ => "departure",
         };
         return row.IsSoleRow ? $"{kind} sole" : kind;
     }

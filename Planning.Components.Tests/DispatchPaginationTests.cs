@@ -53,6 +53,32 @@ public class DispatchPaginationTests
         return timetable;
     }
 
+    // Three stations in a row and the given number of trains from the first to the last, each running
+    // straight through the middle one (no stop, equal times).
+    private static Timetable CreateTimetableThrough(int trainCount, DispatchListLayout rows)
+    {
+        var layout = new Layout { Name = "Test" };
+        var first = layout.Add(NewStation(1, "Munkeröd", "Mkd"));
+        var middle = layout.Add(NewStation(2, "Slokärr", "Slk"));
+        var last = layout.Add(NewStation(3, "Stilkøbing", "Stk"));
+        layout.Add(new TrackStretch(1, first, middle, 10));
+        layout.Add(new TrackStretch(2, middle, last, 10));
+
+        var timetable = new Timetable("Test", layout);
+        timetable.Settings.General.DispatchListLayout = rows;
+        for (var i = 0; i < trainCount; i++)
+        {
+            var start = Time.FromHourAndMinute(8, 0).AddMinutes(i * 30);
+            var train = new Train(i + 1, 1000 + i);
+            train.Add(new StationCall((i * 10) + 1, first["1"], start.AddMinutes(-10), start));
+            train.Add(new StationCall((i * 10) + 2, middle["1"], start.AddMinutes(10), start.AddMinutes(10)));
+            var lastCall = train.Add(new StationCall((i * 10) + 3, last["1"], start.AddMinutes(20), start.AddMinutes(25)));
+            lastCall.IsArrival = true;
+            timetable.Add(train);
+        }
+        return timetable;
+    }
+
     private static Station NewStation(int id, string name, string signature)
     {
         var station = new Station(id, name, signature) { IsManned = true };
@@ -210,6 +236,36 @@ public class DispatchPaginationTests
     }
 
     [TestMethod]
+    [DataRow(DispatchListLayout.TwoRows, new[] { 5, 5 }, DisplayName = "two rows a train")]
+    [DataRow(DispatchListLayout.Compact, new[] { 5 }, DisplayName = "one row a train")]
+    public void TheLayoutDecidesHowManyRowsTheTrainsThroughAStationTake(DispatchListLayout rows, int[] rowsPerPage)
+    {
+        // Five trains through Slokärr, each running straight through: ten rows in two pages, or five in one.
+        var pages = Paginate(ListFor(CreateTimetableThrough(5, rows), "Slokärr"));
+
+        Assert.AreSequenceEqual(rowsPerPage, pages.Select(page => page.Rows.Count).ToArray());
+    }
+
+    [TestMethod]
+    public void ACompactRowIsChargedForTheNotesOfBothClearances()
+    {
+        var timetable = CreateTimetableThrough(1, DispatchListLayout.TwoRows);
+        var call = timetable.Trains.Single().Calls[1];
+        call.Notes.Add(new TextCallNote("in", LanguageCode, 1) { IsForArrival = true });
+        call.Notes.Add(new TextCallNote("out", LanguageCode, 2) { IsForDeparture = true });
+        var pair = ListFor(timetable, "Slokärr").Rows.Select(row => DispatchPaginator.HeightMmOf(row, SessionCount, Geometry)).ToList();
+
+        timetable.Settings.General.DispatchListLayout = DispatchListLayout.Compact;
+        var compact = DispatchPaginator.HeightMmOf(ListFor(timetable, "Slokärr").Rows.Single(), SessionCount, Geometry);
+
+        // Each row of the pair carries the derived notes of its own half too, so the one row carries more
+        // notes than either; it is charged a line for each beyond the first.
+        var notes = ListFor(timetable, "Slokärr").Rows.Single().PrintingNotes.Count;
+        Assert.AreEqual(Geometry.RowHeightMm + ((notes - 1) * Geometry.NoteLineHeightMm), compact, 0.01);
+        Assert.IsTrue(pair.All(height => height < compact));
+    }
+
+    [TestMethod]
     public void PagesAreNumberedAcrossTheWholeReport()
     {
         // Six rows at each station: two pages each, numbered straight through rather than restarting.
@@ -228,8 +284,48 @@ public class DispatchPaginationTests
         // The pile is torn apart and handed out, so a page carrying the tail of one station and the head
         // of another would belong to neither — even though these two would fit on one sheet together.
         Assert.HasCount(2, pages);
-        Assert.AreEqual("Munkeröd", pages[0].Station.Name);
-        Assert.AreEqual("Slokärr", pages[1].Station.Name);
+        Assert.AreEqual("Munkeröd", pages[0].List.Name);
+        Assert.AreEqual("Slokärr", pages[1].List.Name);
+    }
+
+    [TestMethod]
+    public void AHeadingThatFitsOnOneLineCostsOnlyTheHeadingLine()
+    {
+        var list = ListFor(CreateTimetable(1), "Munkeröd");
+
+        Assert.AreEqual(Geometry.HeadingHeightMm, DispatchPaginator.HeadingHeightMmOf(list, Geometry));
+    }
+
+    [TestMethod]
+    public void ATrainControllerWorkingManyLocationsWrapsTheHeadingAndThePageTakesFewerRows()
+    {
+        // "Munkeröd" (8 large characters, 40 mm) and "Zugleiter: Ort 1, …, Ort 10" (80 small ones, 200 mm) fill
+        // 242 mm of the 277 mm line, so the interval (11 large characters, 55 mm) wraps onto a second, large line.
+        var list = ListFor(CreateTimetable(5), "Munkeröd");
+        var controller = new TrainController { Id = 1, Name = "Zugleiter" };
+        List<OperationLocation> worked = [.. Enumerable.Range(1, 10).Select(i => (OperationLocation)NewStation(100 + i, $"Ort {i}", $"O{i}"))];
+        var wide = list with { SeatedTrainControllers = [new SeatedTrainController(controller, worked)] };
+        Assert.HasCount(80, wide.TrainControllerLocations!);
+
+        Assert.AreEqual(Geometry.HeadingHeightMm + Geometry.HeadingLargeLineHeightMm, DispatchPaginator.HeadingHeightMmOf(wide, Geometry));
+        // The second line leaves 12 mm below the column headers: two rows a page instead of five.
+        Assert.AreSequenceEqual([2, 2, 1], Paginate(wide).Select(page => page.Rows.Count).ToArray());
+    }
+
+    [TestMethod]
+    public void APartWiderThanThePageWrapsWithinItselfAndEveryLineIsCharged()
+    {
+        var list = ListFor(CreateTimetable(1), "Munkeröd");
+        var controller = new TrainController { Id = 1, Name = "Zugleiter" };
+        List<OperationLocation> worked = [.. Enumerable.Range(1, 40).Select(i => (OperationLocation)NewStation(100 + i, $"Ort {i}", $"O{i}"))];
+        var wide = list with { SeatedTrainControllers = [new SeatedTrainController(controller, worked)] };
+        var width = wide.TrainControllerLocations!.Length * Geometry.HeadingSmallCharacterWidthMm;
+        var lines = (int)Math.Ceiling(width / Geometry.PrintableWidthMm);
+
+        // The title alone on the first line, the locations on lines of their own, the interval after them.
+        Assert.AreEqual(
+            Geometry.HeadingHeightMm + (lines * Geometry.HeadingSmallLineHeightMm) + Geometry.HeadingLargeLineHeightMm,
+            DispatchPaginator.HeadingHeightMmOf(wide, Geometry));
     }
 
     [TestMethod]

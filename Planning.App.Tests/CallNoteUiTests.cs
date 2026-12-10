@@ -65,7 +65,7 @@ public sealed class CallNoteUiTests : PlaywrightTestBase
         // The app saves on a debounce, so the reload waits for both the text and the half it was given
         // to have reached the store.
         await WaitForStoredPlanAsync("Wait for the branch train", "\"isForArrival\":true");
-        await Page.GotoAsync("/trains", Idle);
+        await Page.GotoAppAsync("/trains", Idle);
         await ExpandTheTrainAsync();
         var stored = Page.Locator("table.sub-grid tbody tr").Nth(1).Locator("td.note");
         await Expect(stored.Locator(".callnote")).ToHaveTextAsync("Wait for the branch train");
@@ -75,7 +75,7 @@ public sealed class CallNoteUiTests : PlaywrightTestBase
     private async Task OpenTheTrainsCallsAsync()
     {
         // The app boots on its own plan, so the one under test is put in the store it reads.
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Page.EvaluateAsync(
             """
             async ([key, json]) => {
@@ -84,7 +84,7 @@ public sealed class CallNoteUiTests : PlaywrightTestBase
             }
             """,
             new[] { ScheduleStorageKey, PlanJsonText() });
-        await Page.GotoAsync("/trains", Idle);
+        await Page.GotoAppAsync("/trains", Idle);
         await ExpandTheTrainAsync();
     }
 

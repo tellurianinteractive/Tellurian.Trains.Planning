@@ -1158,6 +1158,12 @@
   <data name="Length" xml:space="preserve">
     <value>Längd (meter)</value>
   </data>
+  <data name="TrackLength" xml:space="preserve">
+    <value>Längd</value>
+  </data>
+  <data name="Platform" xml:space="preserve">
+    <value>Plattform</value>
+  </data>
   <data name="PlatformLength" xml:space="preserve">
     <value>Plattformslängd (meter)</value>
   </data>
@@ -3313,5 +3319,83 @@
   </data>
   <data name="IsParkingHelp" xml:space="preserve">
     <value>Vagnsätt och tågsätt ställs upp här mellan tågen. Ordningen de kommer och går i spelar ingen roll: står ett i vägen för ett annat växlas det undan, så ingen varning ges för det. Det som står här måste ändå få plats på spåret.</value>
+  </data>
+  <data name="AllTrains" xml:space="preserve">
+    <value>Alla tåg</value>
+  </data>
+  <data name="PassengerTrainsOnly" xml:space="preserve">
+    <value>Endast persontåg</value>
+  </data>
+  <data name="TimetableNoTrains" xml:space="preserve">
+    <value>Det finns inga tåg att visa.</value>
+  </data>
+  <data name="TrainControllers" xml:space="preserve">
+    <value>Fjärrtågklarerare</value>
+  </data>
+  <data name="TrainController" xml:space="preserve">
+    <value>Fjärrtågklarerare</value>
+  </data>
+  <data name="TrainControllersHint" xml:space="preserve">
+    <value>En fjärrtågklarerare sköter tågen på en linje med obemannade driftplatser, oftast en sidobana, per telefon: lokföraren anmäler ankomst och begär tillstånd att köra vidare. Välj vilka driftplatser varje fjärrtågklarerare sköter i driftplatsens formulär, under Sköts av fjärrtågklarerare.</value>
+  </data>
+  <data name="AddTrainController" xml:space="preserve">
+    <value>Lägg till fjärrtågklarerare</value>
+  </data>
+  <data name="TrainControllerName" xml:space="preserve">
+    <value>Namn</value>
+  </data>
+  <data name="TrainControllerNameHelp" xml:space="preserve">
+    <value>Vad fjärrtågklareraren kallas. Namnet står överst på fjärrtågklarerarens tågklareringslista.</value>
+  </data>
+  <data name="TrainControllerPhoneNumber" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="TrainControllerPhoneNumberHelp" xml:space="preserve">
+    <value>Numret lokförarna ringer fjärrtågklareraren på. Valfritt: en fjärrtågklarerare som sitter på en station nås annars på stationens nummer.</value>
+  </data>
+  <data name="TrainControllerStation" xml:space="preserve">
+    <value>Sitter på</value>
+  </data>
+  <data name="TrainControllerStationHelp" xml:space="preserve">
+    <value>Den bemannade station där fjärrtågklareraren sitter. Tågen vid de driftplatser den sköter står då på stationens tågklareringslista. Med en egen arbetsplats får fjärrtågklareraren en egen tågklareringslista.</value>
+  </data>
+  <data name="TrainControllerDesk" xml:space="preserve">
+    <value>Egen arbetsplats</value>
+  </data>
+  <data name="TrainControllerLocations" xml:space="preserve">
+    <value>Sköter</value>
+  </data>
+  <data name="TrainControllerLocationsHelp" xml:space="preserve">
+    <value>De driftplatser som fjärrtågklareraren sköter på denna träff, valda i varje driftplats formulär.</value>
+  </data>
+  <data name="TrainControllerReferenced" xml:space="preserve">
+    <value>Kan inte ta bort: fjärrtågklareraren sköter fortfarande</value>
+  </data>
+  <data name="WorkedByTrainController" xml:space="preserve">
+    <value>Sköts av fjärrtågklarerare</value>
+  </data>
+  <data name="WorkedByTrainControllerHelp" xml:space="preserve">
+    <value>Den fjärrtågklarerare som sköter driftplatsen på denna träff. Lokföraren anmäler ankomst till fjärrtågklareraren och begär tillstånd att köra vidare, och trafikledningssträckorna slutar här. Ersätter Styrs från under träffen. Inte vid en blockpost, som bara delar sträckan i avsnitt.</value>
+  </data>
+  <data name="TrainControllerOverridesControlledBy" xml:space="preserve">
+    <value>Sköts av en fjärrtågklarerare på denna träff, så Styrs från gäller inte.</value>
+  </data>
+  <data name="TrainControllerNotPossibleHint" xml:space="preserve">
+    <value>En blockpost kan inte skötas av en fjärrtågklarerare: den delar bara sträckan i avsnitt.</value>
+  </data>
+  <data name="NoTrainControllersHint" xml:space="preserve">
+    <value>Det finns inga fjärrtågklarerare ännu. Lägg till dem under Fjärrtågklarerare, nedanför listan över driftplatser.</value>
+  </data>
+  <data name="DispatchListLayout" xml:space="preserve">
+    <value>Rader på tågklareringslistan</value>
+  </data>
+  <data name="DispatchListLayoutTwoRows" xml:space="preserve">
+    <value>Två rader: ankomst och avgång</value>
+  </data>
+  <data name="DispatchListLayoutCompact" xml:space="preserve">
+    <value>Kompakt: en rad, avgångstid</value>
+  </data>
+  <data name="DispatchListLayoutHelp" xml:space="preserve">
+    <value>Hur tågklareringslistorna för stationer och fjärrtågklarerare visar ett tåg som ankommer och avgår. Två rader: en rad för ankomsten vid ankomsttiden och en för avgången vid avgångstiden, oavsett om tåget stannar eller inte. Kompakt: en rad vid avgångstiden, utan ankomsttid. Ett tåg som börjar eller slutar sin färd på platsen har en rad i båda fallen.</value>
   </data>
 </root>

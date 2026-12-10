@@ -39,6 +39,10 @@ public static class AppFixture
 
         await WaitForServerAsync(BaseUri, TimeSpan.FromMinutes(2), context.CancellationToken);
 
+        // A backstop for the page loads the app starts itself, such as the reload after choosing a language,
+        // which PageNavigation cannot wait for: the app may take a few seconds to start again.
+        Assertions.SetDefaultExpectTimeout(10_000);
+
         _playwright = await Playwright.CreateAsync();
         Browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Headless = true });
     }

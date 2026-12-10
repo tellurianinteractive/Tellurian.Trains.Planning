@@ -6,5 +6,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Planning.Components\Planning.Components.csproj" />
     <PackageReference Include="Tellurian.Trains.Models.Timetables" Version="$(ModelsVersion)" />
+    <!-- Renders components and pages to test what an edit in them does to the plan, without a browser. -->
+    <PackageReference Include="bunit" Version="2.15.2" />
   </ItemGroup>
 </Project>

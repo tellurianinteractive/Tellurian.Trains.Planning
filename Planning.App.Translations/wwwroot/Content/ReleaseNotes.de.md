@@ -1,5 +1,23 @@
 # Versionshinweise
 
+## Version 1.11.0
+Veröffentlicht am 2026-12-10
+
+### Neue Funktionen
+
+- **Fahrplan: nur Reisezüge.** Der Bericht **Fahrplan** hat über den Seiten die Wahl **Alle Züge** oder **Nur Reisezüge**; die Wahl wird nicht gedruckt. Mit nur Reisezügen werden die Tabellen allein aus den Reisezügen gebildet: Ein Bahnhof, an dem nur Güterzüge halten, bekommt keine Zeile, und es gibt keine Anschlusszeilen zu Stellen, an denen nur Güterzüge beginnen oder enden.
+- **Weichen nach einem abschliessbaren Nebengleis zurückstellen.** Wo ein Zug auf einem abschliessbaren Gleis an einer Stelle hält, die kein besetzter Bahnhof ist und ein Hauptgleis hat, steht im Dienst des Lokführers bei der Ankunft *Nach der Ankunft Weichen auf das Hauptgleis zurückstellen.* und bei der Abfahrt *Nach der Abfahrt Weichen auf das Hauptgleis zurückstellen.* Ein Zug, der dort beginnt, bekommt keinen Ankunftshinweis, und einer, der dort endet, keinen Abfahrtshinweis. Die Hinweise sind nur für den Lokführer.
+- **Signaturen müssen eindeutig sein.** Im Formular unter **Betriebsstellen** wird eine Signatur abgelehnt, die eine andere Stelle schon hat, und das Feld behält die gespeicherte. Zwei Stellen, die sich bereits eine Signatur teilen, wie in einem früher gespeicherten Plan, werden als Fehler gemeldet, und der Reiter listet sie trotzdem auf.
+- **Die Lokomotive auf dem Startzettel.** Ein Zettel unter **Startzettel** nennt die Lokomotive oder den Triebzug, der den Zug hinausfährt, unter der Abfahrtszeit und über dem Dienst. Wo mehrere Triebfahrzeuge den ersten Teil des Zuges fahren, werden alle genannt, die vorderen zuerst. Ein Triebfahrzeug, das nur in Fahrrunden eingeteilt ist, in denen der Zug nicht fährt, wird weggelassen.
+- **Zugleiter.** Eine Nebenbahn kann von einem Zugleiter bedient werden, der in einem besetzten Bahnhof oder an einem eigenen Arbeitsplatz sitzt. Zugleiter werden mit Name, Telefonnummer und Sitz unter **Zugleiter** im Reiter **Betriebsstellen** erfasst, und an jedem unbesetzten Bahnhof, Industriegebiet, jeder Abzweig- oder Kreuzungsstelle, die er bedient, wird **Bedient von Zugleiter** gewählt; für das Treffen ersetzt das **Gesteuert von**. Im Dienst des Lokführers unter **Lokführerdienste** steht dann an jeder solchen Stelle *Ankunft beim Zugleiter melden* und *Fahrerlaubnis bis … beim Zugleiter einholen*, mit der Nummer des Zugleiters. Das gilt dort, wo der Zug steht, bei einem Halt oder wenn er ohne Halt wartet; ein Zug, der ohne Halt durchfährt, bekommt stattdessen *Durchfahrt beim Zugleiter melden und Fahrerlaubnis bis … einholen*. Ein Zugleiter mit eigenem Arbeitsplatz bekommt eine eigene Liste in der **Zugmeldeliste** und unter den exportierten Zugmeldelisten; bei einem, der in einem Bahnhof sitzt, stehen die Züge auf der Liste dieses Bahnhofs, mit dem Namen des Zugleiters im Kopf. Der Bahnhof, an dem die Strecke eines Zugleiters mit eigenem Arbeitsplatz beginnt, nennt ihn mit seiner Nummer unter seinen Nachbarn.
+- **Zugmeldelisten in zwei Zeilen oder einer.** Die neue Einstellung **Zeilen der Zugmeldeliste** unter **Berichte** im Reiter **Einstellungen** legt fest, wie die Zugmeldelisten der Bahnhöfe und Zugleiter einen Zug zeigen, der ankommt und abfährt: **Zwei Zeilen**, die Voreinstellung, gibt ihm eine Ankunfts- und eine Abfahrtszeile, ob er hält oder nicht; **Kompakt** gibt ihm eine Zeile zur Abfahrtszeit, ohne Ankunftszeit. Bisher hatte ein Zug mit gleicher Ankunfts- und Abfahrtszeit eine Zeile und andere zwei.
+
+### Änderungen
+
+- **Fahrplan: Ein Zug zeigt eine Abfahrt und eine Ankunft.** Ein Zug bekommt in einer Fahrplantabelle nur dann eine Spalte, wenn er mindestens eine Abfahrt und mindestens eine Ankunft zeigt, die Anschlusszeilen mitgezählt. Eine Fahrplanstrecke ohne einen solchen Zug wird nicht gedruckt.
+- **Schmalere Gleisliste auf dem Blatt der Stelle.** Die Überschriften der Gleisliste sind schräg gestellt, sodass die Tabelle innerhalb der Ränder des Blattes bleibt. Die Spalte für Abstellgleise wird nur gezeigt, wo ein Gleis ein Abstellgleis ist.
+- **Fahrdienstabschnitte statt Zugleitabschnitte.** Die Zugleitabschnitte im Reiter **Strecken** heißen jetzt Fahrdienstabschnitte, damit sie nicht mit dem Zugleiter verwechselt werden.
+
 ## Version 1.10.0
 Veröffentlicht am 2026-12-04
 

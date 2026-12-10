@@ -37,6 +37,10 @@ meet there, its trains are on the controlling station's dispatch list, marked wi
 stations beyond it are among those the controlling station rings. A **block post** — a signal-controlled
 location that is neither a junction nor a place where trains can cross — stays part of the line.
 
+A location **worked by a train controller** ends the dispatch stretches too, so a branch line worked by one
+is divided at every location along it. They are generated again as soon as you choose a train controller
+for a location on the **Operation locations** tab.
+
 Dispatch stretches are generated automatically from the track stretches: press **Regenerate from
 track stretches** whenever you change the network or change which stations are manned. Mark a station
 as manned or as a shadow station on the **Operation locations** tab. The *Via* column shows the

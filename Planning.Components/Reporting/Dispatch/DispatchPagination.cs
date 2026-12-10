@@ -36,6 +36,35 @@ public sealed record DispatchPageGeometry
     /// </summary>
     public double HeadingHeightMm { get; init; } = 15.5;
 
+    /// <summary>
+    /// Width one character of the heading's large parts (the list's title and the interval, 26 pt bold) takes,
+    /// biased high as <see cref="NoteCharacterWidthMm"/> is: the 9 pt note width scaled to 26 pt, with a margin
+    /// for bold.
+    /// </summary>
+    public double HeadingLargeCharacterWidthMm { get; init; } = 5;
+
+    /// <summary>
+    /// Width one character of the heading's small parts (phone, locations worked, direction and neighbours, 13 pt
+    /// bold) takes, estimated as <see cref="HeadingLargeCharacterWidthMm"/> is.
+    /// </summary>
+    public double HeadingSmallCharacterWidthMm { get; init; } = 2.5;
+
+    /// <summary>The gap between the parts of the heading (<c>gap</c> in the stylesheet).</summary>
+    public double HeadingGapMm { get; init; } = 2;
+
+    /// <summary>The margin before the neighbours, which separates the two halves of the heading.</summary>
+    public double HeadingNeighboursMarginMm { get; init; } = 3;
+
+    /// <summary>
+    /// What a further heading line adds when it carries a large part, biased high: a 26 pt line box.
+    /// </summary>
+    public double HeadingLargeLineHeightMm { get; init; } = 13;
+
+    /// <summary>
+    /// What a further heading line adds when it carries only small parts, biased high: a 13 pt line box.
+    /// </summary>
+    public double HeadingSmallLineHeightMm { get; init; } = 7;
+
     /// <summary>The column-header row, repeated on every page.</summary>
     public double ColumnHeaderHeightMm { get; init; } = 4.75;
 
@@ -199,8 +228,8 @@ public sealed class NoteTextMeasure
 /// <param name="PageNumber">The page's number within the whole report, from 1.</param>
 public sealed record DispatchPage(DispatchList List, IReadOnlyList<DispatchRow> Rows, int PageNumber)
 {
-    /// <summary>The station the page is for.</summary>
-    public OperationLocation Station => List.Station;
+    /// <summary>The station the page is for, or <c>null</c> on a train controller's desk list.</summary>
+    public OperationLocation? Station => List.Station;
 
     /// <summary>The time of the first clearance on this page, or <c>null</c> when it has no rows.</summary>
     public Time? FirstTime => Rows.Count == 0 ? null : Rows[0].Time;
@@ -233,10 +262,77 @@ public static class DispatchPaginator
         var pages = new List<DispatchPage>();
         foreach (var list in lists)
         {
-            foreach (var rows in SplitIntoPages(list.Rows, sessionCount, geometry))
+            foreach (var rows in SplitIntoPages(list.Rows, HeadingHeightMmOf(list, geometry), sessionCount, geometry))
                 pages.Add(new DispatchPage(list, rows, pages.Count + 1));
         }
         return pages;
+    }
+
+    /// <summary>
+    /// The height of a list's heading: the one line <see cref="DispatchPageGeometry.HeadingHeightMm"/> pays for,
+    /// plus what each further line adds where the heading is too wide for the page and wraps.
+    /// </summary>
+    /// <remarks>
+    /// The heading is a row of parts that wraps part by part: the title and the interval set large, the
+    /// controller's number, the locations it works, the direction and the neighbours set small. A list of a
+    /// train controller working many locations, or of a station with many neighbours, needs a second line, and
+    /// a second line nobody charged for pushes the last row off the page. A part too wide for the page wraps
+    /// within itself and fills its lines. The widths are estimated per character, as the notes are when not
+    /// measured, and biased high for the same reason.
+    /// </remarks>
+    /// <param name="list">The list whose heading is measured.</param>
+    /// <param name="geometry">The page geometry to estimate against.</param>
+    public static double HeadingHeightMmOf(DispatchList list, DispatchPageGeometry geometry)
+    {
+        list = list.ValueOrException(nameof(list));
+        geometry = geometry.ValueOrException(nameof(geometry));
+
+        // The interval the heading shows is "hh:mm-hh:mm" on every page that has rows.
+        const int IntervalLength = 11;
+        var large = geometry.HeadingLargeCharacterWidthMm;
+        var small = geometry.HeadingSmallCharacterWidthMm;
+        List<(double WidthMm, bool IsLarge)> parts = [(list.Title.Length * large, true)];
+        if (list.PhoneNumber is { } phone) parts.Add(($"☎ {phone}".Length * small, false));
+        if (list.TrainControllerLocations is { Length: > 0 } worked) parts.Add((worked.Length * small, false));
+        if (list.Direction is { Length: > 0 } direction) parts.Add(($"→ {direction}".Length * small, false));
+        parts.Add((IntervalLength * large, true));
+        if (list.Neighbours.Count > 0)
+        {
+            var neighbours = string.Join(", ", list.Neighbours.Select(neighbour => $"{neighbour.Name} ☎ {neighbour.PhoneNumber}"));
+            parts.Add((geometry.HeadingNeighboursMarginMm + (neighbours.Length * small), false));
+        }
+
+        var lineWidth = geometry.PrintableWidthMm;
+        var height = geometry.HeadingHeightMm;
+        var used = 0.0;
+        var lineIsLarge = false;
+        var isFirstLine = true;
+        foreach (var (width, isLarge) in parts)
+        {
+            if (used > 0 && used + geometry.HeadingGapMm + width > lineWidth) NewLine();
+            if (width > lineWidth)
+            {
+                if (used > 0) NewLine();
+                var lines = (int)Math.Ceiling(width / lineWidth);
+                lineIsLarge |= isLarge;
+                for (var i = 1; i < lines; i++) NewLine(isLarge);
+                used = lineWidth;
+                continue;
+            }
+            used = used == 0 ? width : used + geometry.HeadingGapMm + width;
+            lineIsLarge |= isLarge;
+        }
+        if (!isFirstLine) height += lineIsLarge ? geometry.HeadingLargeLineHeightMm : geometry.HeadingSmallLineHeightMm;
+        return height;
+
+        // Closes the current line, paying for it unless it is the first, and starts the next.
+        void NewLine(bool startsLarge = false)
+        {
+            if (!isFirstLine) height += lineIsLarge ? geometry.HeadingLargeLineHeightMm : geometry.HeadingSmallLineHeightMm;
+            isFirstLine = false;
+            lineIsLarge = startsLarge;
+            used = 0;
+        }
     }
 
     /// <summary>
@@ -306,12 +402,12 @@ public static class DispatchPaginator
         return lines;
     }
 
-    // Fills pages with rows until the next row would overflow, always placing at least one row per page
+    // Fills pages with rows until the next row would overflow, below a heading of the height given, always placing at least one row per page
     // so a row taller than the page still gets printed rather than looping forever.
     private static IEnumerable<IReadOnlyList<DispatchRow>> SplitIntoPages(
-        IReadOnlyList<DispatchRow> rows, int sessionCount, DispatchPageGeometry geometry)
+        IReadOnlyList<DispatchRow> rows, double headingHeightMm, int sessionCount, DispatchPageGeometry geometry)
     {
-        var available = geometry.PrintableHeightMm - geometry.HeaderHeightMm;
+        var available = geometry.PrintableHeightMm - headingHeightMm - geometry.ColumnHeaderHeightMm;
         var current = new List<DispatchRow>();
         var used = 0.0;
 

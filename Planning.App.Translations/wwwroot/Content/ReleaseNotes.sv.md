@@ -1,5 +1,22 @@
 # Versionsnyheter
 
+## Version 1.11.0
+Utgiven 2026-12-10
+
+### Nya funktioner
+
+- **Tidtabell: endast persontåg.** Rapporten **Tidtabell** har valet **Alla tåg** eller **Endast persontåg** ovanför sidorna; valet skrivs inte ut. Med endast persontåg görs tabellerna av persontågen enbart: en station där bara godståg stannar får ingen rad, och det blir inga anslutningsrader till platser där bara godståg börjar eller slutar.
+- **Återställ växlar efter ett låsbart sidospår.** Där ett tåg stannar på ett låsbart spår på en plats som inte är en bemannad station och som har ett huvudspår, står det i lokförarens tjänst *Efter ankomst, återställ växlar till huvudspår.* vid ankomsten och *Efter avgång, återställ växlar till huvudspår.* vid avgången. Ett tåg som börjar där får ingen ankomstanteckning, och ett som slutar där ingen avgångsanteckning. Anteckningarna är bara för lokföraren.
+- **Signaturer måste vara unika.** I formuläret under **Driftplatser** avvisas en signatur som en annan plats redan har, och fältet behåller den sparade. Två platser som redan delar en signatur, som i en plan sparad tidigare, rapporteras som ett fel, och fliken visar dem ändå.
+- **Loket på startlappen.** En lapp under **Startlappar** anger loket eller tågsättet som tar ut tåget, under avgångstiden och ovanför tjänsten. Där flera dragfordon kör tågets första del anges alla, de främsta först. Ett dragfordon som bara är tilldelat i köromgångar då tåget inte går utelämnas.
+- **Fjärrtågklarerare.** En sidobana kan skötas av en fjärrtågklarerare, som sitter på en bemannad station eller på en egen arbetsplats. Lägg in fjärrtågklarerare med namn, telefonnummer och plats under **Fjärrtågklarerare** på fliken **Driftplatser**, och välj **Sköts av fjärrtågklarerare** på varje obemannad station, industriområde, växel eller mötesplats den sköter; under träffen ersätter det **Styrs från**. Lokförarens tjänst i **Förartjänster** säger då vid varje sådan driftplats *Anmäl ankomst till fjärrtågklareraren* och *Begär tillstånd av fjärrtågklareraren att köra till …*, med fjärrtågklarerarens nummer. Det gäller där tåget står, vid ett uppehåll eller när det väntar utan att stanna; ett tåg som kör rakt igenom får i stället *Anmäl passage och begär tillstånd av fjärrtågklareraren att köra till …*. En fjärrtågklarerare med egen arbetsplats får en egen lista i **Tågklareringslista** och bland de exporterade tågklareringslistorna; en som sitter på en station har tågen på stationens lista, med fjärrtågklarerarens namn i rubriken. Stationen där linjen för en fjärrtågklarerare med egen arbetsplats börjar nämner den bland sina grannar, med dess nummer.
+- **Tågklareringslistor på två rader eller en.** Den nya inställningen **Rader på tågklareringslistan** under **Rapporter** på fliken **Inställningar** avgör hur tågklareringslistorna för stationer och fjärrtågklarerare visar ett tåg som ankommer och avgår: **Två rader**, standardvalet, ger det en ankomstrad och en avgångsrad, oavsett om det stannar eller inte; **Kompakt** ger det en rad vid avgångstiden, utan ankomsttid. Hittills fick ett tåg med samma ankomst- och avgångstid en rad och andra tåg två.
+
+### Ändringar
+
+- **Tidtabell: ett tåg visar en avgång och en ankomst.** Ett tåg får en kolumn i en tidtabell bara där det visar minst en avgång och minst en ankomst, anslutningsraderna medräknade. En tidtabellssträcka utan något sådant tåg skrivs inte ut.
+- **Smalare spårlista på platsens blad.** Rubrikerna i spårlistan är lutade, så att tabellen ryms inom bladets marginaler. Kolumnen för uppställningsspår visas bara där ett spår är ett uppställningsspår.
+
 ## Version 1.10.0
 Utgiven 2026-12-04
 

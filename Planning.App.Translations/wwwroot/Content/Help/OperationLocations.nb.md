@@ -15,7 +15,7 @@ En ubemannet stasjon, et industriområde eller en signalstyrt forgrening eller e
 fra** en bemannet stasjon, betjenes av den stasjonens togekspeditør som om det var dens eget: togene står på
 den stasjonens togekspederingsliste. En blokkpost deler bare linjen i delstrekninger. Kryss selv av **Tog kan
 krysse?**: sporene kan ikke avgjøre det, siden en forgrening har to uansett om tog kan krysse. Der ingen styrer et ubemannet sted, er det bare en del av linjen mellom
-togekspeditørene, og tog kan ikke møtes der. Se *Togledelsesstrekninger* på fanen **Strekninger**.
+togekspeditørene, og tog kan ikke møtes der. Se *Ekspedisjonsstrekninger* på fanen **Strekninger**.
 
 #### Spor på et driftssted
 
@@ -186,3 +186,44 @@ nummeret kan ikke brukes av noe annet kjøretøy; et nummer som allerede er oppt
 Hvem som tar med et skiftelok, DCC-adressen og enhetsnummeret oppgis på fanen **Kjøretøyseiere**, som for
 ethvert lokomotiv. Et signalstyrt sted kan ikke ha skiftelok, så et sted med skiftelok kan ikke
 endres til et slikt. Slettes et sted, slettes skiftelokene også, noe du får beskjed om før du bekrefter.
+
+### Togledere
+
+En sidebane betjenes ofte av en **togleder** (på tysk *Zugleiter*) i stedet for fra en stasjon: ingen er i
+tjeneste på driftsstedene langs den, og lokføreren ringer toglederen for å **melde ankomst** og **be om
+tillatelse til å kjøre videre** til neste driftssted. Toglederen sitter enten på en **bemannet stasjon** eller
+på en **egen arbeidsplass**.
+
+Legg inn treffets togledere under **Togledere**, under listen over driftssteder. Gi hver et **navn**, et
+**telefonnummer** og stasjonen den **sitter på**, eller la den ha en egen arbeidsplass. En togleder som
+sitter på en stasjon uten eget nummer, nås på stasjonens nummer. Åpne så hvert driftssted toglederen
+betjener med **Rediger**, og velg den under **Betjenes av togleder**. Det kan velges ved en ubemannet
+stasjon, et industriområde og en signalstyrt sporforgrening eller et kryssingsspor, de samme stedene som kan
+**styres fra** en stasjon, men ikke ved en blokkpost. På dette treffet erstatter det **Styres fra**; det som
+gjelder for anlegget, beholdes til andre treff.
+
+Dette følger av det:
+
+- Lokførernes tjenestehefter sier ved hvert driftssted toglederen betjener, at de skal melde ankomst og be
+  om tillatelse til å kjøre videre, med toglederens nummer, der toget står: der det stopper, og også der det
+  venter uten å stoppe. Et tog som kjører rett gjennom, uten stopp og med samme ankomst- og avgangstid, får
+  i stedet én merknad: meld gjennomkjøring og be om tillatelse til å kjøre videre.
+- Også ved stasjonen der sidebanen begynner, ringer lokføreren toglederen: om tillatelse før toget kjører ut
+  på sidebanen, og for å melde ankomst eller gjennomkjøring når det kommer fra den. Ikke der toglederen
+  sitter på nettopp den stasjonen, eller på stasjonen som fjernstyrer den; der ekspederer stasjonens
+  togekspeditør toget. Holdeplasser og blokkposter imellom får ingen slike merknader. Også de samtalene står
+  på toglederens liste.
+- En skifteoppgave ved et driftssted toglederen betjener, har ingenting med toglederen å gjøre: ingen merknad
+  til lokføreren og ingen rad på toglederens liste.
+- Toglederens liste viser togene slik togekspederingslistene for stasjoner gjør, på to rader eller én, som
+  valgt under **Rader på togekspederingslisten** på fanen **Innstillinger**.
+- Ekspedisjonsstrekningene slutter ved hvert driftssted en togleder betjener. De genereres på nytt så snart
+  du velger en togleder for et driftssted.
+- En togleder med **egen arbeidsplass** får sin egen **togekspederingsliste**, med navn, nummer,
+  driftsstedene den betjener og stasjonene i endene av linjen med numrene deres øverst. En som sitter på en
+  stasjon, har ingen egen liste: togene ved driftsstedene den betjener, står på stasjonens liste, og
+  overskriften nevner toglederen og de driftsstedene.
+- Stasjonen der linjen til en togleder med egen arbeidsplass begynner, nevner toglederen blant naboene sine
+  med nummeret, for det er den togekspeditøren ringer. Med en liste per retning står den på den siden
+  linjen ligger.
+- En togleder kan bare slettes når den ikke betjener noe driftssted.

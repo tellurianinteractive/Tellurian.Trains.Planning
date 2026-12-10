@@ -23,8 +23,8 @@ public sealed class CrossWindowSyncTests
         var windowA = await context.NewPageAsync();
         var windowB = await context.NewPageAsync();
 
-        await windowA.GotoAsync("/", Idle);
-        await windowB.GotoAsync("/", Idle);
+        await windowA.GotoAppAsync("/", Idle);
+        await windowB.GotoAppAsync("/", Idle);
 
         await Expect(windowB.Locator(".active-plan")).ToContainTextAsync("No active document");
 

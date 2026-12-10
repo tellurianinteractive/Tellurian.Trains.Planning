@@ -27,27 +27,31 @@ und **Geschwindigkeit der Module verwenden** lassen den Abschnitt wieder der Anl
 Streckenabschnitt ohne Geschwindigkeit ergibt eine Warnung; Züge fahren dort mit ihrer eigenen
 Geschwindigkeit, höchstens 200 km/h. Ein solcher Abschnitt kann umgedreht werden, indem seine Betriebsstellen vertauscht werden, aber nicht auf andere verlegt: die Reihenfolge der Module wird in der Anlagenzeichnung geändert, im Modulzeichner.
 
-### Zugleitabschnitte
+### Fahrdienstabschnitte
 
-Ein **Zugleitabschnitt** verläuft zwischen zwei Stellen, an denen Züge abgefertigt werden – einem **besetzten** Bahnhof, einem
+Ein **Fahrdienstabschnitt** verläuft zwischen zwei Stellen, an denen Züge abgefertigt werden – einem **besetzten** Bahnhof, einem
 **Schattenbahnhof** oder einer Stelle, die von einem besetzten Bahnhof **gesteuert** wird – und führt geradewegs durch alle
-unbesetzten Stellen dazwischen. So bilden `A→B` und `B→C` mit unbesetztem `B` einen Zugleitabschnitt `A→C`.
+unbesetzten Stellen dazwischen. So bilden `A→B` und `B→C` mit unbesetztem `B` einen Fahrdienstabschnitt `A→C`.
 
 Eine Abzweigstelle, Kreuzungsstelle, ein unbesetzter Bahnhof oder ein Industriegebiet, das von einem besetzten Bahnhof **gesteuert** wird,
-wird vom Fahrdienstleiter dieses Bahnhofs bedient, als wäre es sein eigener Bahnhof. Es beendet die Zugleitabschnitte, die
+wird vom Fahrdienstleiter dieses Bahnhofs bedient, als wäre es sein eigener Bahnhof. Es beendet die Fahrdienstabschnitte, die
 dort zusammentreffen, seine Züge stehen auf der Zugmeldeliste des steuernden Bahnhofs, mit seiner Signatur gekennzeichnet, und die
 Bahnhöfe dahinter gehören zu denen, die der steuernde Bahnhof anruft. Ein **Blockposten** – eine signalgesteuerte
 Stelle, die weder Abzweigstelle noch ein Ort ist, an dem Züge kreuzen können – bleibt Teil der Strecke.
 
-Zugleitabschnitte werden automatisch aus den Streckenabschnitten erzeugt: Drücken Sie **Aus Streckenabschnitten
-neu erzeugen**, wann immer Sie das Netz ändern oder ändern, welche Bahnhöfe besetzt sind. Markieren Sie einen Bahnhof
+Eine Betriebsstelle, die **von einem Zugleiter bedient** wird, beendet die Fahrdienstabschnitte ebenfalls,
+sodass eine Nebenbahn mit Zugleiter an jeder ihrer Betriebsstellen geteilt wird. Sie werden neu erzeugt,
+sobald im Reiter **Betriebsstellen** für eine Betriebsstelle ein Zugleiter gewählt wird.
+
+Fahrdienstabschnitte werden automatisch aus den Streckenabschnitten erzeugt: Drücke **Aus Streckenabschnitten
+neu erzeugen**, wann immer du das Netz änderst oder änderst, welche Bahnhöfe besetzt sind. Markiere einen Bahnhof
 im Reiter **Betriebsstellen** als besetzt oder als Schattenbahnhof. Die Spalte *Über* zeigt die
-unbesetzten Stellen, die ein Zugleitabschnitt durchquert.
+unbesetzten Stellen, die ein Fahrdienstabschnitt durchquert.
 
-#### Welche Züge gleichzeitig auf einem Zugleitabschnitt sein dürfen
+#### Welche Züge gleichzeitig auf einem Fahrdienstabschnitt sein dürfen
 
-Die Fahrdienstleiter an den beiden Enden vereinbaren, welche Züge auf dem Zugleitabschnitt zwischen ihnen sein dürfen, daher
-beurteilt die Liste **Konflikte** jeden Zugleitabschnitt als Ganzes:
+Die Fahrdienstleiter an den beiden Enden vereinbaren, welche Züge auf dem Fahrdienstabschnitt zwischen ihnen sein dürfen, daher
+beurteilt die Liste **Konflikte** jeden Fahrdienstabschnitt als Ganzes:
 
 - Jede **signalgesteuerte Stelle** darauf, etwa ein Blockposten, teilt ihn in **Blockabschnitte**. Ein
   Abschnitt fasst je Gleis einen Zug gleichzeitig, gleichgültig in welcher Richtung die Züge fahren. Unbesetzte Stellen,
@@ -58,7 +62,7 @@ beurteilt die Liste **Konflikte** jeden Zugleitabschnitt als Ganzes:
 - Ein Zug, der eine signalgesteuerte Stelle ohne Zeit dort passiert, belegt jeden Abschnitt, den er durchfährt,
   bis er ankommt, da nichts sagt, wann er durchfuhr.
 
-Streckenabschnitte, die zu keinem Zugleitabschnitt gehören, werden stattdessen einzeln beurteilt.
+Streckenabschnitte, die zu keinem Fahrdienstabschnitt gehören, werden stattdessen einzeln beurteilt.
 
 ### Fahrplanabschnitte
 

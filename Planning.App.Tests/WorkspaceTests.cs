@@ -18,7 +18,7 @@ public sealed class WorkspaceTests : PlaywrightTestBase
         var pageErrors = new List<string>();
         Page.PageError += (_, error) => pageErrors.Add(error);
 
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
 
         await Expect(Page.Locator(".app-title")).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Link, new PageGetByRoleOptions { Name = "Workspace" })).ToBeVisibleAsync();
@@ -30,7 +30,7 @@ public sealed class WorkspaceTests : PlaywrightTestBase
     [TestMethod]
     public async Task Workspace_starts_empty_with_placeholder()
     {
-        await Page.GotoAsync("/workspace", Idle);
+        await Page.GotoAppAsync("/workspace", Idle);
 
         await Expect(Page.GetByText("Drag a view here")).ToBeVisibleAsync();
         await Page.ScreenshotAsync(new PageScreenshotOptions { Path = ScreenshotPath("workspace-empty.png"), FullPage = true });
@@ -44,7 +44,7 @@ public sealed class WorkspaceTests : PlaywrightTestBase
             "\"First\":{\"$type\":\"Leaf\",\"ViewId\":\"graphical-timetable\"}," +
             "\"Second\":{\"$type\":\"Leaf\",\"ViewId\":\"settings\"}}");
 
-        await Page.GotoAsync("/workspace", Idle);
+        await Page.GotoAppAsync("/workspace", Idle);
 
         await Expect(Page.Locator(".dock-pane")).ToHaveCountAsync(2);
         await Expect(PaneHeader("Graphical Timetable")).ToBeVisibleAsync();
@@ -57,7 +57,7 @@ public sealed class WorkspaceTests : PlaywrightTestBase
     {
         await SeedLayoutAsync("{\"$type\":\"Leaf\",\"ViewId\":\"settings\"}");
 
-        await Page.GotoAsync("/workspace", Idle);
+        await Page.GotoAppAsync("/workspace", Idle);
         await Expect(Page.Locator(".dock-pane")).ToHaveCountAsync(1);
 
         // Drag the "Graphical Timetable" tab onto the right edge of the Settings pane.

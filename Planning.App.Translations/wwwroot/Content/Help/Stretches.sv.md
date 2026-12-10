@@ -37,6 +37,10 @@ som möts där, dess tåg står på den styrande stationens tågklareringslista,
 stationerna bortom den hör till dem som den styrande stationen ringer. En **blockpost** – en signalstyrd
 plats som varken är en växel eller en plats där tåg kan mötas – är fortsatt en del av linjen.
 
+En driftplats som **sköts av en fjärrtågklarerare** avslutar också trafikledningssträckorna, så en sidobana
+som sköts av en sådan delas vid varje driftplats längs den. De skapas om så snart du väljer en
+fjärrtågklarerare för en driftplats på fliken **Driftplatser**.
+
 Trafikledningssträckor skapas automatiskt utifrån bansträckorna: tryck på **Skapa om från
 bansträckor** när du ändrar nätet eller ändrar vilka stationer som är bemannade. Markera en station
 som bemannad eller som magasinsstation på fliken **Driftplatser**. Kolumnen *Via* visar de

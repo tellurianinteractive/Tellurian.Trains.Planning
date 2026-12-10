@@ -19,7 +19,7 @@ public sealed class StopPatternUiTests : PlaywrightTestBase
         var pageErrors = new List<string>();
         Page.PageError += (_, error) => pageErrors.Add(error);
 
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "New layout" }).ClickAsync();
 
         await OpenTabAsync("Operation locations");
@@ -54,7 +54,7 @@ public sealed class StopPatternUiTests : PlaywrightTestBase
     [TestMethod]
     public async Task A_shunting_category_is_offered_no_stop_pattern()
     {
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "New layout" }).ClickAsync();
 
         await OpenTabAsync("Operation locations");

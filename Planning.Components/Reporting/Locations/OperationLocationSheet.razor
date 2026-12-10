@@ -68,24 +68,24 @@
     }
     else
     {
-        <table class="tracks">
+        <table class="track-list">
             <thead>
                 <tr>
-                    <th class="number">@Translator("TrackNumber")</th>
-                    <th class="flag">@Translator("IsMain")</th>
-                    <th class="flag">@Translator("IsScheduled")</th>
-                    @if (Location.HasCargoExchange)
-                    {
-                        <th class="flag">@Translator("IsLockable")</th>
-                    }
+                    <th class="number tilted"><span>@Translator("TrackNumber")</span></th>
+                    <th class="flag tilted"><span>@Translator("IsScheduled")</span></th>
+                    <th class="flag tilted"><span>@Translator("IsMain")</span></th>
                     @if (HasParkingTracks)
                     {
-                        <th class="flag">@Translator("IsParking")</th>
+                        <th class="flag tilted"><span>@Translator("IsParking")</span></th>
                     }
-                    <th class="length">@Translator("Length")</th>
+                    @if (Location.HasCargoExchange)
+                    {
+                        <th class="flag tilted"><span>@Translator("IsLockable")</span></th>
+                    }
+                    <th class="length tilted"><span>@Translator("TrackLength")</span></th>
                     @if (Location.HasPassengerExchange)
                     {
-                        <th class="length">@Translator("PlatformLength")</th>
+                        <th class="length tilted"><span>@Translator("Platform")</span></th>
                     }
                     @if (HasTrackRoutes)
                     {
@@ -99,20 +99,20 @@
                 {
                     <tr>
                         <td class="number">@track.Number</td>
-                        <td class="flag">@Check(track.IsMain)</td>
                         <td class="flag">@Check(track.IsScheduled)</td>
-                        @if (Location.HasCargoExchange)
-                        {
-                            <td class="flag">@Check(track.IsLockable)</td>
-                        }
+                        <td class="flag">@Check(track.IsMain)</td>
                         @if (HasParkingTracks)
                         {
                             <td class="flag">@Check(Timetable!.PlanningOf(track).IsParking)</td>
                         }
-                        <td class="length">@(track.Length > 0 ? track.Length.ToString("0.#", Culture) : "—")</td>
+                        @if (Location.HasCargoExchange)
+                        {
+                            <td class="flag">@Check(track.IsLockable)</td>
+                        }
+                        <td class="length">@Metres(track.Length > 0 ? track.Length : null, "0.#")</td>
                         @if (Location.HasPassengerExchange)
                         {
-                            <td class="length">@(track.HasPlatform ? track.PlatformLength.ToString("0.0", Culture) : "—")</td>
+                            <td class="length">@Metres(track.HasPlatform ? track.PlatformLength : null, "0.0")</td>
                         }
                         @if (HasTrackRoutes)
                         {
@@ -225,6 +225,8 @@
     private string YesNo(bool value) => Translator(value ? "Yes" : "No");
     private static string Check(bool value) => value ? "✓" : "";
     private static string Text(string? value) => string.IsNullOrWhiteSpace(value) ? "—" : value;
+    // The unit after the number ("9 m", with a non-breaking space) rather than in the heading, where it took more room than the values.
+    private static string Metres(double? value, string format) => value is { } metres ? $"{metres.ToString(format, Culture)}\u00A0m" : "—";
     private static string Minutes(int? value) => value?.ToString(Culture) ?? "—";
     private static string NameOf(OperationLocation? location) => location is null ? "—" : $"{location.Name} ({location.Signature})";
 

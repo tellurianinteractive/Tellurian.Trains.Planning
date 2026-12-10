@@ -167,6 +167,17 @@ else
                     </select>
                 </div>
                 <p class="hint font-sample" style="font-family: @ReportFonts.CssFontFamily(ReportFontFamily)">@Translator("ReportFontSample")</p>
+                @* How the dispatch lists, of stations and train controllers alike, set out a train that arrives and
+                   departs: two rows, or one at the departure time. *@
+                <div class="field">
+                    <HelpLabel For="DispatchListLayout" />
+                    <select @bind="g.DispatchListLayout" @bind:after="OnEdited">
+                        @foreach (var rows in Enum.GetValues<DispatchListLayout>())
+                        {
+                            <option value="@rows">@Translator($"DispatchListLayout{rows}")</option>
+                        }
+                    </select>
+                </div>
             }
             else if (_section == SettingsSection.SessionDays)
             {

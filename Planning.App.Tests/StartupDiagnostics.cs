@@ -15,7 +15,7 @@ public sealed class StartupDiagnostics : PlaywrightTestBase
         Page.Console += (_, m) => lines.Add($"[{m.Type}] {m.Text}");
         Page.PageError += (_, e) => lines.Add($"[pageerror] {e}");
 
-        await Page.GotoAsync("/", new PageGotoOptions { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAppAsync("/", new PageGotoOptions { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForTimeoutAsync(4000);
 
         await File.WriteAllLinesAsync(ScreenshotPath("startup-console.txt"), lines, TestContext.CancellationToken);

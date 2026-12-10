@@ -345,6 +345,20 @@
         font-weight: 500;
     }
 
+    /* A note on the field above it, across the whole width of the form rather than squeezed into the
+       label column. */
+    .section > .hint.wide {
+        grid-column: 1 / span 2;
+        margin: 0 0 0.3rem;
+        padding: 0 0.6rem;
+    }
+
+    .controllers h3 {
+        color: var(--primary);
+        font-size: 1rem;
+        margin: 1.5rem 0 0.4rem;
+    }
+
     .form-actions {
         display: flex;
         gap: 0.6rem;

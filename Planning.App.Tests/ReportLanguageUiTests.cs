@@ -56,7 +56,7 @@ public sealed class ReportLanguageUiTests : PlaywrightTestBase
 
     private async Task OpenTheDispatchReportAsync(bool useLocalLanguages)
     {
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Page.EvaluateAsync(
             """
             async ([key, json]) => {
@@ -65,7 +65,7 @@ public sealed class ReportLanguageUiTests : PlaywrightTestBase
             }
             """,
             new[] { ScheduleStorageKey, PlanJsonText(useLocalLanguages) });
-        await Page.GotoAsync("/station-dispatch-report", Idle);
+        await Page.GotoAppAsync("/station-dispatch-report", Idle);
         await Expect(Page.Locator(".dispatchlist").First).ToBeVisibleAsync();
     }
 

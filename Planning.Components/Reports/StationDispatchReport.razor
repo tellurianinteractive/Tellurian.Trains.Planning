@@ -94,6 +94,18 @@ else
                     words.UnionWith(NoteTextMeasure.WordsOf(note.ToText));
             }
         }
+        // Then the train controllers at a desk of their own, each on fresh pages like a station: their sheets
+        // go to somebody else again. Printed in the language of the line they work.
+        foreach (var controller in SelectedTrainControllers(timetable))
+        {
+            var culture = new ReportCulture(timetable.ReportCultureOf(controller, LanguageService.IsSupported));
+            using var scope = ReportCulture.Use(culture.Culture);
+            var list = DispatchList.CreateFor(controller, timetable, settings, ScheduleState.Schedule);
+            _cultures[list] = culture;
+            lists.Add(list);
+            foreach (var note in list.Rows.SelectMany(row => row.PrintingNotes))
+                words.UnionWith(NoteTextMeasure.WordsOf(note.ToText));
+        }
 
         var geometry = DispatchPageGeometry.A4Landscape with { NoteMeasure = await MeasureAsync(words) };
         var pages = new List<DispatchPage>();
@@ -129,6 +141,11 @@ else
             return null;
         }
     }
+
+    // The train controllers with a desk list of their own. A train controller has no signature to be picked
+    // by, so they are printed with every station and left out of a targeted reprint of chosen stations.
+    private IReadOnlyList<TrainController> SelectedTrainControllers(Timetable timetable) =>
+        string.IsNullOrWhiteSpace(StationSignatures) ? timetable.TrainControllersWithPrintedDispatchList : [];
 
     // The stations that get a list: every station with a dispatcher — manned stations, and shadow
     // stations whether manned or not — in layout order, narrowed by the query parameter when one is given.

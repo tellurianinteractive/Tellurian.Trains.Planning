@@ -19,7 +19,7 @@ public class DispatchRowTests
     private const string Terminus = "Stilkøbing";
 
     // A layout of three manned stations in a row, with one three-call train over the whole of it.
-    private static Timetable CreateTimetable(int dwellMinutes)
+    private static Timetable CreateTimetable(int dwellMinutes, DispatchListLayout rows = DispatchListLayout.TwoRows)
     {
         var layout = new Layout { Name = "Test" };
         var first = layout.Add(NewStation(1, Origin, "Mkd"));
@@ -29,6 +29,7 @@ public class DispatchRowTests
         layout.Add(new TrackStretch(2, middle, last, 10));
 
         var timetable = new Timetable("Test", layout);
+        timetable.Settings.General.DispatchListLayout = rows;
         timetable.Add(CreateTrain(1, 1234, first, middle, last, Time.FromHourAndMinute(12, 00), dwellMinutes));
         return timetable;
     }
@@ -144,37 +145,63 @@ public class DispatchRowTests
     [TestMethod]
     public void ATrainRunningPastAppearsInBothTimeColumns()
     {
-        var row = RowsAt(CreateTimetable(0), Middle).Single();
+        var rows = RowsAt(CreateTimetable(0), Middle);
 
         // Its arrival and departure are the same moment, and it is stated in both columns rather than
         // once: a reader scanning Arr for the trains that arrive must find every one of them, and the
         // train that only passes through arrives just the same.
-        Assert.AreEqual("12:10", row.ArrivalTime);
-        Assert.AreEqual("12:10", row.DepartureTime);
+        Assert.IsTrue(rows.All(row => row is { ArrivalTime: "12:10", DepartureTime: "12:10" }));
     }
 
     [TestMethod]
-    public void ATrainRunningPastGivesASingleRow()
+    public void ATrainRunningPastGivesTwoRowsLikeAnyOther()
     {
         var rows = RowsAt(CreateTimetable(0), Middle);
 
-        // One moment, so one clearance.
-        var row = rows.Single();
-        Assert.AreEqual(DispatchRowKind.PassThrough, row.Kind);
-        Assert.AreEqual("12:10", row.DepartureTime);
+        // A station clears a train running through in and onward as it clears one standing there.
+        Assert.AreSequenceEqual(new[] { DispatchRowKind.Arrival, DispatchRowKind.Departure }, rows.Select(row => row.Kind).ToArray());
     }
 
     [TestMethod]
-    public void RowCountFollowsTheTimesNotTheStopFlag()
+    [DataRow(3, DisplayName = "waits three minutes")]
+    [DataRow(0, DisplayName = "runs straight through")]
+    public void RowCountFollowsTheLayoutNotTheStopFlagOrTheTimes(int dwellMinutes)
     {
-        var timetable = CreateTimetable(3);
+        var timetable = CreateTimetable(dwellMinutes);
         var call = timetable.Trains.Single().Calls[1];
         call.IsArrival = false;
-        call.IsDeparture = false; // no longer a stop, but still stands three minutes
+        call.IsDeparture = false;
 
-        // What the list schedules is the dispatcher's clearances, and a train standing at the platform
-        // needs two of those whether or not anybody gets on.
         Assert.HasCount(2, RowsAt(timetable, Middle));
+        timetable.Settings.General.DispatchListLayout = DispatchListLayout.Compact;
+        Assert.HasCount(1, RowsAt(timetable, Middle));
+    }
+
+    [TestMethod]
+    [DataRow(3, DisplayName = "stops three minutes")]
+    [DataRow(0, DisplayName = "runs straight through")]
+    public void ACompactRowIsWorkedAtTheDepartureWithTheArrivalTimeLeftOut(int dwellMinutes)
+    {
+        var row = RowsAt(CreateTimetable(dwellMinutes, DispatchListLayout.Compact), Middle).Single();
+
+        Assert.AreEqual(DispatchRowKind.ArrivalAndDeparture, row.Kind);
+        Assert.AreEqual(Time.FromHourAndMinute(12, 10 + dwellMinutes), row.Time);
+        Assert.IsNull(row.ArrivalTime);
+        Assert.AreEqual($"12:{10 + dwellMinutes}", row.DepartureTime);
+        Assert.IsTrue(row.IsSoleRow);
+    }
+
+    [TestMethod]
+    public void TheCompactLayoutLeavesTheTrainsOriginAndDestinationAsTheyAre()
+    {
+        var timetable = CreateTimetable(3, DispatchListLayout.Compact);
+
+        var origin = RowsAt(timetable, Origin).Single();
+        var destination = RowsAt(timetable, Terminus).Single();
+
+        Assert.AreEqual(DispatchRowKind.Departure, origin.Kind);
+        Assert.AreEqual(DispatchRowKind.Arrival, destination.Kind);
+        Assert.AreEqual("12:33", destination.ArrivalTime);
     }
 
     [TestMethod]
@@ -185,7 +212,7 @@ public class DispatchRowTests
 
         // HidePassings suppresses passings where they are noise; here a missing one is a train nobody
         // at the station is expecting.
-        Assert.HasCount(1, RowsAt(timetable, Middle));
+        Assert.HasCount(2, RowsAt(timetable, Middle));
     }
 
     [TestMethod]
@@ -208,20 +235,21 @@ public class DispatchRowTests
     [TestMethod]
     public void OnlyOneOfAPairOfRowsIsTheTrainsSoleRowHere()
     {
-        // Neither row of a standing train stands for the whole call, so each emphasises its own
-        // clearance; a train that only passes through, starts or ends here has one row that does.
+        // Neither row of a pair stands for the whole call, so each emphasises its own clearance; a
+        // compact row, or a train that starts or ends here, has one row that does.
         Assert.IsTrue(RowsAt(CreateTimetable(3), Middle).All(row => !row.IsSoleRow));
-        Assert.IsTrue(RowsAt(CreateTimetable(0), Middle).Single().IsSoleRow, "passes through");
+        Assert.IsTrue(RowsAt(CreateTimetable(0), Middle).All(row => !row.IsSoleRow), "passes through");
+        Assert.IsTrue(RowsAt(CreateTimetable(0, DispatchListLayout.Compact), Middle).Single().IsSoleRow, "compact");
         Assert.IsTrue(RowsAt(CreateTimetable(3), Origin).Single().IsSoleRow, "starts its run here");
         Assert.IsTrue(RowsAt(CreateTimetable(3), Terminus).Single().IsSoleRow, "ends its run here");
     }
 
     [TestMethod]
-    public void ATrainRunningPastNamesBothEndsOfItsRun()
+    public void ACompactRowNamesBothEndsOfItsRun()
     {
-        // This is what tells a pass-through row apart from an ordinary departure, which the tint alone
-        // cannot: an ordinary departure leaves the From cell empty.
-        var row = RowsAt(CreateTimetable(0), Middle).Single();
+        // This is what tells a compact row apart from a departure at the train's origin, which the tint
+        // alone cannot: that departure leaves the From cell empty.
+        var row = RowsAt(CreateTimetable(0, DispatchListLayout.Compact), Middle).Single();
 
         Assert.AreEqual(Origin, row.OriginName);
         Assert.AreEqual(Terminus, row.DestinationName);
@@ -242,8 +270,9 @@ public class DispatchRowTests
 
         // Time order, not train order: the sheet is worked down the page as the clock runs, and the
         // train that passes falls between the two clearances of the train that stands.
-        Assert.AreSequenceEqual(["12:10", "12:25", "12:40"], rows.Select(r => r.Time.HHMM()).ToArray());
+        Assert.AreSequenceEqual(["12:10", "12:25", "12:25", "12:40"], rows.Select(r => r.Time.HHMM()).ToArray());
         Assert.AreEqual("5678", rows[1].TrainIdentity);
+        Assert.AreEqual("5678", rows[2].TrainIdentity);
     }
 
     [TestMethod]
@@ -361,7 +390,7 @@ public class DispatchRowTests
     [TestMethod]
     public void ASingleRowCallCarriesBothClearancesNotes()
     {
-        var timetable = CreateTimetable(0);
+        var timetable = CreateTimetable(0, DispatchListLayout.Compact);
         var call = timetable.Trains.Single().Calls[1];
         call.Notes.Add(new TextCallNote("a", LanguageCode, 1) { IsForArrival = true });
         call.Notes.Add(new TextCallNote("b", LanguageCode, 2) { IsForDeparture = true });
@@ -378,7 +407,7 @@ public class DispatchRowTests
     [TestMethod]
     public void ANoteThatPrintsNothingIsNotPrinted()
     {
-        var timetable = CreateTimetable(0);
+        var timetable = CreateTimetable(0, DispatchListLayout.Compact);
         var call = timetable.Trains.Single().Calls[1];
         call.Notes.Add(new TextCallNote("", LanguageCode, 1) { IsForArrival = true });
         call.Notes.Add(new TextCallNote("   ", LanguageCode, 2) { IsForArrival = true });

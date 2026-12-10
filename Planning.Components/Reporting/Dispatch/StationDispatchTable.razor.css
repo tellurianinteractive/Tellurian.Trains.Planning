@@ -53,6 +53,19 @@
                 font-size: 0.5em;
             }
 
+            /* A train controller's number and the locations it works, at the size of the numbers so the
+               heading usually stays on one line. Where many locations make it wrap, the pagination charges
+               the further line (DispatchPaginator.HeadingHeightMmOf, estimated with the HeadingLarge/Small
+               constants of DispatchPageGeometry). */
+            .phone,
+            .worked {
+                font-size: 0.5em;
+
+                .fa-phone {
+                    font-size: 0.85em;
+                }
+            }
+
             .neighbours {
                 margin-left: 3mm;
                 font-size: 0.5em;

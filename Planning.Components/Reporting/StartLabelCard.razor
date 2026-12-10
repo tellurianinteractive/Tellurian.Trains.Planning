@@ -8,8 +8,8 @@
    turned upside down, so that once folded it reads the right way up from the far side of the track.
 
    The markup is written once and rendered twice. Everything on the card is the train's own: the station
-   and track it starts from, its number, where it runs to, when it departs, the duty that drives it and the train its
-   traction unit arrived as, if it did. *@
+   and track it starts from, its number, where it runs to, when it departs, the locomotive or other traction
+   units that take it out, the duty that drives it and the train its traction unit arrived as, if it did. *@
 <div class="startlabel">
     @foreach (var upsideDown in new[] { true, false })
     {
@@ -31,6 +31,10 @@
                 <div class="destination">@destination.Name</div>
             }
             <div class="departure">@Item?.Time.HHMM()</div>
+            @if (Item is { Traction.Count: > 0 })
+            {
+                <div class="traction">@Translator(TractionKey(Item.Traction)) @string.Join(", ", Item.Traction.Select(vehicle => vehicle.Designation))</div>
+            }
             @if (Item is { Duties.Count: > 0 })
             {
                 <div class="duty">@Translator("Duty") @string.Join(", ", Item.Duties)</div>
@@ -46,4 +50,10 @@
 @code {
     /// <summary>The label to print. Nothing is rendered without one.</summary>
     [Parameter] public StartLabel? Item { get; set; }
+
+    // A single locomotive or trainset is called what it is; several units by the general word.
+    private static string TractionKey(IReadOnlyList<ScheduledObject> traction) =>
+        traction.Count > 1 ? "TractionUnits" :
+        traction[0].ObjectType == ScheduledObjectType.Trainset ? "Trainset" :
+        "Locomotive";
 }

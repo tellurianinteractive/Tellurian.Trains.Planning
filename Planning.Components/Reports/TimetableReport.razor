@@ -5,24 +5,42 @@
 
 @inject Translator Translator
 @inject ScheduleStateService ScheduleState
+@inject NavigationManager Nav
 
 @* The tabular timetables, packed onto A4 landscape sheets.
 
    A page is a row of columns and a column a stack of blocks, because a short branch line needs nowhere near
    a whole sheet: the paginator fills the sheet with as many further stretches as its width and height hold,
    and the flex row below is what puts them side by side. Each column is given the exact width the paginator
-   reserved for it, so what the estimate called a fit is what the browser lays out. *@
+   reserved for it, so what the estimate called a fit is what the browser lays out.
+
+   Which trains are included is chosen in the address (?trains=passenger for passenger trains only), so a link
+   to the one wanted can be kept; the choice above the pages is not printed. *@
 
 @if (_building)
 {
     <ReportBusy Name="TimetableReport" />
 }
-else if (Pages.Count == 0)
+else if (ScheduleState.Timetable is null)
 {
     <DisplayedMessage ResourceKey="TimetableNoSchedule" />
 }
 else
 {
+    <nav class="report-options no-print" aria-label="@Translator("TimetableReport")">
+        @foreach (var (selection, key) in Selections)
+        {
+            var current = selection == _selection;
+            <a href="@HrefOf(selection)" class="@(current ? "current" : null)" aria-current="@(current ? "page" : null)">@Translator(key)</a>
+        }
+    </nav>
+
+    @* The choice above stays when nothing is left to print, so all trains are a click away. *@
+    @if (Pages.Count == 0)
+    {
+        <DisplayedMessage ResourceKey="TimetableNoTrains" />
+    }
+
     UseReportCulture(DefaultCulture);
     <CascadingValue Value="DefaultCulture">
         @foreach (var page in Pages)
@@ -45,6 +63,22 @@ else
 }
 
 @code {
+    // Each selection with the label that names it.
+    private static readonly IReadOnlyList<(TimetableTrainSelection Selection, string Key)> Selections =
+    [
+        (TimetableTrainSelection.All, "AllTrains"),
+        (TimetableTrainSelection.PassengerOnly, "PassengerTrainsOnly"),
+    ];
+
+    /// <summary>
+    /// Which trains are included: <c>passenger</c> for passenger trains only. Absent or unknown includes
+    /// every train.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = TimetableTrainSelectionExtensions.QueryParameter)]
+    public string? Trains { get; set; }
+
+    private TimetableTrainSelection _selection;
+
     // Invariant, or a Swedish or German culture writes the decimal comma the CSS parser then throws away.
     private static string Mm(double value) => $"{value.ToString("0.##", CultureInfo.InvariantCulture)}mm";
 
@@ -55,15 +89,24 @@ else
     private ReportCulture? DefaultCulture =>
         ScheduleState.Timetable is { } timetable ? new(timetable.DefaultReportCulture) : null;
 
-    protected override async Task OnInitializedAsync()
+    // Parameters rather than initialisation: choosing other trains only changes the address, which reuses
+    // this component instead of creating a new one.
+    protected override async Task OnParametersSetAsync()
     {
         await ScheduleState.InitializeAsync();
         await ReportBusy.PaintAsync();
         _building = false;
-        if (ScheduleState.Timetable is not { } timetable) return;
+        _selection = TimetableTrainSelection.FromQueryValue(Trains);
+        if (ScheduleState.Timetable is not { } timetable)
+        {
+            Pages = [];
+            return;
+        }
 
         using var scope = DefaultCulture is { } culture ? ReportCulture.Use(culture.Culture) : null;
-        var trains = timetable.Trains;
+        // Selected first, before anything is derived: the rows, columns and connection rows are then built
+        // from the chosen trains alone (see TimetableTrains).
+        var trains = timetable.TimetableTrains(_selection);
         var useDays = ScheduleState.Timetable?.Settings.General.UseDays ?? false;
         var maxSessions = ScheduleState.Timetable?.Settings.General.MaxSessions ?? 14;
         var startDay = ScheduleState.Timetable?.Settings.General.StartDay ?? DayOfWeek.Monday;
@@ -78,4 +121,7 @@ else
 
         Pages = TimetablePaginator.BuildPages(tables, PageGeometry.A4Landscape);
     }
+
+    private string HrefOf(TimetableTrainSelection selection) =>
+        Nav.GetUriWithQueryParameter(TimetableTrainSelectionExtensions.QueryParameter, selection.QueryValue);
 }

@@ -114,9 +114,10 @@ public static class StationDispatchOdt
     {
         list = list.ValueOrException(nameof(list));
         var station = list.Station;
-        var name = station.Signature.HasValue && station.Signature != station.Name
+        // A train controller's desk has no signature, so its document is named by the controller alone.
+        var name = station is not null && station.Signature.HasValue && station.Signature != station.Name
             ? $"{station.Signature} {station.Name}"
-            : station.Name;
+            : list.Name;
         // A station divided by direction hands out one document per direction, which need names of their own.
         if (list.Direction is { Length: > 0 } direction) name = $"{name} - {direction}";
         return OdtPackage.SafeFileName(name, "station") + OdtPackage.FileExtension;
@@ -208,7 +209,7 @@ public static class StationDispatchOdt
             """;
     }
 
-    private static string TitleOf(DispatchList list) => list.Station.Name;
+    private static string TitleOf(DispatchList list) => list.Name;
 
     /* THE RUNNING HEADER — the page heading, repeated by LibreOffice on every page.
 
@@ -221,6 +222,17 @@ public static class StationDispatchOdt
         var header = new StringBuilder();
         header.Append(CultureInfo.InvariantCulture, $"""        <text:p text:style-name="{Style.Heading}">""");
         header.Append(OdtXml.Span(Style.StationName, list.Title));
+        // A train controller's own number, which is also the one the loco drivers ring.
+        if (list.PhoneNumber is { } phoneNumber)
+        {
+            header.Append("""<text:s text:c="2"/>""");
+            header.Append(OdtXml.Span(Style.Neighbours, string.Create(CultureInfo.CurrentCulture, $"☎ {phoneNumber}")));
+        }
+        if (list.TrainControllerLocations is { Length: > 0 } worked)
+        {
+            header.Append("""<text:s text:c="2"/>""");
+            header.Append(OdtXml.Span(Style.Neighbours, worked));
+        }
         if (list.Direction is { Length: > 0 } direction)
         {
             header.Append("""<text:s text:c="2"/>""");
@@ -270,7 +282,7 @@ public static class StationDispatchOdt
     // Unique within the document, and stable: Writer shows it in the navigator, and a station owner who
     // renames it is not breaking anything.
     private static string TableNameOf(DispatchList list) =>
-        $"Dispatch_{OdtPackage.SafeFileName(list.Station.Signature, "Station").Replace(' ', '_')}";
+        $"Dispatch_{OdtPackage.SafeFileName(list.Station?.Signature ?? list.Name, "Station").Replace(' ', '_')}";
 
     private static string HeadingRow(
         SessionsSettings settings, Translator translator, IReadOnlyList<int> positions)
@@ -305,7 +317,7 @@ public static class StationDispatchOdt
        misread: white for a train being cleared in, light yellow for one being cleared onward. */
     private static string Row(DispatchRow row, SessionsSettings settings, IReadOnlyList<int> positions)
     {
-        var departing = row.Kind is DispatchRowKind.Departure or DispatchRowKind.PassThrough;
+        var departing = row.Kind is DispatchRowKind.Departure or DispatchRowKind.ArrivalAndDeparture;
         var cell = departing ? Style.CellDeparture : Style.CellArrival;
         var tick = departing ? Style.TickDeparture : Style.TickArrival;
 

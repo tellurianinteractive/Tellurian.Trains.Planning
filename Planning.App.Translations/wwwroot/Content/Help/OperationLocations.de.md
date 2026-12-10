@@ -15,7 +15,7 @@ Ein unbesetzter Bahnhof, ein Industriegebiet oder eine signalgesteuerte Abzweig-
 wird, wird vom Fahrdienstleiter dieses Bahnhofs bedient, als wäre sie seine eigene: Ihre Züge stehen auf der
 Zugmeldeliste dieses Bahnhofs. Ein Blockposten teilt die Strecke nur in Abschnitte. Haken Sie **Züge können
 kreuzen?** selbst an: Die Gleise können das nicht erkennen, denn eine Abzweigstelle hat zwei, gleichgültig ob Züge kreuzen können. Wo niemand eine unbesetzte Stelle steuert, ist sie nur Teil der Strecke zwischen
-den Fahrdienstleitern, und Züge können sich dort nicht begegnen. Siehe *Zugleitabschnitte* im Reiter **Strecken**.
+den Fahrdienstleitern, und Züge können sich dort nicht begegnen. Siehe *Fahrdienstabschnitte* im Reiter **Strecken**.
 
 #### Gleise einer Betriebsstelle
 
@@ -185,3 +185,47 @@ ihre Nummer von keinem anderen Fahrzeug verwendet werden; eine bereits vergebene
 Wer eine Rangierlok mitbringt, ihre DCC-Adresse und ihre Einheitennummer werden im Reiter **Fahrzeugbesitzer** erfasst, wie bei
 jeder Lokomotive. Eine signalgesteuerte Stelle kann keine Rangierloks haben, daher kann eine Stelle mit Rangierloks nicht
 in eine solche geändert werden. Wird eine Stelle gelöscht, werden auch ihre Rangierloks gelöscht, worüber Sie vor der Bestätigung informiert werden.
+
+### Zugleiter
+
+Eine Nebenbahn wird oft von einem **Zugleiter** statt von einem Bahnhof aus bedient: An den Betriebsstellen
+entlang der Strecke ist niemand im Dienst, und der Lokführer ruft den Zugleiter an, um die **Ankunft zu
+melden** und um **Erlaubnis zur Weiterfahrt** bis zur nächsten Betriebsstelle zu bitten. Der Zugleiter sitzt
+entweder in einem **besetzten Bahnhof** oder an einem **eigenen Arbeitsplatz**.
+
+Die Zugleiter des Treffens werden unter **Zugleiter** unterhalb der Liste der Betriebsstellen erfasst: jeder
+mit **Name**, **Telefonnummer** und dem Bahnhof, in dem er **sitzt**, oder mit eigenem Arbeitsplatz. Ein
+Zugleiter, der ohne eigene Nummer in einem Bahnhof sitzt, ist unter der Nummer des Bahnhofs erreichbar.
+Danach wird jede Betriebsstelle, die er bedient, mit **Bearbeiten** geöffnet und der Zugleiter unter
+**Bedient von Zugleiter** gewählt. Das geht bei einem unbesetzten Bahnhof, einem Industriegebiet und einer
+signalgesteuerten Abzweig- oder Kreuzungsstelle, also an denselben Stellen, die von einem Bahnhof
+**gesteuert** werden können, aber nicht bei einer Blockstelle. Für dieses Treffen ersetzt es **Gesteuert
+von**; was für die Anlage gilt, bleibt für andere Treffen erhalten.
+
+Was daraus folgt:
+
+- Die Dienstbücher der Lokführer sagen an jeder Betriebsstelle, die der Zugleiter bedient, dass die Ankunft
+  zu melden und um Erlaubnis zur Weiterfahrt zu bitten ist, mit der Nummer des Zugleiters, wo immer der Zug
+  dort steht: bei einem Halt und auch dort, wo er ohne Halt wartet. Ein Zug, der ohne Halt und mit gleicher
+  Ankunfts- und Abfahrtszeit durchfährt, erhält stattdessen einen Hinweis: Durchfahrt melden und um Erlaubnis
+  zur Weiterfahrt bitten.
+- Auch an dem Bahnhof, an dem die Nebenbahn beginnt, ruft der Lokführer den Zugleiter an: um Erlaubnis vor
+  der Fahrt auf die Nebenbahn, und um beim Verlassen der Nebenbahn die Ankunft oder Durchfahrt zu melden.
+  Nicht, wenn der Zugleiter in genau diesem Bahnhof sitzt oder in dem Bahnhof, der ihn fernsteuert; dann
+  lässt der Fahrdienstleiter dort den Zug zu. Haltepunkte und Blockposten dazwischen erhalten keine solchen
+  Hinweise. Auch diese Anrufe stehen auf der Liste des Zugleiters.
+- Eine Rangieraufgabe an einer Betriebsstelle, die der Zugleiter bedient, hat mit dem Zugleiter nichts zu
+  tun: kein Hinweis für den Lokführer und keine Zeile auf der Liste des Zugleiters.
+- Die Liste des Zugleiters zeigt die Züge wie die Zugmeldelisten der Bahnhöfe, in zwei Zeilen oder in einer,
+  wie unter **Zeilen der Zugmeldeliste** auf der Registerkarte **Einstellungen** gewählt.
+- Die Fahrdienstabschnitte enden an jeder Betriebsstelle, die ein Zugleiter bedient. Sie werden neu
+  erzeugt, sobald für eine Betriebsstelle ein Zugleiter gewählt wird.
+- Ein Zugleiter mit **eigenem Arbeitsplatz** erhält eine eigene **Zugmeldeliste**, mit seinem Namen, seiner
+  Nummer, den Betriebsstellen, die er bedient, und den Bahnhöfen an den Enden seiner Strecke mit ihren
+  Nummern im Kopf. Einer, der in einem Bahnhof sitzt, hat keine eigene Liste: Die Züge an seinen
+  Betriebsstellen stehen auf der Liste dieses Bahnhofs, und der Kopf nennt den Zugleiter und diese
+  Betriebsstellen.
+- Der Bahnhof, an dem die Strecke eines Zugleiters mit eigenem Arbeitsplatz beginnt, nennt den Zugleiter
+  mit seiner Nummer unter seinen Nachbarn, denn ihn ruft sein Fahrdienstleiter an. Bei einer Liste je
+  Richtung steht er auf der Seite, auf der die Strecke liegt.
+- Ein Zugleiter kann nur gelöscht werden, solange er keine Betriebsstelle bedient.

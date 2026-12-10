@@ -778,6 +778,12 @@
   <data name="Length" xml:space="preserve">
     <value>Length (metres)</value>
   </data>
+  <data name="TrackLength" xml:space="preserve">
+    <value>Length</value>
+  </data>
+  <data name="Platform" xml:space="preserve">
+    <value>Platform</value>
+  </data>
   <data name="PlatformLength" xml:space="preserve">
     <value>Platform length (metres)</value>
   </data>
@@ -3327,5 +3333,83 @@
   </data>
   <data name="IsParkingHelp" xml:space="preserve">
     <value>Wagonsets and trainsets are left standing here between trains. The order they come and go in does not matter: one standing in the way of another is moved aside by shunting, so no warning is given for it. What stands here must still fit the track.</value>
+  </data>
+  <data name="AllTrains" xml:space="preserve">
+    <value>All trains</value>
+  </data>
+  <data name="PassengerTrainsOnly" xml:space="preserve">
+    <value>Passenger trains only</value>
+  </data>
+  <data name="TimetableNoTrains" xml:space="preserve">
+    <value>There are no trains to show.</value>
+  </data>
+  <data name="TrainControllers" xml:space="preserve">
+    <value>Train controllers</value>
+  </data>
+  <data name="TrainController" xml:space="preserve">
+    <value>Train controller</value>
+  </data>
+  <data name="TrainControllersHint" xml:space="preserve">
+    <value>A train controller works the trains on a line of unmanned locations, typically a branch line, by telephone: the loco driver reports arrival and asks for permission to run on. Choose the locations each train controller works on the location's form, under Worked by train controller.</value>
+  </data>
+  <data name="AddTrainController" xml:space="preserve">
+    <value>Add train controller</value>
+  </data>
+  <data name="TrainControllerName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="TrainControllerNameHelp" xml:space="preserve">
+    <value>What the train controller is called. The name heads the train controller's dispatch list.</value>
+  </data>
+  <data name="TrainControllerPhoneNumber" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="TrainControllerPhoneNumberHelp" xml:space="preserve">
+    <value>The number the loco drivers ring the train controller on. Optional: a train controller sitting at a station is otherwise rung on the station's number.</value>
+  </data>
+  <data name="TrainControllerStation" xml:space="preserve">
+    <value>Sits at</value>
+  </data>
+  <data name="TrainControllerStationHelp" xml:space="preserve">
+    <value>The manned station the train controller sits at. The trains at the locations it works are then on that station's dispatch list. At a desk of its own, the train controller gets a dispatch list of its own.</value>
+  </data>
+  <data name="TrainControllerDesk" xml:space="preserve">
+    <value>Desk of its own</value>
+  </data>
+  <data name="TrainControllerLocations" xml:space="preserve">
+    <value>Works</value>
+  </data>
+  <data name="TrainControllerLocationsHelp" xml:space="preserve">
+    <value>The locations this train controller works at this meeting, chosen on each location's form.</value>
+  </data>
+  <data name="TrainControllerReferenced" xml:space="preserve">
+    <value>Cannot delete: the train controller still works</value>
+  </data>
+  <data name="WorkedByTrainController" xml:space="preserve">
+    <value>Worked by train controller</value>
+  </data>
+  <data name="WorkedByTrainControllerHelp" xml:space="preserve">
+    <value>The train controller who works this location at this meeting. The loco driver reports arrival to the train controller and asks for permission to run on, and the dispatch stretches end here. It takes the place of Controlled from for this meeting. Not at a block post, which only divides the line into sections.</value>
+  </data>
+  <data name="TrainControllerOverridesControlledBy" xml:space="preserve">
+    <value>Worked by a train controller at this meeting, so Controlled from does not apply.</value>
+  </data>
+  <data name="TrainControllerNotPossibleHint" xml:space="preserve">
+    <value>A block post cannot be worked by a train controller: it only divides the line into sections.</value>
+  </data>
+  <data name="NoTrainControllersHint" xml:space="preserve">
+    <value>There are no train controllers yet. Add them under Train controllers, below the list of locations.</value>
+  </data>
+  <data name="DispatchListLayout" xml:space="preserve">
+    <value>Dispatch list rows</value>
+  </data>
+  <data name="DispatchListLayoutTwoRows" xml:space="preserve">
+    <value>Two rows: arrival and departure</value>
+  </data>
+  <data name="DispatchListLayoutCompact" xml:space="preserve">
+    <value>Compact: one row, departure time</value>
+  </data>
+  <data name="DispatchListLayoutHelp" xml:space="preserve">
+    <value>How the dispatch lists of stations and train controllers set out a train that arrives and departs. Two rows: one row for the arrival, at the arrival time, and one for the departure, at the departure time, whether the train stops or not. Compact: one row at the departure time, with the arrival time left out. A train that starts or ends its run at the location has one row either way.</value>
   </data>
 </root>

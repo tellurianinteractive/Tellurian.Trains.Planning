@@ -17,8 +17,15 @@ førertjenestene og kan listes opp i heftet med generelle instruksjoner.
 Rapporter skrives ut på anleggets **standardspråk**: det første språket i standardlandet,
 uansett hvilket språk du selv arbeider på. **Skriv ut rapporter på lokale språk** skriver i stedet ut hver førertjeneste på språket
 til selskapet som kjører den, hvert omløpskort på språket til kjøretøyets selskap og hver stasjons
-togekspederingsliste på språket i stasjonens land.
+togekspederingsliste på språket i stasjonens land, og en togleders togekspederingsliste på språket i landet
+til det første driftsstedet den betjener.
 Alt som mangler et slikt språk, beholder standardspråket.
+
+**Rader på togekspederingslisten** bestemmer hvordan togekspederingslistene for stasjoner og togledere
+viser et tog som ankommer og avgår. **To rader**, standardvalget, gir det én rad for ankomsten og én for
+avgangen, enten det stopper eller ikke, slik at togene som kjører imellom, står der de hører hjemme i
+tid. **Kompakt** gir det én rad ved avgangstiden, uten ankomsttid. Et tog som begynner eller slutter sitt
+løp på stedet, har én rad uansett.
 
 ### Kjøresesjoner & dager
 

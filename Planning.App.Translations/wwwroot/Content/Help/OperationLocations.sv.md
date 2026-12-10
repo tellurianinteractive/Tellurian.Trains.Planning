@@ -186,3 +186,44 @@ nummer får inte användas av något annat fordon; ett nummer som redan är uppt
 Vem som tar med ett växellok, dess DCC-adress och dess enhetsnummer anges på fliken **Fordonsägare**, som för
 vilket lok som helst. En signalstyrd plats kan inte ha växellok, så en plats med växellok kan inte
 ändras till en sådan. Om en plats tas bort tas dess växellok bort också, vilket du får veta innan du bekräftar.
+
+### Fjärrtågklarerare
+
+En sidobana sköts ofta av en **fjärrtågklarerare** (på tyska *Zugleiter*) i stället för från en station:
+ingen är i tjänst på driftplatserna längs den, och lokföraren ringer fjärrtågklareraren för att **anmäla
+ankomst** och **begära tillstånd att köra vidare** till nästa driftplats. Fjärrtågklareraren sitter antingen
+på en **bemannad station** eller på en **egen arbetsplats**.
+
+Lägg in träffens fjärrtågklarerare under **Fjärrtågklarerare**, nedanför listan över driftplatser. Ge var och
+en ett **namn**, ett **telefonnummer** och den station den **sitter på**, eller låt den ha en egen
+arbetsplats. En fjärrtågklarerare som sitter på en station utan eget nummer nås på stationens nummer. Öppna
+sedan varje driftplats som fjärrtågklareraren sköter med **Redigera** och välj den under **Sköts av
+fjärrtågklarerare**. Det kan väljas vid en obemannad station, ett industriområde och en signalstyrd växel
+eller mötesplats, samma platser som kan **styras från** en station, men inte vid en blockpost. Under denna
+träff ersätter det **Styrs från**; det som står för banan behålls till andra träffar.
+
+Det här följer av det:
+
+- Lokförarnas tjänstehäften säger vid varje driftplats som fjärrtågklareraren sköter att de ska anmäla
+  ankomst och begära tillstånd att köra vidare, med fjärrtågklarerarens nummer, där tåget står: där det
+  stannar, och även där det väntar utan att stanna. Ett tåg som kör rakt igenom, utan uppehåll och med samma
+  ankomst- och avgångstid, får i stället en anteckning: anmäl passage och begär tillstånd att köra vidare.
+- Även vid stationen där sidobanan börjar ringer lokföraren fjärrtågklareraren: för tillstånd innan tåget
+  kör ut på sidobanan, och för att anmäla ankomst eller passage när det kommer från den. Inte där
+  fjärrtågklareraren sitter på just den stationen, eller på stationen som fjärrstyr den; där klarerar
+  stationens tågklarerare tåget. Hållplatser och blockposter däremellan får inga sådana anteckningar. Även de
+  samtalen står på fjärrtågklarerarens lista.
+- En växlingsuppgift vid en driftplats som fjärrtågklareraren sköter har inget med fjärrtågklareraren att
+  göra: ingen anteckning till lokföraren och ingen rad på fjärrtågklarerarens lista.
+- Fjärrtågklarerarens lista visar tågen som tågklareringslistorna för stationer gör, på två rader eller en,
+  som valt under **Rader på tågklareringslistan** på fliken **Inställningar**.
+- Trafikledningssträckorna slutar vid varje driftplats som en fjärrtågklarerare sköter. De skapas om så
+  snart du väljer en fjärrtågklarerare för en driftplats.
+- En fjärrtågklarerare med **egen arbetsplats** får en egen **tågklareringslista**, med namn, nummer,
+  driftplatserna den sköter och stationerna i ändarna av dess linje med deras nummer överst. En som sitter
+  på en station har ingen egen lista: tågen vid driftplatserna den sköter står på stationens lista, och
+  rubriken nämner fjärrtågklareraren och de driftplatserna.
+- Stationen där linjen för en fjärrtågklarerare med egen arbetsplats börjar nämner fjärrtågklareraren bland
+  sina grannar, med dess nummer, eftersom det är den tågklareraren ringer. Med en lista per riktning står den
+  på den sida där linjen ligger.
+- En fjärrtågklarerare kan bara tas bort när den inte sköter någon driftplats.

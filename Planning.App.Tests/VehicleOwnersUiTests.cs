@@ -89,7 +89,7 @@ public sealed class VehicleOwnersUiTests : PlaywrightTestBase
     private async Task OpenTheTabAsync(string planJson)
     {
         // The app boots on its own plan, so the one under test is put in the store it reads.
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Page.EvaluateAsync(
             """
             async ([key, json]) => {
@@ -98,7 +98,7 @@ public sealed class VehicleOwnersUiTests : PlaywrightTestBase
             }
             """,
             new[] { ScheduleStorageKey, planJson });
-        await Page.GotoAsync("/vehicle-owners", Idle);
+        await Page.GotoAppAsync("/vehicle-owners", Idle);
         await Expect(Page.Locator("table.owners")).ToBeVisibleAsync();
     }
 

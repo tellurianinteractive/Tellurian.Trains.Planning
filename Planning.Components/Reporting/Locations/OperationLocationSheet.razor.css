@@ -87,7 +87,7 @@
         margin: 0;
     }
 
-    .tracks {
+    .track-list {
         border-collapse: collapse;
 
         th, td {
@@ -100,10 +100,37 @@
         th {
             border-bottom: 1px solid #000;
             font-size: 9pt;
+            vertical-align: bottom;
         }
 
         tr {
             break-inside: avoid;
+        }
+
+        /* Titles tilted 30 degrees, as in the group members list of the Module Registry: each starts at the
+           bottom of its column and reads upwards to the right, over the columns after it, so the short columns
+           need only the width of their values. A rotated title takes no room in the layout, so the header row is
+           given the height of the longest one (an 18-letter title at 9pt rises about 17 mm). Route and usage
+           keep level titles: their values are long anyway. */
+        thead tr {
+            height: 20mm;
+        }
+
+        /* Neighbouring titles lie half a column width apart, so a column is never narrower than 10 mm (a width, since a table cell ignores min-width),
+           even where its values are only a tick. */
+        th.tilted {
+            position: relative;
+            width: 10mm;
+            padding: 0;
+            white-space: nowrap;
+
+            span {
+                position: absolute;
+                left: 2mm;
+                bottom: 1mm;
+                transform-origin: 0 100%;
+                transform: rotate(-30deg);
+            }
         }
 
         .number {

@@ -6,7 +6,7 @@
    option has been written into it — a different one from the value. A new select gets its value set
    again. *@
 @{ var items = Items.ToList(); }
-<select @key="OptionsKey(items)" value="@(Value?.ToString() ?? "")" class="@Class" @onchange="OnChangedAsync">
+<select @key="OptionsKey(items)" value="@(Value?.ToString() ?? "")" class="@Class" disabled="@Disabled" @onchange="OnChangedAsync">
     @if (Placeholder is not null)
     {
         <option value="">@Placeholder</option>
@@ -32,6 +32,9 @@
 
     /// <summary>Optional CSS class for the underlying select.</summary>
     [Parameter] public string? Class { get; set; }
+
+    /// <summary>Shows the choice without letting it be changed, where it cannot be made.</summary>
+    [Parameter] public bool Disabled { get; set; }
 
     private static string OptionsKey(IEnumerable<ListboxItem> items) =>
         string.Join(',', items.Select(i => i.Value));

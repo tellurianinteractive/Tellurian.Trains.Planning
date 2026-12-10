@@ -48,7 +48,7 @@ På en række:
   som du skal løse.
   Den samme dialog angiver, hvor køretøjerne holder, når det ikke er det spor, toget bruger: **Hent fra**
   angiver det spor, de hentes fra, før toget afgår, og **Sæt på** det spor, de sættes
-  på, efter det er ankommet. Hver udskrives som en note til lokoføreren og toglederen i stedet for
+  på, efter det er ankommet. Hver udskrives som en note til lokoføreren og togekspeditøren i stedet for
   den sædvanlige note om at koble køretøjet til eller fra. Et vognsæts spor står allerede i
   lokoførerens vognsætstabel, så lokoførerens note siger kun, at vognene skal rangeres til afgangssporet eller
   til deres ankomstspor. Hvor et køretøj kun kører toget på nogle af de køresessioner eller dage, toget

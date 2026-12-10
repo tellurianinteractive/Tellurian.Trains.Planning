@@ -1,5 +1,23 @@
 # Versjonsnyheter
 
+## Versjon 1.11.0
+Utgitt 2026-12-10
+
+### Nye funksjoner
+
+- **Rute: bare persontog.** Rapporten **Rute** har valget **Alle tog** eller **Kun persontog** over sidene; valget skrives ikke ut. Med bare persontog lages tabellene av persontogene alene: en stasjon der bare godstog stopper, får ingen rad, og det blir ingen forbindelsesrader til steder der bare godstog begynner eller slutter.
+- **Legg om sporvekslene etter et låsbart sidespor.** Der et tog stopper på et låsbart spor på et sted som ikke er en betjent stasjon og som har et hovedspor, står det i lokførerens tjeneste *Etter ankomst, legg om sporvekslene til hovedsporet.* ved ankomsten og *Etter avgang, legg om sporvekslene til hovedsporet.* ved avgangen. Et tog som begynner der, får ingen ankomstmerknad, og et som slutter der, ingen avgangsmerknad. Merknadene er bare for lokføreren.
+- **Signaturer må være unike.** I skjemaet under **Driftssteder** avvises en signatur som et annet sted allerede har, og feltet beholder den lagrede. To steder som allerede deler en signatur, som i en plan lagret tidligere, rapporteres som en feil, og fanen viser dem likevel.
+- **Loket på startlappen.** En lapp under **Startlapper** nevner loket eller togsettet som tar toget ut, under avgangstiden og over tjenesten. Der flere trekkraftenheter kjører togets første del, nevnes alle, de fremste først. En enhet som bare er tildelt i kjøresesjoner der toget ikke går, utelates.
+- **Togledere.** En sidebane kan betjenes av en togleder, som sitter på en bemannet stasjon eller på en egen arbeidsplass. Legg inn togledere med navn, telefonnummer og plass under **Togledere** på fanen **Driftssteder**, og velg **Betjenes av togleder** på hver ubemannet stasjon, hvert industriområde, hver sporforgrening eller hvert kryssingsspor den betjener; på treffet erstatter det **Styres fra**. Lokførerens tjeneste i **Førertjenester** sier da ved hvert slikt driftssted *Meld ankomst til toglederen* og *Be toglederen om tillatelse til å kjøre til …*, med toglederens nummer. Det gjelder der toget står, ved et stopp eller når det venter uten å stoppe; et tog som kjører rett gjennom, får i stedet *Meld gjennomkjøring og be toglederen om tillatelse til å kjøre til …*. En togleder med egen arbeidsplass får sin egen liste i **Togekspederingsliste** og blant de eksporterte togekspederingslistene; en som sitter på en stasjon, har togene på stasjonens liste, med toglederens navn i overskriften. Stasjonen der linjen til en togleder med egen arbeidsplass begynner, nevner toglederen blant naboene sine med nummeret.
+- **Togekspederingslister på to rader eller én.** Den nye innstillingen **Rader på togekspederingslisten** under **Rapporter** på fanen **Innstillinger** bestemmer hvordan togekspederingslistene for stasjoner og togledere viser et tog som ankommer og avgår: **To rader**, standardvalget, gir det en ankomstrad og en avgangsrad, enten det stopper eller ikke; **Kompakt** gir det én rad ved avgangstiden, uten ankomsttid. Til nå fikk et tog med samme ankomst- og avgangstid én rad og andre tog to.
+
+### Endringer
+
+- **Rute: et tog viser en avgang og en ankomst.** Et tog får en kolonne i en rutetabell bare der det viser minst én avgang og minst én ankomst, forbindelsesradene medregnet. En rutestrekning uten et slikt tog skrives ikke ut.
+- **Smalere sporliste på stedets ark.** Overskriftene i sporlisten er skråstilt, så tabellen får plass innenfor arkets marger. Kolonnen for hensettingsspor vises bare der et spor er et hensettingsspor.
+- **Togekspeditør og ekspedisjonsstrekninger.** Rollen Togleder under **Bemanning** på en stasjon heter nå Togekspeditør, og togledelsesstrekningene på fanen **Strekninger** heter nå ekspedisjonsstrekninger, så de ikke forveksles med toglederen.
+
 ## Versjon 1.10.0
 Utgitt 2026-12-04
 

@@ -38,7 +38,9 @@ else
             }
             else
             {
-                <QuickGrid Items="Locations" Class="grid" Theme="tellurian">
+                @* Keyed by id: locations compare equal by signature, so two that briefly share one would
+                   otherwise give two rows the same key, and Blazor refuses to render that. *@
+                <QuickGrid Items="Locations" ItemKey="o => o.Id" Class="grid" Theme="tellurian">
                     <PropertyColumn Property="o => o.Signature" Title='@Translator("Signature")' Sortable="true" />
                     @* The name opens Info, and the actions follow straight after it: on a grid this wide,
                        buttons at the far right end of the row are hard to match with the right location. *@
@@ -91,6 +93,16 @@ else
             {
                 <LocationDeletionConfirm Preview="_deletion" OnConfirm="DeleteConfirmed" OnCancel="() => _deletion = null" />
             }
+
+            @* The meeting's train controllers, below the locations they work: which locations each works is
+               chosen on the location's own form, beside Controlled from. *@
+            @if (Plan is { } controllerPlan)
+            {
+                <section class="controllers">
+                    <h3>@Translator("TrainControllers")</h3>
+                    <TrainControllersEditor Plan="controllerPlan" />
+                </section>
+            }
         }
         else if (_mode == Mode.Edit && Editing is not null)
         {
@@ -124,7 +136,11 @@ else
                     </div>
                     <div class="field">
                         <HelpLabel For="Signature" />
-                        <input type="text" @bind="Editing.Signature" @bind:after="OnEdited" />
+                        <input type="text" @key="_refusedSignatures" value="@Editing.Signature" @onchange="SetSignature" />
+                        @if (_signatureError is not null)
+                        {
+                            <p class="error">@_signatureError</p>
+                        }
                     </div>
                     <div class="field">
                         <label>@Translator("Country")</label>
@@ -266,6 +282,33 @@ else
                                 }
                             </select>
                         </div>
+
+                        @* The train controller working this location at this meeting, which takes the place of
+                           Controlled from while it does. Chosen for a location already in the layout, since the
+                           choice is kept with the meeting's planning of it. A block post has no route of its own
+                           to clear, so the choice is shown but cannot be made there. *@
+                        @if (!_isNew)
+                        {
+                            var workable = Editing.CanBeWorkedByTrainController;
+                            <div class="field">
+                                <HelpLabel For="WorkedByTrainController" />
+                                <ListBoxView Items="@(Timetable!.TrainControllers.ToListItems())" Placeholder="@Translator("NoneOption")"
+                                             Value="@Timetable!.TrainControllerOf(Editing)?.Id" ValueChanged="SetTrainController"
+                                             Disabled="@(!workable)" />
+                            </div>
+                            @if (!workable)
+                            {
+                                <p class="hint wide">@Translator("TrainControllerNotPossibleHint")</p>
+                            }
+                            else if (Timetable!.IsWorkedByTrainController(Editing))
+                            {
+                                <p class="hint wide">@Translator("TrainControllerOverridesControlledBy")</p>
+                            }
+                            else if (Timetable!.TrainControllers.Count == 0)
+                            {
+                                <p class="hint wide">@Translator("NoTrainControllersHint")</p>
+                            }
+                        }
                     }
 
                     @* Which shunting yard works this location's local freight. Offered only where it
@@ -633,6 +676,11 @@ else
                         <dt>@Translator("ControlledBy")</dt>
                         <dd>@(_selected.ControlledBy is { } c ? $"{c.Name} ({c.Signature})" : "—")</dd>
                     }
+                    @if (_selected.CanBeWorkedByTrainController)
+                    {
+                        <dt>@Translator("WorkedByTrainController")</dt>
+                        <dd>@(Timetable!.TrainControllerOf(_selected)?.Name ?? "—")</dd>
+                    }
                     @if (_selected.CanBeCargoServed)
                     {
                         <dt>@Translator("CargoServedFrom")</dt>
@@ -794,6 +842,11 @@ else
     private LocationPlanning SelectedPlanning => _selected is null || Timetable is null ? new() : Timetable.PlanningOf(_selected);
     private LocationDeletionPreview? _deletion;
     private string? _error;
+    private string? _signatureError;
+
+    // Counts the refused signatures, only to key the signature field: a changed key rebuilds the field
+    // from the model, which is what makes a refused signature fall back to the stored one.
+    private int _refusedSignatures;
 
     protected override void OnInitialized()
     {
@@ -866,6 +919,7 @@ else
         Planning = new LocationPlanning { LocationId = id };
         _isNew = true;
         _addingType = false;
+        _signatureError = null;
         _mode = Mode.Edit;
     }
 
@@ -875,6 +929,7 @@ else
         Planning = Timetable!.EnsurePlanningOf(location);
         _isNew = false;
         _error = null;
+        _signatureError = null;
         _mode = Mode.Edit;
     }
 
@@ -927,6 +982,7 @@ else
         _selected = null;
         _isNew = false;
         _error = null;
+        _signatureError = null;
         _addingType = false;
     }
 
@@ -951,9 +1007,29 @@ else
         OnEdited();
     }
 
+    // A signature already used by another location is refused, not stored: locations are told apart by
+    // their signatures, so two sharing one would be one and the same location everywhere in the plan.
+    private void SetSignature(ChangeEventArgs e)
+    {
+        if (Editing is null) return;
+        var signature = (e.Value as string ?? "").Trim();
+        _signatureError =
+            signature.Length == 0 && !_isNew ? Translator("NameAndSignatureRequired") :
+            Layout!.IsSignatureInUse(signature, except: Editing) ? Translator("SignatureMustBeUnique") :
+            null;
+        if (_signatureError is not null)
+        {
+            _refusedSignatures++;
+            return;
+        }
+        Editing.Signature = signature;
+        OnEdited();
+    }
+
     private void OnEdited()
     {
         _error = null;
+        _signatureError = null;
         if (!_isNew) ScheduleState.SaveAndNotify();
     }
 
@@ -1127,6 +1203,16 @@ else
         var existing = station.Regions.FirstOrDefault(r => r.Id == region.Id);
         if (on && existing is null) station.Regions.Add(region);
         else if (!on && existing is not null) station.Regions.Remove(existing);
+        OnEdited();
+    }
+
+    // A train controller working the location changes where the dispatch stretches end, so they are generated
+    // again at once: the controller's neighbours and the loco drivers' notes are read from them.
+    private void SetTrainController(int? controllerId)
+    {
+        if (Editing is null || Timetable is not { } timetable) return;
+        if (!timetable.SetTrainController(Editing, timetable.FindTrainController(controllerId))) return;
+        timetable.DispatchStretches = timetable.CreateDispatchStretches();
         OnEdited();
     }
 

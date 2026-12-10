@@ -40,9 +40,9 @@ public sealed class OperationLocationsReportUiTests : PlaywrightTestBase
         await Expect(Property(munkerod, "Loco runaround")).ToHaveTextAsync("5 real min");
         await Expect(munkerod.Locator(".regions .region")).ToHaveCountAsync(1);
         await Expect(munkerod.Locator(".instructions-body h2")).ToHaveTextAsync("Shunting");
-        await Expect(munkerod.Locator(".tracks td.number")).ToHaveTextAsync(["1", "2", "3"]);
-        await Expect(munkerod.Locator(".tracks tbody tr").Nth(1).Locator("td.route")).ToHaveTextAsync("Bro → Rbj");
-        await Expect(munkerod.Locator(".tracks tbody tr").Nth(2).Locator("td.usage")).ToHaveTextAsync("Goods shed");
+        await Expect(munkerod.Locator(".track-list td.number")).ToHaveTextAsync(["1", "2", "3"]);
+        await Expect(munkerod.Locator(".track-list tbody tr").Nth(1).Locator("td.route")).ToHaveTextAsync("Bro → Rbj");
+        await Expect(munkerod.Locator(".track-list tbody tr").Nth(2).Locator("td.usage")).ToHaveTextAsync("Goods shed");
         // A manned station works its own switches, so it is offered no lock key; and nothing serves it cargo,
         // so no such line is printed.
         await Expect(Property(munkerod, "Lock key held at")).ToHaveCountAsync(0);
@@ -88,7 +88,7 @@ public sealed class OperationLocationsReportUiTests : PlaywrightTestBase
 
     private async Task OpenTheReportAsync()
     {
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Page.EvaluateAsync(
             """
             async ([key, json]) => {
@@ -97,7 +97,7 @@ public sealed class OperationLocationsReportUiTests : PlaywrightTestBase
             }
             """,
             new[] { ScheduleStorageKey, PlanJsonText() });
-        await Page.GotoAsync("/operation-locations-report", Idle);
+        await Page.GotoAppAsync("/operation-locations-report", Idle);
         await Expect(Page.Locator(".location-sheet").First).ToBeVisibleAsync();
     }
 

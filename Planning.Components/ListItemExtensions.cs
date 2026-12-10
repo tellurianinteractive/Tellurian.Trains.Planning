@@ -124,6 +124,10 @@ public static class ListItemExtensions
         return new(track.Id.ToString(CultureInfo.InvariantCulture), label);
     }
 
+    // ---- TrainController ----
+    public static IEnumerable<ListboxItem> ToListItems(this IEnumerable<TrainController> controllers) =>
+        SortedByDescription(controllers.Select(controller => new ListboxItem(controller.Id.ToString(CultureInfo.InvariantCulture), controller.Name)));
+
     // ---- Country (label is the localised name, so a Translator is required) ----
     public static IEnumerable<ListboxItem> ToListItems(this IEnumerable<Country> countries, Translator translator) =>
         countries.Select(c => new ListboxItem(c.Id.ToString(CultureInfo.InvariantCulture), translator(c.ResourceKey)))

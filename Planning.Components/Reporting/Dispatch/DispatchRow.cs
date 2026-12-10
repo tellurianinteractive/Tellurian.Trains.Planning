@@ -12,9 +12,10 @@ public enum DispatchRowKind
     Departure,
 
     /// <summary>
-    /// A train running past without standing: one moment, and so one clearance rather than two.
+    /// A train that arrives and departs, cleared in and onward from one row (the compact dispatch list layout,
+    /// <see cref="DispatchListLayout.Compact"/>): at the departure time, the arrival time left out.
     /// </summary>
-    PassThrough,
+    ArrivalAndDeparture,
 
     /// <summary>
     /// A shunting task: work at the station over a span of time rather than a movement through it, so
@@ -28,9 +29,10 @@ public enum DispatchRowKind
 /// they need to give it.
 /// </summary>
 /// <remarks>
-/// A standing train produces two rows, one per clearance, because clearing a train <em>in</em> and
-/// clearing it <em>onward</em> are separate actions taken minutes apart — and between them other trains
-/// may pass, which is why the list is ordered by time rather than by train.
+/// A train that arrives and departs produces two rows, one per clearance, because clearing a train <em>in</em>
+/// and clearing it <em>onward</em> are separate actions — and between them other trains may pass, which is why
+/// the list is ordered by time rather than by train. The plan's compact layout gives it one row instead
+/// (<see cref="DispatchRowKind.ArrivalAndDeparture"/>).
 /// </remarks>
 public sealed class DispatchRow
 {
@@ -104,17 +106,19 @@ public sealed class DispatchRow
 
     /* What the four time and place cells hold is a property of the CALL, not of which clearance the row
        stands for: every row states when the train got here and where from, and when it leaves and where
-       to. Each row is then self-contained, which matters because a standing train's two rows are not
-       adjacent — other trains fall between them in time order — and because a reader scanning the Arr
-       column for arrivals must find every train that arrives, including the ones that only pass through.
-       Which clearance a row is for is carried by the emphasis instead; see IsSoleRow. */
+       to. Each row is then self-contained, which matters because a train's two rows are not adjacent —
+       other trains fall between them in time order — and because a reader scanning the Arr column for
+       arrivals must find every train that arrives, including the ones that only pass through. Which
+       clearance a row is for is carried by the emphasis instead; see IsSoleRow. The one exception is the
+       compact row, which leaves the arrival time out by the plan's choice: it is worked at the departure. */
 
-    /// <summary>The arrival time, or <c>null</c> where the train did not arrive here.</summary>
+    /// <summary>The arrival time, or <c>null</c> where the train did not arrive here or the row leaves it out.</summary>
     /// <remarks>
     /// Blank at the train's origin: the arrival recorded on that call is when preparing the train begins,
-    /// and showing it under <em>Arr</em> would state a movement that never happened.
+    /// and showing it under <em>Arr</em> would state a movement that never happened. Blank too on a compact
+    /// row (<see cref="DispatchRowKind.ArrivalAndDeparture"/>), which is worked at the departure time.
     /// </remarks>
-    public string? ArrivalTime => Call.IsTrainOrigin ? null : Call.Arrival.HHMM();
+    public string? ArrivalTime => Call.IsTrainOrigin || Kind == DispatchRowKind.ArrivalAndDeparture ? null : Call.Arrival.HHMM();
 
     /// <summary>The departure time, or <c>null</c> where the train does not go on from here.</summary>
     /// <remarks>
@@ -161,21 +165,21 @@ public sealed class DispatchRow
     private static string? NameOf(StationCall? call) => call?.OperationLocation.Name;
 
     /// <summary>
-    /// Divides a pass-through into its two clearances: the arrival, notes for arriving only, and the
-    /// departure, notes for departing only. They are the same moment but are given to different neighbours
-    /// when the train runs on to a different direction than it came from, so a list divided by direction
-    /// cannot hold the one row both ways. Neither is the train's only row any more.
+    /// Divides a compact row into its two clearances: the arrival at the arrival time, notes for arriving
+    /// only, and the departure, notes for departing only. They are given to different neighbours when the
+    /// train runs on to a different direction than it came from, so a list divided by direction cannot hold
+    /// the one row both ways. Neither is the train's only row any more.
     /// </summary>
     /// <returns>The arrival row and the departure row.</returns>
-    public (DispatchRow Arrival, DispatchRow Departure) SplitPassThrough() =>
-        (CopyAs(DispatchRowKind.Arrival, note => note.IsForArrival),
-         CopyAs(DispatchRowKind.Departure, note => note.IsForDeparture));
+    public (DispatchRow Arrival, DispatchRow Departure) SplitArrivalAndDeparture() =>
+        (CopyAs(DispatchRowKind.Arrival, Call.Arrival, note => note.IsForArrival),
+         CopyAs(DispatchRowKind.Departure, Time, note => note.IsForDeparture));
 
-    private DispatchRow CopyAs(DispatchRowKind kind, Func<ICallNote, bool> keepNote) => new()
+    private DispatchRow CopyAs(DispatchRowKind kind, Time time, Func<ICallNote, bool> keepNote) => new()
     {
         Call = Call,
         Kind = kind,
-        Time = Time,
+        Time = time,
         Sessions = Sessions,
         SessionsText = SessionsText,
         IsSoleRow = false,
@@ -222,7 +226,8 @@ public sealed class DispatchRow
         {
             ClearanceKind.Arrival => DispatchRowKind.Arrival,
             ClearanceKind.Departure => DispatchRowKind.Departure,
-            ClearanceKind.PassThrough => DispatchRowKind.PassThrough,
+            // A passing is never a row of the model's lists; were it one, it would stand for both clearances.
+            ClearanceKind.ArrivalAndDeparture or ClearanceKind.PassThrough => DispatchRowKind.ArrivalAndDeparture,
             _ => DispatchRowKind.ShuntingTask,
         };
         return new()
@@ -238,7 +243,7 @@ public sealed class DispatchRow
             // would spend four lines of a narrow column repeating what the notes already say.
             SessionsText = clearance.Sessions.WithoutOnDemand.ToText(settings),
             IsSoleRow = clearance.IsSole,
-            // A pass-through or shunting task is one row that cannot hold the arrival/departure split, so both
+            // A compact row or a shunting task is one row that cannot hold the arrival/departure split, so both
             // halves' notes appear on it: without this a note classified for the missing half would be dropped.
             Notes = kind switch
             {

@@ -17,8 +17,15 @@ førertjenesterne og kan opføres i hæftet med generelle instruktioner.
 Rapporter udskrives på anlæggets **standardsprog**: det første sprog i dets standardland,
 uanset hvilket sprog du selv arbejder på. **Udskriv rapporter på lokale sprog** udskriver i stedet hver førertjeneste på sproget
 hos det selskab, der kører den, hvert omløbskort på sproget hos køretøjets selskab og hver stations
-togekspeditionsliste på sproget i stationens land.
+togekspeditionsliste på sproget i stationens land, og en togleders togekspeditionsliste på sproget i landet
+for det første driftssted, den betjener.
 Alt, der ikke har et sådant sprog, beholder standardsproget.
+
+**Rækker på togekspeditionslisten** bestemmer, hvordan togekspeditionslisterne for stationer og togledere
+viser et tog, der ankommer og afgår. **To rækker**, standardvalget, giver det en række for ankomsten og
+en for afgangen, uanset om det standser eller ej, så de tog, der kører imellem, står, hvor de hører til i
+tid. **Kompakt** giver det én række ved afgangstiden, uden ankomsttid. Et tog, der begynder eller slutter
+sit løb på stedet, har én række i begge tilfælde.
 
 ### Køresessioner & dage
 

@@ -43,7 +43,7 @@ public class StationDispatchOdtTests
 
     // The same three-station layout the row tests use: one train over the whole of it, standing three
     // minutes in the middle, so the middle station has a pair of rows and the ends have a sole row each.
-    private static Timetable CreateTimetable(int dwellMinutes = 3)
+    private static Timetable CreateTimetable(int dwellMinutes = 3, DispatchListLayout rows = DispatchListLayout.TwoRows)
     {
         var layout = new Layout { Name = "Test" };
         var first = layout.Add(NewStation(1, Origin, "Mkd"));
@@ -53,6 +53,7 @@ public class StationDispatchOdtTests
         layout.Add(new TrackStretch(2, middle, last, 10));
 
         var timetable = new Timetable("Test", layout);
+        timetable.Settings.General.DispatchListLayout = rows;
         var train = new Train(1, 1234);
         var start = Time.FromHourAndMinute(12, 00);
         train.Add(new StationCall(10, first["1"], start.AddMinutes(-60), start));
@@ -83,9 +84,9 @@ public class StationDispatchOdtTests
     private static DispatchList ListAt(Timetable timetable, string stationName) =>
         DispatchList.Create(StationNamed(timetable, stationName), timetable.Trains, Settings);
 
-    private static DispatchList ListAt(string stationName, int dwellMinutes = 3)
+    private static DispatchList ListAt(string stationName, int dwellMinutes = 3, DispatchListLayout rows = DispatchListLayout.TwoRows)
     {
-        var timetable = CreateTimetable(dwellMinutes);
+        var timetable = CreateTimetable(dwellMinutes, rows);
         return ListAt(timetable, stationName);
     }
 
@@ -331,16 +332,18 @@ public class StationDispatchOdtTests
     }
 
     [TestMethod]
-    public void ASoleRowSetsAllFourBoldAndBracketsNothing()
+    public void ACompactRowIsTheSoleRowWorkedAtTheDepartureWithTheArrivalTimeLeftOut()
     {
-        // A train that only passes through has no other clearance, so everything on the row is what the
-        // reader acts on and nothing belongs elsewhere.
-        var row = BodyRows(ContentOf(ListAt(Middle, dwellMinutes: 0))).Single();
+        // A compact row has no other clearance, so everything on it is what the reader acts on and nothing
+        // belongs elsewhere; the arrival time is left out, as the plan chose.
+        var row = BodyRows(ContentOf(ListAt(Middle, rows: DispatchListLayout.Compact))).Single();
 
-        Assert.AreEqual("DispatchCellStrongCentre", CellAt(row, Arrival).Style);
+        Assert.AreEqual("DispatchCellStrong", CellAt(row, From).Style);
         Assert.AreEqual("DispatchCellStrong", CellAt(row, To).Style);
-        Assert.AreEqual("12:10", CellAt(row, Arrival).Text);
-        Assert.AreEqual("12:10", CellAt(row, Departure).Text);
+        Assert.AreEqual("", CellAt(row, Arrival).Text);
+        Assert.AreEqual(Origin, CellAt(row, From).Text);
+        Assert.AreEqual("12:13", CellAt(row, Departure).Text);
+        Assert.AreEqual("DispatchDepartureCell", CellStyleAt(row, Train));
     }
 
     [TestMethod]

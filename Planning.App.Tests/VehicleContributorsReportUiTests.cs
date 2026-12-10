@@ -80,7 +80,7 @@ public sealed class VehicleContributorsReportUiTests : PlaywrightTestBase
     private async Task OpenTheReportAsync()
     {
         // The app boots on its own plan, so the one under test is put in the store it reads.
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Page.EvaluateAsync(
             """
             async ([key, json]) => {
@@ -89,7 +89,7 @@ public sealed class VehicleContributorsReportUiTests : PlaywrightTestBase
             }
             """,
             new[] { ScheduleStorageKey, PlanJsonText() });
-        await Page.GotoAsync("/vehicle-contributors-report", Idle);
+        await Page.GotoAppAsync("/vehicle-contributors-report", Idle);
         await Expect(Page.Locator(".contributors-page").First).ToBeVisibleAsync();
     }
 

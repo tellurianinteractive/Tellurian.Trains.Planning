@@ -128,7 +128,7 @@ public sealed class TrainCompositionsReportUiTests : PlaywrightTestBase
     private async Task OpenTheReportAsync()
     {
         // The app boots on its own plan, so the one under test is put in the store it reads.
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Page.EvaluateAsync(
             """
             async ([key, json]) => {
@@ -137,7 +137,7 @@ public sealed class TrainCompositionsReportUiTests : PlaywrightTestBase
             }
             """,
             new[] { ScheduleStorageKey, PlanJsonText() });
-        await Page.GotoAsync("/train-compositions-report", Idle);
+        await Page.GotoAppAsync("/train-compositions-report", Idle);
         await Expect(Page.Locator(".compositions-page").First).ToBeVisibleAsync();
     }
 

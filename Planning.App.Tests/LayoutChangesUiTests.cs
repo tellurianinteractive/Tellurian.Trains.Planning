@@ -81,7 +81,7 @@ public sealed class LayoutChangesUiTests : PlaywrightTestBase
     private async Task OpenImportTabAsync(string planJson)
     {
         // The app boots on its own plan, so the one under test is put in the store it reads.
-        await Page.GotoAsync("/", Idle);
+        await Page.GotoAppAsync("/", Idle);
         await Page.EvaluateAsync(
             """
             async ([key, json]) => {
@@ -90,7 +90,7 @@ public sealed class LayoutChangesUiTests : PlaywrightTestBase
             }
             """,
             new[] { ScheduleStorageKey, planJson });
-        await Page.GotoAsync("/import", Idle);
+        await Page.GotoAppAsync("/import", Idle);
         await Expect(Page.Locator(".schedule-summary")).ToBeVisibleAsync();
     }
 

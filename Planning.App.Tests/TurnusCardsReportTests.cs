@@ -38,7 +38,7 @@ public sealed class TurnusCardsReportTests : PlaywrightTestBase
         Assert.IsTrue(File.Exists(Rotebro2016Ods), $"Missing test file {Rotebro2016Ods}");
 
         // Import the XPLN schedule.
-        await Page.GotoAsync("/import", Idle);
+        await Page.GotoAppAsync("/import", Idle);
         await Page.SetInputFilesAsync("input[type=file]", Rotebro2016Ods);
         await Expect(Page.Locator(".schedule-summary")).ToBeVisibleAsync(new() { Timeout = 30_000 });
 

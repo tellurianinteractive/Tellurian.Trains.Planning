@@ -187,3 +187,45 @@ number may not be used by any other vehicle; a number that is already taken is r
 Who brings a shunter, its DCC address and its unit number are entered on the **Vehicle owners** tab, as for
 any locomotive. A signal-controlled location cannot have shunters, so a location with shunters cannot be
 changed into one. Deleting a location deletes its shunters too, which you are told before you confirm.
+
+### Train controllers
+
+A branch line is often worked by a **train controller** (in German *Zugleiter*) rather than from a station:
+nobody is on duty at the locations along it, and the loco driver phones the train controller to **report
+arrival** and to **ask for permission to run on** to the next location. The train controller sits either at
+a **manned station** or at a **desk of its own**.
+
+List the meeting's train controllers under **Train controllers**, below the list of locations. Give each a
+**name**, a **phone** number and the station it **sits at**, or leave it at a desk of its own. A train
+controller sitting at a station without a number of its own is rung on the station's number. Then open each
+location the train controller works with **Edit** and choose it under **Worked by train controller**. It can
+be chosen at an unmanned station, an industrial area and a signal-controlled junction or crossing place, the
+same places that can be **controlled from** a station, but not at a block post. For this meeting it takes the
+place of **Controlled from**; what the layout says is kept for other meetings.
+
+What follows from it:
+
+- The loco drivers' duty booklets tell them, at every location the train controller works, to report
+  arrival and to ask for permission to run on, with the train controller's number, wherever the train
+  stands there: at a stop, and also where it waits without stopping. A train running straight through, with
+  no stop and the same arrival and departure time, gets one note instead: report passing and ask for
+  permission to run on.
+- At the station where the branch begins the loco driver phones the train controller too: for permission
+  before running onto the branch, and to report arrival or passing on coming off it. Not where the train
+  controller sits at that very station, or at the station that works it from afar, whose own dispatcher then
+  clears the train there. Halts and block posts in between get no such notes. These calls are on the train
+  controller's list too.
+- A shunting task at a location the train controller works has nothing to do with the train controller: no
+  note for the loco driver and no row on the train controller's list.
+- The train controller's list sets out the trains as the station dispatch lists do, on two rows or on one,
+  as chosen under **Dispatch list rows** on the **Settings** tab.
+- The dispatch stretches end at every location a train controller works. They are generated again as soon
+  as you choose a train controller for a location.
+- A train controller at a **desk of its own** gets a **station dispatch list** of its own, headed by its name,
+  its number, the locations it works and the stations at the ends of its line with their numbers. One sitting
+  at a station has no list of its own: the trains at the locations it works are on that station's list, and
+  the heading names the train controller and those locations.
+- The station where the line of a train controller at a desk of its own begins names the train controller
+  among its neighbours, with its number, since that is who its dispatcher rings. On a list per direction, it
+  is on the side the line lies in.
+- A train controller can only be deleted while it works no location.
