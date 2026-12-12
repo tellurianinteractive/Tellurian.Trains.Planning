@@ -1,7 +1,7 @@
 ﻿# Timetable Planning System — Requirements Specification
 
 > **Status:** Draft
-> **Last Updated:** 2026-07-14
+> **Last Updated:** 2026-12-12
 
 This is the main specification document for the Timetable Planning System,
 a single application for planning model railway operations based on schedules.
@@ -54,7 +54,9 @@ Snapshot of coverage by area (see each section for detail).
 | Layout Operational Places (§3.3) | 🟡 | locations + tracks + manned/shadow editor and the lock key built; ModuleRegistry import (FR-3.3.1) missing |
 | Track/Dispatch/Timetable Stretches (§3.4) | ✅ | three sub-sections; direction warnings; auto dispatch + route builder |
 | Train Categories (§3.5) | ✅ | list + add/edit/delete; delete blocked when referenced by a train; start number, exclude-from-automatic-scheduling and stop pattern editable |
+| Minimum turnaround per train category (FR-3.5.1) | ❌ | together with the station's loco runaround duration; applied when return trains are added and vehicle schedules are built automatically; validated by rule S10 |
 | Trains (§3.6) | ✅ | Trains tab: inline-edit rows + expandable calls / wagon-groups sub-tables; add/clone/move trains; calls listed in travel order, editing a departure shifts the times after it and an arrival the times before it; pass-through set via arrival/departure checkboxes; conflict highlighting |
+| Finding a free slot for a new train (FR-3.6.1) | ❌ | within limits for departure time and extra waiting, also together with a return train |
 | Graphical Timetable (§3.7) | ✅ | renders + display settings + orientation + stretch/half selection + conflict highlighting; interaction: select, open in the Trains tab, drag times, move a train by its line, undo of time changes, train menu |
 | Vehicle Schedule Editor (§3.8) | 🟡 | Schedules tab with a turn chart: interactive and automatic turnus building, session-aware vehicle assignment, vehicle editing with wagon rakes; wagon-group assignment editor not wired |
 | Vehicle Owners (§3.9) | ✅ | rolling stock list with start position and first session/day; owners per item picked by typing part of a name; DCC address required for every traction unit brought; participant list for correcting names; printed in the Vehicle Contributors report (FR-3.12.5). Online submission by owners (Module Registry) not built |
@@ -444,7 +446,53 @@ ticked, or clear it again. A shunting category has no stop pattern, its tasks tr
 A new timetable is seeded with two standard categories, named in the layout's default language:
 **Passenger** (prefix `P`) and **Freight** (prefix `G`), with no operating company.
 
-*Still to come: import of categories from file/web API.*
+*Still to come: the minimum turnaround (FR-3.5.1) and import of categories from file/web API.*
+
+#### FR-3.5.1 Minimum turnaround
+
+> **Status:** ❌ Missing. A return train that is to depart as soon as possible leaves when the finishing time
+> of the arriving train and the preparation time of the return have passed. No turnaround is validated.
+
+A category has a **minimum turnaround**: the shortest time, in fast-clock minutes, from a train's arrival at
+the end of its run to the departure of the next train worked by the same vehicles. Zero means that the category
+has no minimum, which is what the categories of an existing plan get.
+
+The **required turnaround** between two trains is the longest of these, never their sum:
+
+- the minimum turnaround of the category of the arriving train
+- the minimum turnaround of the category of the departing train
+- the **loco runaround duration** of the station (DM-4.3.3), converted to fast-clock minutes, where the
+  locomotive has to be run round.
+
+The locomotive has to be run round when it works both trains and the second leaves in the direction the first
+came from. It does not when the vehicle is a trainset, or a locomotive and both trains are reversible, since it
+then changes direction by changing cab (DM-4.4.2). Before any vehicle is assigned, the runaround is allowed for
+unless both trains are marked as reversible. A location that is not a station has no runaround duration, so
+there only the categories count.
+
+With the standard values, a runaround takes 25 fast-clock minutes (5 real minutes at clock speed 5). An existing
+plan can therefore get new warnings where a locomotive turns faster than that, although its categories have no
+minimum. The planner can shorten the runaround duration of the station or the layout, or turn the rule off.
+
+No turnaround is required:
+
+- between two parts of the same train
+- between a train and the train it continues as
+- before or after a shunting task
+- from the last train of one session to the first train of the next.
+
+The turnaround belongs to the **vehicles**, so which trains it is required between is known only when they are
+made as a pair or put in the same vehicle schedule:
+
+| When | Effect |
+| ---- | ------ |
+| A return train is added, or a train is cloned to run back | As soon as possible means after the required turnaround or after finishing and preparation, whichever is longer; the two are not added together. When the planner gives a departure time that leaves less than the required turnaround after the arrival, the dialog says so but allows it. |
+| Vehicle schedules are built automatically | Two trains are joined only when there is at least the required turnaround between them. |
+| A train is added to a vehicle schedule by hand | Trains that leave less than the required turnaround are marked in the choice, but can be added. The conflict is reported. |
+| A train is moved, or its times are changed or updated | The change is made, and the turnarounds at both ends of the train are checked again at once. One that has become too short is reported. The trains before and after are not moved. |
+| The minimum of a category, a runaround duration, the clock speed, whether a train is reversible, or the vehicle assigned is changed | No train is moved. Turnarounds that are now too short are reported. |
+
+A turnaround that is too short is reported by rule S10 (§3.11.3).
 
 ### 3.6 Trains
 
@@ -497,7 +545,90 @@ A new timetable is seeded with two standard categories, named in the layout's de
 > to work it, so it is put into a **driver duty** exactly as any other train part is (§3.8), and a task no
 > duty covers is reported.
 >
-> *Still to come: call-level note editing (the note-generation system, §4.5, is not built).*
+> *Still to come: finding a free slot for a new train (FR-3.6.1) and call-level note editing (the note-generation system, §4.5, is not built).*
+
+#### FR-3.6.1 Finding a free slot for a new train
+
+> **Status:** ❌ Missing. A new train, and its return train, is added at the departure time asked for,
+> whatever other trains are in the way; conflicts are reported afterwards (§3.11).
+
+When a train is added, the planner can ask the system to find it a **free slot**: times and tracks from
+origin to destination that conflict with nothing already in the plan. The planner gives a preferred
+departure time and says how far the train may depart from it and how long it may wait on the way.
+
+**Scope.** Only the new trains are fitted in. The search never changes a train already in the plan, and the
+route is the shortest way, as for any new train. A shunting task travels nowhere, so no slot is searched
+for it.
+
+**Limits.** All are in fast-clock minutes. The defaults are stored with the plan's settings and can be
+changed for each search.
+
+| Limit | Meaning | Proposed default |
+| ----- | ------- | ---------------- |
+| Earlier by at most | How long before the preferred time the train may depart | 10 |
+| Later by at most | How long after the preferred time the train may depart | 20 |
+| Extra waiting per station | The longest extra wait at any one location | 10 |
+| Extra waiting in total | The longest extra wait over the whole run of one train | 20 |
+| Extra turnaround | How much longer than the shortest possible turnaround (FR-3.5.1) the train may stand before its return train departs, when the return is to depart as soon as possible | 40 |
+
+**Extra waiting** is the time a train stands at a location beyond the stop it needs there anyway:
+
+- A train may wait where trains can meet on the line: at the ends of a dispatch stretch, and at a
+  signal-controlled location marked as a place where trains can cross (§3.4). Waiting anywhere else would
+  still occupy the line.
+- The train needs a track that is free for the whole wait. When the track it would normally be put on is
+  taken, the search may use another that suits the train by the rules for new trains above.
+- Waiting does not make a stop. Where the train would otherwise run through, it waits without an announced
+  arrival or departure, so no passengers or cargo are exchanged there. The minutes for braking and
+  getting away (DM-4.3.5) are added to the running time and do not count as waiting.
+- At the origin the train departs later instead of waiting.
+
+**What counts as free.** The search and the validation shall judge occupancy by the same rules and settings
+(§3.11): station tracks (L2), dispatch stretches (L3), and tracks occupied by standing vehicles. Only trains
+running in the same sessions are in each other's way. The whole working, with preparation and finishing
+times, shall fit within the plan's operating window. A slot is free when adding the train gives **no new**
+conflict of these kinds; conflicts already in the plan do not prevent a search.
+
+**Order of preference.** When the train can run at the preferred time without extra waiting, that slot comes
+first. Otherwise the slots are ranked by the minutes the departure differs from the preferred time plus the
+minutes of extra waiting, the lowest first. Between equals, the one with the earliest arrival comes first. A
+wait may be placed at any permitted location on the way, not only the last one before the obstacle, since on
+single track the right place to meet is often several stations back.
+
+**Return train.** The train and its return are searched **together** and proposed as a pair, ranked by their
+sum, since the best slot for the one may leave none for the other.
+
+- With a preferred departure time, the return has the same limits for earlier and later departure as the
+  train itself. A return that departs after the train has arrived shall also leave the required turnaround.
+- As soon as possible, the return departs at the earliest after the shortest possible turnaround, as when a
+  return train is added without a search (FR-3.5.1), and at the latest when the extra turnaround is used up.
+- Each of the two trains has its own limits for extra waiting.
+- The vehicles are taken to stand at the arrival track between the two trains when the return departs as
+  soon as possible, so that track shall be free for the whole turnaround and the return departs from it.
+
+**Repeated trains.** When trains are repeated at a fixed interval, a slot is searched for each of them around
+its own preferred time, in order of departure, and each is fitted in with those already found. The planner is
+told which of them found no slot, and decides whether to add the others.
+
+**Result.**
+
+- **Free at the preferred time without extra waiting:** the train is added directly, as a new train is today.
+- **Free with changes:** up to three clearly different proposals are shown, each with its departure, arrival
+  and total extra waiting, and for each wait where it is, how long, and the train waited for, such as
+  *Departs 14:06 (+6), waits 4 min at Beta for train 102*. The chosen proposal is previewed in the graphical
+  timetable. Nothing is added to the plan until the planner accepts one.
+- **No free slot:** the planner is told what stands in the way, by place, time and train, and, when there is
+  one, the smallest widening of a limit that would give a slot, such as *possible with 13 min waiting at
+  Beta*. The planner can change the limits and search again, or add the train at the preferred time anyway
+  and resolve the conflicts by hand.
+
+The same plan and limits shall always give the same proposals, and the search shall be fast enough not to
+interrupt the work: within about a second for one train with its return in a plan for a large meeting.
+
+**Use in train dispatch.** The search shall not depend on the Timetable Planner, so that the Train Dispatch
+app can use it to propose a path for an extra train during operation. There the other trains are judged by
+their actual and expected times instead of the planned ones, only the current session counts, and the train
+cannot depart earlier than now plus its preparation time. The dispatchers decide whether the train runs.
 
 ### 3.7 Graphical Timetable
 
@@ -809,7 +940,7 @@ with an option to lock individual times.
 > vehicle** as continuity from session to session, so rotation schemes across sessions or
 > several schedules are allowed, and a working over several sessions need not return to its
 > start when the period is not a multiple of its span. Missing or
-> partial: **L1** (emergent only) and part-coverage (**P2**). A configured
+> partial: **L1** (emergent only), part-coverage (**P2**), and the minimum turnaround (**S10**). A configured
 > minimum-minutes-between-track-usage threshold exists but has **no backing validation
 > yet**. See `Documentation/Validation.md`.
 >
@@ -881,6 +1012,7 @@ Each vehicle schedule (turnus) is a sequence of train parts forming a circulatio
 | **S3** | **Circulation closure.** Over the operating period a **vehicle** must be continuous: each session it works starts where it was left at the end of the previous session it worked. A vehicle that works the same every session must end each session where it started. A working that spans several sessions need not return to where it began at the end of the period, because when the number of sessions is not a multiple of the sessions it spans (a two-session working in an odd number of sessions, for example), it cannot. **Exemption:** a unit whose trains are all **on demand** need not close (the sequence rule S2 still applies). | ✅ | Judged **per vehicle** (traction units, wagonsets and cargo-only units), following its working part by part and session by session, also when it is **split across several schedules** (the rotation case). Cargo flows are not required to close. On-demand trains are marked at import. Can be toggled off. Implemented together with S5. |
 | **S4** | A **traction unit is assigned for all of a train's sessions** (may be different units for different sessions/days), and a schedule that runs regular sessions has a vehicle assigned. | ✅ | Per-train, session-aware: every train must be hauled by a traction unit on every session it runs, provided through any schedule that works it (a wagonset has its own turnus with no traction, hauled by the loco's turnus). An orphan schedule with no vehicle is reported. On-demand trains and cargo flows are exempt, as is a schedule holding nothing but **shunting tasks**, which are worked by whatever stands at the station and so need no vehicle of their own — what they need is a driver, which the driver duty check asks for. Complements P4's per-train, time-based coverage. Can be toggled off. |
 | **S5** | When a traction unit works **different parts on different sessions/days**, its working across those sessions must still form a valid, closing circulation. | ✅ | Folded into the S3 per-vehicle check: a vehicle that runs different legs on different sessions is valid as long as each session starts where the previous one ended. Can be toggled off. |
+| **S10** | A vehicle has at least the **required turnaround** between the arrival of one train and the departure of the next it works in the same session: the longest of the minimum turnarounds of the two trains' categories and, where the locomotive has to be run round, the station's loco runaround duration (FR-3.5.1). | ❌ | To be judged per vehicle, also when its trains are in different schedules, for traction units and wagonsets but not cargo flows. The exceptions are listed in FR-3.5.1. Trains that overlap in time are left to S1 and P3. Reported once for each pair of trains as a warning, with the place, the time available, the time needed and what it is needed for. The runaround is judged for traction units only. The planner answers by moving a train, changing the vehicle schedule or lowering the time required, so nothing is put right automatically. Can be toggled off. |
 
 #### FR-3.11.4 Plan scope — cross-object consistency (P)
 
@@ -1331,6 +1463,7 @@ The system shall support configurable train categories:
 | Default Speed             | Default scale speed for this category (km/h); used when no per-train speed is set |
 | Start Number              | First train number offered when adding a train of this category                   |
 | Exclude from auto-scheduling | When set, the automatic turnus builder never seeds or chains this category (manual add still allowed) |
+| Minimum turnaround        | The shortest time from the arrival of a train to the departure of the next train worked by the same vehicles, in fast-clock minutes; zero is no minimum (FR-3.5.1). **Not yet implemented** |
 | Stop pattern              | The operating locations where the category's trains stop on their way (§3.5). A positive list: an empty one is no pattern at all, and constrains nothing |
 
 #### DM-4.2.3 Station Calls
@@ -1524,7 +1657,8 @@ The loco runaround duration is allowed for only where the train actually needs i
 route reverses, it stands long enough for the locomotive to be run round to the other end — unless the
 train is worked by a trainset, or by a locomotive working a reversible train (see DM-4.4.2), which
 changes direction by changing cab. Such a train stands for the minimum stop instead, as it would
-anywhere else. A train with no vehicle assigned to it yet is allowed the runaround.
+anywhere else. A train with no vehicle assigned to it yet is allowed the runaround. The duration shall also
+count between two trains worked by the same locomotive (FR-3.5.1), which is not yet implemented.
 
 The per-field, unset-inherits-default design means defaults are resolved at the point of
 use, not copied onto each station. Imports must therefore **not** copy the layout defaults
@@ -2020,6 +2154,7 @@ These features are recognized as valuable but deferred to later phases:
 | Wheel/axle count tracking  | FTrain FR-2.7.4 | Weight calculations                                      |
 | Multi-window support       | FTrain FR-2.12  | Multiple specialized editor windows                      |
 | Consist diagrams           | FTrain FR-2.7.6 | Visual train composition display                         |
+| Moving other trains to make room | — | The search for a free slot (FR-3.6.1) fits in new trains only; rearranging trains already in the plan, or optimising the whole timetable, is left to the planner |
 | Path-finding algorithm     | FTrain FR-2.6.6 | Automatic route calculation (may already be implemented) |
 
 ---
