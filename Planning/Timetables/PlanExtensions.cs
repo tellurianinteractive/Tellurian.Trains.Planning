@@ -598,7 +598,8 @@ public static class PlanExtensions
         /// <remarks>
         /// When <paramref name="departureTime"/> is <c>null</c> the return departs as soon as it can: the
         /// train's arrival at its terminus, plus <paramref name="finishingMinutes"/> to finish that train and
-        /// <paramref name="preparationMinutes"/> to prepare this one. Any other departure time is taken as
+        /// <paramref name="preparationMinutes"/> to prepare this one, or the turnaround the vehicles need where
+        /// that is longer (see <see cref="RequiredTurnaround"/>). Any other departure time is taken as
         /// given and may fall before the train's own departure, which simply makes the return the earlier of
         /// the two workings. The return takes the next free number of its own direction's parity, so it and
         /// the train it returns from are numbered as a pair.
@@ -623,7 +624,7 @@ public static class PlanExtensions
 
             var preparation = preparationMinutes ?? category.DefaultPreparationMinutes;
             var finishing = finishingMinutes ?? category.DefaultFinishingMinutes;
-            var departure = departureTime ?? calls[^1].Arrival.AddMinutes(finishing + preparation);
+            var departure = departureTime ?? calls[^1].Arrival.AddMinutes(Math.Max(finishing + preparation, plan.TurnaroundForReturn(train).Minutes));
 
             return plan.Create(category, calls[^1].OperationLocation, calls[0].OperationLocation,
                 departure, preparationMinutes, finishingMinutes, train.MaxSpeed, number, train.IsReversible);

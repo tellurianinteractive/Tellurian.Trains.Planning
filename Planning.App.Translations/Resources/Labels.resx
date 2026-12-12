@@ -749,7 +749,7 @@
     <value>Loco runaround</value>
   </data>
   <data name="LocoRunaroundRealMinutesHelp" xml:space="preserve">
-    <value>How long a locomotive needs to run round its train to the opposite end, in real time. A value below 10 is minutes and 10 or more is seconds: 2 means two real minutes and 90 means ninety real seconds. It is converted to fast-clock time by the fast-clock speed and is the shortest time a train that is run round may stand at the station. It is not added to the minimum stop; the longer of the two applies.</value>
+    <value>How long a locomotive needs to run round its train to the opposite end, in real time. A value below 10 is minutes and 10 or more is seconds: 2 means two real minutes and 90 means ninety real seconds. It is converted to fast-clock time by the fast-clock speed and is the shortest time a train that is run round may stand at the station. It is not added to the minimum stop; the longer of the two applies. It is also the least time between two trains where the locomotive is run round in between.</value>
   </data>
   <data name="TrainClearanceRealMinutes" xml:space="preserve">
     <value>Train clearance</value>
@@ -1024,7 +1024,7 @@
     <value>The shortest time, in fast-clock minutes, a train must remain at a station before it may depart.</value>
   </data>
   <data name="LocoRunaroundHelp" xml:space="preserve">
-    <value>How long a locomotive needs to run round its train to the opposite end, in real time. A value below 10 is minutes and 10 or more is seconds: 2 means two real minutes and 90 means ninety real seconds. It is converted to fast-clock time by the fast-clock speed and is the shortest time a train that is run round may stand at the station. It is not added to the minimum stop; the longer of the two applies.</value>
+    <value>How long a locomotive needs to run round its train to the opposite end, in real time. A value below 10 is minutes and 10 or more is seconds: 2 means two real minutes and 90 means ninety real seconds. It is converted to fast-clock time by the fast-clock speed and is the shortest time a train that is run round may stand at the station. It is not added to the minimum stop; the longer of the two applies. It is also the least time between two trains where the locomotive is run round in between.</value>
   </data>
   <data name="TrainClearanceHelp" xml:space="preserve">
     <value>How long it takes to clear a train for departure at a manned station, in real time. A value below 10 is minutes and 10 or more is seconds: 1 means one real minute and 30 means thirty real seconds. It is converted to fast-clock time by the fast-clock speed and is the shortest time a train may stand at the station to be cleared. It is not added to the minimum stop; the longer of the two applies. A shorter stop is reported if required stop times are validated.</value>
@@ -3450,5 +3450,23 @@
   </data>
   <data name="TrainNumberTaken" xml:space="preserve">
     <value>There is already a train with this number. Choose another number.</value>
+  </data>
+  <data name="MinimumTurnaroundMinutes" xml:space="preserve">
+    <value>Minimum turnaround (fast-clock minutes)</value>
+  </data>
+  <data name="MinimumTurnaroundMinutesHelp" xml:space="preserve">
+    <value>The shortest time from a train's arrival to the departure of the next train its vehicles work. Where the two trains have different categories, the longer applies, and where the locomotive is run round its train, at least the station's loco runaround time. 0 is no minimum.</value>
+  </data>
+  <data name="ValidateTurnarounds" xml:space="preserve">
+    <value>Validate turnarounds?</value>
+  </data>
+  <data name="ValidateTurnaroundsHelp" xml:space="preserve">
+    <value>Reports vehicles with less time between two trains than the train categories' minimum turnaround or, where the locomotive is run round, the station's loco runaround time. Put it right by moving a train, changing the vehicle schedule or lowering the time required.</value>
+  </data>
+  <data name="TurnaroundTooShort" xml:space="preserve">
+    <value>The departure is {0} fast-clock minutes after the arrival, but the vehicles need at least {1} to turn round.</value>
+  </data>
+  <data name="CreateAnyway" xml:space="preserve">
+    <value>Create anyway</value>
   </data>
 </root>

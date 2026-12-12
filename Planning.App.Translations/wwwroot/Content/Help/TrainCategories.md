@@ -9,6 +9,7 @@ shunting. Each category has:
 - a **company** that runs all trains in the category, can be overriden for individual trains.
 - a **preparation time** and a **finishing-up time** in minutes, used for every new train of the
   category;
+- a **minimum turnaround** between its trains and the next ones their vehicles work;
 - a **stop pattern** saying where its trains stop on their way.
 
 Set up the categories you need before assigning them to trains on the **Trains** tab, so each
@@ -26,6 +27,19 @@ has, and tells you how many were changed. Reapplying the preparation time moves 
 arrival; reapplying the finishing-up time moves each train's last departure. Neither changes where
 or when a train runs — every departure and arrival on the way stays exactly as it was. The two are
 separate actions, so you can change one and leave the other alone.
+
+## Minimum turnaround
+
+Vehicles that arrive with one train and leave with the next need time to turn round. The minimum
+turnaround is the shortest time from the arrival to the departure, in fast-clock minutes. Where the two
+trains have different categories, the longer of their minimums applies. Where the locomotive has to be
+run round its train, the station's **loco runaround** time counts too: the longest of them is the time
+needed, and they are never added together. Zero means that the category has no minimum.
+
+A return train that departs **as soon as possible** waits that long, and **Build automatically** joins
+only trains that leave the time. Everywhere else you can plan a shorter turnaround, but you are warned
+when you add the train, and it is reported under **Conflicts**. Nothing is asked of a train that
+continues as the next, of a shunting task, or between one session and the next.
 
 ## Stop pattern
 

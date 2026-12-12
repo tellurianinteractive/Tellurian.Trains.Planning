@@ -89,7 +89,8 @@ You add trains in the **Add train** dialogue. There are a number of options:
 
 A return train runs the same route back again, with the same category and speed, and takes the next
 free train number of the opposite direction. Its departure is either **as soon as possible** — the
-first train's arrival, plus the time to finish it and prepare the return — or a time you enter,
+first train's arrival, plus the time to finish it and prepare the return, or the time the vehicles need
+to turn round where that is longer — or a time you enter,
 which may be either before or after the first train's own departure. Combined with repeated trains,
 both directions are created first and then repeated, so the two directions are numbered as pairs.
 

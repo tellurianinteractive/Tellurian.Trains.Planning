@@ -88,7 +88,8 @@ Du lägger till tåg i dialogrutan **Lägg till tåg**. Det finns flera alternat
 
 Ett returtåg går samma väg tillbaka, med samma kategori och hastighet, och får nästa
 lediga tågnummer i motsatt riktning. Dess avgång är antingen **så snart som möjligt** – det
-första tågets ankomst, plus tiden för att avsluta det och förbereda returen – eller en tid du anger,
+första tågets ankomst, plus tiden för att avsluta det och förbereda returen, eller den tid fordonen behöver
+för att vända om den är längre – eller en tid du anger,
 som kan ligga både före och efter det första tågets egen avgång. Kombinerat med upprepade tåg
 skapas båda riktningarna först och upprepas sedan, så de två riktningarna numreras som par.
 

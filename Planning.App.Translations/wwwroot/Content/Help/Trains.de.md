@@ -88,7 +88,8 @@ Du fügst Züge im Dialog **Zug hinzufügen** hinzu. Es gibt mehrere Möglichkei
 
 Ein Gegenzug fährt dieselbe Strecke zurück, mit derselben Kategorie und Geschwindigkeit, und erhält die nächste
 freie Zugnummer der Gegenrichtung. Seine Abfahrt ist entweder **so bald wie möglich** – die
-Ankunft des ersten Zuges plus die Zeit, ihn abzuschließen und die Rückfahrt vorzubereiten – oder eine Zeit, die du eingibst und
+Ankunft des ersten Zuges plus die Zeit, ihn abzuschließen und die Rückfahrt vorzubereiten, oder die Zeit, die die Fahrzeuge
+zum Wenden brauchen, wenn diese länger ist – oder eine Zeit, die du eingibst und
 die vor oder nach der Abfahrt des ersten Zuges liegen darf. In Verbindung mit wiederholten Zügen
 werden zuerst beide Richtungen erzeugt und dann wiederholt, sodass die beiden Richtungen paarweise nummeriert werden.
 

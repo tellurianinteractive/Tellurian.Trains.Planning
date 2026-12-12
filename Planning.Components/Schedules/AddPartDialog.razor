@@ -2,6 +2,7 @@
 @using System.Globalization
 @using Tellurian.Trains.Models.Timetables
 @using Tellurian.Trains.Planning.Components
+@using Tellurian.Trains.Planning.Timetables
 @inject ScheduleStateService ScheduleState
 @inject Translator Translator
 
@@ -138,7 +139,22 @@
     // What the selected run would leave behind at the joint: a leg that does not start where the vehicle
     // stands, or does not end where the working goes on, is added all the same — this says so beforehand,
     // so the planner knows another leg is still to be worked in.
-    private IEnumerable<string> Warnings(Train train)
+    private IEnumerable<string> Warnings(Train train) => GapWarnings(train).Concat(TurnaroundWarnings(train));
+
+    // Too short a time to turn round is added all the same too, and then reported as a conflict.
+    private IEnumerable<string> TurnaroundWarnings(Train train)
+    {
+        if (Plan is not { } plan || train.IsShuntingTask || _to <= _from || _to >= train.Calls.Count) yield break;
+        var part = train.AsTrainPart(_from, _to);
+        var previous = Joint is { } joint ? joint.Previous : Schedule.LastPart;
+        if (previous is not null && plan.ShortTurnaroundBetween(previous, part) is { } before) yield return TurnaroundText(before);
+        if (Joint?.Next is { } next && plan.ShortTurnaroundBetween(part, next) is { } after) yield return TurnaroundText(after);
+    }
+
+    private string TurnaroundText(ShortTurnaround turnaround) =>
+        string.Format(CultureInfo.CurrentCulture, Translator("TurnaroundTooShort"), turnaround.Available, turnaround.Required);
+
+    private IEnumerable<string> GapWarnings(Train train)
     {
         if (Joint is not { } joint) yield break;
         var calls = train.CallsInRunOrder;

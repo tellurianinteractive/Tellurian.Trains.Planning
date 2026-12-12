@@ -1168,13 +1168,13 @@
     <value>Plattformlengde (meter)</value>
   </data>
   <data name="LocoRunaroundHelp" xml:space="preserve">
-    <value>Hvor lang tid et lokomotiv trenger for å gå rundt toget til motsatt ende, i reell tid. En verdi under 10 er minutter, og 10 eller mer er sekunder: 2 betyr to reelle minutter, og 90 betyr nitti reelle sekunder. Tiden regnes om til hurtigklokketid med hurtigklokkens hastighet og er det korteste oppholdet et tog som kjøres rundt kan ha på stasjonen. Den legges ikke oppå minste opphold; den lengste av de to gjelder.</value>
+    <value>Hvor lang tid et lokomotiv trenger for å gå rundt toget til motsatt ende, i reell tid. En verdi under 10 er minutter, og 10 eller mer er sekunder: 2 betyr to reelle minutter, og 90 betyr nitti reelle sekunder. Tiden regnes om til hurtigklokketid med hurtigklokkens hastighet og er det korteste oppholdet et tog som kjøres rundt kan ha på stasjonen. Den legges ikke oppå minste opphold; den lengste av de to gjelder. Den er også den korteste tiden mellom to tog der lokomotivet går rundt imellom.</value>
   </data>
   <data name="LocoRunaroundRealMinutes" xml:space="preserve">
     <value>Lokomotivomløp</value>
   </data>
   <data name="LocoRunaroundRealMinutesHelp" xml:space="preserve">
-    <value>Hvor lang tid et lokomotiv trenger for å gå rundt toget til motsatt ende, i reell tid. En verdi under 10 er minutter, og 10 eller mer er sekunder: 2 betyr to reelle minutter, og 90 betyr nitti reelle sekunder. Tiden regnes om til hurtigklokketid med hurtigklokkens hastighet og er det korteste oppholdet et tog som kjøres rundt kan ha på stasjonen. Den legges ikke oppå minste opphold; den lengste av de to gjelder.</value>
+    <value>Hvor lang tid et lokomotiv trenger for å gå rundt toget til motsatt ende, i reell tid. En verdi under 10 er minutter, og 10 eller mer er sekunder: 2 betyr to reelle minutter, og 90 betyr nitti reelle sekunder. Tiden regnes om til hurtigklokketid med hurtigklokkens hastighet og er det korteste oppholdet et tog som kjøres rundt kan ha på stasjonen. Den legges ikke oppå minste opphold; den lengste av de to gjelder. Den er også den korteste tiden mellom to tog der lokomotivet går rundt imellom.</value>
   </data>
   <data name="MinimumStopHelp" xml:space="preserve">
     <value>Den korteste tiden, i hurtigklokkeminutter, et tog må bli på en stasjon før det kan avgå.</value>
@@ -3436,5 +3436,23 @@
   </data>
   <data name="TrainNumberTaken" xml:space="preserve">
     <value>Det finnes allerede et tog med dette nummeret. Velg et annet nummer.</value>
+  </data>
+  <data name="MinimumTurnaroundMinutes" xml:space="preserve">
+    <value>Minste vendetid (hurtigklokke-minutter)</value>
+  </data>
+  <data name="MinimumTurnaroundMinutesHelp" xml:space="preserve">
+    <value>Den korteste tiden fra et togs ankomst til avgangen for det neste toget kjøretøyene kjører. Har de to togene ulike kategorier, gjelder den lengste tiden, og der lokomotivet går rundt toget sitt, minst driftsstedets tid for lokomotivomløp. 0 er ingen minste tid.</value>
+  </data>
+  <data name="ValidateTurnarounds" xml:space="preserve">
+    <value>Valider vendetider?</value>
+  </data>
+  <data name="ValidateTurnaroundsHelp" xml:space="preserve">
+    <value>Melder kjøretøy som har kortere tid mellom to tog enn togkategorienes minste vendetid eller, der lokomotivet går rundt, driftsstedets tid for lokomotivomløp. Rett det ved å flytte et tog, endre kjøretøysomløpet eller senke den nødvendige tiden.</value>
+  </data>
+  <data name="TurnaroundTooShort" xml:space="preserve">
+    <value>Avgangen er {0} hurtigklokke-minutter etter ankomsten, men kjøretøyene trenger minst {1} for å snu.</value>
+  </data>
+  <data name="CreateAnyway" xml:space="preserve">
+    <value>Opprett likevel</value>
   </data>
 </root>

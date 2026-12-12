@@ -1168,13 +1168,13 @@
     <value>Perronlængde (meter)</value>
   </data>
   <data name="LocoRunaroundHelp" xml:space="preserve">
-    <value>Hvor lang tid et lokomotiv skal bruge for at køre rundt om sit tog til den modsatte ende, i reel tid. En værdi under 10 er minutter, og 10 eller mere er sekunder: 2 betyder to reelle minutter, og 90 betyder halvfems reelle sekunder. Tiden omregnes til hurtigur-tid med hurtigurets hastighed og er det korteste ophold, et tog, der køres rundt, må have på stationen. Den lægges ikke oven i det mindste ophold; den længste af de to gælder.</value>
+    <value>Hvor lang tid et lokomotiv skal bruge for at køre rundt om sit tog til den modsatte ende, i reel tid. En værdi under 10 er minutter, og 10 eller mere er sekunder: 2 betyder to reelle minutter, og 90 betyder halvfems reelle sekunder. Tiden omregnes til hurtigur-tid med hurtigurets hastighed og er det korteste ophold, et tog, der køres rundt, må have på stationen. Den lægges ikke oven i det mindste ophold; den længste af de to gælder. Den er også den korteste tid mellem to tog, hvor lokomotivet køres rundt imellem.</value>
   </data>
   <data name="LocoRunaroundRealMinutes" xml:space="preserve">
     <value>Lokomotivomløb</value>
   </data>
   <data name="LocoRunaroundRealMinutesHelp" xml:space="preserve">
-    <value>Hvor lang tid et lokomotiv skal bruge for at køre rundt om sit tog til den modsatte ende, i reel tid. En værdi under 10 er minutter, og 10 eller mere er sekunder: 2 betyder to reelle minutter, og 90 betyder halvfems reelle sekunder. Tiden omregnes til hurtigur-tid med hurtigurets hastighed og er det korteste ophold, et tog, der køres rundt, må have på stationen. Den lægges ikke oven i det mindste ophold; den længste af de to gælder.</value>
+    <value>Hvor lang tid et lokomotiv skal bruge for at køre rundt om sit tog til den modsatte ende, i reel tid. En værdi under 10 er minutter, og 10 eller mere er sekunder: 2 betyder to reelle minutter, og 90 betyder halvfems reelle sekunder. Tiden omregnes til hurtigur-tid med hurtigurets hastighed og er det korteste ophold, et tog, der køres rundt, må have på stationen. Den lægges ikke oven i det mindste ophold; den længste af de to gælder. Den er også den korteste tid mellem to tog, hvor lokomotivet køres rundt imellem.</value>
   </data>
   <data name="MinimumStopHelp" xml:space="preserve">
     <value>Den korteste tid, i hurtigursminutter, et tog skal blive på en station, før det må afgå.</value>
@@ -3436,5 +3436,23 @@
   </data>
   <data name="TrainNumberTaken" xml:space="preserve">
     <value>Der findes allerede et tog med dette nummer. Vælg et andet nummer.</value>
+  </data>
+  <data name="MinimumTurnaroundMinutes" xml:space="preserve">
+    <value>Mindste vendetid (hurtigur-minutter)</value>
+  </data>
+  <data name="MinimumTurnaroundMinutesHelp" xml:space="preserve">
+    <value>Den korteste tid fra et togs ankomst til afgangen for det næste tog, dets køretøjer kører. Har de to tog forskellige kategorier, gælder den længste tid, og hvor lokomotivet køres rundt om sit tog, mindst driftsstedets tid til lokomotivomløb. 0 er ingen mindste tid.</value>
+  </data>
+  <data name="ValidateTurnarounds" xml:space="preserve">
+    <value>Validér vendetider?</value>
+  </data>
+  <data name="ValidateTurnaroundsHelp" xml:space="preserve">
+    <value>Rapporterer køretøjer, der har kortere tid mellem to tog end togkategoriernes mindste vendetid eller, hvor lokomotivet køres rundt, driftsstedets tid til lokomotivomløb. Ret det ved at flytte et tog, ændre køretøjsomløbet eller sænke den krævede tid.</value>
+  </data>
+  <data name="TurnaroundTooShort" xml:space="preserve">
+    <value>Afgangen er {0} hurtigur-minutter efter ankomsten, men køretøjerne skal bruge mindst {1} til at vende.</value>
+  </data>
+  <data name="CreateAnyway" xml:space="preserve">
+    <value>Opret alligevel</value>
   </data>
 </root>

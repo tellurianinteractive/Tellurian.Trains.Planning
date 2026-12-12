@@ -88,7 +88,8 @@ Du legger til tog i dialogen **Legg til tog**. Det finnes flere alternativer:
 
 Et returtog kjører samme trasé tilbake igjen, med samme kategori og hastighet, og får det neste
 ledige tognummeret i motsatt retning. Avgangen er enten **så snart som mulig** – det
-første togets ankomst pluss tiden til å avslutte det og forberede returen – eller et tidspunkt du skriver inn,
+første togets ankomst pluss tiden til å avslutte det og forberede returen, eller tiden kjøretøyene trenger
+for å snu hvis den er lengre – eller et tidspunkt du skriver inn,
 som kan ligge både før og etter det første togets egen avgang. Kombinert med gjentatte tog
 opprettes begge retninger først og gjentas deretter, så de to retningene nummereres som par.
 

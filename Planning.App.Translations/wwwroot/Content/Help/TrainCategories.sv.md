@@ -9,6 +9,7 @@ växling. Varje kategori har:
 - ett **företag** som kör alla tåg i kategorin, vilket kan åsidosättas för enskilda tåg,
 - en **förberedelsetid** och en **avslutstid** i minuter, som används för varje nytt tåg i
   kategorin,
+- en **minsta vändtid** mellan dess tåg och nästa tåg som deras fordon kör,
 - ett **uppehållsmönster** som anger var dess tåg stannar på vägen.
 
 Ställ in de kategorier du behöver innan du tilldelar dem till tåg på fliken **Tåg**, så att varje
@@ -26,6 +27,19 @@ har, och talar om hur många som ändrades. Att tillämpa förberedelsetiden på
 ankomst; att tillämpa avslutstiden på nytt flyttar varje tågs sista avgång. Ingen av dem ändrar var
 eller när ett tåg går – varje avgång och ankomst på vägen förblir precis som den var. De två är
 separata åtgärder, så du kan ändra den ena och låta den andra vara.
+
+## Minsta vändtid
+
+Fordon som ankommer med ett tåg och avgår med nästa behöver tid för att vända. Minsta vändtid är den
+kortaste tiden från ankomst till avgång, i snabbklocksminuter. Har de två tågen olika kategorier gäller
+den längre av deras tider. Där loket måste köras runt sitt tåg räknas även driftplatsens tid för
+**lokrundgång**: den längsta av dem är den tid som behövs, och de läggs aldrig ihop. Noll betyder att
+kategorin inte har någon minsta tid.
+
+Ett returtåg som avgår **så snart som möjligt** väntar så länge, och **Bygg automatiskt** kedjar bara ihop
+tåg som lämnar den tiden. I övrigt kan du planera en kortare vändning, men du varnas när du lägger
+till tåget, och den rapporteras under **Konflikter**. Inget krävs av ett tåg som fortsätter som nästa,
+av ett växlingsuppdrag eller mellan en köromgång och nästa.
 
 ## Uppehållsmönster
 

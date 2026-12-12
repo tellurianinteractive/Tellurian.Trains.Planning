@@ -1168,13 +1168,13 @@
     <value>Plattformslängd (meter)</value>
   </data>
   <data name="LocoRunaroundHelp" xml:space="preserve">
-    <value>Hur lång tid ett lok behöver för att göra rundgång till tågets andra ände, i verklig tid. Ett värde under 10 är minuter och 10 eller mer är sekunder: 2 betyder två verkliga minuter och 90 betyder nittio verkliga sekunder. Tiden räknas om till snabbklocktid med snabbklockans hastighet och är det kortaste uppehåll ett tåg där loket körs runt får ha på stationen. Den läggs inte till minsta uppehåll; den längsta av de två gäller.</value>
+    <value>Hur lång tid ett lok behöver för att göra rundgång till tågets andra ände, i verklig tid. Ett värde under 10 är minuter och 10 eller mer är sekunder: 2 betyder två verkliga minuter och 90 betyder nittio verkliga sekunder. Tiden räknas om till snabbklocktid med snabbklockans hastighet och är det kortaste uppehåll ett tåg där loket körs runt får ha på stationen. Den läggs inte till minsta uppehåll; den längsta av de två gäller. Den är också den kortaste tiden mellan två tåg där loket körs runt däremellan.</value>
   </data>
   <data name="LocoRunaroundRealMinutes" xml:space="preserve">
     <value>Rundgång lok</value>
   </data>
   <data name="LocoRunaroundRealMinutesHelp" xml:space="preserve">
-    <value>Hur lång tid ett lok behöver för att göra rundgång till tågets andra ände, i verklig tid. Ett värde under 10 är minuter och 10 eller mer är sekunder: 2 betyder två verkliga minuter och 90 betyder nittio verkliga sekunder. Tiden räknas om till snabbklocktid med snabbklockans hastighet och är det kortaste uppehåll ett tåg där loket körs runt får ha på stationen. Den läggs inte till minsta uppehåll; den längsta av de två gäller.</value>
+    <value>Hur lång tid ett lok behöver för att göra rundgång till tågets andra ände, i verklig tid. Ett värde under 10 är minuter och 10 eller mer är sekunder: 2 betyder två verkliga minuter och 90 betyder nittio verkliga sekunder. Tiden räknas om till snabbklocktid med snabbklockans hastighet och är det kortaste uppehåll ett tåg där loket körs runt får ha på stationen. Den läggs inte till minsta uppehåll; den längsta av de två gäller. Den är också den kortaste tiden mellan två tåg där loket körs runt däremellan.</value>
   </data>
   <data name="MinimumStopHelp" xml:space="preserve">
     <value>Den kortaste tid, i snabbklocksminuter, ett tåg måste stanna på en station innan det får avgå.</value>
@@ -3436,5 +3436,23 @@
   </data>
   <data name="TrainNumberTaken" xml:space="preserve">
     <value>Det finns redan ett tåg med det här numret. Välj ett annat nummer.</value>
+  </data>
+  <data name="MinimumTurnaroundMinutes" xml:space="preserve">
+    <value>Minsta vändtid (snabbklocksminuter)</value>
+  </data>
+  <data name="MinimumTurnaroundMinutesHelp" xml:space="preserve">
+    <value>Den kortaste tiden från ett tågs ankomst till avgången för nästa tåg som dess fordon kör. Har de två tågen olika kategorier gäller den längre tiden, och där loket körs runt sitt tåg minst driftplatsens tid för lokrundgång. 0 är ingen minsta tid.</value>
+  </data>
+  <data name="ValidateTurnarounds" xml:space="preserve">
+    <value>Validera vändtider?</value>
+  </data>
+  <data name="ValidateTurnaroundsHelp" xml:space="preserve">
+    <value>Rapporterar fordon som har kortare tid mellan två tåg än tågkategoriernas minsta vändtid eller, där loket körs runt, driftplatsens tid för lokrundgång. Åtgärda det genom att flytta ett tåg, ändra fordonsomloppet eller sänka den nödvändiga tiden.</value>
+  </data>
+  <data name="TurnaroundTooShort" xml:space="preserve">
+    <value>Avgången är {0} snabbklocksminuter efter ankomsten, men fordonen behöver minst {1} för att vända.</value>
+  </data>
+  <data name="CreateAnyway" xml:space="preserve">
+    <value>Skapa ändå</value>
   </data>
 </root>
