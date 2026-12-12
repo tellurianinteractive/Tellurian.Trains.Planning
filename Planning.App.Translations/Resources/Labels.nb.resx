@@ -3434,4 +3434,7 @@
   <data name="TrackSpeedLimitHelp" xml:space="preserve">
     <value>Den høyeste farten på dette sporet i skala-km/t. Et tog som ankommer til eller går fra sporet, kjører sporets lengde med høyst denne farten, så et sakte sidespor tar lengre tid enn et hovedspor. La feltet stå tomt hvis sporet ikke har sin egen grense.</value>
   </data>
+  <data name="TrainNumberTaken" xml:space="preserve">
+    <value>Det finnes allerede et tog med dette nummeret. Velg et annet nummer.</value>
+  </data>
 </root>

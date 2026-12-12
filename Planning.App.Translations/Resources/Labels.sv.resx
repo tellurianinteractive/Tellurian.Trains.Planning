@@ -3434,4 +3434,7 @@
   <data name="TrackSpeedLimitHelp" xml:space="preserve">
     <value>Den högsta hastigheten på det här spåret i skal-km/h. Ett tåg som ankommer till eller avgår från spåret kör spårets längd med högst denna hastighet, så ett långsamt sidospår tar längre tid än ett huvudspår. Lämna fältet tomt om spåret inte har en egen gräns.</value>
   </data>
+  <data name="TrainNumberTaken" xml:space="preserve">
+    <value>Det finns redan ett tåg med det här numret. Välj ett annat nummer.</value>
+  </data>
 </root>

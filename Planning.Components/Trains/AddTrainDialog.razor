@@ -262,6 +262,7 @@
         if (timetable.TrainCategories.FirstOrDefault(c => c.Id == _categoryId) is not { } category) return;
         if (layout.OperationLocations.FirstOrDefault(l => l.Id == _fromId) is not { } from) return;
         if (!TryParseTime(_time, out var startTime)) { _error = "InvalidTime"; return; }
+        if (plan.IsTrainNumberTaken(category, _number)) { _error = "TrainNumberTaken"; return; }
 
         // A shunting task is finished here: it has no destination to reach, nothing to return from and
         // nothing to repeat, so none of what follows applies to it.

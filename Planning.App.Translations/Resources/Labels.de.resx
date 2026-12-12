@@ -3434,4 +3434,7 @@
   <data name="TrackSpeedLimitHelp" xml:space="preserve">
     <value>Die höchste Geschwindigkeit auf diesem Gleis in Maßstabs-km/h. Ein Zug, der auf diesem Gleis ankommt oder von ihm abfährt, fährt die Länge des Gleises mit höchstens dieser Geschwindigkeit, sodass ein langsames Nebengleis länger dauert als ein Hauptgleis. Lass das Feld leer, wenn das Gleis keine eigene Grenze hat.</value>
   </data>
+  <data name="TrainNumberTaken" xml:space="preserve">
+    <value>Es gibt bereits einen Zug mit dieser Nummer. Wähle eine andere Nummer.</value>
+  </data>
 </root>

@@ -3448,4 +3448,7 @@
   <data name="TrackSpeedLimitHelp" xml:space="preserve">
     <value>The highest speed on this track, in scale km/h. A train arriving on or leaving from the track runs its length at no more than this, so a slow siding takes longer than a main track. Leave it empty for no limit of its own.</value>
   </data>
+  <data name="TrainNumberTaken" xml:space="preserve">
+    <value>There is already a train with this number. Choose another number.</value>
+  </data>
 </root>
