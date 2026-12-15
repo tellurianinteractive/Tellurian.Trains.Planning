@@ -9,6 +9,7 @@ skifting. Hver kategori har:
 - et **selskap** som kjører alle tog i kategorien, og som kan overstyres for enkelttog,
 - en **forberedelsestid** og en **avslutningstid** i minutter, som brukes for hvert nytt tog i
   kategorien,
+- en **minste vendetid** mellom togene og de neste togene kjøretøyene deres kjører,
 - et **stoppmønster** som angir hvor togene stopper underveis.
 
 Sett opp kategoriene du trenger før du tildeler dem til tog på fanen **Tog**, slik at hvert
@@ -26,6 +27,19 @@ har, og forteller hvor mange som ble endret. Å bruke forberedelsestiden på nyt
 ankomst; å bruke avslutningstiden på nytt flytter hvert togs siste avgang. Ingen av dem endrer hvor
 eller når et tog kjører – hver avgang og ankomst underveis forblir akkurat som den var. De to er
 separate handlinger, så du kan endre den ene og la den andre være.
+
+## Minste vendetid
+
+Kjøretøy som ankommer med ett tog og går med det neste, trenger tid for å snu. Den minste vendetiden er
+den korteste tiden fra ankomst til avgang, i hurtigklokke-minutter. Har de to togene ulike kategorier,
+gjelder den lengste av tidene deres. Der lokomotivet må gå rundt toget sitt, teller også driftsstedets
+tid for **lokomotivomløp**: den lengste av dem er tiden som trengs, og de legges aldri sammen. Null betyr
+at kategorien ikke har noen minste tid.
+
+Et returtog som går **så snart som mulig**, venter så lenge, og **Bygg automatisk** kjeder bare sammen tog
+som gir den tiden. Ellers kan du planlegge en kortere vending, men du blir advart når du legger til
+toget, og den meldes under **Konflikter**. Det kreves ingenting av et tog som fortsetter som det neste,
+av et skifteoppdrag eller mellom én kjøresesjon og den neste.
 
 ## Stoppmønster
 

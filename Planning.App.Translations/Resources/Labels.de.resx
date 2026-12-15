@@ -1168,13 +1168,13 @@
     <value>Bahnsteiglänge (Meter)</value>
   </data>
   <data name="LocoRunaroundHelp" xml:space="preserve">
-    <value>Wie lange eine Lok braucht, um an das andere Zugende umzusetzen, in echter Zeit. Ein Wert unter 10 sind Minuten, ab 10 Sekunden: 2 bedeutet zwei echte Minuten und 90 bedeutet neunzig echte Sekunden. Die Zeit wird mit der Geschwindigkeit der Schnelluhr in Schnelluhrzeit umgerechnet und ist der kürzeste Halt, den ein Zug mit umgesetzter Lok an der Station haben darf. Sie wird nicht zum Mindesthalt addiert; es gilt die längere der beiden Zeiten.</value>
+    <value>Wie lange eine Lok braucht, um an das andere Zugende umzusetzen, in echter Zeit. Ein Wert unter 10 sind Minuten, ab 10 Sekunden: 2 bedeutet zwei echte Minuten und 90 bedeutet neunzig echte Sekunden. Die Zeit wird mit der Geschwindigkeit der Schnelluhr in Schnelluhrzeit umgerechnet und ist der kürzeste Halt, den ein Zug mit umgesetzter Lok an der Station haben darf. Sie wird nicht zum Mindesthalt addiert; es gilt die längere der beiden Zeiten. Sie ist auch die kürzeste Zeit zwischen zwei Zügen, wenn die Lok dazwischen umgesetzt wird.</value>
   </data>
   <data name="LocoRunaroundRealMinutes" xml:space="preserve">
     <value>Lok umsetzen</value>
   </data>
   <data name="LocoRunaroundRealMinutesHelp" xml:space="preserve">
-    <value>Wie lange eine Lok braucht, um an das andere Zugende umzusetzen, in echter Zeit. Ein Wert unter 10 sind Minuten, ab 10 Sekunden: 2 bedeutet zwei echte Minuten und 90 bedeutet neunzig echte Sekunden. Die Zeit wird mit der Geschwindigkeit der Schnelluhr in Schnelluhrzeit umgerechnet und ist der kürzeste Halt, den ein Zug mit umgesetzter Lok an der Station haben darf. Sie wird nicht zum Mindesthalt addiert; es gilt die längere der beiden Zeiten.</value>
+    <value>Wie lange eine Lok braucht, um an das andere Zugende umzusetzen, in echter Zeit. Ein Wert unter 10 sind Minuten, ab 10 Sekunden: 2 bedeutet zwei echte Minuten und 90 bedeutet neunzig echte Sekunden. Die Zeit wird mit der Geschwindigkeit der Schnelluhr in Schnelluhrzeit umgerechnet und ist der kürzeste Halt, den ein Zug mit umgesetzter Lok an der Station haben darf. Sie wird nicht zum Mindesthalt addiert; es gilt die längere der beiden Zeiten. Sie ist auch die kürzeste Zeit zwischen zwei Zügen, wenn die Lok dazwischen umgesetzt wird.</value>
   </data>
   <data name="MinimumStopHelp" xml:space="preserve">
     <value>Die kürzeste Zeit in Schnelluhr-Minuten, die ein Zug an einer Station bleiben muss, bevor er abfahren darf.</value>
@@ -3433,5 +3433,26 @@
   </data>
   <data name="TrackSpeedLimitHelp" xml:space="preserve">
     <value>Die höchste Geschwindigkeit auf diesem Gleis in Maßstabs-km/h. Ein Zug, der auf diesem Gleis ankommt oder von ihm abfährt, fährt die Länge des Gleises mit höchstens dieser Geschwindigkeit, sodass ein langsames Nebengleis länger dauert als ein Hauptgleis. Lass das Feld leer, wenn das Gleis keine eigene Grenze hat.</value>
+  </data>
+  <data name="TrainNumberTaken" xml:space="preserve">
+    <value>Es gibt bereits einen Zug mit dieser Nummer. Wähle eine andere Nummer.</value>
+  </data>
+  <data name="MinimumTurnaroundMinutes" xml:space="preserve">
+    <value>Mindestwendezeit (Schnelluhr-Minuten)</value>
+  </data>
+  <data name="MinimumTurnaroundMinutesHelp" xml:space="preserve">
+    <value>Die kürzeste Zeit von der Ankunft eines Zuges bis zur Abfahrt des nächsten Zuges, den seine Fahrzeuge fahren. Haben die beiden Züge verschiedene Kategorien, gilt die längere Zeit, und wo die Lok umgesetzt wird, mindestens die Zeit der Betriebsstelle für das Umsetzen der Lok. 0 bedeutet keine Mindestzeit.</value>
+  </data>
+  <data name="ValidateTurnarounds" xml:space="preserve">
+    <value>Wendezeiten prüfen?</value>
+  </data>
+  <data name="ValidateTurnaroundsHelp" xml:space="preserve">
+    <value>Meldet Fahrzeuge, die zwischen zwei Zügen weniger Zeit haben als die Mindestwendezeit der Zugkategorien oder, wo die Lok umgesetzt wird, die Zeit der Betriebsstelle für das Umsetzen der Lok. Behebe es, indem du einen Zug verschiebst, den Fahrzeugumlauf änderst oder die erforderliche Zeit senkst.</value>
+  </data>
+  <data name="TurnaroundTooShort" xml:space="preserve">
+    <value>Die Abfahrt liegt {0} Schnelluhr-Minuten nach der Ankunft, aber die Fahrzeuge brauchen mindestens {1} zum Wenden.</value>
+  </data>
+  <data name="CreateAnyway" xml:space="preserve">
+    <value>Trotzdem anlegen</value>
   </data>
 </root>

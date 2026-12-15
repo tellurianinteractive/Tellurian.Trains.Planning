@@ -512,4 +512,46 @@ public class PlanCreateTrainTests
             ["2", "2", "1", "2"],
             train.Calls.Select(call => call.Track.Number).ToArray());
     }
+
+    // ---- A train that can't be created leaves the plan as it was ----------------------------------
+
+    [TestMethod]
+    public void ATrainWithNoTrackAtALocationOnItsWayIsNotLeftInThePlan()
+    {
+        var plan = SimplePlan();
+        Location(plan, "E").Tracks.Clear();
+
+        Assert.IsNull(plan.Create(Passenger, Location(plan, "M2"), Location(plan, "Hm"), Start));
+
+        Assert.IsEmpty(plan.Timetable.Trains);
+    }
+
+    [TestMethod]
+    [DataRow(8)]
+    [DataRow(23)] // Runs outside the plan's operating window, so the add is undone.
+    public void ATrainWithANumberAlreadyTakenIsRefusedAndTheExistingTrainKept(int hour)
+    {
+        var plan = SimplePlan();
+        var existing = plan.Create(Passenger, Location(plan, "M2"), Location(plan, "Hm"), Start, number: 100);
+        Assert.IsNotNull(existing);
+
+        Assert.IsNull(plan.Create(Passenger, Location(plan, "M2"), Location(plan, "Hm"), Time.FromHourAndMinute(hour, 59), number: 100));
+
+        Assert.AreSame(existing, plan.Timetable.Trains.Single());
+    }
+
+    [TestMethod]
+    [DataRow(8)]
+    [DataRow(23)]
+    public void AShuntingTaskWithANumberAlreadyTakenIsRefusedAndTheExistingTaskKept(int hour)
+    {
+        var plan = SimplePlan();
+        var shunting = new TrainCategory { Id = 4, Name = "Shunting", Prefix = "S", IsShunting = true };
+        var existing = plan.CreateShuntingTask(shunting, Location(plan, "M2"), Start, 30, 100);
+        Assert.IsNotNull(existing);
+
+        Assert.IsNull(plan.CreateShuntingTask(shunting, Location(plan, "M2"), Time.FromHourAndMinute(hour, 59), 30, 100));
+
+        Assert.AreSame(existing, plan.Timetable.Trains.Single());
+    }
 }

@@ -284,6 +284,16 @@ public static class PlanExtensions
         }
 
         /// <summary>
+        /// Whether the timetable already has a train that a new one of <paramref name="category"/> with this
+        /// number could not be told apart from: the same number within the same company, or within the same
+        /// category where there is no company.
+        /// </summary>
+        /// <param name="category">The category of the new train.</param>
+        /// <param name="number">The number of the new train.</param>
+        public bool IsTrainNumberTaken(TrainCategory category, int number) =>
+            plan.Timetable.Trains.Contains(new Train(0, category, number) { Sessions = Sessions.All });
+
+        /// <summary>
         /// Suggests the default number for a new train of <paramref name="category"/> running from
         /// <paramref name="from"/> to <paramref name="to"/>: the next free number for the category whose parity
         /// matches the train's starting direction along the shortest path — odd when the first leg runs downwards
@@ -344,7 +354,8 @@ public static class PlanExtensions
         /// <param name="reversible">Whether the train can be driven from either end (see <see cref="Train.IsReversible"/>). When
         /// it can, a reversal on the route is given no time for a locomotive runaround.</param>
         /// <returns>The created train, already added to the timetable, or <c>null</c> when no train could be built
-        /// (origin equals destination, no path exists, or a location on the path has no track) or the finished
+        /// (origin equals destination, no path exists, a location on the path has no track, or the number is
+        /// taken, see <c>IsTrainNumberTaken</c>) or the finished
         /// train does not fit the plan's operating window (see <c>FitsWithinOperatingWindow</c>).</returns>
         public Train? Create(TrainCategory category, OperationLocation from, OperationLocation to, Time startTime, int? preparationMinutes = null, int? finishingMinutes = null, int? maxSpeed = null, int? number = null, bool reversible = false)
         {
@@ -364,7 +375,18 @@ public static class PlanExtensions
             var settings = plan.Timetable.Settings.TimeAndSpeed;
             var directionChanges = path.DirectionChanges.ToHashSet();
 
+            // Every location needs a track. Found before the train is added, so a train that can't be built is never in the plan.
+            var tracks = new List<StationTrack>(locations.Count);
+            for (var i = 0; i < locations.Count; i++)
+            {
+                var previous = i > 0 ? locations[i - 1] : null;
+                var next = i < locations.Count - 1 ? locations[i + 1] : null;
+                if (locations[i].PreferredTrack(plan.Timetable, previous, next, Preference(StandsAt(i))) is not { } track) return null;
+                tracks.Add(track);
+            }
+
             var trainNumber = number ?? plan.Timetable.NextTrainNumber(category, IsDownward(path));
+            if (plan.IsTrainNumberTaken(category, trainNumber)) return null;
             var train = new Train(plan.NextTrainId, category, trainNumber) { Sessions = Sessions.All, MaxSpeed = maxSpeed, IsReversible = reversible };
             plan.Timetable.Add(train);
 
@@ -375,10 +397,7 @@ public static class PlanExtensions
             for (var i = 0; i < locations.Count; i++)
             {
                 var location = locations[i];
-                var previous = i > 0 ? locations[i - 1] : null;
-                var next = i < locations.Count - 1 ? locations[i + 1] : null;
-                var stops = StandsAt(i);
-                if (location.PreferredTrack(plan.Timetable, previous, next, Preference(stops)) is not { } track) return null;
+                var track = tracks[i];
 
                 Time arrival, departure;
                 bool isArrival, isDeparture;
@@ -514,6 +533,7 @@ public static class PlanExtensions
             if (location.PreferredTrack(plan.Timetable, null, null, TrackPreference.MainTrack) is not { } track) return null;
 
             var taskNumber = number ?? plan.Timetable.NextShuntingTaskNumber(category);
+            if (plan.IsTrainNumberTaken(category, taskNumber)) return null;
             var train = new Train(plan.NextTrainId, category, taskNumber) { Sessions = Sessions.All };
             plan.Timetable.Add(train);
 
@@ -578,7 +598,8 @@ public static class PlanExtensions
         /// <remarks>
         /// When <paramref name="departureTime"/> is <c>null</c> the return departs as soon as it can: the
         /// train's arrival at its terminus, plus <paramref name="finishingMinutes"/> to finish that train and
-        /// <paramref name="preparationMinutes"/> to prepare this one. Any other departure time is taken as
+        /// <paramref name="preparationMinutes"/> to prepare this one, or the turnaround the vehicles need where
+        /// that is longer (see <see cref="RequiredTurnaround"/>). Any other departure time is taken as
         /// given and may fall before the train's own departure, which simply makes the return the earlier of
         /// the two workings. The return takes the next free number of its own direction's parity, so it and
         /// the train it returns from are numbered as a pair.
@@ -603,7 +624,7 @@ public static class PlanExtensions
 
             var preparation = preparationMinutes ?? category.DefaultPreparationMinutes;
             var finishing = finishingMinutes ?? category.DefaultFinishingMinutes;
-            var departure = departureTime ?? calls[^1].Arrival.AddMinutes(finishing + preparation);
+            var departure = departureTime ?? calls[^1].Arrival.AddMinutes(Math.Max(finishing + preparation, plan.TurnaroundForReturn(train).Minutes));
 
             return plan.Create(category, calls[^1].OperationLocation, calls[0].OperationLocation,
                 departure, preparationMinutes, finishingMinutes, train.MaxSpeed, number, train.IsReversible);

@@ -139,6 +139,13 @@ else
                                     @onclick="ReapplyFinishingMinutes"><i class="fa-solid fa-rotate"></i> @Translator("Reapply")</button>
                         </span>
                     </div>
+                    @if (!Editing.IsShunting)
+                    {
+                        <div class="field">
+                            <HelpLabel For="MinimumTurnaroundMinutes" />
+                            <input type="number" class="short" min="0" @bind="Editing.MinimumTurnaroundMinutes" @bind:after="OnEdited" />
+                        </div>
+                    }
                     <div class="field">
                         <label>@Translator("ExcludeFromAutomaticScheduling")</label>
                         <input type="checkbox" @bind="Editing.ExcludeFromAutomaticScheduling" @bind:after="OnEdited" />

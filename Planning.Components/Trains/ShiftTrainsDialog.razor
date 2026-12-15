@@ -39,6 +39,10 @@
                 @if (_opposite)
                 {
                     <p class="hint">@Translator("OppositeDirectionHint")</p>
+                    @if (TurnaroundWarning is { } warning)
+                    {
+                        <p class="warning">@warning</p>
+                    }
                 }
 
                 <fieldset>
@@ -141,6 +145,19 @@
             return count > 1
                 ? string.Format(Culture, Translator("ShiftPreviewMany"), count, signed, first.HHMM(), first.AddMinutes(minutes).HHMM())
                 : string.Format(Culture, Translator("ShiftPreview"), signed, first.HHMM(), first.AddMinutes(minutes).HHMM());
+        }
+    }
+
+    // A copy running back so soon that the vehicles can't turn round is made all the same, but said beforehand.
+    private string? TurnaroundWarning
+    {
+        get
+        {
+            if (Plan is not { } plan || !TryResolveMinutes(out var minutes)) return null;
+            foreach (var train in SelectedTrains)
+                if (plan.ShortTurnaroundForClone(train, minutes) is { } turnaround)
+                    return $"{train}: {string.Format(Culture, Translator("TurnaroundTooShort"), turnaround.Available, turnaround.Required)}";
+            return null;
         }
     }
 

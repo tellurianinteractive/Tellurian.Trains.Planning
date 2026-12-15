@@ -9,6 +9,7 @@ Rangieren. Jede Kategorie hat:
 - eine **Gesellschaft**, die alle Züge der Kategorie betreibt und für einzelne Züge überschrieben werden kann,
 - eine **Vorbereitungszeit** und eine **Abschlusszeit** in Minuten, die für jeden neuen Zug der
   Kategorie verwendet werden,
+- eine **Mindestwendezeit** zwischen ihren Zügen und den nächsten Zügen, die deren Fahrzeuge fahren,
 - ein **Haltemuster**, das angibt, wo ihre Züge unterwegs halten.
 
 Richte die benötigten Kategorien ein, bevor du sie im Reiter **Züge** Zügen zuweist, damit jeder
@@ -26,6 +27,19 @@ hat, und sagt dir, wie viele geändert wurden. Das erneute Anwenden der Vorberei
 das erneute Anwenden der Abschlusszeit verschiebt die letzte Abfahrt jedes Zuges. Keines von beiden ändert, wo
 oder wann ein Zug fährt – jede Abfahrt und Ankunft unterwegs bleibt genau, wie sie war. Die beiden sind
 getrennte Aktionen, sodass du die eine ändern und die andere unverändert lassen kannst.
+
+## Mindestwendezeit
+
+Fahrzeuge, die mit einem Zug ankommen und mit dem nächsten abfahren, brauchen Zeit zum Wenden. Die
+Mindestwendezeit ist die kürzeste Zeit von der Ankunft bis zur Abfahrt, in Schnelluhr-Minuten. Haben die
+beiden Züge verschiedene Kategorien, gilt die längere ihrer Zeiten. Wo die Lok umgesetzt werden muss, zählt
+auch die Zeit der Betriebsstelle für das **Umsetzen der Lok**: Die längste davon ist die nötige Zeit, sie
+werden nie addiert. Null bedeutet, dass die Kategorie keine Mindestzeit hat.
+
+Ein Gegenzug, der **so bald wie möglich** abfährt, wartet so lange, und **Automatisch erstellen** verkettet nur
+Züge, die diese Zeit lassen. Sonst kannst du eine kürzere Wende planen, wirst aber beim Hinzufügen des
+Zuges gewarnt, und sie wird unter **Konflikte** gemeldet. Nichts verlangt wird von einem Zug, der als der
+nächste weiterfährt, von einer Rangieraufgabe oder zwischen einer Fahrrunde und der nächsten.
 
 ## Haltemuster
 

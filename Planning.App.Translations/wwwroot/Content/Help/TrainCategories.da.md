@@ -9,6 +9,7 @@ rangering. Hver kategori har:
 - et **selskab**, der kører alle tog i kategorien, og som kan tilsidesættes for enkelte tog,
 - en **forberedelsestid** og en **afslutningstid** i minutter, der bruges for hvert nyt tog i
   kategorien,
+- en **mindste vendetid** mellem dens tog og de næste tog, deres køretøjer kører,
 - et **standsningsmønster**, der angiver, hvor dens tog standser undervejs.
 
 Opsæt de kategorier, du har brug for, før du tildeler dem til tog på fanen **Tog**, så hvert
@@ -26,6 +27,19 @@ har, og fortæller dig, hvor mange der blev ændret. Genanvendelse af forberedel
 ankomst; genanvendelse af afslutningstiden flytter hvert togs sidste afgang. Ingen af dem ændrer, hvor
 eller hvornår et tog kører – hver afgang og ankomst undervejs forbliver præcis, som den var. De to er
 separate handlinger, så du kan ændre den ene og lade den anden være.
+
+## Mindste vendetid
+
+Køretøjer, der ankommer med ét tog og afgår med det næste, skal bruge tid til at vende. Den mindste
+vendetid er den korteste tid fra ankomst til afgang, i hurtigur-minutter. Har de to tog forskellige
+kategorier, gælder den længste af deres tider. Hvor lokomotivet skal køres rundt om sit tog, tæller
+driftsstedets tid til **lokomotivomløb** også med: den længste af dem er den nødvendige tid, og de
+lægges aldrig sammen. Nul betyder, at kategorien ikke har nogen mindste tid.
+
+Et returtog, der afgår **så hurtigt som muligt**, venter så længe, og **Byg automatisk** sammenkæder kun
+tog, der levner den tid. Ellers kan du godt planlægge en kortere vending, men du advares, når du
+tilføjer toget, og den rapporteres under **Konflikter**. Der kræves intet af et tog, der fortsætter som
+det næste, af en rangeropgave eller mellem én køresession og den næste.
 
 ## Standsningsmønster
 

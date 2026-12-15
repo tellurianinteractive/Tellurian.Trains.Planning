@@ -129,8 +129,13 @@
                 <p class="error">@Translator(_error)</p>
             }
 
+            @if (IsWarned)
+            {
+                <p class="warning">@_turnaroundWarning</p>
+            }
+
             <div class="actions">
-                <button class="primary" disabled="@(!CanCreate)" @onclick="Create">@Translator("Create")</button>
+                <button class="primary" disabled="@(!CanCreate)" @onclick="Create">@Translator(IsWarned ? "CreateAnyway" : "Create")</button>
                 <button @onclick="Abort">@Translator("Abort")</button>
             </div>
         </div>
@@ -182,6 +187,13 @@
     // button disabled and lets the field show what was typed rather than an old value.
     private int? _durationMinutes = 30;
     private string? _error;
+
+    // The planner is told once that the return departs too early for the vehicles to turn round, and creates the
+    // trains all the same by pressing again. Changing anything the turnaround depends on takes the warning away.
+    private string? _turnaroundWarning;
+    private object? _warnedFor;
+    private object TurnaroundInputs => (_categoryId, _fromId, _toId, _time, _returnTime, _preparationMinutes, (_finishingMinutes, _speed, _reversible, _return, _returnAsSoonAsPossible));
+    private bool IsWarned => _turnaroundWarning is not null && TurnaroundInputs.Equals(_warnedFor);
 
     private TrainCategory? SelectedCategory => CategoryChoices.FirstOrDefault(c => c.Id == _categoryId);
 
@@ -262,6 +274,7 @@
         if (timetable.TrainCategories.FirstOrDefault(c => c.Id == _categoryId) is not { } category) return;
         if (layout.OperationLocations.FirstOrDefault(l => l.Id == _fromId) is not { } from) return;
         if (!TryParseTime(_time, out var startTime)) { _error = "InvalidTime"; return; }
+        if (plan.IsTrainNumberTaken(category, _number)) { _error = "TrainNumberTaken"; return; }
 
         // A shunting task is finished here: it has no destination to reach, nothing to return from and
         // nothing to repeat, so none of what follows applies to it.
@@ -288,32 +301,42 @@
             returnTime = entered;
         }
 
-        Train? first;
+        var general = timetable.Settings.General;
+        var (planStart, planEnd) = (general.StartTime, general.EndTime);
+        IReadOnlyList<Train> trains;
         if (_repeat)
         {
             if (!TryParseTime(_endTime, out var endTime)) { _error = "InvalidTime"; return; }
             if (_interval < 1) { _error = "InvalidMinutes"; return; }
 
-            var trains = _return
+            trains = _return
                 ? plan.CreateRepeatingWithReturn(category, from, to, startTime, endTime, _interval, returnTime, _preparationMinutes, _finishingMinutes, _speed, _number, _reversible)
                 : plan.CreateRepeating(category, from, to, startTime, endTime, _interval, _preparationMinutes, _finishingMinutes, _speed, _number, _reversible);
             if (trains.Count == 0) { _error = _return ? "CouldNotCreateTrainPair" : "NoPathBetweenStations"; return; }
-            first = trains[0];
         }
         else if (_return)
         {
-            var trains = plan.CreateWithReturn(category, from, to, startTime, returnTime, _preparationMinutes, _finishingMinutes, _speed, _number, _reversible);
+            trains = plan.CreateWithReturn(category, from, to, startTime, returnTime, _preparationMinutes, _finishingMinutes, _speed, _number, _reversible);
             if (trains.Count == 0) { _error = "CouldNotCreateTrainPair"; return; }
-            first = trains[0];
         }
         else
         {
-            first = plan.Create(category, from, to, startTime, _preparationMinutes, _finishingMinutes, _speed, _number, _reversible);
-            if (first is null) { _error = "NoPathBetweenStations"; return; }
+            if (plan.Create(category, from, to, startTime, _preparationMinutes, _finishingMinutes, _speed, _number, _reversible) is not { } train) { _error = "NoPathBetweenStations"; return; }
+            trains = [train];
+        }
+
+        if (returnTime is { } departure && !IsWarned && plan.ShortTurnaroundForReturn(trains[0], departure) is { } turnaround)
+        {
+            // The arrival is known only once the trains are built, so they are taken back until the planner confirms.
+            foreach (var created in trains) timetable.Trains.Remove(created);
+            (general.StartTime, general.EndTime) = (planStart, planEnd);
+            _turnaroundWarning = string.Format(Culture, Translator("TurnaroundTooShort"), turnaround.Available, turnaround.Required);
+            _warnedFor = TurnaroundInputs;
+            return;
         }
 
         ScheduleState.SaveAndNotify();
-        await OnCreated.InvokeAsync(first);
+        await OnCreated.InvokeAsync(trains[0]);
     }
 
     private Task Abort() => OnClosed.InvokeAsync();
