@@ -5,7 +5,7 @@
     <Description>Planning utilities for creating layouts, timetables and schedules.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Tellurian.Utilities" Version="3.0.0" />
+    <PackageReference Include="Tellurian.Utilities" Version="3.0.1" />
     <PackageReference Include="Tellurian.Trains.Models.Timetables" Version="$(ModelsVersion)" />
   </ItemGroup>
 </Project>

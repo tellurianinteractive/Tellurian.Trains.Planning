@@ -1,5 +1,22 @@
 # Versionsnyheter
 
+## Version 1.14.0
+Utgiven 2026-12-15
+
+### Nya funktioner
+
+- **Minsta vändtid för varje tågkategori.** På fliken **Tågkategorier** är **Minsta vändtid (snabbklocksminuter)** den kortaste tid fordonen behöver från ett tågs ankomst till avgången för nästa tåg de går i. Har de två tågen olika kategorier gäller den längre vändtiden, och där loket går runt sitt tåg minst stationens tid för **Rundgång lok**; de läggs aldrig ihop. 0 betyder ingen minsta tid.
+- **Returtåg och automatiska omlopp lämnar vändtiden.** Ett returtåg som avgår **Så tidigt som möjligt** väntar den vändtid dess fordon behöver, och **Bygg automatiskt** under **Omlopp** kopplar bara ihop tåg som lämnar den.
+- **En varning när vändtiden är för kort.** Att lägga till ett tåg, kopiera det för att gå tillbaka och lägga till det i ett omlopp varnar när fordonen får kortare tid än de behöver. Varningen hindrar dig inte: en kortare vändtid kan ändå planeras.
+
+### Ändringar
+
+- **Befintliga planer kan få nya varningar.** **Validera vändtider?** under **Inställningar** är på från början, så för korta vändtider redovisas under **Konflikter**. Stäng av den, eller sänk de tider som krävs, där det inte är önskat. **Bygg automatiskt** kan göra fler omlopp än tidigare.
+
+### Rättningar
+
+- **Ett tåg som inte kan skapas lämnar planen orörd.** En plats utan användbart spår lämnar inte längre ett ofullständigt tåg i planen, och ett tågnummer som redan används avvisas med ett meddelande, i stället för att ge ett tåg som aldrig lades till eller ta bort det befintliga tåget med det numret.
+
 ## Version 1.13.0
 Utgiven 2026-12-10
 

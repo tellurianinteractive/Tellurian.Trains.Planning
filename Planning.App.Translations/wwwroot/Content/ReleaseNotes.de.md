@@ -1,5 +1,22 @@
 # Versionshinweise
 
+## Version 1.14.0
+Veröffentlicht am 2026-12-15
+
+### Neue Funktionen
+
+- **Mindestwendezeit für jede Zugkategorie.** Im Reiter **Zugkategorien** ist **Mindestwendezeit (Schnelluhr-Minuten)** die kürzeste Zeit, die die Fahrzeuge von der Ankunft eines Zuges bis zur Abfahrt des nächsten Zuges brauchen, in dem sie laufen. Haben die beiden Züge verschiedene Kategorien, gilt die längere Mindestwendezeit, und wo die Lok um ihren Zug umsetzt, mindestens die Zeit **Lok umsetzen** des Bahnhofs; sie werden nie zusammengezählt. 0 heißt keine Mindestzeit.
+- **Rückfahrten und automatische Umläufe lassen die Wendezeit.** Eine Rückfahrt, die **So früh wie möglich** abfährt, wartet die Wendezeit ab, die ihre Fahrzeuge brauchen, und **Automatisch erstellen** unter **Umläufe** verbindet nur Züge, die sie lassen.
+- **Eine Warnung, wenn die Wendezeit zu kurz ist.** Beim Hinzufügen eines Zuges, beim Kopieren für die Rückfahrt und beim Hinzufügen zu einem Umlauf wird gewarnt, wenn die Fahrzeuge weniger Zeit bekommen, als sie brauchen. Die Warnung hält dich nicht auf: eine kürzere Wendezeit lässt sich trotzdem planen.
+
+### Änderungen
+
+- **Bestehende Pläne können neue Warnungen bekommen.** **Wendezeiten prüfen?** unter **Einstellungen** ist von Anfang an eingeschaltet, sodass zu kurze Wendezeiten unter **Konflikte** gemeldet werden. Schalte es aus oder senke die verlangten Zeiten, wo das nicht gewünscht ist. **Automatisch erstellen** kann mehr Umläufe bilden als bisher.
+
+### Fehlerbehebungen
+
+- **Ein Zug, der nicht angelegt werden kann, lässt den Plan unverändert.** Eine Betriebsstelle ohne brauchbares Gleis hinterlässt keinen unvollständigen Zug mehr im Plan, und eine schon vergebene Zugnummer wird mit einer Meldung abgelehnt, statt einen Zug zu ergeben, der nie hinzugefügt wurde, oder den bestehenden Zug mit dieser Nummer zu entfernen.
+
 ## Version 1.13.0
 Veröffentlicht am 2026-12-10
 

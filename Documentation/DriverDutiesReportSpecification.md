@@ -537,9 +537,9 @@ Both answer questions that arise mid-duty: *where does this line go?* and *which
 this industry hang off?* Both are also compact — a diagram and a short table — which is what makes
 the one-page rule (D4) hold now that the authored markdown has moved out to §5.5.
 
-**Reuse for the topology.** `TopologyDiagram.Build(layout)` in
-`Planning.Components/Shared/TopologyDiagram.cs` is a static pure function returning a record
-of nodes, lines and connectors; `TopologyView.razor` renders it as SVG. Both are reusable as-is —
+**Reuse for the topology.** `TopologyDiagram.Build(timetable)`, in the `Tellurian.Trains.Models.Timetables`
+package since its version 1.5.0 so that Train Dispatch draws the same map, is a static pure function returning
+a record of nodes and sections; `TopologyView.razor` renders it as SVG. Both are reusable as-is —
 the report needs no topology drawing code of its own, only a print-appropriate size. Being SVG, it
 prints reliably (D8).
 
@@ -1839,7 +1839,8 @@ serves both), `TrainPartTractionData.cs` and `TrainPartWagonsetData.cs`, `DutyTr
 `BlankDutyPage.razor`, `DutyInformationPage.razor`, and the unimplemented
 `Scheduling/Extensions/TrainPartExtensions.cs`, whose `TractionData` stub could not carry the session
 settings the block needs. `TopologyDiagram.cs` and `SvgText.cs` moved from `Planning.App` into
-`Planning.Components.Shared` so the report can reach them.
+`Planning.Components.Shared` so the report can reach them; `TopologyDiagram` later moved on to the
+`Tellurian.Trains.Models.Timetables` package (1.5.0).
 
 ---
 

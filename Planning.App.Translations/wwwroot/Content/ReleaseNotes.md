@@ -1,5 +1,22 @@
 # Release notes
 
+## Release 1.14.0
+Released 2026-12-15
+
+### New features
+
+- **Minimum turnaround for each train category.** On the **Train categories** tab, **Minimum turnaround (fast-clock minutes)** is the shortest time vehicles need from one train's arrival to the departure of the next train they work. Where the two trains have different categories the longer minimum applies, and where the locomotive is run round its train, at least the station's **Loco runaround** time; they are never added together. 0 means no minimum.
+- **Return trains and automatic schedules leave the turnaround.** A return train that departs **As soon as possible** waits for the turnaround its vehicles need, and **Build automatically** under **Schedules** joins only trains that leave it.
+- **A warning when a turnaround is too short.** Adding a train, cloning it to run back and adding it to a schedule warn when the vehicles get less time than they need. The warning doesn't stop you: a shorter turnaround can still be planned.
+
+### Changes
+
+- **Existing plans can get new warnings.** **Validate turnarounds?** under **Settings** is on by default, so turnarounds that are too short are reported under **Conflicts**. Turn it off, or lower the times required, where that is not wanted. **Build automatically** may make more schedules than before.
+
+### Fixes
+
+- **A train that can't be created leaves the plan unchanged.** A location without a usable track no longer leaves an incomplete train in the plan, and a train number that is already taken is refused with a message, instead of giving a train that was never added or removing the existing train with that number.
+
 ## Release 1.13.0
 Released 2026-12-10
 

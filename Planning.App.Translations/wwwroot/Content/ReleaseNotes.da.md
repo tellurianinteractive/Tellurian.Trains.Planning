@@ -1,5 +1,22 @@
 # Versionsnyheder
 
+## Version 1.14.0
+Udgivet 2026-12-15
+
+### Nye funktioner
+
+- **Mindste vendetid for hver togkategori.** På fanen **Togkategorier** er **Mindste vendetid (hurtigur-minutter)** den korteste tid, materiellet behøver fra et togs ankomst til afgangen for det næste tog, det kører i. Har de to tog forskellige kategorier, gælder den længste vendetid, og hvor lokomotivet løber om sit tog, mindst stationens tid for **Lokomotivomløb**; de lægges aldrig sammen. 0 betyder ingen mindste tid.
+- **Returtog og automatiske omløb overholder vendetiden.** Et returtog, der afgår **Så tidligt som muligt**, venter den vendetid, dets materiel behøver, og **Byg automatisk** under **Omløb** sætter kun tog sammen, der overholder den.
+- **En advarsel, når vendetiden er for kort.** Når du tilføjer et tog, kopierer det til at køre tilbage eller tilføjer det til et omløb, advares der, hvis materiellet får kortere tid, end det behøver. Advarslen forhindrer dig ikke: en kortere vendetid kan stadig planlægges.
+
+### Ændringer
+
+- **Eksisterende planer kan få nye advarsler.** **Validér vendetider?** under **Indstillinger** er slået til fra start, så for korte vendetider vises under **Konflikter**. Slå den fra, eller sænk de krævede tider, hvor det ikke ønskes. **Byg automatisk** kan lave flere omløb end før.
+
+### Rettelser
+
+- **Et tog, der ikke kan oprettes, efterlader planen uændret.** Et sted uden brugbart spor efterlader ikke længere et ufuldstændigt tog i planen, og et tognummer, der allerede er i brug, afvises med en besked i stedet for at give et tog, der aldrig blev tilføjet, eller fjerne det eksisterende tog med det nummer.
+
 ## Version 1.13.0
 Udgivet 2026-12-10
 
