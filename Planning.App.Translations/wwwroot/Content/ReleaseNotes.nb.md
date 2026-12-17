@@ -1,5 +1,12 @@
 # Versjonsnyheter
 
+## Versjon 1.14.1
+Utgitt 2026-12-17
+
+### Rettelser
+
+- **Tog som vender på en strekning, står i riktig tabell i rapporten Rute.** Et tog som kjører en del av en rutestrekning i én retning og så vender og kjører videre i den andre, vises nå i den retningen der tidene står i rekkefølge. Der det kommer inn på strekningen fra en annen, står startstasjonen som en rad over tabellen.
+
 ## Versjon 1.14.0
 Utgitt 2026-12-15
 

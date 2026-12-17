@@ -16,5 +16,9 @@
     <None Update="Test data\Givskud-Modern-2025.da-DK.ods">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <!-- A meeting plan with trains that turn back on a timetable stretch, shared with the end-to-end tests. -->
+    <None Include="..\Planning.App.Tests\Test data\FFMM Februar 2027.json" Link="Test data\FFMM Februar 2027.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 </Project>

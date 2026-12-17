@@ -1,5 +1,12 @@
 # Versionsnyheter
 
+## Version 1.14.1
+Utgiven 2026-12-17
+
+### Rättningar
+
+- **Tåg som vänder på en sträcka står i rätt tabell i rapporten Tidtabell.** Ett tåg som kör en del av en tidtabellssträcka i en riktning och sedan vänder och kör vidare i den andra visas nu i den riktning där dess tider står i tidsordning. Där det kommer in på sträckan från en annan står dess startstation som en rad ovanför tabellen.
+
 ## Version 1.14.0
 Utgiven 2026-12-15
 

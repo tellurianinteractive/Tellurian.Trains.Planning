@@ -1,5 +1,12 @@
 # Versionshinweise
 
+## Version 1.14.1
+Veröffentlicht am 2026-12-17
+
+### Fehlerbehebungen
+
+- **Züge, die auf einer Strecke wenden, stehen im Bericht Fahrplan in der richtigen Tabelle.** Ein Zug, der einen Teil einer Fahrplanstrecke in einer Richtung fährt, dann wendet und in der anderen weiterfährt, wird jetzt in der Richtung gezeigt, in der seine Zeiten der Reihe nach stehen. Wo er von einer anderen Strecke auf die Strecke kommt, steht sein Startbahnhof als Zeile über der Tabelle.
+
 ## Version 1.14.0
 Veröffentlicht am 2026-12-15
 

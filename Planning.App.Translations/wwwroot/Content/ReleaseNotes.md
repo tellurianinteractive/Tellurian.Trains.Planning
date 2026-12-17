@@ -1,5 +1,12 @@
 # Release notes
 
+## Release 1.14.1
+Released 2026-12-17
+
+### Fixes
+
+- **Trains that turn back on a stretch are in the right table in the Timetable report.** A train that runs part of a timetable stretch in one direction and then reverses and runs on in the other is now shown in the direction where its times read in order. Where it comes onto the stretch from another one, its starting station is a row above the table.
+
 ## Release 1.14.0
 Released 2026-12-15
 

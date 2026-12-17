@@ -1,5 +1,12 @@
 # Versionsnyheder
 
+## Version 1.14.1
+Udgivet 2026-12-17
+
+### Rettelser
+
+- **Tog, der vender på en strækning, står i den rigtige tabel i rapporten Køreplan.** Et tog, der kører en del af en køreplansstrækning i én retning og så vender og kører videre i den anden, vises nu i den retning, hvor dets tider står i rækkefølge. Hvor det kommer ind på strækningen fra en anden, står dets startstation som en række over tabellen.
+
 ## Version 1.14.0
 Udgivet 2026-12-15
 

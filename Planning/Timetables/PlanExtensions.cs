@@ -27,12 +27,10 @@ public static class PlanExtensions
         public IReadOnlyList<GraphicalTrainSegment> SortedTrainSegments(
             IEnumerable<Train> trains, TrainGraphDirection direction)
         {
-            var directedTrains = trains
-                .Where(t => timetableStretch.InferDirection(t) == direction)
-                .ToList();
-
-            var segments = directedTrains
-                .Select(t => new GraphicalTrainSegment(t, 0, t.Calls.Count - 1))
+            var segments = trains
+                .Select(timetableStretch.DirectedRun)
+                .Where(r => r?.Direction == direction)
+                .Select(r => r!.Value.Segment)
                 .ToList();
 
             var split = timetableStretch.SplitOvertakenSegments(segments);
@@ -52,15 +50,73 @@ public static class PlanExtensions
         /// </remarks>
         /// <param name="trains">All trains in the timetable to consider.</param>
         public IEnumerable<Train> RunningTrains(IEnumerable<Train> trains) =>
-            trains.Where(t => timetableStretch.InferDirection(t) is not null);
+            trains.Where(t => timetableStretch.DirectedRun(t) is not null);
 
-        // The direction is read from the order the train runs its calls, not the order they were added.
-        private TrainGraphDirection? InferDirection(Train train)
+        /// <summary>
+        /// The direction <paramref name="train"/> runs along this stretch, and the part of its run that
+        /// belongs to the table of that direction; null when it runs along none of the stretch's track stretches.
+        /// </summary>
+        /// <remarks>
+        /// A train that turns back on the stretch (such as one that reverses at a station and returns past the
+        /// junction it came from) runs it in both directions. It goes in the direction where its times on the
+        /// stretch read in time order down the table; failing that the direction it covers the longest distance
+        /// in, and then the direction it runs first. Its column is sorted by only that part of its run.
+        /// </remarks>
+        private (TrainGraphDirection Direction, GraphicalTrainSegment Segment)? DirectedRun(Train train)
+        {
+            var legs = timetableStretch.StretchLegs(train).ToList();
+            if (legs.Count == 0) return null;
+
+            var first = legs[0].Direction;
+            if (legs.TrueForAll(l => l.Direction == first))
+                return (first, new GraphicalTrainSegment(train, 0, train.Calls.Count - 1));
+
+            var direction = new[] { TrainGraphDirection.Upward, TrainGraphDirection.Downward }
+                .OrderBy(d => timetableStretch.TimeOrderBreaks(train, d))
+                .ThenByDescending(d => legs.Where(l => l.Direction == d).Sum(l => l.Distance))
+                .ThenBy(d => d == first ? 0 : 1)
+                .First();
+
+            var own = legs.Where(l => l.Direction == direction).ToList();
+            return (direction, new GraphicalTrainSegment(train, own.Min(l => l.From), own.Max(l => l.To)));
+        }
+
+        // How many pairs of the train's times on the stretch would read out of time order in the table of the
+        // given direction: the stations where it stops, in the table's row order, each with the times of its
+        // first call there (as the table shows them).
+        private int TimeOrderBreaks(Train train, TrainGraphDirection direction)
         {
             var calls = train.CallsInRunOrder;
-            foreach (var ts in timetableStretch.Stretches)
+            var stops = new List<(double Distance, Time Arrival, Time Departure)>();
+            var seen = new HashSet<OperationLocation>();
+            foreach (var call in calls)
             {
-                for (var i = 0; i < calls.Count - 1; i++)
+                if (!call.IsStop || !seen.Add(call.OperationLocation)) continue;
+                if (timetableStretch.DistanceToStation(call.OperationLocation) is { } distance)
+                    stops.Add((distance, call.Arrival, call.Departure));
+            }
+            var times = (direction == TrainGraphDirection.Upward
+                    ? stops.OrderBy(s => s.Distance)
+                    : stops.OrderByDescending(s => s.Distance))
+                .SelectMany(s => (Time[])[s.Arrival, s.Departure])
+                .Select(t => t.TotalMinutes)
+                .ToList();
+            var breaks = 0;
+            for (var i = 0; i < times.Count; i++)
+                for (var j = i + 1; j < times.Count; j++)
+                    if (times[j] < times[i]) breaks++;
+            return breaks;
+        }
+
+        // The legs the train runs along the stretch's track stretches, in run order: the call indexes each leg
+        // runs between, its direction and the length of the track stretch. The direction is read from the order
+        // the train runs its calls, not the order they were added.
+        private IEnumerable<(int From, int To, TrainGraphDirection Direction, double Distance)> StretchLegs(Train train)
+        {
+            var calls = train.CallsInRunOrder;
+            for (var i = 0; i < calls.Count - 1; i++)
+            {
+                foreach (var ts in timetableStretch.Stretches)
                 {
                     // Skip intermediate SCL stops, but stop immediately at any SCL that
                     // is itself a track stretch endpoint (ts.Start or ts.End), so that
@@ -74,12 +130,11 @@ public static class PlanExtensions
                     if (j >= calls.Count) continue;
 
                     if (calls[i].OperationLocation.Equals(ts.Start) && calls[j].OperationLocation.Equals(ts.End))
-                        return TrainGraphDirection.Upward;
-                    if (calls[i].OperationLocation.Equals(ts.End) && calls[j].OperationLocation.Equals(ts.Start))
-                        return TrainGraphDirection.Downward;
+                        yield return (i, j, TrainGraphDirection.Upward, ts.Distance);
+                    else if (calls[i].OperationLocation.Equals(ts.End) && calls[j].OperationLocation.Equals(ts.Start))
+                        yield return (i, j, TrainGraphDirection.Downward, ts.Distance);
                 }
             }
-            return null;
         }
 
         private List<GraphicalTrainSegment> SplitOvertakenSegments(List<GraphicalTrainSegment> segments)
