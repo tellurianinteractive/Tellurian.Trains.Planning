@@ -1,5 +1,21 @@
 # Versionsnyheter
 
+## Version 1.15.0
+Utgiven 2026-12-28
+
+### Nya funktioner
+
+- **Spår som de är ritade.** En banritning från Modulritaren talar nu också om hur spåren på varje driftplats hänger ihop, även korsningsväxlar. Planen behåller det, och Train Dispatch 5.7.0 använder det för att visa tågen på de verkliga spåren och för att varna när ett stationsspår inte leder till linjen. Öppna banritningen igen under **Importera** för att lägga till det i en befintlig plan.
+- **Spår att koppla i banritningen.** Fliken **Importera** visar vad som saknas för varje driftplats: tidtabellslagda spår som inte är kopplade till de ritade, spår som ingen linje leder till och driftplatser utan ritade eller upptagna spår. Du rättar det i Modulritaren och öppnar ritningen igen.
+
+### Ändringar
+
+- **Avstånd till stationer som är ritade utan huvudlinje.** Sådana sträckor hade avståndet 0; nu mäts de längs de ritade spåren. När ritningen öppnas igen uppdateras de avstånd du inte har angett själv, och de gångtider som följer av dem.
+
+### Rättningar
+
+- **En bansträcka som vänds behåller driftplatsernas sidor.** När du bytte plats på en sträckas två driftplatser kunde Train Dispatch visa linjen på fel sida av en station. Sträckor som redan är vända rättas när banritningen öppnas igen.
+
 ## Version 1.14.1
 Utgiven 2026-12-17
 

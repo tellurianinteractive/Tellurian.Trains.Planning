@@ -1,5 +1,21 @@
 # Versionsnyheder
 
+## Version 1.15.0
+Udgivet 2026-12-28
+
+### Nye funktioner
+
+- **Spor som de er tegnet.** En anlægstegning fra Modultegneren fortæller nu også, hvordan sporene på hvert driftssted hænger sammen, også krydsningssporskifter. Planen gemmer det, og Train Dispatch 5.7.0 bruger det til at vise togene på de virkelige spor og til at advare, når et stationsspor ikke fører til strækningen. Åbn anlægstegningen igen under **Importér** for at føje det til en eksisterende plan.
+- **Spor der skal knyttes i anlægstegningen.** Fanen **Importér** viser, hvad der mangler for hvert driftssted: planlagte spor, der ikke er knyttet til de tegnede, spor, som ingen strækning fører til, og driftssteder uden tegnede eller opførte spor. Du retter det i Modultegneren og åbner tegningen igen.
+
+### Ændringer
+
+- **Afstande til stationer tegnet uden hovedlinje.** Sådanne strækninger havde afstanden 0; nu måles de langs de tegnede spor. Når tegningen åbnes igen, opdateres de afstande, du ikke selv har angivet, og de køretider, der følger af dem.
+
+### Rettelser
+
+- **En banestrækning, der vendes, beholder driftsstedernes sider.** Når du byttede om på en stræknings to driftssteder, kunne Train Dispatch vise strækningen på den forkerte side af en station. Strækninger, der allerede er vendt, rettes, når anlægstegningen åbnes igen.
+
 ## Version 1.14.1
 Udgivet 2026-12-17
 

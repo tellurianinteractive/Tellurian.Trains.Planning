@@ -1,5 +1,21 @@
 # Versionshinweise
 
+## Version 1.15.0
+Veröffentlicht am 2026-12-28
+
+### Neue Funktionen
+
+- **Gleise, wie sie gezeichnet sind.** Eine Anlagenzeichnung aus dem Modulzeichner sagt jetzt auch, wie die Gleise jeder Betriebsstelle verbunden sind, auch über Kreuzungsweichen. Der Plan behält es, und Train Dispatch 5.7.0 zeigt damit die Züge auf den wirklichen Gleisen und warnt, wenn ein Bahnhofsgleis nicht zur Strecke führt. Öffne die Anlagenzeichnung unter **Import** erneut, um es einem bestehenden Plan hinzuzufügen.
+- **Gleise, die in der Anlagenzeichnung zuzuordnen sind.** Der Reiter **Import** zeigt, was bei jeder Betriebsstelle fehlt: planmäßige Gleise ohne Zuordnung zu den gezeichneten, Gleise, zu denen keine Strecke führt, und Betriebsstellen ohne gezeichnete oder aufgeführte Gleise. Du berichtigst es mit dem Modulzeichner und öffnest die Zeichnung erneut.
+
+### Änderungen
+
+- **Entfernungen zu Bahnhöfen, die ohne Hauptlinie gezeichnet sind.** Solche Streckenabschnitte hatten die Entfernung 0; jetzt werden sie entlang der gezeichneten Gleise gemessen. Wird die Zeichnung erneut geöffnet, werden die Entfernungen, die du nicht selbst eingegeben hast, und die daraus folgenden Fahrzeiten aktualisiert.
+
+### Fehlerbehebungen
+
+- **Ein umgedrehter Streckenabschnitt behält die Seiten seiner Betriebsstellen.** Wenn du die beiden Betriebsstellen eines Abschnitts vertauscht hast, konnte Train Dispatch die Strecke auf der falschen Seite eines Bahnhofs zeigen. Bereits umgedrehte Abschnitte werden berichtigt, wenn die Anlagenzeichnung erneut geöffnet wird.
+
 ## Version 1.14.1
 Veröffentlicht am 2026-12-17
 

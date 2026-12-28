@@ -1,5 +1,21 @@
 # Release notes
 
+## Release 1.15.0
+Released 2026-12-28
+
+### New features
+
+- **Tracks as they are drawn.** A layout drawing from Module Draw now also tells how the tracks of each location are joined, slips included. The plan keeps it, and Train Dispatch 5.7.0 uses it to show trains on the actual tracks, and to warn when a station track doesn't lead to the line. Open the layout drawing again under **Import** to add it to an existing plan.
+- **Tracks to link in the layout drawing.** The **Import** tab lists what is missing for each location: timetabled tracks that aren't linked to the drawn ones, tracks no line leads to, and locations without drawn or listed tracks. You put it right in Module Draw and open the drawing again.
+
+### Changes
+
+- **Distances to stations drawn without a main path.** Such stretches had the distance 0; now they are measured along the drawn tracks. When the drawing is opened again, distances you haven't entered yourself are updated, and so are the running times that follow from them.
+
+### Fixes
+
+- **Turning a track stretch round keeps the sides of its locations.** When you swapped the two operation locations of a stretch, Train Dispatch could show the line on the wrong side of a station. Stretches already turned are put right when the layout drawing is opened again.
+
 ## Release 1.14.1
 Released 2026-12-17
 
