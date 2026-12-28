@@ -286,6 +286,8 @@
         }
         else if (_editing is not null)
         {
+            // Turned round: the sides it leaves the locations from follow them.
+            if (_editing.StartId == end.Id && _editing.EndId == start.Id) _editing.Reverse();
             _editing.Start = start;
             _editing.StartId = start.Id;
             _editing.End = end;
