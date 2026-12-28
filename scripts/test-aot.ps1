@@ -33,8 +33,8 @@ if (-not (Test-Path (Join-Path $wwwroot "index.html"))) {
 
 Write-Host "==> Starting static server at $baseUrl" -ForegroundColor Cyan
 $server = Start-Process dotnet `
-    -ArgumentList @("run", "--project", $serverProject, "-c", "Release", "--",
-                    "--path", $wwwroot, "--urls", $baseUrl) `
+    -ArgumentList @("run", "--project", "`"$serverProject`"", "-c", "Release", "--",
+                    "--path", "`"$wwwroot`"", "--urls", $baseUrl) `
     -PassThru -NoNewWindow
 
 try {
@@ -49,14 +49,14 @@ try {
 
     Write-Host "==> Running app tests against the AOT build" -ForegroundColor Cyan
     $env:PLANNING_APP_BASEURL = $baseUrl
-    dotnet test $testProject
+    dotnet test --project $testProject
     $testExit = $LASTEXITCODE
 }
 finally {
     Write-Host "==> Stopping static server" -ForegroundColor Cyan
     if ($server -and -not $server.HasExited) {
         # Kill the whole process tree (dotnet run spawns the server child).
-        taskkill /PID $server.Id /T /F | Out-Null
+        $server.Kill($true)
     }
     Remove-Item Env:PLANNING_APP_BASEURL -ErrorAction SilentlyContinue
 }
