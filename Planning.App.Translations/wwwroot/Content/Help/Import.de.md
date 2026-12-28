@@ -22,6 +22,15 @@ Betriebsstelle anderer Art, eine, die entfällt oder zwischen zwei anderen einge
 sind nicht übernehmbar, weil die Züge ihnen nicht folgen können; nimm sie von Hand vor. Öffnest du dieselbe Datei
 erneut, wird angezeigt, was noch offen ist.
 
+### Gleise, wie sie gezeichnet sind
+
+Eine Anlagenzeichnung sagt auch, wie die Gleise jeder Betriebsstelle verbunden sind. Train Dispatch zeigt damit die Züge auf den
+Gleisen, wie sie gezeichnet sind, und meldet, wenn ein Bahnhofsgleis von der Strecke aus nicht erreichbar ist. Dafür müssen die gezeichneten
+Gleise mit dem Modulzeichner den Bahnhofsgleisen zugeordnet sein. **Gleise, die in der Anlagenzeichnung zuzuordnen sind** zeigt, was bei
+jeder Betriebsstelle fehlt: planmäßige Gleise ohne Zuordnung, Gleise, zu denen keine Strecke führt, und Betriebsstellen ohne gezeichnete oder
+aufgeführte Gleise. Berichtige es mit dem Modulzeichner und öffne die Anlagenzeichnung hier erneut. Bis dahin werden diese Gleise als gerade
+Linien gezeigt und nicht geprüft.
+
 ### Teilimport
 
 *Kommt*: Mit dem Teilimport kannst du auswählen, welche Teile eines Plans importiert werden.

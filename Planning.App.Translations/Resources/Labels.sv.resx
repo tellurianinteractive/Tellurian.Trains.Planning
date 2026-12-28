@@ -3455,4 +3455,22 @@
   <data name="CreateAnyway" xml:space="preserve">
     <value>Skapa ändå</value>
   </data>
+  <data name="DrawnTracksIncomplete" xml:space="preserve">
+    <value>Spår att koppla i banritningen: {0} av {1} driftplatser</value>
+  </data>
+  <data name="DrawnTracksHint" xml:space="preserve">
+    <value>Train Dispatch visar tågen på spåren som de är ritade, och säger till när ett spår inte kan nås. Koppla de ritade spåren till stationsspåren i Modulritaren och öppna banritningen här igen. Till dess visas en driftplats med tidtabellslagda spår som inte är ritade eller kopplade med raka spår.</value>
+  </data>
+  <data name="DrawnTracksNotDrawn" xml:space="preserve">
+    <value>Inga spår är ritade.</value>
+  </data>
+  <data name="DrawnTracksNotListed" xml:space="preserve">
+    <value>Inga stationsspår är upptagna.</value>
+  </data>
+  <data name="DrawnTracksNotLinked" xml:space="preserve">
+    <value>Inte kopplade: {0}</value>
+  </data>
+  <data name="DrawnTracksWithoutWay" xml:space="preserve">
+    <value>Ingen väg till någon linje: {0}</value>
+  </data>
 </root>

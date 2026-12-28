@@ -3469,4 +3469,22 @@
   <data name="CreateAnyway" xml:space="preserve">
     <value>Create anyway</value>
   </data>
+  <data name="DrawnTracksIncomplete" xml:space="preserve">
+    <value>Tracks to link in the layout drawing: {0} of {1} operation locations</value>
+  </data>
+  <data name="DrawnTracksHint" xml:space="preserve">
+    <value>Train Dispatch shows trains on the tracks as they are drawn, and tells when a track can't be reached. Link the drawn tracks to the station tracks in Module Draw, and open the layout drawing here again. Until then, a location with timetabled tracks that aren't drawn or linked is shown with straight tracks.</value>
+  </data>
+  <data name="DrawnTracksNotDrawn" xml:space="preserve">
+    <value>No tracks are drawn.</value>
+  </data>
+  <data name="DrawnTracksNotListed" xml:space="preserve">
+    <value>No station tracks are listed.</value>
+  </data>
+  <data name="DrawnTracksNotLinked" xml:space="preserve">
+    <value>Not linked: {0}</value>
+  </data>
+  <data name="DrawnTracksWithoutWay" xml:space="preserve">
+    <value>No way to any line: {0}</value>
+  </data>
 </root>

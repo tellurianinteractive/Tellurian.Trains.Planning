@@ -1,0 +1,54 @@
+@namespace Tellurian.Trains.Planning.Components.Imports
+@using System.Globalization
+@using Tellurian.Trains.Planning.Layouts
+@implements IDisposable
+@inject ScheduleStateService ScheduleState
+@inject Translator Translator
+
+@* What is left to link in the layout drawing before Train Dispatch can show the trains on the tracks as drawn. *@
+@if (Incomplete is { Count: > 0 } incomplete)
+{
+    <details class="drawn-tracks">
+        <summary>@string.Format(Culture, Translator("DrawnTracksIncomplete"), incomplete.Count, ScheduleState.Layout!.OperationLocations.Count)</summary>
+        <p class="hint">@Translator("DrawnTracksHint")</p>
+        <table>
+            <tbody>
+                @foreach (var status in incomplete)
+                {
+                    <tr @key="status.Location.Id">
+                        <th scope="row">@status.Location.Name (@status.Location.Signature)</th>
+                        <td>
+                            @foreach (var text in Describe(status))
+                            {
+                                <div>@text</div>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </details>
+}
+
+@code {
+    private static CultureInfo Culture => CultureInfo.CurrentCulture;
+
+    private IReadOnlyList<DrawnTracksStatus> Incomplete =>
+        ScheduleState.Layout is { } layout ? [.. layout.DrawnTracks().Where(status => status.IsIncomplete)] : [];
+
+    protected override void OnInitialized() => ScheduleState.OnChanged += OnStateChanged;
+
+    private void OnStateChanged() => InvokeAsync(StateHasChanged);
+
+    private IEnumerable<string> Describe(DrawnTracksStatus status)
+    {
+        if (!status.IsDrawn) yield return Translator("DrawnTracksNotDrawn");
+        if (status.Location.Tracks.Count == 0) yield return Translator("DrawnTracksNotListed");
+        if (status.NotLinked.Count > 0) yield return string.Format(Culture, Translator("DrawnTracksNotLinked"), Designations(status.NotLinked));
+        if (status.WithoutWayToALine.Count > 0) yield return string.Format(Culture, Translator("DrawnTracksWithoutWay"), Designations(status.WithoutWayToALine));
+    }
+
+    private static string Designations(IEnumerable<StationTrack> tracks) => string.Join(", ", tracks.Select(track => track.Designation));
+
+    public void Dispose() => ScheduleState.OnChanged -= OnStateChanged;
+}

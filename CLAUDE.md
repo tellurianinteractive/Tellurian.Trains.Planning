@@ -60,7 +60,7 @@ The app's release notes are `Planning.App.Translations/wwwroot/Content/ReleaseNo
 
 ## Local NuGet Development
 
-This repo references the `Tellurian.Trains.Models.Drawings`, `.Timetables` and `.Timetables.Xpln` packages (and gets `.Layouts` through them), which may come from the local feed `C:\NuGets` during development. They share one version, the `ModelsVersion` property in `Directory.Build.props`, which every `Tellurian.Trains.Models.*` `<PackageReference>` uses (`Version="$(ModelsVersion)"`). When iterating on those libraries locally, set `ModelsVersion` to the library's local patch version. CI will reject any local-only version with NU1101 — the library must be publicly published before the app can ship with its changes.
+This repo references the `Tellurian.Trains.Models.Drawings`, `.Timetables` and `.Timetables.Xpln` packages (and gets `.Layouts` through them), which may come from the local feed (`C:\NuGets` on Windows, `~/NuGets` on a Mac) during development. They share one version, the `ModelsVersion` property in `Directory.Build.props`, which every `Tellurian.Trains.Models.*` `<PackageReference>` uses (`Version="$(ModelsVersion)"`). When iterating on those libraries locally, set `ModelsVersion` to the library's local patch version. CI will reject any local-only version with NU1101 — the library must be publicly published before the app can ship with its changes.
 
 Full workflow: user-level `local-nuget-development` skill.
 

@@ -3455,4 +3455,22 @@
   <data name="CreateAnyway" xml:space="preserve">
     <value>Opprett likevel</value>
   </data>
+  <data name="DrawnTracksIncomplete" xml:space="preserve">
+    <value>Spor som skal knyttes i anleggstegningen: {0} av {1} driftssteder</value>
+  </data>
+  <data name="DrawnTracksHint" xml:space="preserve">
+    <value>Train Dispatch viser togene på sporene slik de er tegnet, og sier fra når et spor ikke kan nås. Knytt de tegnede sporene til stasjonssporene i Modultegneren, og åpne anleggstegningen her igjen. Inntil da vises et driftssted med planlagte spor som ikke er tegnet eller knyttet, med rette spor.</value>
+  </data>
+  <data name="DrawnTracksNotDrawn" xml:space="preserve">
+    <value>Ingen spor er tegnet.</value>
+  </data>
+  <data name="DrawnTracksNotListed" xml:space="preserve">
+    <value>Ingen stasjonsspor er oppført.</value>
+  </data>
+  <data name="DrawnTracksNotLinked" xml:space="preserve">
+    <value>Ikke knyttet: {0}</value>
+  </data>
+  <data name="DrawnTracksWithoutWay" xml:space="preserve">
+    <value>Ingen vei til noen strekning: {0}</value>
+  </data>
 </root>

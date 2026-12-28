@@ -13,4 +13,8 @@
     <PackageReference Include="Tellurian.Trains.Models.Timetables" Version="$(ModelsVersion)" />
     <PackageReference Include="Tellurian.Trains.Models.Drawings" Version="$(ModelsVersion)" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- The layout drawing of the Grimslöv meeting, shared with the unit tests. -->
+    <None Include="../Planning.Tests/TestData/*.layoutdrawing.json" LinkBase="TestData" CopyToOutputDirectory="Always" />
+  </ItemGroup>
 </Project>

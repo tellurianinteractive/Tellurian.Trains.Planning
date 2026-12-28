@@ -20,6 +20,14 @@ another type, one that is removed or inserted between two others. **Review** sho
 **Apply** makes it. Changes that alter the order of the operation locations can't be applied, since the trains can't
 follow them; make them by hand. Opening the same file again lists what is left.
 
+### Tracks as drawn
+
+A layout drawing also tells how the tracks of each location are joined. Train Dispatch uses it to show the trains on the
+tracks as they are drawn, and to tell when a station track can't be reached from the line. For that, the drawn tracks must be
+linked to the station tracks in Module Draw. **Tracks to link in the layout drawing** lists what is missing for each location:
+timetabled tracks that aren't linked, tracks no line leads to, and locations without drawn or listed tracks. Put it right in Module Draw and
+open the layout drawing here again. Until then, those tracks are shown as straight lines and not checked.
+
 ### Partial import
 
 *Coming*: Partial import let you select what items to import from a a plan. 

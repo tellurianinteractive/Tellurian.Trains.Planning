@@ -8,12 +8,18 @@
     <ProjectReference Include="..\Planning.Components\Planning.Components.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Tellurian.Trains.Models.Drawings" Version="$(ModelsVersion)" />
     <PackageReference Include="Tellurian.Trains.Models.Timetables" Version="$(ModelsVersion)" />
     <PackageReference Include="Tellurian.Trains.Models.Timetables.Xpln" Version="$(ModelsVersion)" />
   </ItemGroup>
   <ItemGroup>
     <!-- A stable XPLN file, copied from the Models repository's XPLN tests, as the sorting-test fixture. -->
     <None Update="Test data\Givskud-Modern-2025.da-DK.ods">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <!-- The layout drawing of the Grimslöv meeting, whose stations are drawn without main paths and with slips.
+         By pattern, since macOS and Windows may store the ö of its name differently. -->
+    <None Update="TestData/*.layoutdrawing.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <!-- A meeting plan with trains that turn back on a timetable stretch, shared with the end-to-end tests. -->

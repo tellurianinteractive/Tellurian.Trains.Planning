@@ -3455,4 +3455,22 @@
   <data name="CreateAnyway" xml:space="preserve">
     <value>Trotzdem anlegen</value>
   </data>
+  <data name="DrawnTracksIncomplete" xml:space="preserve">
+    <value>Gleise, die in der Anlagenzeichnung zuzuordnen sind: {0} von {1} Betriebsstellen</value>
+  </data>
+  <data name="DrawnTracksHint" xml:space="preserve">
+    <value>Train Dispatch zeigt die Züge auf den Gleisen, wie sie gezeichnet sind, und meldet, wenn ein Gleis nicht erreichbar ist. Ordne die gezeichneten Gleise mit dem Modulzeichner den Bahnhofsgleisen zu und öffne die Anlagenzeichnung hier erneut. Bis dahin wird eine Betriebsstelle mit planmäßigen Gleisen, die nicht gezeichnet oder zugeordnet sind, mit geraden Gleisen gezeigt.</value>
+  </data>
+  <data name="DrawnTracksNotDrawn" xml:space="preserve">
+    <value>Es sind keine Gleise gezeichnet.</value>
+  </data>
+  <data name="DrawnTracksNotListed" xml:space="preserve">
+    <value>Es sind keine Bahnhofsgleise aufgeführt.</value>
+  </data>
+  <data name="DrawnTracksNotLinked" xml:space="preserve">
+    <value>Nicht zugeordnet: {0}</value>
+  </data>
+  <data name="DrawnTracksWithoutWay" xml:space="preserve">
+    <value>Kein Weg zu einer Strecke: {0}</value>
+  </data>
 </root>

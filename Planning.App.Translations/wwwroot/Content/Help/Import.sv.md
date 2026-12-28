@@ -20,6 +20,14 @@ av en annan typ, en som tas bort eller läggs in mellan två andra. **Granska** 
 **Gör ändringen** genomför den. Ändringar som ändrar driftplatsernas ordning kan inte göras, eftersom tågen inte kan
 följa dem; gör dem för hand. Öppnar du samma fil igen listas det som återstår.
 
+### Spår som de är ritade
+
+En banritning talar också om hur spåren på varje driftplats hänger ihop. Train Dispatch använder det för att visa tågen på spåren
+som de är ritade, och för att säga till när ett stationsspår inte kan nås från linjen. Då måste de ritade spåren vara kopplade till
+stationsspåren i Modulritaren. **Spår att koppla i banritningen** visar vad som saknas för varje driftplats: tidtabellslagda spår som inte
+är kopplade, spår som ingen linje leder till och driftplatser utan ritade eller upptagna spår. Rätta det i Modulritaren och öppna
+banritningen här igen. Till dess visas de spåren som raka linjer och kontrolleras inte.
+
 ### Delvis import
 
 *Kommer*: Med delvis import kan du välja vilka delar av en plan som ska importeras.

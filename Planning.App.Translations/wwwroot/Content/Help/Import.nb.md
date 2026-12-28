@@ -20,6 +20,14 @@ annen type, et som fjernes eller settes inn mellom to andre. **Gå gjennom** vis
 **Utfør** gjennomfører den. Endringer som endrer rekkefølgen på driftsstedene, kan ikke utføres, fordi togene ikke kan
 følge dem; gjør dem manuelt. Åpner du den samme filen igjen, vises det som gjenstår.
 
+### Spor slik de er tegnet
+
+En anleggstegning forteller også hvordan sporene på hvert driftssted henger sammen. Train Dispatch bruker det til å vise togene på
+sporene slik de er tegnet, og til å si fra når et stasjonsspor ikke kan nås fra strekningen. Da må de tegnede sporene være knyttet til
+stasjonssporene i Modultegneren. **Spor som skal knyttes i anleggstegningen** viser hva som mangler for hvert driftssted: planlagte spor
+som ikke er knyttet, spor ingen strekning fører til, og driftssteder uten tegnede eller oppførte spor. Rett det i Modultegneren og åpne
+anleggstegningen her igjen. Inntil da vises disse sporene som rette linjer og kontrolleres ikke.
+
 ### Delvis import
 
 *Kommer*: Med delvis import kan du velge hvilke deler av en plan som skal importeres.
